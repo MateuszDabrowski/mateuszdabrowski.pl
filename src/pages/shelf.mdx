@@ -91,7 +91,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           lineHeight: 1.5,
           margin: 0,
         }}
-      >iPhone · iPad · Mac · Apple Watch<br/> Requires iOS / iPadOS / macOS / watchOS 26 or later</p>
+      >iPhone · iPhone Duo · iPad · Mac · Apple Watch<br/> Requires iOS / iPadOS / macOS / watchOS 26 or later</p>
     </div>
   </div>
 </header>
@@ -221,7 +221,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <div className={`col col--6 ${styles.featureMedia}`} style={{textAlign: 'center'}}>
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-Main.webp"
-          alt="Shelf on iPhone - Near Me with the office door code first, then Pinned, then a voucher that expires in 3 days"
+          alt="Shelf on iPhone - Near Me with the office door code first, then a voucher that expires in 3 days, then Pinned"
           imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
         />
       </div>
@@ -229,7 +229,28 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
 ### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Near You, When It Matters</span>
 
-      <p style={{fontSize: '1.1rem'}}>Give a voucher or a promo code its last day, and Shelf marks what runs out this week and can remind you the day before. Save where stuff belongs, like the door a code opens or the shop a voucher is for, from where you stand, from the map or from a saved address. When you are there, that stuff sits in Near Me at the top of the list, above what you pinned, on iPhone, iPad and Apple Watch. Turn on an arrival reminder, and your iPhone shows the door code itself when you get there, on the Lock Screen and on your Apple Watch. Hidden stuff never shows its value in a reminder, and **places are encrypted like everything else**.</p>
+      <p style={{fontSize: '1.1rem'}}>Save where stuff belongs, like the door a code opens or the shop a voucher is for, from where you stand, from the map or from a saved address. When you are there, that stuff sits in Near Me at the top of the list, above what you pinned, on iPhone, iPad and Apple Watch. Turn on an arrival reminder, and your iPhone shows the door code itself when you get there, on the Lock Screen and on your Apple Watch. Hidden stuff never shows its value in a reminder, and **places are encrypted like everything else**.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Feature: Expiring (1.2.0) */}
+<section className={styles.section}>
+  <div className="container">
+    <div className="row" style={{alignItems: 'center'}}>
+      <div className="col col--6" style={{padding: '2rem'}}>
+
+### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Used Before It Expires</span>
+
+      <p style={{fontSize: '1.1rem'}}>Vouchers, promo codes and temporary passwords stop working one day, usually just before you remember them. Give stuff its last day, and from three days before it Shelf lists it under **Expiring** at the top of the list, soonest first, on iPhone, iPad and Mac. It can also remind you at nine in the morning the day before. After its last day the stuff stays where it was, marked Expired, until you delete it.</p>
+      </div>
+      <div className={`col col--6 ${styles.featureMedia}`} style={{textAlign: 'center'}}>
+        <ZoomImage
+          src="/img/apple/shelf/Shelf-iPhone-Expiring.webp"
+          alt="Shelf on iPhone - a coffee voucher that expires in 3 days under Expiring, above Pinned and the rest"
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        />
       </div>
     </div>
   </div>
@@ -271,7 +292,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <div style={{display: 'flex', gap: '1.5rem', alignItems: 'center', justifyContent: 'center'}}>
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPad-Main.webp"
-          alt="Shelf on iPad - pinned stuff above the rest, folders in the sidebar"
+          alt="Shelf on iPad - a voucher about to expire first, then pinned stuff, with folders in the sidebar"
           imgStyle={{maxWidth: '64%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
         />
         <ZoomImage
@@ -333,6 +354,27 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
       <p style={{fontSize: '1.1rem'}}>Browse and read your stuff from your wrist, filtered to the folders you choose. What is near you comes first, so the door code is at the top when you raise your wrist ;) A voucher or a pass shows as a full-screen code for the scanner: QR codes and barcodes straight from the watch, Aztec and PDF417 codes from your iPhone when it is nearby. Copying stays on iPhone, iPad and Mac, because watchOS has no clipboard for apps to write to.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+{/* Feature: iPhone Duo (1.2.0) */}
+<section className={styles.section}>
+  <div className="container">
+    <div style={{maxWidth: '800px', margin: '0 auto'}}>
+      <div className="text--center">
+
+### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Made for iPhone Duo</span>
+
+      </div>
+      <p style={{fontSize: '1.1rem'}}>Unfold an iPhone Duo and your folders sit beside your stuff, as they do on iPad. Open a code or a value and it takes the folders' place, so the list stays next to it and the next voucher is one tap away. Closed, Shelf keeps the folder strip above the list, and its buttons stand along the edge, in reach of the hand that holds that side.</p>
+    </div>
+    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
+      <ZoomImage
+        src="/img/apple/shelf/Shelf-Duo-Code.webp"
+        alt="A voucher's QR code beside the list on an unfolded iPhone Duo"
+        imgStyle={{maxWidth: '100%', borderRadius: '5.9% / 8.4%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+      />
     </div>
   </div>
 </section>
@@ -454,7 +496,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
 ## Privacy Policy {#privacy-policy}
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-600)'}}>Last updated: November 16, 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-600)'}}>Last updated: November 20, 2026</p>
 
 <p>Shelf is built by Mateusz Dąbrowski. This policy explains what the Shelf app does with your data. It is short because there is not much to say: Shelf sends nothing to me, and what it keeps, it encrypts on your device first.</p>
 
@@ -507,8 +549,8 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
 <ul>
   <li><strong>Saving your current location, and Near Me,</strong> show Apple's location prompt the first time. You can choose Allow Once, which lets Shelf use your location only until you close it. Saving a place takes one location reading and stops.</li>
-  <li><strong>Near Me</strong>, once you allow location and while you have stuff with a place, reads your location while Shelf is open on screen, to list stuff near you first. It stops when you leave Shelf. Your location stays on your device: Shelf never stores it or sends it anywhere.</li>
-  <li><strong>On Apple Watch</strong>, Shelf can list stuff near you first. It asks for the watch's location only when you tap Show Nearby First. With access, it reads your location while Shelf is open on your watch and stops when you lower your wrist. Your location stays on your watch.</li>
+  <li><strong>Near Me</strong>, once you allow location and while you have stuff with a place, reads your location while Shelf is open on screen, to list stuff near you first. It stops when you leave Shelf, and keeps only the last reading in memory, for up to two minutes, so Near Me is in place if you come straight back. Your location stays on your device: Shelf never saves it or sends it anywhere.</li>
+  <li><strong>On Apple Watch</strong>, Shelf can list stuff near you first. It asks for the watch's location only when you tap Show Nearby First. With access, it reads your location while Shelf is open on your watch and stops when you lower your wrist, keeping only the last reading in memory for up to two minutes. Your location stays on your watch.</li>
   <li><strong>Arrival reminders</strong> need location access While Using the App, with Precise Location on. iOS watches the places you choose and shows the reminder. Shelf does not track you, does not run in the background for this, and never asks for Always access.</li>
   <li><strong>Choosing a place on a map</strong> (iPhone, iPad and Mac) needs no location permission. The map, the text you search for and an address you look up go to Apple Maps to find the place, only while you are choosing it. Apple's privacy policy covers that. Nothing goes to me.</li>
   <li><strong>Opening a place</strong> in your map app sends that app the place's coordinates when you tap it, and nothing else: no name, no value. The map app's own privacy policy applies from there.</li>
