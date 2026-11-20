@@ -108,18 +108,18 @@ const newsletter = {
    production build does not, so the link would 404 on the live site. */
 const whatsNew = [
     {
+        date: '2026-11-20',
+        kind: 'App',
+        title: 'Shelf 1.2',
+        url: '/shelf/',
+        description: 'The small things you keep retyping, encrypted on your device and one tap from your clipboard. New: an Expiring section for what runs out in the next three days, a shorter long-press menu, a layout made for iPhone Duo with your code beside the list, and arrival reminders that put the door code in their title, on iPhone, iPad, Mac and Apple Watch.',
+    },
+    {
         date: '2026-11-19',
         kind: 'App',
         title: 'Strum 1.12',
         url: '/strum/',
         description: 'A clean, focused tablature editor for ukulele and guitar. Write tabs, play them back to check your timing, tune your instrument, and practise with a metronome that auto-scrolls the tab. New: grace notes, swing, accents and staccato, 1st and 2nd endings, a tempo for each section, and a layout made for iPhone Duo.',
-    },
-    {
-        date: '2026-11-19',
-        kind: 'App',
-        title: 'Shelf 1.1',
-        url: '/shelf/',
-        description: 'The small things you keep retyping, encrypted on your device and one tap from your clipboard. New: vouchers, passes and tickets as codes to scan, a last day with a reminder, places that put the stuff near you first, and arrival reminders that show the door code, on iPhone, iPad, Mac and Apple Watch.',
     },
     {
         date: '2026-11-15',
