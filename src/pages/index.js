@@ -112,7 +112,7 @@ const whatsNew = [
         kind: 'App',
         title: 'Shelf 1.2',
         url: '/shelf/',
-        description: 'The small things you keep retyping, encrypted on your device and one tap from your clipboard. New: an Expiring section for what runs out in the next three days, a shorter long-press menu, a layout made for iPhone Duo with your code beside the list, and arrival reminders that put the door code in their title, on iPhone, iPad, Mac and Apple Watch.',
+        description: 'The small things you keep retyping, encrypted on your device and one tap from your clipboard. New: an Expiring section for stuff that runs out within three days, a shorter long-press menu, iPhone Duo support, and arrival reminders that show the door code in their title.',
     },
     {
         date: '2026-11-19',
