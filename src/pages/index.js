@@ -108,7 +108,7 @@ const newsletter = {
    production build does not, so the link would 404 on the live site. */
 const whatsNew = [
     {
-        date: '2026-11-20',
+        date: '2026-11-21',
         kind: 'App',
         title: 'Shelf 1.2',
         url: '/shelf/',
