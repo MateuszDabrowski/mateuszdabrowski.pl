@@ -21,6 +21,9 @@
  *   caption   - the caption under the diagram, such as "Diagram: ..."
  *   aside     - something to show on the panel, right of the diagram, such as a map
  *               of the whole flow (see DiagramWithMap.jsx)
+ *   link      - the diagram's link, in place of the one in diagramforceLinks.js.
+ *               A draft article names its link here: the link holds the whole
+ *               diagram, and the shared file is public while the draft is not.
  */
 import React from 'react';
 import ThemedImage from '@theme/ThemedImage';
@@ -30,9 +33,9 @@ import styles from './Diagram.module.css';
 
 export const themed = (base) => ({ light: `${base}-light.webp`, dark: `${base}-dark.webp` });
 
-export default function Diagram({ name, alt, width, height, caption, aside }) {
+export default function Diagram({ name, alt, width, height, caption, aside, link: ownLink }) {
   const base = useBaseUrl(`/img/article/${name}`);
-  const link = diagramforceLinks[name];
+  const link = ownLink ?? diagramforceLinks[name];
   return (
     <figure className={styles.figure}>
       <div className={styles.canvas}>
