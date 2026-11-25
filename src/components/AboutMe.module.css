@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: center;
   background-color: var(--ifm-card-background-color);
-  box-shadow: var(--ifm-global-shadow-md);
+  box-shadow: var(--md-card-shadow);
   padding: 1rem 0.5rem;
   border-radius: 8px;
   text-align: center;
@@ -51,23 +51,26 @@ html[data-theme='dark'] .metric {
 
 /* ── Lists (talks) ─────────────────────────────────────────────── */
 
-.summaryList {
-  padding-left: 1.25rem;
-}
-
-.summaryList li {
-  margin-bottom: 0.35rem;
-}
-
+/* Grey meta text (counts, years, dates, roles) is emphasis-700: one step
+   lighter was 3.1:1 on white. */
 .summaryMeta {
-  color: var(--ifm-color-emphasis-600);
-  font-size: 0.9rem;
-}
-
-.summaryNote {
   color: var(--ifm-color-emphasis-700);
   font-size: 0.9rem;
-  margin-top: 0.1rem;
+}
+
+/* Who hosted a talk, after its title. It was pale grey text at 0.9rem and
+   hard to read next to the bold title. */
+.talkPlace {
+  margin-left: 0.5rem;
+  color: var(--md-hashtag-text);
+  font-family: Courier, monospace;
+  font-size: 0.8rem;
+}
+
+.talkPlaceAt {
+  margin-right: 0.3em;
+  color: var(--ifm-color-secondary);
+  font-weight: 700;
 }
 
 /* ── Certification chips, one row per issuer ───────────────────── */
@@ -108,19 +111,35 @@ a.credentialChip:hover {
 }
 
 .credentialYear {
-  color: var(--ifm-color-emphasis-600);
+  color: var(--ifm-color-emphasis-700);
   font-size: 0.8em;
 }
 
-/* ── Hero: the homepage's dark block, rounded, with the bio inside ─── */
+/* ── Hero and dark bands: full-width sections, as on the homepage ───
+   The hero and the two dark bands run the whole width of the window, the way
+   the homepage's sections do. As rounded blocks holding panels they were
+   cards inside cards. They sit inside the docs container, so the colour is
+   carried sideways by a spread shadow and clipped back to the band's own
+   height. No corner, no edge: the colour change is the separation. */
 
-.aboutHero {
-  border-radius: 24px;
-  margin: 0.5rem 0 2rem;
+.aboutHero,
+.darkBand {
+  --band: #212121;
+  background-color: var(--band);
+  border-radius: 0;
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
 }
 
-html[data-theme='dark'] .aboutHero {
-  background-color: var(--ifm-card-background-color);
+html[data-theme='dark'] .aboutHero,
+html[data-theme='dark'] .darkBand {
+  --band: var(--ifm-card-background-color);
+}
+
+/* Pulled up by the container's top padding, so the hero meets the navbar the
+   way the homepage's does. */
+.aboutHero {
+  margin: -1rem 0 2rem;
 }
 
 .aboutHeroInner {
@@ -163,12 +182,26 @@ html[data-theme='dark'] .aboutHero {
   margin: 0;
 }
 
+/* The hero's links: white text with a 2px underline in the brand amber. As
+   amber text they read like a second copy of the role line above them. They
+   do not sit on a marker at rest: on the dark hero a marker has to be mostly
+   transparent for white text to read on it, and then it is brown, not amber.
+   The line keeps the colour pure. On hover the marker rises behind the
+   words, as on every text link. */
 .aboutHeroLinks a {
-  color: var(--ifm-color-secondary);
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--ifm-color-secondary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  background: linear-gradient(rgba(246, 179, 85, 0.35), rgba(246, 179, 85, 0.35)) no-repeat 0 100% / 100% 0;
+  transition: background-size 150ms ease;
 }
 
 .aboutHeroLinks a:hover {
   color: #ffffff;
+  text-decoration-color: var(--ifm-color-secondary);
+  background-size: 100% 100%;
 }
 
 .aboutHeroSep {
@@ -188,35 +221,15 @@ html[data-theme='dark'] .aboutHero {
   }
 }
 
-/* ── "What I do" cards: a brand-coloured edge each ──────────────── */
-
-/* Fixed brand colours, not theme variables: the accent carries meaning
-   (blue = build, amber = people and new ground, red = problems), and the
-   theme's primary and tertiary swap between light and dark. */
-.doCard {
-  border-left: 5px solid #1D73C9;
-}
-
-.doCardAmber {
-  border-left-color: #F6B355;
-}
-
-.doCardRed {
-  border-left-color: #DA4E55;
-}
-
-/* ── Dark bands: the homepage's alternation, every third block here, each
-   holding light panels the way the homepage's docs section does. ─── */
+/* ── Dark bands: the homepage's alternation. What I do, Selected work and
+   Credentials are dark, with a light section between each pair, and each
+   holds light panels the way the homepage's docs section does. The "What I
+   do" cards are plain panels: they had a coloured left edge each, a second
+   card style on the page. ─── */
 
 .darkBand {
-  background-color: #212121;
-  border-radius: 24px;
-  padding: 0.5rem 1.5rem 0;
+  padding: 0.5rem 0 1rem;
   margin: 2.5rem 0;
-}
-
-html[data-theme='dark'] .darkBand {
-  background-color: var(--ifm-card-background-color);
 }
 
 .caseMeta {
@@ -227,12 +240,14 @@ html[data-theme='dark'] .darkBand {
   margin: 0 0 0.85rem;
 }
 
+/* A wire, like every tag on the site (see .feedKind in the page styles). */
 .caseChip {
   display: inline-block;
   padding: 2px 12px;
   border-radius: 999px;
-  background: var(--ifm-color-primary);
-  color: #ffffff;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -240,7 +255,7 @@ html[data-theme='dark'] .darkBand {
 }
 
 .caseWhen {
-  color: var(--ifm-color-emphasis-600);
+  color: var(--ifm-color-emphasis-700);
   font-family: Courier, monospace;
   font-size: 0.85rem;
 }
@@ -276,48 +291,51 @@ html[data-theme='dark'] .darkBand {
 }
 
 .quoteRole {
-  color: var(--ifm-color-emphasis-600);
+  color: var(--ifm-color-emphasis-700);
   font-size: 0.9rem;
   margin: 0;
 }
 
-/* ── Links inside the What I do cards and the case studies: text colour
-   with an amber underline, so a card is not a wall of red links. ───── */
+/* ── Links inside a sentence in a card (the What I do cards, the case
+   studies): text colour with a 2px brand-amber underline, so a card is not a
+   wall of blue or red links. On hover the amber rises behind the words as a
+   marker, the way a card's footer link does (.toolGithubLink in the page
+   styles), and the text keeps its colour. Certification chips are boxed
+   links with their own hover, so they are left out. The small print of the
+   forms uses the same link (.notice a in NewsletterForm.module.css). ───── */
 
 .doCard a,
-.darkBand a {
+.darkBand a:not(.credentialChip) {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--md-color-amber-text);
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  background: linear-gradient(var(--md-link-marker), var(--md-link-marker)) no-repeat 0 100% / 100% 0;
+  transition: background-size 150ms ease;
 }
 
 .doCard a:hover,
-.darkBand a:hover {
-  color: var(--ifm-color-primary);
-  text-decoration-color: var(--ifm-color-primary);
+.darkBand a:not(.credentialChip):hover {
+  color: inherit;
+  text-decoration-color: var(--md-color-amber-text);
+  background-size: 100% 100%;
 }
 
-/* ── Industries: stats-strip tiles, four across ─────────────────── */
+/* ── Industries: one tile per industry ─────────────────────────── */
 
+/* Six to a row at the page's width, fewer as it narrows, two on a phone. */
 .industryGrid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
 }
 
-@media (max-width: 996px) {
-  .industryGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 576px) {
-  .industryGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* The stats strip's tile with the name as its content. The height fits a
+   name on two lines, so every tile is the same size. */
+.industryTile {
+  min-height: 4.75rem;
 }
 
 .industryName {
@@ -332,7 +350,7 @@ html[data-theme='dark'] .darkBand {
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
 }
 
+/* As wide as the panels above it. It was 760px and read as a smaller box. */
 .contactWrap {
-  max-width: 760px;
   margin: 0 auto;
 }

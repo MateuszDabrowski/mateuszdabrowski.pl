@@ -5,7 +5,12 @@
  * doc page under options.articlePaths. The block names the author by the @id
  * of the Person on the About page, carries the licence, and dates the article:
  * dateModified from the doc's last commit (as the page footer shows it) and
- * datePublished from the commit that first added the file.
+ * datePublished from the commit that first added the file. It also carries
+ * the word count and the reading time the page shows.
+ *
+ * Beside it go the Open Graph tags that say the same to link previews and to
+ * crawlers that do not read JSON-LD: og:type article, the two dates and the
+ * author's page. Docusaurus sets og:type on blog posts only, so docs had none.
  *
  * It writes into the built HTML, not through React, because the first-commit
  * date only exists at build time and crawlers read the static HTML anyway.
@@ -17,12 +22,16 @@ const { execFile } = require('child_process');
 const { promisify } = require('util');
 
 const { productsInSource } = require('../product-names');
+const { countWords, readingMinutes } = require('../article-extras/reading');
 
 const run = promisify(execFile);
 const DOCS_PLUGIN = 'docusaurus-plugin-content-docs';
 
 /** The public page path: docs permalinks carry no trailing slash. */
 const pagePath = (permalink) => `${permalink.replace(/\/+$/, '')}/`;
+
+/** A value made safe for a double-quoted HTML attribute. */
+const attribute = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Date of the commit that first added the file, following renames. */
 async function firstCommitDate(file, cwd) {
@@ -56,6 +65,7 @@ module.exports = function structuredDataPlugin(context, options) {
         license,
         articlePaths = ['/docs/'],
         exclude = [],
+        readingTime = {},
     } = options;
     const siteUrl = context.siteConfig.url.replace(/\/+$/, '');
     const defaultImage = context.siteConfig.themeConfig.image;
@@ -86,8 +96,12 @@ module.exports = function structuredDataPlugin(context, options) {
                 const sourcePath = doc.source.replace(/^@site\//, '');
                 const published = await firstCommitDate(sourcePath, context.siteDir);
                 // Products marked with :product[...], with every other name they had.
-                const about = productsInSource(await fs.readFile(path.join(context.siteDir, sourcePath), 'utf8'))
+                const source = await fs.readFile(path.join(context.siteDir, sourcePath), 'utf8');
+                const about = productsInSource(source)
                     .map((product) => ({ '@type': 'Thing', name: product.display.name, alternateName: product.alternateNames }));
+                // The same count and minutes the page shows (plugins/article-extras).
+                const wordCount = countWords(source);
+                const minutes = readingMinutes(doc, wordCount, readingTime);
                 const article = {
                     '@context': 'https://schema.org',
                     '@type': 'TechArticle',
@@ -100,6 +114,8 @@ module.exports = function structuredDataPlugin(context, options) {
                     datePublished: published,
                     dateModified: doc.lastUpdatedAt ? new Date(doc.lastUpdatedAt).toISOString() : undefined,
                     inLanguage: 'en',
+                    wordCount,
+                    timeRequired: minutes ? `PT${minutes}M` : undefined,
                     keywords: doc.tags.length ? doc.tags.map((tag) => tag.label) : undefined,
                     about: about.length ? about : undefined,
                     author,
@@ -110,7 +126,17 @@ module.exports = function structuredDataPlugin(context, options) {
                 // "<" escaped so no string in the data can close the script tag.
                 const json = JSON.stringify(article).replace(/</g, '\\u003c');
                 const tag = `<script type="application/ld+json">${json}</script>`;
-                await fs.writeFile(file, html.replace('</head>', `${tag}</head>`));
+                // A page that sets its own og:type keeps it.
+                const openGraph = html.includes('property="og:type"') ? '' : [
+                    ['og:type', 'article'],
+                    ['article:published_time', article.datePublished],
+                    ['article:modified_time', article.dateModified],
+                    ['article:author', person.url],
+                ]
+                    .filter(([, value]) => value)
+                    .map(([property, value]) => `<meta property="${property}" content="${attribute(value)}">`)
+                    .join('');
+                await fs.writeFile(file, html.replace('</head>', `${openGraph}${tag}</head>`));
             });
         },
     };

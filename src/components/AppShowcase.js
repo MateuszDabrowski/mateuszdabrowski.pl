@@ -52,7 +52,7 @@ export function AppRow({ title, url, description, tags, platforms, cta, imageUrl
                         {showTags && (
                             <p className={styles.cardTags}>
                                 {tags.map((tag, idx) => (
-                                    <span key={idx}>#{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
+                                    <span key={idx}><span className={styles.hash}>#</span>{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
                                 ))}
                             </p>
                         )}
@@ -72,12 +72,12 @@ export function AppRow({ title, url, description, tags, platforms, cta, imageUrl
                         <div>
                             {(appStoreUrl || comingSoon) && (
                                 <Link className={styles.toolGithubLink} to={url}>
-                                    Learn more »
+                                    <span>Learn more »</span>
                                 </Link>
                             )}
                             {githubUrl && (
                                 <Link className={styles.toolGithubLink} to={githubUrl}>
-                                    View on GitHub »
+                                    <span>View on GitHub »</span>
                                 </Link>
                             )}
                         </div>
@@ -90,7 +90,7 @@ export function AppRow({ title, url, description, tags, platforms, cta, imageUrl
                             ) : comingSoon ? (
                                 <span className={styles.comingSoon}>Coming soon to the App Store</span>
                             ) : (
-                                <Link className='button button--outline button--primary' to={url}>
+                                <Link className={clsx('button', styles.actionButton)} to={url}>
                                     {cta}
                                 </Link>
                             )}
@@ -130,7 +130,7 @@ export function AppCard({ title, url, description, tags, platforms, imageUrl, ca
                 </Link>
                 <p className={styles.cardTags}>
                     {tags.map((tag, idx) => (
-                        <span key={idx}>#{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
+                        <span key={idx}><span className={styles.hash}>#</span>{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
                     ))}
                 </p>
                 <p>{description}</p>
@@ -141,7 +141,7 @@ export function AppCard({ title, url, description, tags, platforms, imageUrl, ca
                 </span>
                 <div className={clsx(styles.appRowFooter, styles.appCardFooter)}>
                     <Link className={styles.toolGithubLink} to={url}>
-                        Learn more »
+                        <span>Learn more »</span>
                     </Link>
                     {appStoreUrl ? (
                         <Link className={styles.appStoreBadge} to={appStoreUrl} aria-label={`Download on the App Store`}>
