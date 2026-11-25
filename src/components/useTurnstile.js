@@ -46,6 +46,7 @@ export default function useTurnstile(siteKey, { action, onError } = {}) {
   const widgetHost = useRef(null);
   const widgetId = useRef(null);
   const waiters = useRef([]); // submits waiting for the check to finish
+  const failed = useRef(false); // the widget reported an error and has no token
   const errorHandler = useRef(onError);
   errorHandler.current = onError;
   const [armed, setArmed] = useState(false);
@@ -66,7 +67,21 @@ export default function useTurnstile(siteKey, { action, onError } = {}) {
           size: 'flexible',
           appearance: 'interaction-only',
           ...(action ? { action } : {}),
-          callback: releaseWaiters,
+          callback: () => {
+            failed.current = false;
+            releaseWaiters();
+          },
+          // Without this, Turnstile throws its errors uncaught. On a host the
+          // key does not cover, as localhost, that is one exception per
+          // retry, which the dev server shows as a crash over the page.
+          // Returning true tells Turnstile the error is handled. A waiting
+          // submit stops, and later ones do not wait for a token that will
+          // not come: the form shows its own "bot check" message.
+          'error-callback': () => {
+            failed.current = true;
+            releaseWaiters();
+            return true;
+          },
           'before-interactive-callback': () => {
             setCheckShown(true);
             releaseWaiters(); // a waiting submit stops and shows the challenge message
@@ -85,7 +100,7 @@ export default function useTurnstile(siteKey, { action, onError } = {}) {
   /** The check's token, waiting up to TOKEN_WAIT_MS if it has not arrived yet. */
   function getToken() {
     const token = currentToken();
-    if (token || checkShown) return Promise.resolve(token);
+    if (token || checkShown || failed.current) return Promise.resolve(token);
     setArmed(true);
     return new Promise((resolve) => {
       const timer = setTimeout(() => resolve(currentToken()), TOKEN_WAIT_MS);
@@ -103,6 +118,7 @@ export default function useTurnstile(siteKey, { action, onError } = {}) {
   function remount() {
     if (window.turnstile && widgetId.current !== null) window.turnstile.remove(widgetId.current);
     widgetId.current = null;
+    failed.current = false;
     setCheckShown(false);
     setMounts((count) => count + 1);
   }

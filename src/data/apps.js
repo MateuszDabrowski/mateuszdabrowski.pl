@@ -18,6 +18,13 @@
  * soon to the App Store" where its badge goes. On launch day, add the URL
  * here and uncomment the app's What's new entry in src/pages/index.js.
  *
+ * price is a store app's price on the United States App Store, in USD, as
+ * checked on 24 November 2026. No page shows it. It goes into the app page's
+ * structured data (src/components/StructuredData.jsx), which takes one price
+ * in one currency, and other countries have their own (Slot is EUR 2.99 and
+ * PLN 14.99). Change it here when it changes in App Store Connect. The free
+ * web tools need none: their FREE badge gives a price of 0.
+ *
  * The homepage carousel shows card images at 16:10. cardImageUrl replaces
  * imageUrl there. Each App Store app has a *-HomeCard.webp of 1600x1000 for
  * it, in one style: the app's screens on the site blue (#1D73C9), with
@@ -60,7 +67,7 @@ export const apps = [
         description: 'Everything you used Query Studio for: run a query into a temporary Data Extension, check the results below your SQL and save it as a Query Activity. And then some: four queries at once, a Venn for every JOIN, a timeline for every date condition and results saved to a new Data Extension.',
         tags: ['MCE', 'SQL', 'Open Source'],
         platforms: ['MCE'],
-        cta: 'Learn More',
+        cta: 'Get App',
         badge: 'FREE',
         layout: 'row',
         features: [
@@ -78,6 +85,7 @@ export const apps = [
         category: 'Productivity',
         url: '/slot/',
         appStoreUrl: 'https://apps.apple.com/app/id6796483262',
+        price: '2.99',
         imageUrl: 'img/apple/slot/Slot-Mac-Card.webp',
         cardImageUrl: 'img/apple/slot/Slot-HomeCard.webp',
         description: 'If you work across several Google and Microsoft accounts, Slot adds the tools that work needs on top: one agenda for every account\'s day, notes that follow you from account to account, and links that open in the right account.',
@@ -99,6 +107,7 @@ export const apps = [
         category: 'Productivity',
         url: '/shelf/',
         appStoreUrl: 'https://apps.apple.com/app/id6762406443',
+        price: '1.99',
         imageUrl: 'img/apple/shelf/Shelf-Mac-Main.webp',
         cardImageUrl: 'img/apple/shelf/Shelf-HomeCard.webp',
         description: 'Door codes, IBANs and the command you paste every Monday usually sit scattered across old chats, notes and emails. Shelf keeps them in one place you can search in a second.',
@@ -122,6 +131,7 @@ export const apps = [
         category: 'Music',
         url: '/strum/',
         appStoreUrl: 'https://apps.apple.com/app/id6764788253',
+        price: '3.99',
         imageUrl: 'img/apple/strum/Strum-Pad-Library.webp',
         cardImageUrl: 'img/apple/strum/Strum-HomeCard.webp',
         description: 'Learning a song is easier when you can see the tab, hear it and play along at your own pace. Strum puts all three in one app.',
@@ -144,6 +154,7 @@ export const apps = [
         category: 'Health & Fitness',
         url: '/soar/',
         appStoreUrl: 'https://apps.apple.com/app/id6766879237',
+        price: '1.99',
         imageUrl: 'img/apple/soar/Soar-Card.webp',
         cardImageUrl: 'img/apple/soar/Soar-HomeCard.webp',
         description: 'Training is easier to keep up when you never have to plan it. Soar plans every workout for you: pick your exercises and do the sets it shows. Every two weeks a workout becomes a one-set test, and your result plans the next two weeks.',

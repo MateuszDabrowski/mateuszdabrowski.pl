@@ -12,6 +12,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import { popularDocs } from '@site/src/data/popularDocs';
+import pageStyles from '@site/src/pages/styles.module.css';
 
 /** Words from the last meaningful segment of a path. */
 function searchTerms(pathname) {
@@ -50,7 +51,7 @@ export default function NotFoundContent({ className }) {
                                 font: 'inherit',
                             }}
                         />
-                        <button type="submit" className="button button--primary">Search</button>
+                        <button type="submit" className={clsx('button', pageStyles.actionButton)}>Search</button>
                     </form>
                     <Heading as="h2">Most-read docs</Heading>
                     <ul>

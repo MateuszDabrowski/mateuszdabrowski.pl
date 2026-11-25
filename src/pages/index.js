@@ -6,11 +6,13 @@ import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
+import { SiteJsonLd } from '@site/src/components/StructuredData';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { PageMetadata } from '@docusaurus/theme-common';
 import { popularDocs as highlightedArticles } from '@site/src/data/popularDocs';
 import { apps } from '@site/src/data/apps';
+import { FeedRows, whatsNewEntries } from '@site/src/components/WhatsNewFeed';
 import { AppRow, AppCarousel } from '@site/src/components/AppShowcase';
 
 import styles from './styles.module.css';
@@ -51,7 +53,10 @@ function Hero() {
                     </span>
 
                 </h1>
-                <h2 className={styles.heroProjectSubTagline}>
+                {/* A paragraph, not a heading: the changing word is hidden from
+                    screen readers, so as an h2 it was announced as a heading
+                    reading "let = do('our job');". */}
+                <p className={styles.heroProjectSubTagline}>
                     <span className={styles.heroCodeFunction}>let</span>{' '}
                     {/* Decorative: not a live region, or screen readers would
                         announce the new word every five seconds for as long as
@@ -72,7 +77,7 @@ function Hero() {
                     <span className={styles.heroCodeSymbols}>(</span>
                     <span className={styles.heroCodeValue}>'our job'</span>
                     <span className={styles.heroCodeSymbols}>);</span>
-                </h2>
+                </p>
             </div>
         </div>
     );
@@ -83,143 +88,33 @@ const about = {
     title: <>About me</>,
     description: (
         <>
-            Ahoj! I'm Mateusz Dąbrowski - European Salesforce MVP & Architect working on Marketing Automation and AI Agents. I constantly learn about MarTech, process automation, data architecture, agents and custom code and share about it here as docs, snippets and apps.
+            Ahoj! I'm Mateusz Dąbrowski - European Salesforce MVP & Architect working on Marketing Automation and AI Agents. I constantly learn about MarTech, process automation, data architecture, agents and custom code and share it here as docs, snippets and apps.
         </>
     ),
-    url: 'https://www.linkedin.com/in/mateusz-dabrowski-pl/',
-    cta: <>Let's Connect</>,
-    moreUrl: './sites/about-me/',
-    moreCta: <>Learn more »</>,
+    // The About page, not LinkedIn: it has the background, the contact form
+    // and the newsletter opt-in, and LinkedIn stays one click away in the navbar.
+    url: './sites/about-me/',
+    // Not "Learn more", which the feed and the app cards use for their text
+    // links, and not "About me" again, which is the heading right above it.
+    // Not "See my work" either: it named one section of the nine on that
+    // page. The card is the short profile, the page the full one.
+    cta: <>Full profile</>,
 };
 
-/* The newsletter is the channel with the most reliable reach, so its box
-   carries the only filled button on the page. */
+/* Buttons are fills and tags are wires. Blue acts: Subscribe here, and the
+   free tools' main buttons in Apps (AppShowcase), which sit beside App Store
+   badges. Amber leads to a page to read: the About panel's button. */
 const newsletter = {
+    // Sling's app icon: the app the newsletter is sent with.
+    imageUrl: 'img/apple/sling/Sling_light.webp',
     title: <>Stay in the loop</>,
-    description: <>Get notified about new content, Salesforce Marketing, Data and AI news, and the occasional MarTech find. No fixed cadence.</>,
+    description: <>Get notified about new docs, snippets and apps, plus the important stuff in Salesforce MarTech, Data and AI. An email comes only when I have something worth sending.</>,
     url: './sites/newsletter/',
     cta: <>Subscribe</>,
 };
 
-/* Newest things on the site, hand-curated. Docs ship a few times a year and
-   apps more often, so one mixed list stays fresh where a docs-only one would
-   not. WhatsNew shows at most two app rows, so a run of app releases cannot
-   push the docs out. Never list a doc with draft: true - the dev server renders drafts, the
-   production build does not, so the link would 404 on the live site. */
-const whatsNew = [
-    {
-        date: '2026-11-21',
-        kind: 'App',
-        title: 'Shelf 1.2',
-        url: '/shelf/',
-        description: 'The small things you keep retyping, encrypted on your device and one tap from your clipboard. New: an Expiring section for stuff that runs out within three days, a shorter long-press menu, iPhone Duo support, and arrival reminders that show the door code in their title.',
-    },
-    {
-        date: '2026-11-19',
-        kind: 'App',
-        title: 'Strum 1.12',
-        url: '/strum/',
-        description: 'A clean, focused tablature editor for ukulele and guitar. Write tabs, play them back to check your timing, tune your instrument, and practise with a metronome that auto-scrolls the tab. New: grace notes, swing, accents and staccato, 1st and 2nd endings, a tempo for each section, and a layout made for iPhone Duo.',
-    },
-    {
-        date: '2026-11-15',
-        kind: 'App',
-        title: 'SQL Studio 1.5',
-        url: '/sql-studio/',
-        description: 'Query Studio, rebuilt inside your own MCE account, free and open source. New: a Venn that shows which rows a JOIN returns, a timeline that shows which dates a condition keeps and automatic documentation of your query in rich text and markdown. Plus significantly faster across the board.',
-    },
-    {
-        date: '2026-11-12',
-        kind: 'Doc',
-        title: 'Data 360 Credit Consumption Alerts',
-        url: '/docs/salesforce/data-360/config/credit-consumption-alerts/',
-        description: 'Burn now, pay later. Data 360 warns you only after half of your credits are gone. Get alerted earlier, and against the month of your contract.',
-    },
-    {
-        date: '2026-11-11',
-        kind: 'App',
-        title: 'Soar 1.0',
-        url: '/soar/',
-        description: 'New app. Bodyweight workouts on iPhone and Apple Watch that plan every set for you, so all you have to do is start. Six exercises to pick from: push-ups, pull-ups, dips, squats, lunges and plank, with knee push-ups, inverted rows and bench dips to start on until you can do the full ones.',
-    },
-    {
-        date: '2026-11-09',
-        kind: 'App',
-        title: 'Diagramforce 1.27',
-        url: 'https://diagramforce.com',
-        description: 'Free Salesforce diagramming in your browser, plus a Claude skill that turns your org\'s metadata into editable diagrams. New: Venn diagrams that show which rows a SQL join returns, multiple improvements to complex diagram readability, and Claude skill enhancements worth updating to.',
-    },
-    {
-        date: '2026-10-28',
-        kind: 'App',
-        title: 'Slot 1.7',
-        url: '/slot/',
-        description: 'Slot works with all your Google and Microsoft accounts in one place. New: meeting and document links from any app open as the right account, idle tabs give their memory back, and Diagramforce\'s Google Drive file picker works inside Slot on macOS 27.2.',
-    },
-    {
-        date: '2026-10-21',
-        kind: 'Doc',
-        title: 'MCE SQL Errors',
-        url: '/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/',
-        description: 'Only SELECT queries are valid. What each Marketing Cloud Engagement SQL error means, and how to fix the query behind it.',
-    },
-    {
-        date: '2026-10-12',
-        kind: 'Doc',
-        title: 'MCE SQL Window Functions',
-        url: '/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/',
-        description: 'A row with a view. Deduplicate with PARTITION BY and ROW_NUMBER, build top N lists and measure the days between orders in MCE SQL, all without losing a row.',
-    },
-    {
-        date: '2026-10-10',
-        kind: 'Doc',
-        title: 'MCE SQL JSON Functions',
-        url: '/docs/salesforce/marketing-cloud-engagement/sql/sql-json-functions/',
-        description: 'Salesforce\'s SQL Reference never mentions JSON, yet MCE SQL reads, changes and builds it - and one broken payload can stop the whole query.',
-    },
-    {
-        date: '2026-09-25',
-        kind: 'Doc',
-        title: 'MCE MobilePush Data Views',
-        url: '/docs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/',
-        description: 'Push past the docs. The undocumented MobilePush Data Views in MCE, what their values mean and where push engagement data lives.',
-    },
-    {
-        date: '2026-09-04',
-        kind: 'App',
-        title: 'Shelf 1.0',
-        url: '/shelf/',
-        description: 'New app. The small things you keep retyping, encrypted on your device, synced through iCloud, one tap from your clipboard.',
-    },
-    {
-        date: '2026-08-07',
-        kind: 'Doc',
-        title: 'MC Next Business Units',
-        url: '/docs/salesforce/marketing-cloud/config/business-units/',
-        description: 'Business Units reuse an MCE name for a new Data Space architecture - with decisions you can\'t undo.',
-    },
-    {
-        date: '2026-07-18',
-        kind: 'Doc',
-        title: 'MC Next IP Warming & Deliverability',
-        url: '/docs/salesforce/marketing-cloud/config/ip-warming-deliverability/',
-        description: 'MCN automates IP warming, not your deliverability work. What\'s automatic, what isn\'t, and where to watch.',
-    },
-    {
-        date: '2026-07-08',
-        kind: 'Doc',
-        title: 'MCP Serverside Code Properties',
-        url: '/docs/salesforce/marketing-cloud-personalization/serverside-code-properties/',
-        description: 'Build your marketers\' dream campaign configuration UI in Marketing Cloud Personalization.',
-    },
-    {
-        date: '2026-02-16',
-        kind: 'Doc',
-        title: 'MCE SQL Debugging All Contacts',
-        url: '/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-all-contacts/',
-        description: 'Clean up your MCE Contacts before they clean up your wallet. Step-by-step guide to identifying subscriber issues.',
-    },
-];
+/* What's new itself is in src/data/whatsNew.mjs. plugins/whats-new-feed turns
+   it into the rows the homepage, the What's new page and the feeds share. */
 
 /* Dated things that expire: listed at the top of What's new until the day
    is over, then dropped. Past entries stay as a record. */
@@ -282,8 +177,6 @@ const events = [
     },
 ];
 
-const feedMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 /**
  * Today's date as YYYY-MM-DD in local time. Comparing ISO strings keeps an
  * event listed through its own day and needs no timezone arithmetic.
@@ -298,28 +191,19 @@ function todayIso() {
 }
 
 /**
- * Formats a YYYY-MM-DD string as "12 Sep 2026" (UK order) without going through Date,
- * so server and client render the same text whatever their timezone.
- *
- * @param {string} isoDate - Date as YYYY-MM-DD.
- * @return {string} The formatted date.
- */
-function formatFeedDate(isoDate) {
-    const [year, month, day] = isoDate.split('-');
-    return `${Number(day)} ${feedMonths[Number(month) - 1]} ${year}`;
-}
-
-/**
  * Renders the left column as two stacked panels: about me (photo, intro,
- * connect button) growing to fill the column, and a smaller newsletter box
- * with its subscribe button underneath.
+ * button to the About page) growing to fill the column, and a smaller newsletter box
+ * (Sling's icon, pitch, subscribe button) underneath. Neither button has a shadow
+ * of its own: the panel has one, and a second 40px shadow around a button
+ * inside it made the outline button and the filled one look unrelated.
  *
  * @param {Object} about - imageUrl, title, description, url, cta.
- * @param {Object} newsletter - title, description, url, cta.
+ * @param {Object} newsletter - imageUrl, title, description, url, cta.
  * @return {JSX.Element} The rendered column.
  */
 function AboutColumn({ about, newsletter }) {
     const imgUrl = useBaseUrl(about.imageUrl);
+    const newsletterImgUrl = useBaseUrl(newsletter.imageUrl);
     return (
         <div className={clsx('col col--4', styles.panelCol, styles.panelStack)}>
             <div className={clsx(styles.panel, styles.aboutPanel)}>
@@ -328,21 +212,20 @@ function AboutColumn({ about, newsletter }) {
                 <p>{about.description}</p>
                 <div className={styles.buttons}>
                     <Link
-                        className='button button--outline button--block button--secondary button--lg shadow--md'
+                        className={clsx('button button--block button--lg', styles.readButton)}
                         to={about.url}
                     >
                         {about.cta}
                     </Link>
                 </div>
-                <Link className={styles.aboutMoreLink} to={about.moreUrl}>
-                    {about.moreCta}
-                </Link>
             </div>
             <div className={clsx(styles.panel, styles.newsletterPanel)}>
+                {/* Decorative: the heading under it says what the box is. */}
+                <img className={styles.newsletterImage} src={newsletterImgUrl} alt="" width={256} height={256} loading="lazy" />
                 <h2 className={styles.panelHeading}>{newsletter.title}</h2>
                 <p className={styles.newsletterPitch}>{newsletter.description}</p>
                 <div className={styles.buttons}>
-                    <Link className={clsx('button button--block button--lg shadow--md', styles.newsletterButton)} to={newsletter.url}>
+                    <Link className={clsx('button button--block button--lg', styles.newsletterButton)} to={newsletter.url}>
                         {newsletter.cta}
                     </Link>
                 </div>
@@ -456,32 +339,19 @@ function WhatsNew({ items, upcoming = [], limit = 6, maxApps = 2 }) {
         <div className={clsx('col col--8', styles.panelCol)}>
             <div className={styles.panel}>
                 <h2 className={styles.panelHeading}>What's new</h2>
-                <ul className={styles.feed}>
-                    {rows.map((item) => (
-                        <li key={item.url + item.date} className={styles.feedItem}>
-                            <p className={styles.feedMeta}>
-                                <span className={clsx(styles.feedKind, styles[`feedKind${item.kind}`])}>
-                                    {item.kind}
-                                </span>
-                                <time dateTime={item.date}>{formatFeedDate(item.date)}</time>
-                                {item.place && <span>{item.place}</span>}
-                            </p>
-                            <div>
-                                <Link className={clsx(styles.feedTitle, 'offsite-marker')} to={item.url}>
-                                    {item.title}
-                                </Link>
-                                <p className={styles.feedDescription}>{item.description}</p>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
+                <FeedRows rows={rows} />
+                {/* The panel shows the newest six. The What's new page lists
+                    every entry, and is what the feeds carry. */}
+                <p className={styles.feedFoot}>
+                    <Link className={styles.cardLink} to="/whats-new/"><span>See all »</span></Link>
+                </p>
             </div>
         </div>
     );
 }
 
 /**
- * Renders a card component used for tools, categories and articles.
+ * Renders a doc card in Most popular docs & snippets.
  *
  * @param {string} title - The title of the card.
  * @param {string} url - The URL of the card.
@@ -489,74 +359,28 @@ function WhatsNew({ items, upcoming = [], limit = 6, maxApps = 2 }) {
  * @param {Array} tags - The tags for the card.
  * @param {string} cta - The call to action text.
  * @param {string} colSize - The column size class (e.g. 'col--3', 'col--6').
- * @param {string} variant - Style variant ('card' for default, 'tool' for tool cards).
  * @return {JSX.Element} The rendered card component.
  */
-function Card({ title, url, description, tags, cta, imageUrl, githubUrl, articleUrl, appStoreUrl, badge, compact, colSize = 'col--3', variant = 'card' }) {
-    const isToolVariant = variant === 'tool';
-    const imgPng = useBaseUrl(imageUrl);
-    const imgWebp = useBaseUrl(imageUrl?.replace(/\.png$/, '.webp'));
+function Card({ title, url, description, tags, cta, colSize = 'col--3' }) {
     return (
         <div className={clsx('col', colSize)}>
-            <div className={clsx('card', styles.card, isToolVariant && styles.toolCard, compact && styles.toolCardCompact)}>
-                {isToolVariant && imgPng && (
-                    <div className={styles.toolImageWrapper}>
-                        {badge && <span className={styles.toolBadge}>{badge}</span>}
-                        <Link to={url}>
-                            <picture>
-                                <source srcSet={imgWebp} type="image/webp" />
-                                <img
-                                    className={styles.toolImage}
-                                    src={imgPng}
-                                    alt={title}
-                                    loading="lazy"
-                                    width={1200}
-                                    height={675}
-                                />
-                            </picture>
-                        </Link>
-                    </div>
-                )}
+            <div className={clsx('card', styles.card)}>
                 <div className='card__header'>
                     <Link className={styles.cardTitle} to={url}>
                         <strong>{title}</strong>
                     </Link>
                     <p className={styles.cardTags}>
                         {tags.map((tag, idx) => (
-                            <span key={idx}>#{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
+                            <span key={idx}><span className={styles.hash}>#</span>{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
                         ))}
                     </p>
                 </div>
                 <div className='card__body'>{description}</div>
                 <div className='card__footer'>
-                    {isToolVariant ? (
-                        <div className={styles.toolFooter}>
-                            <div className={styles.toolButtons}>
-                                <Link className='button button--outline button--primary' to={url}>
-                                    {cta}
-                                </Link>
-                                {articleUrl && (
-                                    <Link className='button button--outline button--secondary' to={articleUrl}>
-                                        Learn more
-                                    </Link>
-                                )}
-                            </div>
-                            {appStoreUrl && (
-                                <Link className={styles.toolGithubLink} to={appStoreUrl}>
-                                    View in App Store »
-                                </Link>
-                            )}
-                            {githubUrl && (
-                                <Link className={styles.toolGithubLink} to={githubUrl}>
-                                    View on GitHub »
-                                </Link>
-                            )}
-                        </div>
-                    ) : (
-                        <Link className={styles.cardLink} to={url}>
-                            {cta}
-                        </Link>
-                    )}
+                    <Link className={styles.cardLink} to={url}>
+                        {/* The span carries the marker: see .toolGithubLink. */}
+                        <span>{cta}</span>
+                    </Link>
                 </div>
             </div>
         </div>
@@ -584,6 +408,7 @@ function Home() {
                 <meta property="og:image:height" content="1500" />
                 <meta property="og:type" content="website" />
             </Head>
+            <SiteJsonLd description={customFields.description} />
 
             <Layout title="Automate Marketing Automation" description={customFields.description}>
                 <main>
@@ -595,7 +420,7 @@ function Home() {
                             <HomeTopics topics={topics} />
                             <div className="row">
                                 <AboutColumn about={about} newsletter={newsletter} />
-                                <WhatsNew items={whatsNew} upcoming={events} />
+                                <WhatsNew items={whatsNewEntries} upcoming={events} />
                             </div>
                         </div>
                     </section>

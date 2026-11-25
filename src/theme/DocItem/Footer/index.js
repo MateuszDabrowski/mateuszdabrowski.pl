@@ -1,6 +1,6 @@
 /**
- * Wraps the docs footer to add the newsletter prompt after the article on
- * documentation pages. The "sites" docs instance (about, newsletter, privacy,
+ * Wraps the docs footer to add the related articles (plugins/article-extras)
+ * and the newsletter prompt after the article on documentation pages. The "sites" docs instance (about, newsletter, privacy,
  * FAQ, ideas) is skipped: those pages either are the offer or should not
  * carry one.
  *
@@ -14,6 +14,7 @@ import { useLocation } from '@docusaurus/router';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import NewsletterCta from '@site/src/components/NewsletterCta';
+import { RelatedArticles } from '@site/src/components/ArticleExtras';
 
 export default function FooterWrapper(props) {
   const { pathname } = useLocation();
@@ -30,6 +31,7 @@ export default function FooterWrapper(props) {
           <link rel="alternate" type="text/markdown" href={`${metadata.permalink.replace(/\/+$/, '')}.md`} />
         </Head>
       )}
+      <RelatedArticles />
       {showPrompt && <NewsletterCta />}
       <Footer {...props} />
     </>

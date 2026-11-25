@@ -12,6 +12,7 @@ import clsx from 'clsx';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import ContactForm from './ContactForm';
 import { contactForm } from '../data/contact';
+import { newsletterForm, nativeFormEnabled } from '../data/newsletter';
 import pageStyles from '../pages/styles.module.css';
 import about from './AboutMe.module.css';
 
@@ -23,7 +24,11 @@ export default function ContactSection() {
     <section className={clsx(pageStyles.aboutSection, about.contactSection)} id={CONTACT_ANCHOR}>
       <h2 className={pageStyles.sectionHeading}>Get in touch</h2>
       <div className={about.contactWrap}>
-        <ContactForm endpoint={contactForm.endpoint} turnstileSiteKey={contactForm.turnstileSiteKey} />
+        <ContactForm
+          endpoint={contactForm.endpoint}
+          turnstileSiteKey={contactForm.turnstileSiteKey}
+          newsletterEndpoint={nativeFormEnabled ? newsletterForm.endpoint : ''}
+        />
       </div>
     </section>
   );

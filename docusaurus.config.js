@@ -37,6 +37,34 @@ const announcementMemoryScript = `(function () {
   } catch (e) {}
 })();`;
 
+// The What's new feed. false: no feed file is built and nothing links to one.
+// true: the build writes /rss.xml and /atom.xml, every page names them, and
+// the navbar and the What's new page link to them. Check the rows on
+// /whats-new/ first: they are what the feed carries.
+const whatsNewFeedOn = true;
+// The dev server shows the navbar icon either way, to see it in place. The
+// feed files themselves exist in a production build only.
+const showFeedIcon = whatsNewFeedOn || process.env.NODE_ENV !== 'production';
+
+// Reading time, for the page (plugins/article-extras) and for the article
+// markup (plugins/structured-data), so both state the same minutes.
+// The three idea lists are indexes, not articles: no reading time, no related articles.
+const ideaLists = [
+    '/docs/salesforce/marketing-cloud/ideas/',
+    '/docs/salesforce/marketing-cloud-engagement/ideas/',
+    '/docs/salesforce/marketing-cloud-personalization/ideas/',
+];
+const readingTime = {
+    wordsPerMinute: 220,
+    hideUnder: [
+        // A webinar page is a recording: its word count says nothing about its length.
+        '/docs/salesforce/marketing-cloud-engagement/config/webinars/',
+        ...ideaLists,
+        // FAQ answers and the other /sites/ pages show no time, so their markup states none.
+        '/sites/',
+    ],
+};
+
 module.exports = {
     title: 'Mateusz Dąbrowski',
     tagline: 'Automate Marketing Automation',
@@ -68,7 +96,7 @@ module.exports = {
         // filters its events by this day in the static HTML and the first
         // browser render, then again by the visitor's own day.
         buildDate: new Date().toLocaleDateString('sv-SE'),
-        description: 'Making the most out of Salesforce Marketing. Docs, SQL, SSJS and AMPScript snippets and apps for Marketing Cloud Engagement, Next and Personalization. let code = do("our job").',
+        description: 'Making the most out of Salesforce Marketing. Docs, SQL, SSJS and AMPScript snippets and apps for Marketing Cloud Engagement, Next, Personalization and Data 360. let code = do("our job").',
         keywords: [
             'Mateusz Dąbrowski',
             'mateuszdabrowski',
@@ -82,6 +110,10 @@ module.exports = {
             'Interaction Studio',
             'Marketing Cloud Personalization',
             'Salesforce Personalization',
+            'Data 360',
+            'Salesforce Data 360',
+            'Data Cloud',
+            'Salesforce Data Cloud',
             'Salesforce Agentforce',
             'SFMC',
             'MCE',
@@ -270,6 +302,13 @@ module.exports = {
                     className: 'header-github-link',
                     'aria-label': 'GitHub Profile',
                 },
+                // "pathname://" marks a file, not a page: no router, no broken-link check.
+                ...(showFeedIcon ? [{
+                    href: 'pathname:///rss.xml',
+                    position: 'right',
+                    className: 'header-rss-link',
+                    'aria-label': "What's new by RSS",
+                }] : []),
             ],
         },
         prism: {
@@ -885,13 +924,36 @@ module.exports = {
                 // Docs and FAQ answers are articles. The Docs & Snippets landing page lists them.
                 articlePaths: ['/docs/', '/sites/faq/'],
                 exclude: ['/docs/'],
+                readingTime,
+            },
+        ],
+        [
+            './plugins/article-extras',
+            {
+                // Reading time under each article's title and related articles after it.
+                // The landing page is an index too.
+                paths: ['/docs/'],
+                exclude: ['/docs/', ...ideaLists],
+                readingTime,
+            },
+        ],
+        [
+            './plugins/whats-new-feed',
+            {
+                // The rows of What's new (src/data/whatsNew.mjs) and their RSS and Atom
+                // feeds. The switch is whatsNewFeedOn, at the top of this file.
+                publish: whatsNewFeedOn,
+                title: "Mateusz Dąbrowski - What's new",
+                // Opens as the newsletter's pitch does (src/pages/index.js), so the two offers read as one voice.
+                description: 'New docs, snippets and tools for Salesforce MarTech, Data and AI, plus apps for Mac, iPhone, iPad and Apple Watch.',
+                author: { name: 'Mateusz Dąbrowski', url: 'https://mateuszdabrowski.pl/sites/about-me/' },
             },
         ],
         [
             './plugins/llms-txt',
             {
                 title: 'Mateusz Dąbrowski',
-                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript) and Marketing Cloud Personalization. Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect.',
+                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript), Marketing Cloud Personalization and Data 360 (formerly Data Cloud). Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect.',
                 details: [
                     'Each link below points to a markdown copy of the page. The HTML page has the same path with a trailing slash in place of ".md". All docs in one file: https://mateuszdabrowski.pl/llms-full.txt',
                     '',

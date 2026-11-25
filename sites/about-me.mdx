@@ -1,7 +1,7 @@
 ---
 id: about-me
 title: About Me
-description: Mateusz Dąbrowski is a European Salesforce MVP and Marketing Cloud Architect - ten years of Marketing Automation, the last six in the Salesforce ecosystem, with architecture and technical leadership across pharma, manufacturing, e-commerce and professional services, and AI agents a growing part of the work.
+description: Mateusz Dąbrowski is a European Salesforce MVP and Marketing Cloud Architect - in MarTech since 2014 and in the Salesforce ecosystem since 2020, with architecture and technical leadership across pharma, manufacturing, e-commerce and professional services, and AI agents a growing part of the work.
 image: img/og/og-image-about-me.png
 hide_title: true
 hide_table_of_contents: true
@@ -13,7 +13,7 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import styles from '/src/pages/styles.module.css';
 import about from '/src/components/AboutMe.module.css';
-import { AboutStats, CredentialList, SpeakingList, IndustryList, AboutJsonLd } from '/src/components/AboutSummary.jsx';
+import { AboutStats, CredentialList, SpeakingList, IndustryList, YearsSince, AboutJsonLd } from '/src/components/AboutSummary.jsx';
 import { timelineEvents } from '/src/data/aboutMeEvents.js';
 import ContactSection from '/src/components/ContactSection.jsx';
 import { contactFormEnabled } from '/src/data/contact.js';
@@ -32,7 +32,7 @@ import { contactFormEnabled } from '/src/data/contact.js';
     '18x Trailblazer Community Answers Leader (Salesforce, 2022)',
     'Digital Marketing Team of the Year 2017 and 2018 (Wolters Kluwer)',
   ]}
-  description="Mateusz Dąbrowski is a European Salesforce MVP and Marketing Cloud Architect - ten years of Marketing Automation, the last six in the Salesforce ecosystem, with architecture and technical leadership across pharma, manufacturing, e-commerce and professional services, and AI agents a growing part of the work."
+  description="Mateusz Dąbrowski is a European Salesforce MVP and Marketing Cloud Architect - in MarTech since 2014 and in the Salesforce ecosystem since 2020, with architecture and technical leadership across pharma, manufacturing, e-commerce and professional services, and AI agents a growing part of the work."
 />
 
 <header className={clsx(styles.hero, about.aboutHero)}>
@@ -56,14 +56,14 @@ import { contactFormEnabled } from '/src/data/contact.js';
 
 <AboutStats events={timelineEvents} />
 
-Twelve years in MarTech, the last six in the Salesforce ecosystem. I started on the client side, in e-commerce and digital marketing for a legal publisher. There I taught myself Python to automate my own work, then led the move to Marketing Automation on Oracle Eloqua and built the tooling around it. What I learned there still drives my work: automation pays off only when marketing, sales, data and IT cooperate. The platform has to be built for that.
+<YearsSince events={timelineEvents} capital /> years in MarTech, the last <YearsSince events={timelineEvents} eventId="pos-pwc-mid" /> in the Salesforce ecosystem. I started on the client side, in e-commerce and digital marketing for a legal publisher. There I taught myself Python to automate my own work, then led the move to Marketing Automation on Oracle Eloqua and built the tooling around it. What I learned there still drives my work: automation pays off only when marketing, sales, data and IT cooperate. The platform has to be built for that.
 
 Global campaign operations on Adobe Campaign for a pharma company came next. In 2020 I switched to Salesforce: six years in a Big Four Marketing Cloud practice. Consultant, then architect, team lead, manager and acting practice lead of thirty-plus Salesforce and Adobe experts. A dozen engagements in those years. They ranged from custom Cloud Page apps and Agentforce proofs of concept to Marketing Cloud implementations for fifty-plus business units, in pharma, manufacturing, consumer goods, energy, education and travel.
 
-Today I work as a principal architect on Salesforce MarTech, across Marketing Cloud, Data 360 and Agentforce implementations. AI agents are a growing part of every engagement, and Claude is part of my own daily workflow. I also build tools that make the work simpler for me and others, like [Diagramforce](https://diagramforce.com) for architecture diagrams, [SQL Studio](/sql-studio/) for Marketing Cloud Engagement queries or [Slot](/slot/) for multiple inboxes. And I share my knowledge with the community.
+Today I work as a Principal MarTech Architect across Marketing Cloud, Data 360 and Agentforce implementations. AI agents are a growing part of every engagement, and Claude is part of my own daily workflow. I also build tools that make the work simpler for me and others, like [Diagramforce](https://diagramforce.com) for architecture diagrams, [SQL Studio](/sql-studio/) for Marketing Cloud Engagement queries or [Slot](/slot/) for multiple inboxes. And I share my knowledge with the community.
 
-<section className={styles.aboutSection}>
-  <h2 className={styles.sectionHeading}>What I do</h2>
+<section className={clsx(styles.aboutSection, about.darkBand)}>
+  <h2 className={clsx(styles.sectionHeading, styles.sectionHeadingDark)}>What I do</h2>
   <div className={clsx('row', styles.centeredRow)}>
     <div className={clsx('col col--4', styles.gridCol)}>
       <div className={clsx(styles.panel, about.doCard)}>
@@ -72,19 +72,19 @@ Today I work as a principal architect on Salesforce MarTech, across Marketing Cl
       </div>
     </div>
     <div className={clsx('col col--4', styles.gridCol)}>
-      <div className={clsx(styles.panel, about.doCard, about.doCardAmber)}>
+      <div className={clsx(styles.panel, about.doCard)}>
         <h3 className={styles.panelTitle}>Technical leadership</h3>
         <p>Running the build team on implementations from scratch, including the deployers and naming conventions that make a fifty-business-unit rollout repeatable.</p>
       </div>
     </div>
     <div className={clsx('col col--4', styles.gridCol)}>
-      <div className={clsx(styles.panel, about.doCard, about.doCardRed)}>
+      <div className={clsx(styles.panel, about.doCard)}>
         <h3 className={styles.panelTitle}>Audit and rescue</h3>
         <p>Taking over an existing Marketing Cloud or Personalization implementation, finding what is wrong, and refactoring it into something the client's own team can run.</p>
       </div>
     </div>
     <div className={clsx('col col--4', styles.gridCol)}>
-      <div className={clsx(styles.panel, about.doCard, about.doCardAmber)}>
+      <div className={clsx(styles.panel, about.doCard)}>
         <h3 className={styles.panelTitle}>AI agents</h3>
         <p>Practical use of AI and agents across Agentforce and Claude. Agentic workflows that take manual steps out of internal and external processes, and ways to get the most out of Salesforce systems with them.</p>
       </div>
@@ -96,6 +96,11 @@ Today I work as a principal architect on Salesforce MarTech, across Marketing Cl
       </div>
     </div>
   </div>
+</section>
+
+<section className={styles.aboutSection}>
+  <h2 className={styles.sectionHeading}>Projects by industry</h2>
+  <IndustryList events={timelineEvents} />
 </section>
 
 <section className={clsx(styles.aboutSection, about.darkBand)}>
@@ -138,11 +143,6 @@ Today I work as a principal architect on Salesforce MarTech, across Marketing Cl
       </div>
     </div>
   </div>
-</section>
-
-<section className={styles.aboutSection}>
-  <h2 className={styles.sectionHeading}>Projects</h2>
-  <IndustryList events={timelineEvents} />
 </section>
 
 <section className={styles.aboutSection}>
