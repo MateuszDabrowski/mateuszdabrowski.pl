@@ -15,16 +15,69 @@
   --ifm-color-primary-lighter: #2A85E0;
   --ifm-color-primary-lightest: #4997E5;
   --ifm-color-secondary: #F6B355;
-  /* The brand amber is 1.8:1 on white, unreadable as text. This is the
-     nearest amber that passes 4.5:1; dark mode uses the brand amber itself.
-     Use it wherever amber is text on the page background, not for chips,
-     buttons or anything on the dark hero and footer. */
-  --md-color-amber-text: #A96609;
+  /* Amber on the page background. The brand amber measures 1.8:1 on white, so
+     on the light theme it is never the colour of text someone has to read. It
+     is the accent beside dark text: the # of a hashtag and the marker under a
+     text link. Dates are grey, with no marker, so they do not look like
+     links. A tag keeps the amber for its outline and text (--md-color-amber-
+     text). #A96609, the nearest amber that passes 4.5:1, stood here before
+     and read as off brand. The dark theme could show the amber as text, but
+     it uses the same treatment, so the two themes read as one design. Only
+     the marker differs there: it is more transparent, so light text stays
+     readable on it. */
+  --md-color-amber-text: #F6B355;
+  --md-link-text: var(--ifm-font-color-base);
+  --md-link-marker: rgba(246, 179, 85, 0.6);
+  /* How a standalone text link looks at rest: on light the marker covers the
+     lower 42% of the line and there is no underline. */
+  --md-link-marker-rest: 42%;
+  --md-link-underline: transparent;
+  --md-hashtag-text: var(--ifm-color-emphasis-800);
+  --md-meta-text: var(--ifm-color-emphasis-700);
+  /* A tab that is not open. Dark names its own grey: the theme's scale runs the other way there. */
+  --md-tab-text: var(--ifm-color-emphasis-700);
   --ifm-color-tertiary: #DA4E55;
   --ifm-color-gray: #212121;
   --ifm-color-black: #18191a;
   --ifm-color-white: #ffffff;
   --ifm-code-background: #F6F7F8;
+  /* One shadow for every content card: panels, app rows, app cards, tiles and
+     forms. It is tight on purpose. The App Store carousel is a scroll
+     container, which clips at its edges, and Infima's 40px shadow left a hard
+     line there, so its cards could never match rows that used that shadow.
+     Floating things (tooltips, popovers) keep --ifm-global-shadow-md. */
+  --md-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.06);
+  /* The card shadow turned upward, for the footer: it falls on the end of the
+     page above the pattern band. */
+  --md-footer-shadow: 0 -1px 3px rgba(0, 0, 0, 0.12), 0 -4px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* The light theme's page colour. The page used to paint none: the root was
+   transparent on light, so each browser showed what it had behind the page.
+   A regular browser shows white there, which is what the live site has
+   always looked like. The Claude desktop preview showed its own #f5f5f5, and
+   after a switch from dark it could leave the dark pixels in place. Painting
+   the white here makes the page look the same everywhere. */
+html[data-theme='light'] {
+  background-color: #ffffff;
+}
+
+/* App Store badge links, wherever they are (the app cards, the app pages'
+   heroes): a keyboard focus ring. Apple's guidelines allow no tint, border
+   or animation on the badge, so nothing changes on hover. The ring sits
+   around the link, off the artwork, and shows only on keyboard focus. Same
+   ring as the zoomable screenshots. */
+a:has(> img[src$="appstore.svg"]):focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Infima's own cards (the feature cards on the SQL Studio page, the doc
+   category cards) take the site's card look: its corner and its shadow. */
+.card {
+  --ifm-card-border-radius: 8px;
+  box-shadow: var(--md-card-shadow);
 }
 
 html[data-theme='dark'] {
@@ -36,10 +89,23 @@ html[data-theme='dark'] {
   --ifm-color-primary-lighter: #E06C71;
   --ifm-color-primary-lightest: #E6898E;
   --md-color-amber-text: #F6B355;
+  --md-link-marker: rgba(246, 179, 85, 0.35);
+  /* On dark a marker has to be mostly transparent for light text to read on
+     it, and then it is brown, not amber. So at rest a link has a solid 2px
+     amber underline there, and the marker only rises on hover. */
+  --md-link-marker-rest: 0%;
+  --md-link-underline: var(--ifm-color-secondary);
+  /* A dark shadow does not show on a dark page, and on the pages whose
+     background is the cards' own fill (About Me) the cards vanished. On dark
+     a card is drawn by a hairline of light around it, with a short shadow
+     under it that still fits the carousel's padding. */
+  --md-card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 4px 12px rgba(0, 0, 0, 0.5);
+  --md-footer-shadow: 0 -1px 0 rgba(255, 255, 255, 0.09), 0 -4px 12px rgba(0, 0, 0, 0.5);
   --ifm-color-tertiary: #1D73C9;
   --ifm-background-surface-color: #18191a;
   --ifm-background-color: #212121;
   --ifm-code-background: #333437;
+  --md-tab-text: var(--ifm-color-emphasis-400);
 }
 
 /* ---------------------------------- HEADER --------------------------------- */
@@ -71,6 +137,7 @@ html[data-theme='dark'] {
 }
 
 /* Dim only the icon, so the tooltip below keeps full opacity. */
+.header-rss-link:hover::before,
 .header-linkedin-link:hover::before,
 .header-github-link:hover::before,
 .header-salesforce-link:hover::before {
@@ -80,6 +147,7 @@ html[data-theme='dark'] {
 /* Tooltips for the navbar icons. The profile links show their aria-label, the
    colour mode toggle (src/theme/ColorModeToggle) its data-tooltip. Only on
    devices with hover, so a tap on a phone does not leave one open. */
+.header-rss-link,
 .header-linkedin-link,
 .header-salesforce-link,
 .header-github-link,
@@ -88,6 +156,7 @@ html[data-theme='dark'] {
 }
 
 @media (hover: hover) {
+  .header-rss-link:is(:hover, :focus-visible)::after,
   .header-linkedin-link:is(:hover, :focus-visible)::after,
   .header-salesforce-link:is(:hover, :focus-visible)::after,
   .header-github-link:is(:hover, :focus-visible)::after,
@@ -113,6 +182,23 @@ html[data-theme='dark'] {
   .navbar [data-tooltip]:is(:hover, :focus-visible)::after {
     content: attr(data-tooltip);
   }
+}
+
+/* The feed of What's new, beside the profile links (the RSS mark from Simple
+   Icons, CC0). Drawn at 16px in its 24px box: it is a solid shape to the
+   corners, where the other marks have air around them, and at their size it
+   looked the biggest of the row. */
+.header-rss-link:before {
+  content: '';
+  /* Narrower than the others' 24px, or the small mark sits in a wide gap. */
+  width: 18px;
+  height: 24px;
+  display: flex;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415a3.3 3.3 0 0 1 3.293 3.295A3.303 3.303 0 0 1 3.283 24C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+
+html[data-theme='dark'] .header-rss-link:before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415a3.3 3.3 0 0 1 3.293 3.295A3.303 3.303 0 0 1 3.283 24C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z'/%3E%3C/svg%3E");
 }
 
 .header-linkedin-link:before {
@@ -161,6 +247,8 @@ html[data-theme='dark'] .header-salesforce-link:before {
   position: relative;
   padding-top: calc(var(--ifm-footer-padding-vertical) + var(--brand-break-height));
   background-color: var(--ifm-color-black);
+  /* Lifts the footer off the page, the way the cards are lifted. */
+  box-shadow: var(--md-footer-shadow);
 }
 
 /* A band of the brand pattern as the footer's top rule. In dark mode the
@@ -332,6 +420,14 @@ html[data-theme='dark'] .header-salesforce-link:before {
   opacity: 0.85;
 }
 
+/* Light only: the theme's grey at 85% measured 4.1:1 on white, against 8.9:1
+   for the same links on dark. One step darker and opaque gives 9.0:1. The
+   regular weight still tells a link from its bold category. */
+html[data-theme='light'] .theme-doc-sidebar-item-link .menu__link:not(.menu__link--active) {
+  color: var(--ifm-color-emphasis-800);
+  opacity: 1;
+}
+
 .menu__link--active,
 .menu__link--active.menu__link--sublist {
   color: var(--ifm-menu-color-active);
@@ -404,14 +500,20 @@ article {
   padding-right: 0;
 }
 
-/* Hero band in the app pages' style: dark in light mode, a shade lighter than
-   the page in dark mode, with the four shared rules inside it so the page
-   reads as one header followed by the apps. */
+/* Hero band on the Apps page: a full-width section, as on the homepage and
+   About Me, with the four shared rules inside it so the page reads as one
+   header followed by the apps. It was a card with a 44px corner. It sits
+   inside the page container, so the colour is carried sideways by a spread
+   shadow and clipped back to the band's own height. The negative top margin
+   takes up the space above it, so it meets the navbar. */
 .apps-page .apps-hero {
-  margin: 1rem 0 2.5rem;
+  --band: #212121;
+  margin: -2rem 0 2.5rem;
   padding: 3rem 2.5rem 2.5rem;
-  border-radius: 44px;
-  background-color: #212121;
+  border-radius: 0;
+  background-color: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
   color: #ffffff;
   text-align: center;
 }
@@ -428,9 +530,29 @@ html[data-theme='dark'] .app-dark-band {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Text links on the dark band: white with a 2px brand-amber underline, the
+   link the About Me hero uses on its dark band. As the theme's blue they
+   measured 3.3:1 on the band. The marker rises on hover, as on every text
+   link. Buttons, image links (the App Store badge) and the "#" links on
+   headings are left alone. */
+.app-dark-band a:not(.button):not(.hash-link):not(:has(img)) {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--ifm-color-secondary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  background: linear-gradient(rgba(246, 179, 85, 0.35), rgba(246, 179, 85, 0.35)) no-repeat 0 100% / 100% 0;
+  transition: background-size 150ms ease;
+}
+
+.app-dark-band a:not(.button):not(.hash-link):not(:has(img)):hover {
+  color: #ffffff;
+  background-size: 100% 100%;
+}
+
+/* On dark the band takes the tone of the homepage's and About Me's bands. */
 html.apps-page[data-theme='dark'] .apps-hero {
-  background-color: #2a2a2a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  --band: var(--ifm-card-background-color);
 }
 
 .apps-page .apps-hero__title {
@@ -539,7 +661,6 @@ html.apps-page[data-theme='dark'] .apps-hero {
 @media (max-width: 576px) {
   .apps-page .apps-hero {
     padding: 2rem 1.25rem 1.5rem;
-    border-radius: 24px;
   }
 
   .apps-page .apps-hero__title {
@@ -610,6 +731,16 @@ html.apps-page[data-theme='dark'] .apps-hero {
   max-width: none;
 }
 
+/* Its bio is prose, though: at the container's width a line ran to 114-131
+   characters. 72ch is about 90 characters of this text to a line (a "ch" is
+   the width of a 0, wider than the average letter), centred under the
+   numbers strip. */
+.page-about-me .markdown > p {
+  max-width: 72ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 article header>h1 {
   color: var(--ifm-color-primary);
 }
@@ -640,6 +771,75 @@ html[data-theme='dark'] article header>h1 {
 .markdown>h4,
 .markdown>h5 {
   color: var(--ifm-color-secondary);
+}
+
+/* Tabs, built the way Diagramforce builds its document tabs, so the two
+   look like one family. The theme drew them as bold labels with a coloured
+   line under the open one, and two tabs read as two headings.
+   - The row stands on a thin rule.
+   - The open tab has a border on three sides and none below, so the rule
+     stops under it and the tab joins its content.
+   - Its top edge is thicker (Diagramforce: 2.5px of the quiet text colour at
+     30%), and its label is the text colour at weight 600.
+   - The other tabs are quiet text at weight 500, with a tint on hover.
+   Diagramforce cuts the rule with two positioned lines. Here every closed tab
+   draws its own piece of the rule and ::after draws the rest of the row, so
+   nothing has to be painted over and the tabs work on any background (a tab
+   group sits inside a callout on SQL Aggregate Functions). */
+.tabs {
+  --ifm-tabs-padding-vertical: 0.5rem;
+  gap: 0;
+  color: var(--md-tab-text);
+  font-weight: 500;
+}
+
+.tabs::after {
+  content: '';
+  flex: 1 1 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.tabs__item {
+  border: 1px solid transparent;
+  border-bottom-color: var(--ifm-color-emphasis-300);
+  border-radius: 8px 8px 0 0;
+}
+
+.tabs__item:hover {
+  color: var(--ifm-font-color-base);
+}
+
+.tabs__item--active,
+.tabs__item--active:hover {
+  border-color: var(--ifm-color-emphasis-300);
+  border-bottom-color: transparent;
+  box-shadow: inset 0 2.5px 0 0 color-mix(in srgb, var(--md-tab-text) 30%, transparent);
+  background-color: transparent;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+}
+
+/* A line down the left of the open tab's content, from the rule to where the
+   content ends, so it is clear what belongs to the tabs once the row itself
+   has scrolled away. Thin and grey on purpose: the thick coloured bar on the
+   left is what a callout looks like. The padding stands in for the theme's
+   margin (a utility class, hence !important), so the line meets the rule. */
+.tabs-container > .margin-top--md {
+  margin-top: 0 !important;
+  padding: 1rem 0 0 1rem;
+  border-left: 1px solid var(--ifm-color-emphasis-300);
+}
+
+/* From 997px up the content is closed on all sides: an open tab that joins a
+   box. Below that the line on the left stays alone, as a box would take 34px
+   from a 358px column of code and tables. */
+@media (min-width: 997px) {
+  .tabs-container > .margin-top--md {
+    padding: 1rem;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+  }
 }
 
 /* Each Mermaid diagram sits in a frame that reserves its size before it draws

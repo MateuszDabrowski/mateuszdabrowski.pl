@@ -14,6 +14,7 @@ import SharedZoomImage from '/src/components/ZoomImage.jsx';
 import { Email } from '/src/components/Email.jsx';
 import { DownloadFile } from '/src/components/DownloadFile.jsx';
 import styles from './styles.module.css';
+import { AppJsonLd } from '/src/components/StructuredData.jsx';
 
 {/* The release these screenshots belong to, appended to every screenshot URL
     below, the same cache-busting trick the other app pages use. Bump this
@@ -34,6 +35,9 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
   <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-sql-studio.png" />
 </Head>
 
+{/* schema.org SoftwareApplication, from src/data/apps.js. */}
+<AppJsonLd title="SQL Studio" type="WebApplication" extra={{ softwareRequirements: 'A Salesforce Marketing Cloud Engagement account' }} />
+
 {/* Hero section */}
 <header className={styles.hero} style={{ borderRadius: '44px', marginTop: '1rem', marginBottom: '2rem' }}>
   <div className={styles.heroInner}>
@@ -48,7 +52,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           width: 96,
           height: 96,
           borderRadius: '16px',
-          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
+          boxShadow: 'var(--md-card-shadow)',
           marginBottom: '1rem'
         }}
       />
@@ -69,8 +73,8 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       >SQL Studio is a free, open-source SQL editor for Marketing Cloud Engagement (MCE). Write a query, run it, check the results right below it and save it as a Query Activity once it works. Lint flags what MCE would refuse before you run anything, most of it with a one-click fix, and History keeps your past runs with their SQL. It runs inside your own MCE account as a <Link to="/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/">Cloud Page App</Link> your admin deploys and updates, and everyone signs in with their own MCE login and permissions. No result ever leaves your account, and a query leaves it only when you open it in Diagramforce, my diagramming app, which has no server of its own.</p>
 
       <p style={{margin: '0 0 1rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap'}}>
-        <a href="https://github.com/MateuszDabrowski/sqlstudio" className="button button--outline button--primary">View on GitHub</a>
-        <a href="#deployment-guide" className="button button--outline button--primary">Read the deployment guide</a>
+        <a href="https://github.com/MateuszDabrowski/sqlstudio" className={clsx('button', styles.readButton)}>View on GitHub</a>
+        <a href="#deployment-guide" className={clsx('button', styles.readButton)}>Read the deployment guide</a>
       </p>
       <p style={{margin: '0 0 1.5rem', fontSize: '0.95rem', color: '#ffffff', opacity: 0.75}}>Free and open source.</p>
     </div>
@@ -86,7 +90,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           priority
           src="/img/apps/sql-studio/hero.webp"
           alt="SQL Studio in Marketing Cloud Engagement, running the email sends debugging query from my SQL snippets, with its results below and the Data Views, Data Extensions and Snippets on the right"
-          imgStyle={{maxWidth: '100%', height: 'auto', boxShadow: 'var(--ifm-global-shadow-md)', borderRadius: '12px'}}
+          imgStyle={{maxWidth: '100%', height: 'auto', boxShadow: 'var(--md-card-shadow)', borderRadius: '12px'}}
         />
       </div>
     </div>
@@ -195,7 +199,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/tabs.webp"
         alt="Four query tabs above the editor: one finished with its row count, one running, one failed and one not run yet"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -217,7 +221,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/join.webp"
         alt="A query on _Sent with the _Job join that Join to the query wrote, and the pointer on the Join to the query icon of _Open in the sidebar"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -238,7 +242,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/snippets.webp"
         alt="The Snippets section of the sidebar, with the tip of a snippet showing its SQL and who saved it"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -259,7 +263,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/lint.webp"
         alt="Lint findings in the Status tab, each with a one-click fix, and Fix all"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -281,7 +285,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/join-venn.webp"
         alt="The hover of a JOIN in a query of three or four tables with a WHERE: a Venn of its FROM, with the areas the joins return filled in green and the areas the WHERE removes hatched in red"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -303,7 +307,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/timeline.webp"
         alt="The hover of a date condition: the documentation of its function, and a timeline of the window the condition keeps, relative to the run, with its times in MCE server time and in the user's own time zone"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -327,7 +331,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/results.webp"
         alt="A finished run's results grid, with the run summary, Export CSV and Save to DE above it"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -350,7 +354,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/save-to-de.webp"
         alt="The Save to DE dialog, with its choice of a new or an existing Data Extension at the top, drafted from a run's results with a field for each column, the retention and the send relationship to Subscribers"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -388,7 +392,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apps/sql-studio/document-panel.webp"
         alt="The Document panel's rendered view of a query with joins and a date filter: its title and description, the Query Activity and target, the sources, what each join returns and the date filter's window"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -406,7 +410,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <p style={{fontSize: '1.1rem'}}>SQL Studio's lint also works outside SQL Studio. The SF MCE SQL skill gives Claude the same rules, fixes and Format, so a query Claude writes for you is checked against what MCE refuses before you paste it anywhere. It knows the Data Views with their fields, my SQL style guide and the quirks I found on real MCE accounts, from the comma join that MCE calls an old style JOIN to the window function it refuses in WHERE. Give it the fields of your Data Extensions, and it also checks your columns against the target before a Query Activity runs. That makes it especially useful with the <a href="https://developer.salesforce.com/docs/marketing/mce-mcp/guide/mce-mcp.html">MCP Server for MCE</a>, where Claude saves and runs queries for you.</p>
       <p style={{fontSize: '1.1rem'}}>Download the skill below, or from Help → Write SQL with Claude in SQL Studio. Then open Settings &gt; Skills in the Claude app or on claude.ai and upload the <code>sf-mce-sql.skill</code> file, or unzip it into <code>~/.claude/skills/</code> for Claude Code. It comes with every SQL Studio release, and wherever Claude can reach GitHub, it tells you when a newer version is out.</p>
       <p className="text--center" style={{marginTop: '2rem'}}>
-        <DownloadFile path="skill/sf-mce-sql.skill" className="button button--primary button--lg" fallback={<>The download failed. Get it from the <a href="https://github.com/MateuszDabrowski/sqlstudio/tree/main/skill">skill folder on GitHub</a>.</>}>Download the SF MCE SQL skill</DownloadFile>
+        <DownloadFile path="skill/sf-mce-sql.skill" className={clsx('button button--lg', styles.actionButton, styles.wrapButton)} fallback={<>The download failed. Get it from the <a href="https://github.com/MateuszDabrowski/sqlstudio/tree/main/skill">skill folder on GitHub</a>.</>}>Download the SF MCE SQL skill</DownloadFile>
       </p>
     </div>
   </div>

@@ -13,6 +13,7 @@ import clsx from 'clsx';
 import SharedZoomImage from '/src/components/ZoomImage.jsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
+import { AppJsonLd } from '/src/components/StructuredData.jsx';
 
 {/* The release these screenshots belong to, appended to every screenshot URL
     below. Docusaurus copies `static/` verbatim, so a re-export under the same
@@ -40,6 +41,9 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
   <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-soar.png" />
 </Head>
 
+{/* schema.org SoftwareApplication, from src/data/apps.js. */}
+<AppJsonLd title="Soar" />
+
 {/* Hero section */}
 <header className={styles.hero} style={{ borderRadius: '44px', marginTop: '1rem', marginBottom: '2rem' }}>
   <div className={styles.heroInner}>
@@ -53,7 +57,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           width: 128,
           height: 128,
           borderRadius: '22.37%',
-          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
+          boxShadow: 'var(--md-card-shadow)',
           marginBottom: '1rem'
         }}
       />
@@ -114,17 +118,17 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         priority
         src="/img/apple/soar/Soar-iPhone-Today.webp"
         alt="Soar's Today screen - a push-up re-test, four exercises with their sets and squats already done"
-        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
       />
       <ZoomImage
         src="/img/apple/soar/Soar-iPhone-Workout.webp"
         alt="A dips workout in Soar - two sets logged and the rest timer counting down to the third"
-        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
       />
       <ZoomImage
         src="/img/apple/soar/Soar-iPhone-Progress.webp"
         alt="Soar's Progress screen - the level and medals of each exercise"
-        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -168,7 +172,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/soar/Soar-iPhone-Today.webp"
           alt="Soar's Today screen - tests first, then pending exercises, then completed ones"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -189,7 +193,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/soar/Soar-iPhone-Workout.webp"
           alt="A dips workout in Soar - two sets logged, the rest timer running and three sets to go"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -211,7 +215,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/soar/Soar-iPhone-Result.webp"
           alt="A push-up re-test result in Soar - 30 reps, up to the Advanced level"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -232,7 +236,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/soar/Soar-iPhone-Pause.webp"
           alt="Soar's Today screen with the day paused"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -261,17 +265,17 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/soar/Soar-iPhone-Detail.webp"
           alt="The push-up ladder in Soar - nine levels, the current one highlighted, with medals and dates"
-          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
         <ZoomImage
           src="/img/apple/soar/Soar-iPhone-Chart.webp"
           alt="A squat chart in Soar - every test over the last quarter"
-          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
         <ZoomImage
           src="/img/apple/soar/Soar-iPhone-Calendar.webp"
           alt="Soar's calendar - training days for the month and the streak"
-          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
     </div>
@@ -288,28 +292,28 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
             <ZoomImage
               src="/img/apple/soar/Soar-Watch-Today.webp"
               alt="Soar on Apple Watch - today's tests and exercises"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
             />
           </div>
           <div>
             <ZoomImage
               src="/img/apple/soar/Soar-Watch-Set.webp"
               alt="Soar on Apple Watch - logging a set of 17 lunges"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
             />
           </div>
           <div>
             <ZoomImage
               src="/img/apple/soar/Soar-Watch-Rest.webp"
               alt="Soar on Apple Watch - the rest timer after the first set"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
             />
           </div>
           <div>
             <ZoomImage
               src="/img/apple/soar/Soar-Watch-Plank.webp"
               alt="Soar on Apple Watch - a plank hold at 28 of 37 seconds"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
             />
           </div>
         </div>
@@ -448,7 +452,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
 ## Privacy Policy {#privacy-policy}
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-600)'}}>Last updated: 2 November 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 2 November 2026</p>
 
 <p>Soar is built by Mateusz Dąbrowski. This policy explains what the Soar app for iPhone and Apple Watch does with your data. It is short because Soar sends nothing to me.</p>
 
