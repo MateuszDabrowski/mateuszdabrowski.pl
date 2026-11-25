@@ -4,6 +4,25 @@
   padding: 48px;
 }
 
+/* A text link inside a dark hero (the SQL Studio page's intro): white with a
+   2px brand-amber underline and the marker on hover, the link of every dark
+   surface (About Me's hero, the app pages' dark bands). As the theme's blue
+   it measured 3.3:1 there. Buttons and the App Store badge are left alone. */
+.hero p a:not(:global(.button)):not(:has(img)) {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--ifm-color-secondary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  background: linear-gradient(rgba(246, 179, 85, 0.35), rgba(246, 179, 85, 0.35)) no-repeat 0 100% / 100% 0;
+  transition: background-size 150ms ease;
+}
+
+.hero p a:not(:global(.button)):not(:has(img)):hover {
+  color: #ffffff;
+  background-size: 100% 100%;
+}
+
 .heroInner {
   margin: 0 auto;
   max-width: 1100px;
@@ -21,6 +40,9 @@
   color: #ffffff;
   font-size: 44px;
   font-family: Courier, monospace;
+  /* A paragraph styled as the heading it used to be. */
+  font-weight: var(--ifm-heading-font-weight);
+  line-height: var(--ifm-heading-line-height);
   margin: 0;
   text-align: center;
 }
@@ -102,7 +124,7 @@
   padding: 1.5rem;
   border-radius: 8px;
   background-color: var(--ifm-card-background-color);
-  box-shadow: var(--ifm-global-shadow-md);
+  box-shadow: var(--md-card-shadow);
 }
 
 html[data-theme='dark'] .panel {
@@ -158,6 +180,17 @@ html[data-theme='dark'] .panel {
   font-size: 0.9rem;
 }
 
+/* Sling's app icon above the heading, cut to a circle like the photo in the
+   panel above it. The shadow draws its edge: the icon's own background is
+   nearly the panel's white. */
+.newsletterImage {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
 .aboutImage {
   height: 150px;
   max-width: 60%;
@@ -171,16 +204,21 @@ html[data-theme='dark'] .panel {
   width: 100%;
 }
 
-/* "Learn more »" under the connect button: the same text-link grammar the
-   app cards use for the page about the thing. */
-.aboutMoreLink {
-  margin-top: 0.75rem;
-  color: var(--md-color-amber-text);
-  font-size: var(--ifm-h5-font-size);
+/* A button that leads to something to read (the About panel's, and "View on
+   GitHub" and the deployment guide on the SQL Studio page): the brand amber
+   as a fill with dark text, in both themes. Buttons are fills and tags are
+   wires, so it does not share its fill with the feed's APP tag. It sets its
+   own colours, as Infima's secondary hover shades are its stock greys. */
+.readButton {
+  --ifm-button-background-color: #F6B355;
+  --ifm-button-border-color: #F6B355;
+  color: #1c1e21;
 }
 
-.aboutMoreLink:hover {
-  color: var(--ifm-color-primary);
+.readButton:hover {
+  --ifm-button-background-color: #E0A34D;
+  --ifm-button-border-color: #E0A34D;
+  color: #1c1e21;
 }
 
 .feed {
@@ -214,17 +252,24 @@ html[data-theme='dark'] .panel {
   gap: 0.35rem;
   margin: 0;
   padding-top: 0.2rem;
-  color: var(--md-color-amber-text);
+  color: var(--md-meta-text);
   font-family: Courier, monospace;
   font-size: 0.85rem;
 }
 
+/* Tags are wires, buttons are fills: a tag is an outline pill with coloured
+   text, so the only solid shapes in a brand colour are the things to click.
+   As fills, the tags had the buttons' own blue on the light theme. The one
+   exception is a tag that sits on a screenshot (.platformChips), which needs
+   its fill to be read. The outline is an inset shadow, so the pill keeps its
+   size. */
 .feedKind {
   display: inline-block;
   padding: 2px 12px;
   border-radius: 999px;
-  background: var(--ifm-color-primary);
-  color: #ffffff;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
   font-family: var(--ifm-font-family-base);
   font-size: 0.72rem;
   font-weight: 700;
@@ -233,16 +278,29 @@ html[data-theme='dark'] .panel {
 }
 
 /* One brand colour per kind: Doc keeps the primary default above, App
-   takes the amber (dark text - white on amber is under 2:1), Event the
-   tertiary. The class is looked up by kind name, so a new kind without a
-   rule here simply falls back to the primary. */
+   takes the amber (its text in the amber that passes as text, the outline
+   in the brand amber), Event the tertiary (its text in the body colour: the
+   tertiary is the brand blue on dark, 3.3:1 on the panel). The class is
+   looked up by kind name, so a new kind without a rule here simply falls
+   back to the primary. */
 .feedKindApp {
-  background: var(--ifm-color-secondary);
-  color: #212121;
+  box-shadow: inset 0 0 0 1.5px var(--ifm-color-secondary);
+  color: var(--md-color-amber-text);
 }
 
 .feedKindEvent {
-  background: var(--ifm-color-tertiary);
+  box-shadow: inset 0 0 0 1.5px var(--ifm-color-tertiary);
+  color: var(--ifm-font-color-base);
+}
+
+/* High-contrast modes drop box-shadows, and a wire tag would lose its edge. */
+@media (forced-colors: active) {
+  .feedKind,
+  .titleBadge,
+  .platformChip {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
 }
 
 .feedTitle {
@@ -341,7 +399,10 @@ html[data-theme='light'] .sectionHeadingDark {
 }
 
 /* Search box above the About and What's new panels. It opens the navbar's
-   DocSearch modal (see HomeSearch in index.js). */
+   DocSearch modal (see HomeSearch in index.js). It has the panels' fill, white
+   on the light theme: it is the page's main action, and a field to type in
+   reads as white. The topic tiles under it stay clear, so they do not add
+   eight more white boxes above the panels. */
 .searchBox {
   display: flex;
   align-items: center;
@@ -352,13 +413,17 @@ html[data-theme='light'] .sectionHeadingDark {
   padding: 0 1rem 0 1.25rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 28px;
-  background-color: var(--ifm-background-color);
+  background-color: var(--ifm-card-background-color);
   box-shadow: var(--ifm-global-shadow-lw);
   color: var(--ifm-color-emphasis-700);
   font: inherit;
   font-size: 1.1rem;
   cursor: text;
   transition: border-color 150ms ease, color 150ms ease;
+}
+
+html[data-theme='dark'] .searchBox {
+  background-color: #212121;
 }
 
 .searchBox:hover,
@@ -419,7 +484,9 @@ html[data-theme='light'] .sectionHeadingDark {
   padding: 0.65rem 0.9rem 0.7rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 12px;
-  background-color: var(--ifm-background-color);
+  /* Clear in both themes. --ifm-background-color is clear on light but the
+     panels' fill on dark, which gave the tiles a fill on one theme only. */
+  background-color: transparent;
   box-shadow: var(--ifm-global-shadow-lw);
   color: var(--ifm-font-color-base);
   transition: border-color 150ms ease, transform 150ms ease;
@@ -497,6 +564,9 @@ html[data-theme='light'] .sectionHeadingDark {
    rest, and Read more sits at the same height across the row. */
 .popularRow .card {
   height: calc(100% - 2rem);
+  /* The panels' corner and shadow, not Infima's card defaults. */
+  border-radius: 8px;
+  box-shadow: var(--md-card-shadow);
 }
 
 .popularRow :global(.card__body) {
@@ -507,50 +577,93 @@ html[data-theme='light'] .sectionHeadingDark {
   color: var(--ifm-color-primary);
 }
 
+/* Hashtags in the site's monospace, like the dates and the kickers: it sets
+   them apart from the description under them. A step smaller than before, as
+   Courier runs wide and Shelf's four tags have to fit a card's width. */
 .cardTags {
-  color: var(--md-color-amber-text);
-  font-size: var(--ifm-h5-font-size);
+  color: var(--md-hashtag-text);
+  font-family: Courier, monospace;
+  font-size: 0.8rem;
 }
 
+/* The # of a hashtag: the brand amber in both themes, beside a word in a
+   colour that can be read. */
+.hash {
+  color: var(--ifm-color-secondary);
+  font-weight: 700;
+}
+
+/* The What's new page: the column of the site's standalone pages (the docs
+   under /sites/ get the same 800px from the theme). */
+.whatsNewPage article {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* The link to the feed, on the right above the first row. */
+.feedSubscribe {
+  margin: 1.25rem 0 0.75rem;
+  overflow: hidden;
+}
+
+/* The article text's link colour would win over .cardLink's. */
+.feedSubscribe .cardLink {
+  color: var(--md-link-text);
+}
+
+.rssMark {
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.45em;
+  fill: var(--ifm-color-secondary);
+}
+
+.whatsNewList {
+  margin-top: 0.5rem;
+}
+
+/* The note about the feed, on the dev server only. Dashed, so it cannot be
+   taken for part of the page. */
+.feedStatus {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--ifm-color-emphasis-400);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.feedStatusLine {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.feedStatusLabel {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--md-meta-text);
+  font-family: Courier, monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* The line under the What's new list. The rule above it continues the
+   rows' own, and overflow keeps the floated link inside the panel. */
+.feedFoot {
+  margin: 0.85rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  overflow: hidden;
+}
+
+/* "Read more" on a doc card: the text-link treatment of .toolGithubLink. */
 .cardLink {
   float: right;
+  color: var(--md-link-text);
 }
 
-/* Tool card variant */
-.toolCard {
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--ifm-card-background-color);
-  box-shadow: var(--ifm-global-shadow-md) !important;
-}
-
-.toolCard .cardTitle {
-  font-size: var(--ifm-h4-font-size);
-}
-
-html[data-theme='dark'] .toolCard {
-  background-color: #212121;
-}
-
-.toolImageWrapper {
-  overflow: hidden;
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
-  position: relative;
-}
-
-/* The pricing badge riding an app card's image corner. */
-.toolBadge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  padding: 2px 12px;
-  border-radius: 999px;
-  background: var(--ifm-color-primary);
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+.cardLink:hover {
+  color: var(--md-link-text);
+  text-decoration: none;
 }
 
 /* An app as a row: image on the left, story on the right. Rows stack, so
@@ -561,7 +674,7 @@ html[data-theme='dark'] .toolCard {
   border-radius: 8px;
   overflow: hidden;
   background-color: var(--ifm-card-background-color);
-  box-shadow: var(--ifm-global-shadow-md) !important;
+  box-shadow: var(--md-card-shadow) !important;
   margin-bottom: 2rem;
 }
 
@@ -611,7 +724,7 @@ html[data-theme='dark'] .appRow {
   height: auto;
   object-fit: contain;
   border-radius: 6px;
-  box-shadow: var(--ifm-global-shadow-md);
+  box-shadow: var(--md-card-shadow);
 }
 
 .appRowBody {
@@ -680,8 +793,9 @@ html[data-theme='dark'] .appRow {
 .titleBadge {
   padding: 2px 12px;
   border-radius: 999px;
-  background: var(--ifm-color-primary);
-  color: #ffffff;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -695,6 +809,23 @@ html[data-theme='dark'] .appRow {
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+/* A tool's button is as tall as the App Store badge that takes its place on
+   the store apps (40px, Apple's minimum for the badge), so the two read as
+   one family. The badge itself cannot be restyled: Apple's guidelines allow
+   no change to the artwork. */
+.appRowActions :global(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+/* On a screenshot a wire tag cannot be read, so these keep the fill. */
+.platformChips .platformChip {
+  background: var(--ifm-color-primary);
+  box-shadow: none;
+  color: #ffffff;
 }
 
 .platformChipsInline {
@@ -759,12 +890,14 @@ html[data-theme='dark'] .appRow {
   padding: 2px 12px;
   margin-right: 6px;
   border-radius: 999px;
-  background: var(--ifm-color-primary);
-  color: #ffffff;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  /* No uppercase: the platforms keep their own spelling (macOS, iPadOS,
+     watchOS), which reads faster than IPADOS and WATCHOS. */
+  letter-spacing: 0.02em;
 }
 
 /* An app as a stacked card in the App Store carousel under the full-width
@@ -776,7 +909,7 @@ html[data-theme='dark'] .appRow {
   border-radius: 8px;
   overflow: hidden;
   background-color: var(--ifm-card-background-color);
-  box-shadow: var(--ifm-global-shadow-md) !important;
+  box-shadow: var(--md-card-shadow) !important;
 }
 
 html[data-theme='dark'] .appCard {
@@ -857,10 +990,10 @@ html[data-theme='dark'] .appCard {
    cards and a quarter of the next in view from 997 px, two and a quarter
    from 577 px, one and the edge of the next below. The row ends at the
    column's edges, where the cut card shows there is more. A scroll
-   container clips its content at those edges, and the rows' 40 px shadow
-   left a hard line there above and below the cards, so the cards take a
-   tight shadow. The track's top and bottom padding, offset by negative
-   margins, leave room for it. */
+   container clips its content at those edges, which is why the site's card
+   shadow is tight (--md-card-shadow in custom.css): a 40 px one left a hard
+   line there above and below the cards. The track's top and bottom padding,
+   offset by negative margins, leave room for it. */
 .appCarousel {
   margin-bottom: 1rem;
 }
@@ -874,10 +1007,6 @@ html[data-theme='dark'] .appCard {
   padding: 1rem 0 1.5rem;
   margin: -1rem 0 -1.5rem;
   scrollbar-width: none;
-}
-
-.appCarouselTrack .appCard {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.06) !important;
 }
 
 .appCarouselTrack::-webkit-scrollbar {
@@ -1017,73 +1146,45 @@ html[data-theme='dark'] .appCarouselEdgeEnd {
   }
 }
 
-.toolImage {
-  width: 100%;
-  height: 330px;
-  display: block;
-  object-fit: cover;
-  object-position: top left;
-  transition: transform 0.3s ease;
-}
-
-.toolImage:hover {
-  transform: scale(1.03);
-}
-
-.toolCard>.card__header,
-.toolCard>.card__body,
-.toolCard>.card__footer {
-  padding-left: 16px;
-  padding-right: 16px;
-}
-
-.toolCard>.card__footer {
-  padding-bottom: 16px;
-}
-
-.toolFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.toolButtons {
-  display: flex;
-  gap: 0.5rem;
-}
-
+/* A text link in a card's footer ("Learn more", "View on GitHub", and "Read
+   more" through .cardLink): body-colour text on a brand-amber marker, in both
+   themes. The marker is on the inner span, so it follows the words and not
+   the link's box, which is as wide as the card on a phone. Only links get
+   the marker. */
 .toolGithubLink {
-  color: var(--md-color-amber-text);
+  color: var(--md-link-text);
   font-size: var(--ifm-h5-font-size);
 }
 
+/* On light the marker covers the lower 42% of the line. On dark the link has
+   a solid amber underline and no marker at rest (see --md-link-marker-rest
+   in custom.css). On hover the marker rises to cover the words on both, and
+   the text keeps its colour: blue text on an amber marker read as two
+   signals at once. */
+.toolGithubLink > span,
+.cardLink > span {
+  background: linear-gradient(var(--md-link-marker), var(--md-link-marker)) no-repeat 0 100% / 100% var(--md-link-marker-rest);
+  text-decoration: underline;
+  text-decoration-color: var(--md-link-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: background-size 150ms ease;
+}
+
+.toolGithubLink:hover > span,
+.cardLink:hover > span {
+  background-size: 100% 100%;
+}
+
 .toolGithubLink:hover {
-  color: var(--ifm-color-primary);
+  color: var(--md-link-text);
+  text-decoration: none;
 }
 
 @media only screen and (max-width: 768px) {
   .sectionAlt {
     padding-left: 20px;
     padding-right: 20px;
-  }
-
-  .toolImage {
-    height: auto;
-    max-height: 250px;
-  }
-
-  .toolFooter {
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .toolButtons {
-    width: 100%;
-    display: flex;
-  }
-
-  .toolButtons>a {
-    flex: 1;
   }
 
   .toolGithubLink {
@@ -1117,15 +1218,29 @@ html[data-theme='dark'] .appCarouselEdgeEnd {
 }
 
 /* The subscribe button stays the brand blue in both themes: on the dark
-   theme the primary is red, and red reads as an alarm on a subscribe. */
-.newsletterButton {
+   theme the primary is red, and red reads as an alarm on a subscribe.
+   actionButton is the same fill for every other button that acts: the main
+   button of a free tool's row (AppShowcase), Send message, the SQL Studio
+   download and the 404 search. Infima's button--primary would turn them red
+   on dark. As an outline it
+   was the weakest thing in a section where the App Store badge is solid black. */
+.newsletterButton,
+.actionButton {
   --ifm-button-background-color: #1D73C9;
   --ifm-button-border-color: #1D73C9;
   color: #ffffff;
 }
 
-.newsletterButton:hover {
+.newsletterButton:hover,
+.actionButton:hover {
   --ifm-button-background-color: #1A69B7;
   --ifm-button-border-color: #1A69B7;
   color: #ffffff;
+}
+
+/* For a button whose label is longer than a phone is wide: the label wraps.
+   Infima keeps a button on one line, and the SQL Studio download pushed the
+   page 18px past a 375px screen. */
+.wrapButton {
+  white-space: normal;
 }

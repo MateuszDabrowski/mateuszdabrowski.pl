@@ -6,7 +6,7 @@
   padding: 1.5rem;
   border-radius: 8px;
   background-color: var(--ifm-card-background-color);
-  box-shadow: var(--ifm-global-shadow-md);
+  box-shadow: var(--md-card-shadow);
   scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem); /* the Change topics link lands below the sticky navbar */
 }
 
@@ -277,6 +277,24 @@ html[data-theme='dark'] .input {
 
 .noticeLine {
   display: block;
+}
+
+/* A link in the small print: the card-inline link of the About page (.doCard
+   a in AboutMe.module.css). Text colour, a 2px brand-amber underline, and a
+   marker that rises on hover. */
+.notice a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--md-color-amber-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  background: linear-gradient(var(--md-link-marker), var(--md-link-marker)) no-repeat 0 100% / 100% 0;
+  transition: background-size 150ms ease;
+}
+
+.notice a:hover {
+  color: inherit;
+  background-size: 100% 100%;
 }
 
 /* An error reads as text, and the red bar says it is one. In the theme's

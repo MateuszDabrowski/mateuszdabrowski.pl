@@ -1,0 +1,87 @@
+/* Meta text, as the dates and hashtags on the homepage: grey, in Courier. */
+.readingTime,
+.progressLabel {
+  color: var(--md-meta-text);
+  font-family: Courier, monospace;
+  font-size: 0.8rem;
+}
+
+/* At the end of the lead text, below 997px only: from there up the time is
+   above the table of contents (.progress). It never breaks in two, so on a
+   full line it moves to the next one whole. */
+.readingTime {
+  display: none;
+  margin-left: 0.6em;
+  white-space: nowrap;
+}
+
+@media (max-width: 996px) {
+  .readingTime {
+    display: inline;
+  }
+}
+
+/* Above the table of contents, in line with the text of its entries: they
+   start after the list's 1px rule and twice its padding. */
+.progress {
+  padding: 0 var(--ifm-toc-padding-horizontal) 0.75rem calc(var(--ifm-toc-padding-horizontal) * 2 + 1px);
+}
+
+.progressLabel {
+  margin: 0 0 0.4rem;
+}
+
+.track {
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--ifm-color-emphasis-200);
+  overflow: hidden;
+}
+
+/* Scaled from the left by ReadingProgress, 0 to 1. */
+.bar {
+  height: 100%;
+  background-color: var(--ifm-color-secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.related {
+  margin: 3rem 0 0;
+}
+
+/* The heading of the newsletter prompt that follows (NewsletterCta). */
+.title {
+  color: var(--ifm-color-primary);
+  font-family: Courier, monospace;
+  font-size: var(--ifm-h4-font-size);
+  font-weight: var(--ifm-heading-font-weight);
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+
+.title::before {
+  content: '<';
+  color: var(--ifm-color-secondary);
+}
+
+.title::after {
+  content: '/>';
+  color: var(--ifm-color-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ifm-spacing-horizontal);
+}
+
+.link {
+  border-radius: 8px;
+}
+
+@media (max-width: 996px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

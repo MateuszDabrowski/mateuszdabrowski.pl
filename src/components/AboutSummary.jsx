@@ -7,6 +7,7 @@
  *   - CredentialList:  certifications, newest first, linked where a PDF exists
  *   - SpeakingList:    talks, newest first, in the homepage feed's layout
  *   - IndustryList:    industries delivered in, from the project entries
+ *   - YearsSince:      a count of years as a word, for the page's prose
  *   - AboutJsonLd:     schema.org Person markup for search engines and LLMs
  */
 import React from 'react';
@@ -15,10 +16,9 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import styles from './AboutMe.module.css';
 import feed from '../pages/styles.module.css';
-
-const PROFILE_URL = 'https://mateuszdabrowski.pl/sites/about-me/';
 // Doc pages name this Person as author by @id (plugins/structured-data).
-const PERSON_ID = `${PROFILE_URL}#person`;
+import { PERSON_ID, PERSON_NAME, PROFILE_URL } from '../data/person';
+
 const SAME_AS = [
   'https://www.linkedin.com/in/mateusz-dabrowski-pl/',
   'https://github.com/MateuszDabrowski',
@@ -34,6 +34,13 @@ function year(event) {
   return (event.date || event.startDate || '').slice(0, 4);
 }
 
+/** Whole years from a YYYY-MM date to today. */
+function wholeYearsSince(start) {
+  const [y, m] = start.split('-').map(Number);
+  const now = new Date();
+  return now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
+}
+
 /** Whole years between the first job or project in the data and today. */
 function yearsSince(events) {
   const first = events
@@ -41,10 +48,31 @@ function yearsSince(events) {
     .map((e) => e.startDate || e.date)
     .filter(Boolean)
     .sort()[0];
-  if (!first) return 0;
-  const [y, m] = first.split('-').map(Number);
-  const now = new Date();
-  return now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
+  return first ? wholeYearsSince(first) : 0;
+}
+
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+/** A number under 100 as a word, the way the page's prose writes numbers. */
+function numberWord(n) {
+  if (n < 20) return ONES[n];
+  const ones = n % 10;
+  return ones ? `${TENS[Math.floor(n / 10)]}-${ONES[ones]}` : TENS[Math.floor(n / 10)];
+}
+
+/**
+ * A count of years as a word in the page's prose ("Twelve years in MarTech"),
+ * computed the way the numbers strip computes its own, so the two agree and
+ * neither goes stale. With `eventId` it counts from that entry's date; without
+ * one, from the first job or project in the data.
+ */
+export function YearsSince({ events, eventId, capital = false }) {
+  const start = eventId ? events.find((e) => e.id === eventId) : null;
+  if (eventId && !start) throw new Error(`YearsSince: no timeline entry with the id "${eventId}"`);
+  const years = start ? wholeYearsSince(start.startDate || start.date) : yearsSince(events);
+  const word = years < 100 ? numberWord(years) : String(years);
+  return <>{capital ? word.charAt(0).toUpperCase() + word.slice(1) : word}</>;
 }
 
 function unique(events, key) {
@@ -142,7 +170,9 @@ export function SpeakingList({ events }) {
             ) : (
               <span className={feed.feedTitle}>{t.title}</span>
             )}
-            <span className={styles.summaryMeta}> {t.organisation}</span>
+            {/* Who hosted it: an amber @ and the name in monospace, the way a
+                hashtag has its amber #. */}
+            <span className={styles.talkPlace}><span className={styles.talkPlaceAt}>@</span>{t.organisation}</span>
             {t.description && <p className={feed.feedDescription}>{t.description}</p>}
           </div>
         </li>
@@ -152,9 +182,10 @@ export function SpeakingList({ events }) {
 }
 
 /**
- * Projects by industry, from the project entries, as tiles in the stats
- * strip's grammar: the count large, the industry as the label. Most projects
- * first, six to a row like the strip.
+ * Projects by industry, from the project entries: one tile per industry,
+ * the ones with the most projects first. The point is the breadth, so a tile
+ * is the industry's name and nothing else. The counts are not shown: eight of
+ * twelve were "1", and the numbers strip above already gives the totals.
  */
 export function IndustryList({ events }) {
   const projects = events.filter((e) => e.icon === 'Project' && e.industry);
@@ -165,9 +196,8 @@ export function IndustryList({ events }) {
   const rows = [...counts.entries()].sort(([a, ca], [b, cb]) => cb - ca || a.localeCompare(b));
   return (
     <div className={styles.industryGrid}>
-      {rows.map(([name, count]) => (
-        <div key={name} className={styles.metric}>
-          <span className={styles.metricValue}>{count}</span>
+      {rows.map(([name]) => (
+        <div key={name} className={clsx(styles.metric, styles.industryTile)}>
           <span className={styles.industryName}>{name}</span>
         </div>
       ))}
@@ -185,7 +215,7 @@ export function AboutJsonLd({ events, jobTitle, description, alsoKnows = [], awa
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': PERSON_ID,
-    name: 'Mateusz Dąbrowski',
+    name: PERSON_NAME,
     url: PROFILE_URL,
     image: 'https://mateuszdabrowski.pl/img/md_profile_icon.png',
     jobTitle,

@@ -13,6 +13,7 @@ import clsx from 'clsx';
 import SharedZoomImage from '/src/components/ZoomImage.jsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
+import { AppJsonLd } from '/src/components/StructuredData.jsx';
 
 {/* The release these screenshots belong to, appended to every screenshot URL
     below. Docusaurus copies `static/` verbatim, so a re-export under the same
@@ -35,6 +36,9 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
   <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-shelf.png" />
 </Head>
 
+{/* schema.org SoftwareApplication, from src/data/apps.js. */}
+<AppJsonLd title="Shelf" />
+
 {/* Hero section */}
 <header className={styles.hero} style={{ borderRadius: '44px', marginTop: '1rem', marginBottom: '2rem' }}>
   <div className={styles.heroInner}>
@@ -48,7 +52,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           width: 128,
           height: 128,
           borderRadius: '22.37%',
-          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
+          boxShadow: 'var(--md-card-shadow)',
           marginBottom: '1rem'
         }}
       />
@@ -107,7 +111,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           priority
           src="/img/apple/shelf/Shelf-Mac-Main.webp"
           alt="Shelf on the Mac - folders in the sidebar, stuff in the list"
-          imgStyle={{maxWidth: '100%', height: 'auto', boxShadow: 'var(--ifm-global-shadow-md)', borderRadius: '12px'}}
+          imgStyle={{maxWidth: '100%', height: 'auto', boxShadow: 'var(--md-card-shadow)', borderRadius: '12px'}}
         />
       </div>
     </div>
@@ -159,7 +163,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apple/shelf/Shelf-Mac-Folders.webp"
         alt="Shelf on the Mac with the Development folder selected - the list narrows to its stuff"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -173,7 +177,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-Code.webp"
           alt="A code snippet in View Stuff on iPhone, highlighted and ready to copy"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -202,12 +206,12 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-ShowCode.webp"
           alt="A coffee voucher's QR code full screen on iPhone"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-Add.webp"
           alt="Editing the voucher on iPhone - Show As set to QR Code, with the code drawn below"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
     </div>
@@ -222,7 +226,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-Main.webp"
           alt="Shelf on iPhone - Near Me with the office door code first, then a voucher that expires in 3 days, then Pinned"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -249,7 +253,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-Expiring.webp"
           alt="Shelf on iPhone - a coffee voucher that expires in 3 days under Expiring, above Pinned and the rest"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
     </div>
@@ -271,7 +275,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apple/shelf/Shelf-Mac-MenuBar.webp"
         alt="Shelf's search popover open from the Mac menu bar"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -293,12 +297,12 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPad-Main.webp"
           alt="Shelf on iPad - a voucher about to expire first, then pinned stuff, with folders in the sidebar"
-          imgStyle={{maxWidth: '64%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '64%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
         />
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-Folders.webp"
           alt="Shelf on iPhone - the Travel folder with a flight, a hotel and a booking code"
-          imgStyle={{maxWidth: '22%', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '22%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
     </div>
@@ -313,7 +317,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <ZoomImage
           src="/img/apple/shelf/Shelf-iPhone-Widget.webp"
           alt="Shelf's large widget in the iPhone widget gallery - eight pieces of stuff, two of them codes"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -336,14 +340,14 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
             <ZoomImage
               src="/img/apple/shelf/Shelf-Watch-Main.webp"
               alt="Shelf on Apple Watch - Near Me at the top of the list, with the office door code first"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
             />
           </div>
           <div>
             <ZoomImage
               src="/img/apple/shelf/Shelf-Watch-Code.webp"
               alt="A voucher's QR code filling the Apple Watch screen"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
             />
           </div>
         </div>
@@ -373,7 +377,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       <ZoomImage
         src="/img/apple/shelf/Shelf-Duo-Code.webp"
         alt="A voucher's QR code beside the list on an unfolded iPhone Duo"
-        imgStyle={{maxWidth: '100%', borderRadius: '5.9% / 8.4%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '5.9% / 8.4%', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -496,7 +500,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
 ## Privacy Policy {#privacy-policy}
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-600)'}}>Last updated: November 20, 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: November 20, 2026</p>
 
 <p>Shelf is built by Mateusz Dąbrowski. This policy explains what the Shelf app does with your data. It is short because there is not much to say: Shelf sends nothing to me, and what it keeps, it encrypts on your device first.</p>
 

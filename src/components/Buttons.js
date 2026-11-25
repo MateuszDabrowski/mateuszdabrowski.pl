@@ -1,3 +1,16 @@
+/* eslint-disable import/no-unresolved */
+import clsx from 'clsx';
+
+import styles from '@site/src/pages/styles.module.css';
+
+/**
+ * Both components lead to a page to read, on this site or another, so they
+ * take the amber read-button fill (styles.readButton), the same as "See my
+ * work" on the homepage. Blue fills are for buttons that act. wrapButton lets
+ * a long label take a second line where the column is narrow. It used to run
+ * past the button's edge ("Trailblazer Community Groups events" on a phone).
+ */
+
 /**
  * A reusable button component that generates an HTML anchor tag with a specified link, text, and optional new tab behavior.
  *
@@ -8,7 +21,7 @@
  */
 const Button = ({ link, text, newTab = false }) => (
     <>
-        <a className="button button--outline button--lg button--primary col col--6 col--offset-3" href={link} target={newTab ? '_blank' : '_self'}>{text}</a>
+        <a className={clsx('button button--lg col col--6 col--offset-3', styles.readButton, styles.wrapButton)} href={link} target={newTab ? '_blank' : '_self'}>{text}</a>
     </>
 );
 
@@ -26,8 +39,8 @@ const Button = ({ link, text, newTab = false }) => (
 const ButtonRow = ({ linkLeft, textLeft, newTabLeft = false, linkRight, textRight, newTabRight = false}) => (
     <>
         <div className="col col--12">
-            <a className="button button--outline button--lg button--primary col col--5 col--offset-0" href={linkLeft} target={newTabLeft ? '_blank' : '_self'}>{textLeft}</a>
-            <a className="button button--outline button--lg button--primary col col--5 col--offset-2" href={linkRight} target={newTabRight ? '_blank' : '_self'}>{textRight}</a>
+            <a className={clsx('button button--lg col col--5 col--offset-0', styles.readButton, styles.wrapButton)} href={linkLeft} target={newTabLeft ? '_blank' : '_self'}>{textLeft}</a>
+            <a className={clsx('button button--lg col col--5 col--offset-2', styles.readButton, styles.wrapButton)} href={linkRight} target={newTabRight ? '_blank' : '_self'}>{textRight}</a>
         </div>
     </>
 );

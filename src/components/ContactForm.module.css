@@ -38,6 +38,34 @@
   text-align: right;
 }
 
+/* The newsletter opt-in: the box sits level with the first line of its text. */
+.subscribe {
+  align-items: flex-start;
+  margin: 0;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.9rem;
+}
+
+.subscribe input {
+  margin-top: 0.2rem;
+}
+
+/* "<Optional/>" before the newsletter line: the site's monospace, with the
+   amber < /> of its headings. Courier sits low next to the label's font, so
+   it is lifted to the label's line. */
+.optional {
+  margin-right: 0.25rem;
+  color: var(--ifm-color-emphasis-700);
+  font-family: Courier, monospace;
+  font-size: 0.85rem;
+  vertical-align: 0.06em;
+}
+
+.optionalBracket {
+  color: var(--ifm-color-secondary);
+  font-weight: 700;
+}
+
 .footer {
   display: flex;
   align-items: center;
@@ -45,9 +73,11 @@
   gap: 1rem;
 }
 
+/* The note takes the room the button leaves. It was capped at 28rem for the
+   narrow form, which broke a one-line note in two on the wide one. */
 .footer > p {
+  flex: 1;
   margin: 0;
-  max-width: 28rem;
 }
 
 @media (max-width: 576px) {

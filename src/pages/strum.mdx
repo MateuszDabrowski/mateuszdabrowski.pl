@@ -13,6 +13,7 @@ import clsx from 'clsx';
 import ZoomImage from '/src/components/ZoomImage.jsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
+import { AppJsonLd } from '/src/components/StructuredData.jsx';
 
 <Head>
   <link rel="canonical" href="https://mateuszdabrowski.pl/strum/" />
@@ -23,6 +24,9 @@ import styles from './styles.module.css';
   <meta property="og:image" content="https://mateuszdabrowski.pl/img/og/og-image-strum.png" />
   <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-strum.png" />
 </Head>
+
+{/* schema.org SoftwareApplication, from src/data/apps.js. */}
+<AppJsonLd title="Strum" />
 
 {/* Hero section */}
 <header className={styles.hero} style={{ borderRadius: '44px', marginTop: '1rem', marginBottom: '2rem' }}>
@@ -37,7 +41,7 @@ import styles from './styles.module.css';
           width: 128,
           height: 128,
           borderRadius: '22.37%',
-          boxShadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
+          boxShadow: 'var(--md-card-shadow)',
           marginBottom: '1rem'
         }}
       />
@@ -94,14 +98,14 @@ import styles from './styles.module.css';
           priority
           src="/img/apple/strum/Strum-Pad-Read.webp"
           alt="Strum running on iPad"
-          imgStyle={{maxWidth: '100%', height: 'auto', boxShadow: 'var(--ifm-global-shadow-md)', borderRadius: '8px'}}
+          imgStyle={{maxWidth: '100%', height: 'auto', boxShadow: 'var(--md-card-shadow)', borderRadius: '8px'}}
         />
       </div>
       <div className="col col--5" style={{textAlign: 'center'}}>
         <ZoomImage
           src="/img/apple/strum/Strum-Phone-AddBeat.webp"
           alt="Strum running on iPhone"
-          imgStyle={{maxWidth: '100%', height: 'auto', maxHeight: '520px', boxShadow: 'var(--ifm-global-shadow-md)', borderRadius: '14% / 6.5%'}}
+          imgStyle={{maxWidth: '100%', height: 'auto', maxHeight: '520px', boxShadow: 'var(--md-card-shadow)', borderRadius: '14% / 6.5%'}}
         />
       </div>
     </div>
@@ -166,7 +170,7 @@ import styles from './styles.module.css';
       <ZoomImage
         src="/img/apple/strum/Strum-Pad-AddBeat.webp"
         alt="Tab first editing interface"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -180,7 +184,7 @@ import styles from './styles.module.css';
         <ZoomImage
           src="/img/apple/strum/Strum-Phone-Read.webp"
           alt="Capo pill and notation on iPhone"
-          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -208,7 +212,7 @@ import styles from './styles.module.css';
       <ZoomImage
         src="/img/apple/strum/Strum-Pad-Tuner.webp"
         alt="Tuner with capo-aware targets on iPad"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -222,7 +226,7 @@ import styles from './styles.module.css';
         <ZoomImage
           src="/img/apple/strum/Strum-Phone-Fingerings.webp"
           alt="Chord fingering editor on iPhone"
-          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -250,7 +254,7 @@ import styles from './styles.module.css';
       <ZoomImage
         src="/img/apple/strum/Strum-Pad-Settings.webp"
         alt="Playback sound and metronome settings on iPad"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -264,7 +268,7 @@ import styles from './styles.module.css';
         <ZoomImage
           src="/img/apple/strum/Strum-Phone-Metronome.webp"
           alt="Playback and metronome on iPhone"
-          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -292,7 +296,7 @@ import styles from './styles.module.css';
       <ZoomImage
         src="/img/apple/strum/Strum-Pad-Training.webp"
         alt="Tempo training on iPad"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -306,7 +310,7 @@ import styles from './styles.module.css';
         <ZoomImage
           src="/img/apple/strum/Strum-Phone-Library.webp"
           alt="Song library with folders and favourites on iPhone"
-          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+          imgStyle={{maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
         />
       </div>
       <div className="col col--6" style={{padding: '2rem'}}>
@@ -334,7 +338,7 @@ import styles from './styles.module.css';
       <ZoomImage
         src="/img/apple/strum/Strum-Duo-Library.webp"
         alt="Library beside the song on an unfolded iPhone Duo"
-        imgStyle={{maxWidth: '100%', borderRadius: '5.9% / 8.4%', boxShadow: 'var(--ifm-global-shadow-md)'}}
+        imgStyle={{maxWidth: '100%', borderRadius: '5.9% / 8.4%', boxShadow: 'var(--md-card-shadow)'}}
       />
     </div>
   </div>
@@ -364,7 +368,7 @@ import styles from './styles.module.css';
 
         <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>Export any song as a clean vector PDF or image to print and share. You can also send the native <code style={{color: '#212121', backgroundColor: '#f5f6f7', padding: '0.2rem 0.4rem', borderRadius: '4px'}}>.strum</code> file directly to another Strum user, who can open it and keep editing. A Strum file opens straight from Mail, Messages, AirDrop or Files.</p>
 
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>The <code style={{color: '#212121', backgroundColor: '#f5f6f7', padding: '0.2rem 0.4rem', borderRadius: '4px'}}>.strum</code> format is <a href="https://github.com/MateuszDabrowski/mateuszdabrowski.pl/blob/master/static/strum/llm-spec.md" style={{color: 'var(--ifm-color-primary)'}}>documented in full</a>, written to be handed straight to an AI assistant. Give it the spec and the song you want, and it can write an importable file for you.</p>
+        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>The <code style={{color: '#212121', backgroundColor: '#f5f6f7', padding: '0.2rem 0.4rem', borderRadius: '4px'}}>.strum</code> format is <a href="https://github.com/MateuszDabrowski/mateuszdabrowski.pl/blob/master/static/strum/llm-spec.md">documented in full</a>, written to be handed straight to an AI assistant. Give it the spec and the song you want, and it can write an importable file for you.</p>
       </div>
     </div>
   </div>
@@ -460,7 +464,7 @@ import styles from './styles.module.css';
 
 ## Privacy Policy {#privacy-policy}
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-600)'}}>Last updated: November 18, 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: November 18, 2026</p>
 
 <p>Strum is built by Mateusz Dąbrowski. This policy explains what the Strum app does with your data. It is short because Strum sends nothing to me.</p>
 

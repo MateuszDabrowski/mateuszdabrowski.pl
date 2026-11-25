@@ -1,0 +1,24 @@
+/* The theme's own values for the contents list (theme/TOC/styles.module.css),
+   moved to the column that now holds the reading time and the list. */
+.column {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - (var(--ifm-navbar-height) + 2rem));
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+/* The list gives up its own stickiness and takes the height that is left. */
+.column :global(.theme-doc-toc-desktop) {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  position: static;
+}
+
+/* The theme hides the list below 997px. The column goes with it. */
+@media (max-width: 996px) {
+  .column {
+    display: none;
+  }
+}
