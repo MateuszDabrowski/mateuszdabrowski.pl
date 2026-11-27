@@ -31,6 +31,7 @@
  * anything.
  */
 export const whatsNew = [
+    { date: '2026-11-27', doc: '/docs/salesforce/data-360/config/licensing/' },
     {
         date: '2026-11-21',
         kind: 'App',

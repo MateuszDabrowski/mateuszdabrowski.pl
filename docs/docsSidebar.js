@@ -43,13 +43,23 @@ module.exports = {
                             items: [
                                 'salesforce/marketing-cloud/config/ip-warming-deliverability',
                                 'salesforce/marketing-cloud/config/business-units',
+                                // The article lives under Data 360. Linked here because MC Next keeps almost no
+                                // data of its own and bills Data 360 for it, which the article's last section covers.
+                                {
+                                    type: 'link',
+                                    label: 'Data 360 Licensing',
+                                    className: 'sidebar-crosslink',
+                                    href: '/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next',
+                                },
                                 // The article lives under Data 360, as Digital Wallet alerts cover every card.
                                 // Linked here because MC Next sends draw on the Message Credits cards it watches.
+                                // Both cross-links point at a section. A link to the page itself is active
+                                // whenever the article is open, which also opens this section in the sidebar.
                                 {
                                     type: 'link',
                                     label: 'Credit Consumption Alerts',
                                     className: 'sidebar-crosslink',
-                                    href: '/docs/salesforce/data-360/config/credit-consumption-alerts/',
+                                    href: '/docs/salesforce/data-360/config/credit-consumption-alerts/#data-360-credit-consumption',
                                 },
                             ],
                         },
@@ -351,6 +361,7 @@ module.exports = {
                                 image: 'img/og/og-image-sf-d360-config.png',
                             },
                             items: [
+                                'salesforce/data-360/config/licensing',
                                 'salesforce/data-360/config/credit-consumption-alerts',
                             ],
                         },
