@@ -864,6 +864,14 @@ html[data-theme='dark'] article header>h1 {
   text-align: center;
 }
 
+/* The paragraph in italics right under a table is that table's caption
+   (plugins/rehype-table-captions marks it). It takes the look of the caption
+   under a <Diagram>: smaller than body text, and 0.75rem from its table. */
+.markdown p.table-caption {
+  margin-top: -0.25rem;
+  font-size: 1rem;
+}
+
 /* Salesforce product names written as :product[...] (plugins/product-names).
    The dotted underline marks a name with a history. Hover, keyboard focus or
    a tap shows it, read from data-history so the text itself stays clean. */

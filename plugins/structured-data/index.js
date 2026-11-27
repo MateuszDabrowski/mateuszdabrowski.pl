@@ -5,8 +5,11 @@
  * doc page under options.articlePaths. The block names the author by the @id
  * of the Person on the About page, carries the licence, and dates the article:
  * dateModified from the doc's last commit (as the page footer shows it) and
- * datePublished from the commit that first added the file. It also carries
- * the word count and the reading time the page shows.
+ * datePublished from the commit that first added the file. A doc can state
+ * its own release date in frontmatter (`published: YYYY-MM-DD`), which wins.
+ * That is for an article whose first commit is older than its release, as
+ * with a draft that was once tracked here. It also carries the word count
+ * and the reading time the page shows.
  *
  * Beside it go the Open Graph tags that say the same to link previews and to
  * crawlers that do not read JSON-LD: og:type article, the two dates and the
@@ -42,6 +45,20 @@ async function firstCommitDate(file, cwd) {
     } catch {
         return undefined;
     }
+}
+
+/**
+ * The release date a doc states in frontmatter (`published: YYYY-MM-DD`), as
+ * a date without a time, or undefined when it states none. YAML reads an
+ * unquoted date as a Date, so both that and a string are taken.
+ */
+function statedDate(value, source) {
+    if (value === undefined || value === null) return undefined;
+    const date = value instanceof Date ? value : new Date(String(value));
+    if (Number.isNaN(date.getTime())) {
+        throw new Error(`structured-data: "published" in ${source} is not a date (use YYYY-MM-DD).`);
+    }
+    return date.toISOString().slice(0, 10);
 }
 
 /** Runs fn over items, at most `limit` at a time. */
@@ -94,7 +111,8 @@ module.exports = function structuredDataPlugin(context, options) {
                 const url = siteUrl + pagePath(doc.permalink);
                 const image = doc.frontMatter.image || defaultImage;
                 const sourcePath = doc.source.replace(/^@site\//, '');
-                const published = await firstCommitDate(sourcePath, context.siteDir);
+                const published = statedDate(doc.frontMatter.published, sourcePath)
+                    ?? await firstCommitDate(sourcePath, context.siteDir);
                 // Products marked with :product[...], with every other name they had.
                 const source = await fs.readFile(path.join(context.siteDir, sourcePath), 'utf8');
                 const about = productsInSource(source)
