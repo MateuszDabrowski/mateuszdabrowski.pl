@@ -169,9 +169,13 @@ module.exports = {
                     activeBasePath: 'docs',
                     position: 'left',
                     items: [
+                        // MC Next and Data 360 open on their Config page: it is the only category
+                        // either section has, so the section page would be one click with one card.
+                        // Point them back at the section page once a second category exists.
+                        // The footer links below follow the same rule.
                         {
                             label: 'Marketing Cloud Next',
-                            to: 'docs/category/salesforce/marketing-cloud',
+                            to: 'docs/category/salesforce/marketing-cloud/config',
                         },
                         {
                             label: 'Marketing Cloud Engagement',
@@ -203,7 +207,7 @@ module.exports = {
                         },
                         {
                             label: 'Data 360',
-                            to: 'docs/category/salesforce/data-360/',
+                            to: 'docs/category/salesforce/data-360/config/',
                         },
                         {
                             label: 'JavaScript',
@@ -328,7 +332,7 @@ module.exports = {
                     items: [
                         {
                             label: 'MC Next',
-                            to: 'docs/category/salesforce/marketing-cloud/',
+                            to: 'docs/category/salesforce/marketing-cloud/config/',
                         },
                         {
                             label: 'MC Engagement',
@@ -340,7 +344,7 @@ module.exports = {
                         },
                         {
                             label: 'Data 360',
-                            to: 'docs/category/salesforce/data-360/',
+                            to: 'docs/category/salesforce/data-360/config/',
                         },
                         {
                             label: 'JavaScript',
@@ -470,7 +474,7 @@ module.exports = {
                     // :product[...] markers: current Salesforce product names (plugins/product-names).
                     beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
                     // Tables with four or more columns become one card per row on phones.
-                    rehypePlugins: [require('./plugins/rehype-stack-tables')],
+                    rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                     // Every page is by the same author: the date alone says what is new.
                     showLastUpdateAuthor: false,
                     showLastUpdateTime: true,
@@ -511,7 +515,7 @@ module.exports = {
                 include: ['**/*.md', '**/*.mdx'],
                 sidebarPath: require.resolve('./sites/sitesSidebar.js'),
                 beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
-                rehypePlugins: [require('./plugins/rehype-stack-tables')],
+                rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                 showLastUpdateAuthor: false,
                 showLastUpdateTime: true,
                 editUrl: 'https://github.com/MateuszDabrowski/mateuszdabrowski.pl/edit/master/',
