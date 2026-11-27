@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-22  
+Last updated: 2026-11-25  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Write SQL in MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) long enough, and you will get an error that points somewhere else entirely. "Error while processing square brackets" for a query without a single bracket. "Old style JOIN (ANSI JOINs) syntax is not allowed" for a query without a join. Or no message at all, just "Automation failed due to system error." in Automation Studio.

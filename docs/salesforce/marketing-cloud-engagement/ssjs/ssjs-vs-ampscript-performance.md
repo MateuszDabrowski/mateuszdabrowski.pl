@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-vs-ampscript-performance/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-24  
+Last updated: 2026-11-25  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 There is much knowledge shared on blogs, social networks, and Stack Exchange in the Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) world. Frequently you will see some strong opinions on which scripting approach is best.

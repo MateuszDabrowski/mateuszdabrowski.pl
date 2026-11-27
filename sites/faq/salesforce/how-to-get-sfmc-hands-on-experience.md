@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/how-to-get-sfmc-hands-on-experience/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-24  
+Last updated: 2026-11-25  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 With more and more people looking to learn about Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), there are recurring questions about how to get a real-life experience with the platform. For Salesforce CRM, it is incredibly user-friendly through Trailhead Playgrounds and full Dev Orgs. Now it is also available for Marketing Cloud Next (MCN). But Salesforce Marketing Cloud Engagement and Account Engagement, unfortunately, doesn't have such options. About a decade ago, there was a brief moment when Developer Edition accounts for Salesforce Marketing Cloud Engagement were available, but now it is much more complicated. Let's talk options.
