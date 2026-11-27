@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-17  
+Last updated: 2026-11-27  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data 360 Credit Consumption
@@ -117,7 +117,7 @@ First, find the card definition developer name, which often differs from the nam
 https://myorg.lightning.force.com/standard-ConsumptionCards?c__view=cardDetail&c__card=PlatformServicesCard&c__env=Production&c__model=PrePurchased
 ```
 
-On a contract without a Data Services Credits card, [Data 360 usage bills to Flex Credits](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm\&type=5), on the card with the developer name `FlexCredits`. It also carries Agentforce and other Flex usage, so a threshold on it covers all of them.
+On a contract without a Data Services Credits card, [Data 360 usage bills to Flex Credits](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm\&type=5), on the card with the developer name `FlexCredits`. It also carries Agentforce and other Flex usage, so a threshold on it covers all of them. Not sure which card your contract has? [Data 360 Licensing](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#who-gets-which-credit-card) tells you where to look.
 
 Then add a branch for that card:
 

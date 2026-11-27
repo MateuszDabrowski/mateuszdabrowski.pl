@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/what-is-the-difference-between-sf-marketing-clouds/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-28  
+Last updated: 2026-11-25  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Salesforce Marketing Landscape

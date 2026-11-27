@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/export-import-document-sfmc-roles/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-20  
+Last updated: 2026-11-25  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 While you get a set of standard user Roles in Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), those are rarely enough. Instead, they are the base on which you can create custom-tailored solutions that align with your business architecture.

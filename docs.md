@@ -1,10 +1,10 @@
 # Docs & Snippets
 
-> All things Salesforce Marketing. Code and Config across Engagement, Personalization and Next.
+> All things Salesforce Marketing. Code and Config across Engagement, Personalization, Next and Data 360.
 
 Source: https://mateuszdabrowski.pl/docs/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-04  
+Last updated: 2026-11-25  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Marketing Cloud Next
@@ -17,6 +17,17 @@ Salesforce Marketing Cloud Next (MCN) is the new kid on the block. It is a new p
 - [Business Units Architecture](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/)
 
 [Read about MCN Config](https://mateuszdabrowski.pl/docs/category/salesforce/marketing-cloud/config/)
+
+## Data 360
+
+### Data 360 Config
+
+Salesforce Data 360 is the data platform under Marketing Cloud Next and Agentforce 360. You pay for it by consumption, so its configuration decides both what works and what it costs. Here I focus on the settings with the biggest impact on your credits and limits.
+
+- [Licensing](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/)
+- [Credit Consumption Alerts](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/)
+
+[Read about Data 360 Config](https://mateuszdabrowski.pl/docs/category/salesforce/data-360/config/)
 
 ## Marketing Cloud Engagement
 
