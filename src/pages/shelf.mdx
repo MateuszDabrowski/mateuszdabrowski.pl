@@ -1,5 +1,5 @@
 ---
-title: Shelf - Copy & Paste Wallet
+title: Shelf - Copy & Paste Wallet for Codes, Passes and Snippets
 description: The small things you keep needing - codes, addresses, IBANs, snippets - encrypted on your device and one tap from your clipboard on iPhone, iPad, Mac and Apple Watch.
 keywords: [shelf, copy and paste wallet, snippet manager, encrypted clipboard, digital pocket, mac menu bar app, ios app, watchos app, mateusz dąbrowski]
 slug: /shelf
@@ -27,7 +27,13 @@ export const ASSETS = '1.1.0';
 export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props} />;
 
 <Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'Shelf - Copy & Paste Wallet for Codes, Passes and Snippets'}</title>
   <link rel="canonical" href="https://mateuszdabrowski.pl/shelf/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/shelf.md" />
+  {/* Smart App Banner: Safari on iPhone and iPad offers the app above the page. */}
+  <meta name="apple-itunes-app" content="app-id=6762406443" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/shelf/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Shelf - Copy & Paste Wallet" />
@@ -70,7 +76,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           color: '#ffffff',
           opacity: 0.9
         }}
-      >The small things you keep needing and can never remember - door codes, gym passes, addresses, IBANs, promo codes, vouchers, the command you paste every Monday or your favourite prompt template - are now available in Shelf, one tap from your clipboard on every Apple device you own. The names and values of your stuff are encrypted on your device before they are stored and synced through your own iCloud. No account to create, no server of mine in between.</p>
+      >Shelf is a copy and paste wallet for iPhone, iPad, Mac and Apple Watch. The small things you keep needing and can never remember - door codes, gym passes, addresses, IBANs, promo codes, vouchers, the command you paste every Monday or your favourite prompt template - are now available in Shelf, one tap from your clipboard on every Apple device you own. The names and values of your stuff are encrypted on your device before they are stored and synced through your own iCloud. No account to create, no server of mine in between.</p>
 
       <p style={{margin: '0 0 0.5rem'}}>
         <a
@@ -423,6 +429,20 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 ### Frequently asked questions
 
     </div>
+
+<details className={styles.faqDetails}>
+  <summary>What can I keep in Shelf?</summary>
+
+  The small things you keep retyping or showing: door codes, addresses, IBANs, promo codes, the command or prompt you paste again and again, and vouchers, passes and tickets as QR codes or barcodes. Paste anything, and Shelf recognises what it is.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Which devices does Shelf run on, and is it a subscription?</summary>
+
+  Shelf runs on iPhone, iPad, Mac and Apple Watch, on iOS, iPadOS, macOS and watchOS 26 or later. It is one purchase on the App Store, with no subscription, no ads and no account to create.
+
+</details>
 
 <details className={styles.faqDetails}>
   <summary>Where is my data stored?</summary>

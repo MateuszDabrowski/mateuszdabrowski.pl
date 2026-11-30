@@ -1,5 +1,5 @@
 ---
-title: SQL Studio - The SQL Editor That Runs Inside Your Own Account
+title: SQL Studio - Better Query Studio Alternative for Marketing Cloud
 description: The free, open-source SQL editor for Marketing Cloud Engagement, and an alternative to Query Studio 2 that runs inside your own account. Write, run, save and document SQL, with no result ever leaving it.
 keywords: [sql studio, query studio, marketing cloud engagement, mce, sql editor, cloud page app, query activity, mateusz dąbrowski]
 slug: /sql-studio
@@ -26,7 +26,11 @@ export const ASSETS = '1.5.0';
 export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props} />;
 
 <Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'SQL Studio - Better Query Studio Alternative for Marketing Cloud'}</title>
   <link rel="canonical" href="https://mateuszdabrowski.pl/sql-studio/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/sql-studio.md" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/sql-studio/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SQL Studio - The SQL Editor That Runs Inside Your Own Account" />
@@ -456,6 +460,20 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 ### Frequently asked questions
 
     </div>
+
+<details className={styles.faqDetails}>
+  <summary>Is SQL Studio a replacement for Query Studio?</summary>
+
+  Yes. It does what Query Studio did: you write a query, run it into a temporary Data Extension and check the results right below your SQL. It also adds lint with one-click fixes, four query tabs, shared snippets and saving results to a Data Extension. If you are choosing between the two that exist today, [SQL Studio or Query Studio 2?](#sql-studio-or-query-studio-2) above compares them row by row.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Is SQL Studio free?</summary>
+
+  Yes, for any Marketing Cloud Engagement account, your company's and your clients' included. It is open source under the EUPL 1.2.
+
+</details>
 
 <details className={styles.faqDetails}>
   <summary>Does any of my data or SQL reach you?</summary>
