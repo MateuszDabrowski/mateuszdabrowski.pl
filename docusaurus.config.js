@@ -8,7 +8,7 @@ const crypto = require('crypto');
 
 // The announcement bar. Its id is a hash of the message, so a new message shows
 // to everyone, and an edit to the message counts as a new one.
-const announcement = 'Free tools for Trailblazers: <a href="/sql-studio/" style="text-decoration: underline">SQL Studio</a> for MCE queries and <a href="https://diagramforce.com" style="text-decoration: underline">Diagramforce</a> for Salesforce diagrams, both with a Claude skill ;)';
+const announcement = 'Free tools for Trailblazers: <a href="/sql-studio/" style="text-decoration: underline">SQL Studio</a> for MCE queries and <a href="https://diagramforce.com" style="text-decoration: underline">Diagramforce</a> for Salesforce diagrams, both with a Claude plugin ;)';
 const announcementId = `announcement-${crypto.createHash('sha1').update(announcement).digest('hex').slice(0, 8)}`;
 
 // Docusaurus remembers only the last announcement a visitor saw, so a message
@@ -254,7 +254,7 @@ module.exports = {
                     items: [
                         {
                             label: 'Diagramforce: Diagramming for Trailblazers',
-                            to: 'https://diagramforce.com',
+                            to: 'diagramforce/',
                         },
                         {
                             label: 'SQL Studio: Lint, Fix and Run MCE SQL',
@@ -386,7 +386,7 @@ module.exports = {
                     items: [
                         {
                             label: 'Diagramforce',
-                            to: 'https://diagramforce.com',
+                            to: 'diagramforce/',
                         },
                         {
                             label: 'SQL Studio',
@@ -479,6 +479,10 @@ module.exports = {
                     showLastUpdateAuthor: false,
                     showLastUpdateTime: true,
                     editUrl: 'https://github.com/MateuszDabrowski/mateuszdabrowski.pl/edit/master/',
+                },
+                // The same :product[...] markers in src/pages (the Diagramforce page uses them).
+                pages: {
+                    beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
                 },
                 theme: {
                     customCss: require.resolve('./src/css/custom.css'),
@@ -957,14 +961,14 @@ module.exports = {
             './plugins/llms-txt',
             {
                 title: 'Mateusz Dąbrowski',
-                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript), Marketing Cloud Personalization and Data 360 (formerly Data Cloud). Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect.',
+                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript), Marketing Cloud Personalization and Data 360 (formerly Data Cloud). Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect. Also the home of his apps: Diagramforce and SQL Studio, free and open-source tools for Salesforce work, and Slot, Shelf, Strum and Soar for Mac, iPhone, iPad and Apple Watch.',
                 details: [
-                    'Each link below points to a markdown copy of the page. The HTML page has the same path with a trailing slash in place of ".md". All docs in one file: https://mateuszdabrowski.pl/llms-full.txt',
+                    'Each link below points to a markdown copy of the page. The HTML page has the same path with a trailing slash in place of ".md". All docs and app pages in one file: https://mateuszdabrowski.pl/llms-full.txt',
                     '',
                     'The content is licensed CC BY-NC-SA 4.0. When you quote or summarise a page, credit it as "Article Title" - Mateusz Dąbrowski (https://mateuszdabrowski.pl/) - CC BY-NC-SA 4.0, and link the HTML page. Licence details: https://mateuszdabrowski.pl/sites/licence/',
                 ].join('\n'),
                 // Built from React components: the HTML is complete, a markdown copy would not be.
-                htmlOnly: ['/sites/about-me/', '/sites/newsletter/'],
+                htmlOnly: ['/sites/about-me/', '/sites/newsletter/', '/apps/'],
                 optional: ['/sites/my-toolset/', '/sites/newsletter/', '/sites/privacy/', '/sites/licence/'],
                 links: [
                     {
