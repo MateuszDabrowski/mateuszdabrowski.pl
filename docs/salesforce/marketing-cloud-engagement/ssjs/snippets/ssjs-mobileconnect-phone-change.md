@@ -1,11 +1,13 @@
 # MobileConnect Phone Change
 
-> Control your MobileConnect data with hidden _MobileAddress features.
+> Control your MobileConnect data with hidden _MobileAddress features. An SSJS snippet to change, merge, add or remove mobile numbers in Marketing Cloud Engagement.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/ssjs-mobileconnect-phone-change/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Control your MobileConnect data with hidden \_MobileAddress features.
 
 ## Problem with changing MobileConnect Mobile Number
 

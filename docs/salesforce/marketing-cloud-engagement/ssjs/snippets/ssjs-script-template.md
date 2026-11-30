@@ -1,11 +1,13 @@
 # SSJS Script Template
 
-> Jumpstart your coding with best practice fueled SSJS Template.
+> Jumpstart your coding with best practice fueled SSJS Template. A ready structure for Marketing Cloud Engagement scripts, with a walkthrough of each part.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/ssjs-script-template/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Jumpstart your coding with best practice fueled SSJS Template.
 
 Some like to start with a blank slate. Some - from a well-crafted template. I'm in the #TeamTemplate, and here you can see my SSJS one. Check the bottom of this page for a walkthrough.
 

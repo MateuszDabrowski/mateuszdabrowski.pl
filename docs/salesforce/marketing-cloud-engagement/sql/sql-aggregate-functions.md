@@ -1,10 +1,10 @@
 # MCE SQL Aggregate Functions
 
-> Group rows and apply aggregate functions to see the big picture in your data extensions.
+> Group rows and apply aggregate functions to see the big picture in your data extensions. GROUP BY, COUNT, HAVING, MIN, MAX, AVG and SUM in MCE SQL.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-21  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Group rows and apply aggregate functions to see the big picture in your data.

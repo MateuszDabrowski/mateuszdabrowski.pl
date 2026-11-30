@@ -1,11 +1,13 @@
 # Marketing Cloud Engagement SQL Numeric Functions
 
-> Take control over numbers with built-in SQL functions. Let the query do the job.
+> Take control over numbers with built-in SQL functions. Let the query do the job. MIN, MAX, AVG, SUM, ROUND and FORMAT in Marketing Cloud Engagement SQL.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-numeric-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Take control over numbers with built-in SQL functions. Let the query do the job.
 
 Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) SQL implementation does not support user-defined functions. There are, however, multiple built-in functions that are useful on a day-to-day basis when working with queries.
 

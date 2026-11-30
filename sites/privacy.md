@@ -1,10 +1,10 @@
 # Privacy
 
-> Legal stuff. Short and simple
+> Legal stuff. Short and simple. Cookies, data processing, the newsletter, the contact form and your rights on mateuszdabrowski.pl.
 
 Source: https://mateuszdabrowski.pl/sites/privacy/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Legal stuff. Short and simple.

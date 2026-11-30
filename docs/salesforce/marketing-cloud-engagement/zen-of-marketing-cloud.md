@@ -1,11 +1,13 @@
 # Zen of Marketing Cloud
 
-> Salesforce Marketing Cloud implementation, development and operations Best Practices. In brief and detail.
+> Salesforce Marketing Cloud implementation, development and operations Best Practices. In brief and detail. Inspired by the Zen of Python.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/zen-of-marketing-cloud/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Salesforce Marketing Cloud implementation, development and operations Best Practices. In brief and detail.
 
 I'm a massive fan of Tim Peters' [PEP20 - Zen of Python](https://www.python.org/dev/peps/pep-0020/). In 19 short lines, he described his recommendations for writing good Python code. The outcome transcended the specific language, and I see it as a universal guide on software engineering.
 

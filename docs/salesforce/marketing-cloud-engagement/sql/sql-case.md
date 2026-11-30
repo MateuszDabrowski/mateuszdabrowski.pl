@@ -1,11 +1,13 @@
 # MCE SQL Case
 
-> Empower your Marketing Cloud Engagement queries with conditional SQL CASE logic.
+> Empower your Marketing Cloud Engagement queries with conditional SQL CASE logic. Conditional values in SELECT and CASE inside WHERE, with examples.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-case/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Empower your Marketing Cloud Engagement queries with conditional SQL CASE logic.
 
 ## Conditional values with CASE
 

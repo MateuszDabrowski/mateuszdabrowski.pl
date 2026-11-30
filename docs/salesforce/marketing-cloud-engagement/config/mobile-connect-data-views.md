@@ -73,7 +73,7 @@ MobileConnect Data Views are unique, as most of them are no longer supported by 
 
 **Field Picklist Values**
 
-`_Status` - 3 values
+**`_Status` - 3 values**
 
 | Value | Meaning  |
 | ----- | -------- |
@@ -81,7 +81,7 @@ MobileConnect Data Views are unique, as most of them are no longer supported by 
 | 2     | Inactive |
 | 3     | Deleted  |
 
-`_Source` - 14 values
+**`_Source` - 14 values**
 
 | Value | Meaning          |
 | ----- | ---------------- |
@@ -171,7 +171,7 @@ The new Data View contains nearly all the same fields (sans `_CreatedBy` and `_M
 
 **Field Picklist Values**
 
-`_OptOutStatusID` - 4 values
+**`_OptOutStatusID` - 4 values**
 
 | Value | Meaning             |
 | ----- | ------------------- |
@@ -180,7 +180,7 @@ The new Data View contains nearly all the same fields (sans `_CreatedBy` and `_M
 | 10    | DeletingNotOptedOut |
 | 11    | DeletingOptedOut    |
 
-`_OptOutMethodID` - 5 values (more can come in the future)
+**`_OptOutMethodID` - 5 values (more can come in the future)**
 
 | Value | Meaning                              |
 | ----- | ------------------------------------ |
@@ -190,7 +190,7 @@ The new Data View contains nearly all the same fields (sans `_CreatedBy` and `_M
 | 15    | Suppression                          |
 | NULL  | Subscriber texted an Opt-Out Keyword |
 
-`_OptInStatusID` - 6 values
+**`_OptInStatusID` - 6 values**
 
 | Value | Meaning              |
 | ----- | -------------------- |
@@ -201,7 +201,7 @@ The new Data View contains nearly all the same fields (sans `_CreatedBy` and `_M
 | 11    | DeletingOptInPending |
 | 12    | DeletingOptedIn      |
 
-`_OptInMethodID` - 14 values
+**`_OptInMethodID` - 14 values**
 
 | Value | Meaning            |
 | ----- | ------------------ |
@@ -220,7 +220,7 @@ The new Data View contains nearly all the same fields (sans `_CreatedBy` and `_M
 | 12    | Mobile Opt-In      |
 | 13    | DeviceRegistration |
 
-`_Source` - 5 values
+**`_Source` - 5 values**
 
 | Value | Meaning      |
 | ----- | ------------ |
@@ -321,7 +321,7 @@ You shouldn't be working with `_SubscriberSMS` Data View.
 
 **Field Picklist Values**
 
-`OptOutStatusID` - 4 values
+**`OptOutStatusID` - 4 values**
 
 | Value | Meaning             |
 | ----- | ------------------- |
@@ -330,7 +330,7 @@ You shouldn't be working with `_SubscriberSMS` Data View.
 | 10    | DeletingNotOptedOut |
 | 11    | DeletingOptedOut    |
 
-`OptOutMethodID` - 5 values (more can come in the future)
+**`OptOutMethodID` - 5 values (more can come in the future)**
 
 | Value | Meaning                              |
 | ----- | ------------------------------------ |
@@ -340,7 +340,7 @@ You shouldn't be working with `_SubscriberSMS` Data View.
 | 15    | Suppression                          |
 | NULL  | Subscriber texted an Opt-Out Keyword |
 
-`OptInStatusID` - 6 values
+**`OptInStatusID` - 6 values**
 
 | Value | Meaning              |
 | ----- | -------------------- |
@@ -351,7 +351,7 @@ You shouldn't be working with `_SubscriberSMS` Data View.
 | 11    | DeletingOptInPending |
 | 12    | DeletingOptedIn      |
 
-`OptInMethodID` - 14 values
+**`OptInMethodID` - 14 values**
 
 | Value | Meaning            |
 | ----- | ------------------ |
@@ -370,7 +370,7 @@ You shouldn't be working with `_SubscriberSMS` Data View.
 | 12    | Mobile Opt-In      |
 | 13    | DeviceRegistration |
 
-`Source` - 5 values
+**`Source` - 5 values**
 
 | Value | Meaning      |
 | ----- | ------------ |

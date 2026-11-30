@@ -1,11 +1,13 @@
 # Docs & Snippets
 
-> All things Salesforce Marketing. Code and Config across Engagement, Personalization, Next and Data 360.
+> All things Salesforce Marketing. Code and Config across Engagement, Personalization, Next and Data 360. Guides, snippets and webinars on SQL, SSJS and AMPScript.
 
 Source: https://mateuszdabrowski.pl/docs/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+All things Salesforce Marketing. Code and Config across Engagement, Personalization, Next and Data 360.
 
 ## Marketing Cloud Next
 

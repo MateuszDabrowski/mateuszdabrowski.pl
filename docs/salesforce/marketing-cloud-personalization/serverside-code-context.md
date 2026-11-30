@@ -1,10 +1,10 @@
 # MCP Serverside Code Context
 
-> Context is king. Also when writing MCP Template Serverside Code.
+> Context is king. Also when writing MCP Template Serverside Code. The properties of the context object in Marketing Cloud Personalization templates, one by one.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/serverside-code-context/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-24  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Context is king. Also when coding MCP Campaign Templates. Read about all its undocumented tricks.

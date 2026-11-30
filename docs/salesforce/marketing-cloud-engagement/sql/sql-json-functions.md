@@ -1,11 +1,13 @@
 # MCE SQL JSON Functions
 
-> Read, change and use JSON stored in Data Extensions with Salesforce Marketing Cloud Engagement SQL.
+> Read, change and use JSON stored in Data Extensions with Salesforce Marketing Cloud Engagement SQL. ISJSON, JSON_VALUE, JSON_QUERY, JSON_MODIFY and OPENJSON.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-json-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Read, change and use JSON stored in Data Extensions with Salesforce Marketing Cloud Engagement SQL.
 
 JSON ends up in Data Extensions more often than you would think: API payloads, CloudPages form submissions, product feeds or recommendations pushed from other systems. Most of us reach for SSJS or AMPscript to read it. However, the SQL behind MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) Query Activities understands JSON as well, so you can pull a single value, grab a whole object, change the JSON or even build it without leaving your query.
 

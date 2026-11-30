@@ -11,6 +11,10 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 **Data 360 (formerly Data Cloud) licensing has up to three layers: a base licence, credits for data processed, and an optional price per profile.**
 
+![The three layers of Data 360 licensing, top to bottom. First, the base licence that switches Data 360 on: Salesforce Foundations (free) or Data 360 (paid). Second, the credits you pay for data processed: Flex Credits or Data Services credits, drawn dashed in amber as legacy. Third, the pricing add-on you pay per profile for batch processing, drawn dashed in blue as optional: Data 360 Profiles or Data 360 Enterprise Profiles.](https://mateuszdabrowski.pl/img/article/article-image-d360-licensing-layers-light.webp)
+
+Diagram: the three layers of Data 360 licensing, from the base licence down to the optional add-on.
+
 The first one switches Data 360 on, and it needs a Salesforce org on [Enterprise Edition or higher](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm\&type=5). Help calls that licence Data Cloud Provisioning, and the pricing calculator lists it as a USD 0 SKU. Many orgs already have it through Salesforce Foundations, which [comes with Data 360](https://help.salesforce.com/s/articleView?id=xcloud.base_features.htm\&type=5).
 
 However, the free allocation is small. One full identity resolution run over 3.3 million source profiles uses up all of its 250,000 Flex Credits. It's fine for a proof of concept or an Agentforce pilot, but for a real implementation, you buy Data 360 on its own or with a product that runs on it, such as Marketing Cloud Next, Agentforce 360 or Tableau Next.
@@ -93,6 +97,10 @@ A segment, insight or query in a data space bills [every record of its source ob
 **The better choice depends on how many rows you process for each customer.**
 
 The comparison is not strictly either-or. An org with Profiles still uses Flex Credits, but not for every step - the add-on takes the batch processing (identity resolution, transforms, insights, segments and activations) off your credits, and everything else keeps billing Flex:
+
+![Data 360 processing in three lanes and a shared row. In the batch lane, batch ingestion is free on both models, and batch data transforms, identity resolution, batch calculated insights, segments and batch activation are free with Profiles. Everything in the streaming and real-time lanes, from ingestion to activation and profile API calls, and everything in the read and share row, from queries and previews to zero-copy sharing out and unstructured data, is billed on both.](https://mateuszdabrowski.pl/img/article/article-image-d360-licensing-pipeline-light.webp)
+
+Diagram: what each stage of Data 360 costs on Flex alone and with the Profiles add-on, as of 27 November 2026.
 
 So which one should you pick? Profiles charges a fixed price per profile. Flex charges for the data you process, at a lower rate the more you process in a month. The add-on pays off if you publish segments and refresh insights often for a modest customer base (within its [limits](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-billing-and-limits)). Flex alone wins if the base gets large or if your data arrives already prepared in its sources. The [break-even below](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-break-even-calculations) puts numbers on both.
 

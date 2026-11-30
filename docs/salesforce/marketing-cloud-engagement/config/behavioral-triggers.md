@@ -1,11 +1,13 @@
 # MCE Behavioral Triggers
 
-> Win-back your e-commerce customers with MCE Behavioral Triggers.
+> Win-back your e-commerce customers with MCE Behavioral Triggers. Configuration, the Collect.js tracking code, the content block and debugging, step by step.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/behavioral-triggers/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Win-back your e-commerce customers with MCE Behavioral Triggers.
 
 ## MCE Behavioral Triggers
 

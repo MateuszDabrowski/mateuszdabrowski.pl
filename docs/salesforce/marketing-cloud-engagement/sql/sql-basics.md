@@ -1,11 +1,13 @@
 # MCE SQL Basics
 
-> SELECT your data FROM Salesforce Marketing Cloud Engagement WHERE drag-and-drop Filters are not enough.
+> SELECT your data FROM Salesforce Marketing Cloud Engagement WHERE drag-and-drop Filters are not enough. A learning path from SELECT to window functions.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+SELECT your data FROM Salesforce Marketing Cloud Engagement WHERE drag-and-drop Filters are not enough.
 
 ## How to segment data in MCE
 
@@ -46,7 +48,7 @@ I always start in [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), and onl
 >
 > Writing SQL with Claude? Using [MCP Server for MCE](https://developer.salesforce.com/docs/marketing/mce-mcp/guide/mce-mcp.html)? My SF MCE SQL skill gives it the lint, fixes and format of SQL Studio, so the queries Claude writes for you already avoid what MCE refuses and follow my style guide. It also knows the Data Views with their fields, and with the fields of your Data Extensions it checks your columns against the target. [See how it works](https://mateuszdabrowski.pl/sql-studio/#claude-skill).
 >
-> Download the SF MCE SQL skill
+> [Download the SF MCE SQL skill](https://raw.githubusercontent.com/MateuszDabrowski/sqlstudio/main/skill/sf-mce-sql.skill)
 
 Once you have the right tool, it’s time to get the right knowledge. There are few formats available. If you like reading followed by small knowledge checks - this page is the right choice. But if you prefer watching a video or a doing a challenge - Cameron Roberts and Sabuhi Yahya got you covered:
 

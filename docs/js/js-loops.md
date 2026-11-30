@@ -1,11 +1,13 @@
 # JS Loops
 
-> JavaScript offers four for loops and two while loops. What's the difference?
+> JavaScript offers four for loops and two while loops. What's the difference? A comparison of for, for of, for in and forEach, and of while and do while.
 
 Source: https://mateuszdabrowski.pl/docs/js/js-loops/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+JavaScript offers four for loops and two while loops. What's the difference?
 
 ## For Loops
 

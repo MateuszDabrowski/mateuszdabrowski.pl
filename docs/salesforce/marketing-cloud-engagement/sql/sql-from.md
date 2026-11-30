@@ -1,10 +1,10 @@
 # MCE SQL From
 
-> Tell the SQL query FROM where you need the data.
+> Tell the SQL query FROM where you need the data. Data Extensions, System Data Views and their Enterprise versions in Marketing Cloud Engagement SQL.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-21  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Tell the SQL query FROM where you need the data

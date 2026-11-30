@@ -1,11 +1,13 @@
 # MCE System Data Views
 
-> Dive deep into System Data Views - the backend Marketing Cloud Engagement data. Actionable pearls await.
+> Dive deep into System Data Views - the backend Marketing Cloud Engagement data. Actionable pearls await. Fields, types and SQL for _Sent, _Open, _Bounce and more.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Dive deep into System Data Views - the backend Marketing Cloud Engagement data. Actionable pearls await.
 
 ## Data Views Basics
 
@@ -53,14 +55,14 @@ Stores information about your Subscribers. Great for high-level perspective or a
 
 **Field Picklist Values**
 
-`Status` - 4 values
+**`Status` - 4 values**
 
 - active
 - held
 - unsubscribed
 - bounced
 
-`SubscriberType` - 2 values
+**`SubscriberType` - 2 values**
 
 - ExactTarget
 - Unknown External System
@@ -180,32 +182,32 @@ Stores information about your Email Sends Jobs. Great for capturing detailed dat
 
 **Field Picklist Values**
 
-`JobType` - 2 values
+**`JobType` - 2 values**
 
 - `null`
 - MULTIPLE_SEND
 
-`JobStatus` - 2 values
+**`JobStatus` - 2 values**
 
 - Deleted
 - New
 
-`Category` - 4 values
+**`Category` - 4 values**
 
 - Test Send Emails
 - Triggered Sends
 - Version XX (where XX is a number)
 - GUID_VXX (36 character hyphen separated GUID followed by underscore and VXX where XX is a number)
 
-`CharacterSet` - 1 value
+**`CharacterSet` - 1 value**
 
 - Unicode - UTF-8
 
-`SendType` - 1 value
+**`SendType` - 1 value**
 
 - ExactTargetSend
 
-`SendClassificationType` - 2 values
+**`SendClassificationType` - 2 values**
 
 - Default Commercial
 - Default Transactional
@@ -342,12 +344,12 @@ Stores infomation about your Email and SMS final delivery status for transaction
 
 **Field Picklist Values**
 
-`Channel` - 2 values
+**`Channel` - 2 values**
 
 - 0 (for Email channel)
 - 1 (for SMS channel)
 
-`Disposition` - 3 values
+**`Disposition` - 3 values**
 
 - 0 (for Queued)
 - 1 (for Sent)
@@ -548,7 +550,7 @@ This Data View, along with [`_Complaint`](https://mateuszdabrowski.pl/docs/sales
 
 **Field Picklist Values**
 
-`BounceCategoryID` - 5 values
+**`BounceCategoryID` - 5 values**
 
 | Value | Meaning                |
 | ----- | ---------------------- |
@@ -558,7 +560,7 @@ This Data View, along with [`_Complaint`](https://mateuszdabrowski.pl/docs/sales
 | 4     | Unknown Bounce         |
 | 5     | Technical/Other Bounce |
 
-`BounceCategory` - 5 values
+**`BounceCategory` - 5 values**
 
 - Hard Bounce
 - Soft Bounce
@@ -566,7 +568,7 @@ This Data View, along with [`_Complaint`](https://mateuszdabrowski.pl/docs/sales
 - Unknown Bounce
 - Technical/Other Bounce
 
-`BounceSubcategoryID` - 15 values
+**`BounceSubcategoryID` - 15 values**
 
 | Value | Meaning            | Bounce Type                                                                    |
 | ----- | ------------------ | ------------------------------------------------------------------------------ |
@@ -586,7 +588,7 @@ This Data View, along with [`_Complaint`](https://mateuszdabrowski.pl/docs/sales
 | 4999  | Other              | Hard Bounce, Soft Bounce, Technical/Other Bounce                               |
 | 9999  | Unknown            | Hard Bounce, Soft Bounce, Block Bounce, Unknown Bounce, Technical/Other Bounce |
 
-`BounceSubcategory` - 14 values
+**`BounceSubcategory` - 14 values**
 
 - Complaints
 - Blocked
@@ -603,14 +605,14 @@ This Data View, along with [`_Complaint`](https://mateuszdabrowski.pl/docs/sales
 - Other
 - Unknown
 
-`BounceTypeId` - 2 values
+**`BounceTypeId` - 2 values**
 
 | Value | Meaning   |
 | ----- | --------- |
 | 0     | immediate |
 | 1     | delayed   |
 
-`BounceType` - 2 values
+**`BounceType` - 2 values**
 
 - immediate
 - delayed
@@ -812,7 +814,7 @@ Here comes the fresh `_BusinessUnitUnsubscribes` Data View. It shows you the onl
 
 **Field Picklist Values**
 
-`UnsubReason` - 6 values
+**`UnsubReason` - 6 values**
 
 - Spam Complaint
 - Unsubscribed from list details on subscriber properties dialog.
@@ -881,7 +883,7 @@ When working with `_BusinessUnitUnsubscribes` Data View:
 
 **Field Picklist Values**
 
-`AddMethod` - 5 values
+**`AddMethod` - 5 values**
 
 - API
 - Imported
@@ -889,7 +891,7 @@ When working with `_BusinessUnitUnsubscribes` Data View:
 - DataExtensionSend
 - Unknown
 
-`ListType` - 6 values
+**`ListType` - 6 values**
 
 - Publication List
 - Suppression List
@@ -898,7 +900,7 @@ When working with `_BusinessUnitUnsubscribes` Data View:
 - FTAF List
 - Unknown
 
-`Status` - 4 values
+**`Status` - 4 values**
 
 - active
 - held
@@ -961,7 +963,7 @@ Stores information about your Journeys for when context matters.
 
 **Field Picklist Values**
 
-`JourneyStatus` - 5 values
+**`JourneyStatus` - 5 values**
 
 - Draft
 - Running
@@ -1020,7 +1022,7 @@ Stores information about Activities available in your Journeys. Must-have for jo
 
 **Field Picklist Values**
 
-`ActivityType` - 21 values
+**`ActivityType` - 21 values**
 
 - `null`
 - APIEvent
@@ -1104,13 +1106,13 @@ Provides historical information about Automation runs.
 
 **Field Picklist Values**
 
-`AutomationType` - 3 values
+**`AutomationType` - 3 values**
 
 - Schedule
 - File Drop
 - Trigger
 
-`AutomationInstanceStatus` - 6 values
+**`AutomationInstanceStatus` - 6 values**
 
 - QueuedFile
 - Initialized
@@ -1185,7 +1187,7 @@ Provides historical information about Automation Studio Activity runs.
 
 **Field Picklist Values**
 
-`ActivityType` - 28 values
+**`ActivityType` - 28 values**
 
 | Value | Meaning                                        |
 | ----- | ---------------------------------------------- |
@@ -1218,7 +1220,7 @@ Provides historical information about Automation Studio Activity runs.
 | 1701  | Batch Personalization                          |
 | 3700  | Contact to Business Unit Mapping               |
 
-`ActivityInstanceStatus` - 5 values
+**`ActivityInstanceStatus` - 5 values**
 
 - Initialized
 - Executing

@@ -1,11 +1,13 @@
 # How to get SF Certification vouchers?
 
-> Salesforce Certifications. What, why and how (you can pay less).
+> Salesforce Certifications. What, why and how (you can pay less). Badges and certifications compared, reasons to get certified and ways to get vouchers.
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/how-to-get-sf-certification-vouchers/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Salesforce Certifications. What, why and how (you can pay less).
 
 In the Salesforce ecosystem, badges and certificates are everywhere. While the former is free on Trailhead, the latter is pretty expensive even to attempt to get them. It creates some questions:
 
