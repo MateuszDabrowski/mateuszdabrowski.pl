@@ -99,14 +99,14 @@ Salesforce does not document its fields. The list below comes from the community
 
 **Field Picklist Values**
 
-`_OptInStatusID` - 2 values
+**`_OptInStatusID` - 2 values**
 
 | Value | Meaning                |
 | ----- | ---------------------- |
 | 0     | Not opted in (default) |
 | 2     | Opted in               |
 
-`_OptInMethodID` - 14 values
+**`_OptInMethodID` - 14 values**
 
 | Value | Meaning            |
 | ----- | ------------------ |
@@ -127,14 +127,14 @@ Salesforce does not document its fields. The list below comes from the community
 
 The values come from [a Salesforce Stack Exchange answer](https://salesforce.stackexchange.com/questions/431007/values-for-optoutmethodid-in-pushaddress-data-view-in-sfmc). Every device in the account I checked opted in through DeviceRegistration (`13`).
 
-`_OptOutStatusID` - 2 values
+**`_OptOutStatusID` - 2 values**
 
 | Value | Meaning       |
 | ----- | ------------- |
 | 0     | Not opted out |
 | 1     | Opted out     |
 
-`_OptOutMethodID` - 18 values
+**`_OptOutMethodID` - 18 values**
 
 | Value | Meaning                         |
 | ----- | ------------------------------- |
@@ -159,7 +159,7 @@ The values come from [a Salesforce Stack Exchange answer](https://salesforce.sta
 
 The values come from [a Salesforce Stack Exchange answer](https://salesforce.stackexchange.com/questions/431007/values-for-optoutmethodid-in-pushaddress-data-view-in-sfmc). The opt-outs in the account I checked were either User Disabled Push (`16`) or Missing or Invalid Device Token (`17`). ServiceFeedback (`13`) is the third one you will meet. Salesforce uses it for uninstalled apps and long inactivity.
 
-`_Status` - 2 values
+**`_Status` - 2 values**
 
 | Value | Meaning          |
 | ----- | ---------------- |
@@ -168,7 +168,7 @@ The values come from [a Salesforce Stack Exchange answer](https://salesforce.sta
 
 `_Status` is the Status you see in the MobilePush Demographics of a Contact. According to [Salesforce](https://help.salesforce.com/s/articleView?id=005314329\&type=1), Inactive devices are excluded from all sends regardless of their opt-in status. A device usually becomes Inactive only when an administrator sets it with [an import](https://help.salesforce.com/s/articleView?id=000387254\&type=1) - it is the only status an import can change. The numbers are the ones I saw in a live account, where the only Inactive device was also the only one last modified by a user.
 
-`_Source` - undocumented
+**`_Source` - undocumented**
 
 `_Source` was always `13` in the account I checked - the value of DeviceRegistration in `_OptInMethodID`. Salesforce does not document it. I would not build any logic on it.
 

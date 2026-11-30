@@ -1,11 +1,13 @@
 # Marketing Cloud Next Ideas
 
-> Here you can find all my Salesforce Marketing Cloud Next IdeaExchange contributions. Let's make the change!
+> Here you can find all my Salesforce Marketing Cloud Next IdeaExchange contributions. Let's make the change! Grouped by Setup and Reporting.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/ideas/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Here you can find all my Salesforce Marketing Cloud Next IdeaExchange contributions. Let's make the change!
 
 ## Setup
 

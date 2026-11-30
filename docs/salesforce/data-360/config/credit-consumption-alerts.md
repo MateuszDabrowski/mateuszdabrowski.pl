@@ -68,6 +68,10 @@ The flow checks once a day, at a fixed time, so an alert can arrive up to a day 
 
 On every run, Compute Consumption reads every consumption card in the org, and with no cards, the flow ends. Otherwise it collects the System Administrators and loops over the cards. Each card gets its thresholds, and the flow keeps only the highest one the card has crossed. If the card has no equal or higher alert yet, or it is a pre-purchased card past 100%, Create Alert and Notify raises the alert and sends the notifications.
 
+![The Consumption Threshold Alerts flow template in Flow Builder's layout: a Wait, Compute Consumption and a check for cards, then the System Administrator lookups, a loop over the cards that assigns their thresholds, keeps the highest one crossed, and creates an alert after a Wait unless an equal or higher alert already exists.](https://mateuszdabrowski.pl/img/article/article-image-d360-consumption-threshold-alerts-template-light.webp)
+
+Diagram: the out-of-the-box Consumption Threshold Alerts template, as available on 7 November 2026.
+
 All thresholds share the same recipients, and 100% is where that matters most. After an overage, a pre-purchased card can stay at or above it until the next invoice. That means a new email every day, which everyone learns to ignore. Agree up front who acts on it, and route the alerts to that person with the steps in [Custom Alert Recipients](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/#custom-alert-recipients).
 
 Want the alerts in a team inbox? A mail rule can route them, as every email comes from `Salesforce Consumption Alerts <noreply@salesforce.com>` and its subject starts with `Consumption Alert:`, as in `Consumption Alert: 100% of Data Services Credits Consumed`. Its body lists the org ID and, for each card, the total, consumed and remaining credits with the contract start and end dates. The other ways to deliver an alert are in [Alert Notification Channels](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/#alert-notification-channels).
@@ -93,6 +97,10 @@ In the diagrams below, green marks a step, outcome or connector you add, an oran
 ### Lower Percentage Thresholds
 
 With the first alert triggering at 50% of the credit budget, the levers left to lower the consumption might be the painful ones: switching off features you bought, or asking for more budget mid-year. If you get a notification at 20%, you can still review an identity resolution ruleset or a data stream schedule before it eats the year. Adding lower thresholds buys you that time, and gives you check-ins while most of your credits are still unused.
+
+![Part of the Consumption Threshold Alerts flow: Clear Threshold Values, then Check Card Conditions splits into Percentage Threshold, with Assign Type (Percent) and the changed Assign Thresholds, and Units Threshold, with Assign Type (Units). Both paths meet at Find Exceeded Thresholds.](https://mateuszdabrowski.pl/img/article/article-image-d360-alerts-lower-thresholds-light.webp)
+
+Diagram: the new thresholds go into Assign Thresholds, the only element you change.
 
 All percentage thresholds live in [one element of the flow](https://help.salesforce.com/s/articleView?id=xcloud.wallet_change_percentage_threshold_all_cards.htm\&type=5):
 
@@ -130,6 +138,10 @@ Then add a branch for that card:
 
 For more cards with the same thresholds, add a condition per card in step 3 and set the requirement to **Any Condition Is Met (OR)**. Cards that need different thresholds each need their own outcome, so repeat steps 1 to 5 for each of them.
 
+![Part of the Consumption Threshold Alerts flow: the changed Check Card Conditions decision now has a Data 360 Card outcome first, with the added Assign Card Type and Assign Card Thresholds, next to the Percentage Threshold and Units Threshold paths. All three meet at Find Exceeded Thresholds.](https://mateuszdabrowski.pl/img/article/article-image-d360-alerts-single-card-light.webp)
+
+Diagram: the Data 360 Card outcome comes first, so that card gets its own thresholds and skips the Percentage Threshold path.
+
 > **Note: You Should Know**
 >
 > A decision runs only the first outcome that matches, so the cards on your branch skip the **Percentage Threshold** outcome and its thresholds, including 100%. To keep that alert, add your full entitlement as the last threshold on your branch: `100` on a percentage branch, or the entitlement in credits on a credits branch. Only the percentage one repeats daily past the entitlement on a pre-purchased card, like the default. The credits one fires once.
@@ -148,6 +160,10 @@ The template collects every user with the System Administrator profile and passe
 4. In **Create Alert and Notify**, replace the **Recipient IDs** value with `Collect Assignee IDs`.
 5. Delete the old steps from the bottom up, as each one uses the one above it: **Collect User IDs**, then **Get Users**, then **Get System Administrator Profile**.
 6. **Save**. **Activate** now, or after the last change you make.
+
+![Part of the Consumption Threshold Alerts flow: under the Has Cards outcome of Check for Cards, the added Get Alert Permission Set, Get Permission Set Assignments and Collect Assignee IDs lead into the Cards loop. Beside them, the deleted Get System Administrator Profile, Get Users and Collect User IDs. The No Cards outcome ends the flow.](https://mateuszdabrowski.pl/img/article/article-image-d360-alerts-recipients-light.webp)
+
+Diagram: three new steps replace the System Administrator steps on their left.
 
 The public group version follows the same pattern with **Group** (`DeveloperName`) and **Group Member** (`GroupId`), mapping `UserOrGroupId`.
 
@@ -186,6 +202,10 @@ The default setup with Recipient IDs reaches Salesforce users only. To also emai
 3. **Save**. **Activate** now, or after the last change you make.
 
 Flow Builder warns on Send Email when the Automated Process User has no email address. In my tests, the email went out anyway from a scheduled run, but enter one in **Setup > Process Automation Settings** before you activate, as the warning also covers the flow's error emails.
+
+![Part of the Consumption Threshold Alerts flow: inside the Thresholds loop, after Wait and Create Alert and Notify on the Above Existing Alerts path, the added Check Alert Created decision leads to an added Send Email. Every path returns to the Thresholds loop.](https://mateuszdabrowski.pl/img/article/article-image-d360-alerts-email-light.webp)
+
+Diagram: the email goes out only when Create Alert and Notify created an alert.
 
 > **Note: You Should Know**
 >
@@ -274,6 +294,10 @@ A plan for another card, for example Flex Credits (`FlexCredits`), needs no new 
 ### Burn Plan Alert Flow
 
 The flow runs once a day. For every card, it finds the furthest contract month whose planned value your consumption has already passed. If there is one, and no alert at that value yet, it raises one and sends an email. A continued spike that crosses a later month's plan triggers a fresh alert to make sure you can react fast.
+
+![The burn plan alert flow in Flow Builder's layout: a daily schedule, a Wait, Compute Consumption and a loop over the cards. For each card it sets the consumption, gets the plan months from the current one on, filters and sorts them to the furthest month already passed, and in a loop over that month checks for an existing alert, waits, creates a consumption alert and, if it was created, sends an email.](https://mateuszdabrowski.pl/img/article/article-image-d360-burn-chart-alert-flow-light.webp)
+
+Diagram: the burn plan alert flow, built in the steps below.
 
 The flow opens with a schedule, a Wait and the loop over the cards:
 

@@ -1,11 +1,13 @@
 # MCE SQL Like
 
-> Get a LIKE and build more flexible Marketing Cloud Engagement SQL queries.
+> Get a LIKE and build more flexible Marketing Cloud Engagement SQL queries. Wildcards, character groups and NOT LIKE, with examples.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-like/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Get a LIKE and build more flexible Marketing Cloud Engagement SQL queries.
 
 `LIKE` operator allows you to leverage wildcards and groups to search for matching records based on value fragment. You may use it in the [`SELECT CASE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-case/#like-in-case) and [`WHERE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-where/#like-operator) statements.
 

@@ -1,11 +1,13 @@
 # JS Document Object Model
 
-> Explore, traverse and modify web pages with the power of JavaScript DOM properties and methods.
+> Explore, traverse and modify web pages with the power of JavaScript DOM properties and methods. With use cases for Marketing Cloud.
 
 Source: https://mateuszdabrowski.pl/docs/js/js-dom/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Explore, traverse and modify web pages with the power of JavaScript DOM properties and methods.
 
 ## What is Document Object Model?
 

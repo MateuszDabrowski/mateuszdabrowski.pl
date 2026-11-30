@@ -1,10 +1,10 @@
 # MCE Features On Demand
 
-> Discover the Salesforce Marketing Cloud Engagement Features On Demand and unlock platform potential.
+> Discover the Salesforce Marketing Cloud Engagement Features On Demand and unlock platform potential. A list by Studio and Builder, with what each feature does.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/features-on-demand/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-26  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Discover the Salesforce Marketing Cloud Engagement's Features On Demand and unlock platform potential.

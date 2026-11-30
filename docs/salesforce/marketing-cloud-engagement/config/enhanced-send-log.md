@@ -1,11 +1,13 @@
 # MCE Enhanced Send Log
 
-> Create, customise and enhance Marketing Cloud Engagement Send Log for debugging and reporting.
+> Create, customise and enhance Marketing Cloud Engagement Send Log for debugging and reporting. With templates, examples and the ErrorCode values.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/enhanced-send-log/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Create, customise and enhance Marketing Cloud Engagement Send Log for debugging and reporting.
 
 ## What is Send Log
 

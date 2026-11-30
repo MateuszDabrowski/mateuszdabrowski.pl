@@ -1,10 +1,10 @@
 # MCE SQL Conversion Functions
 
-> Break from the limits of Data Extension data types. Use full power of SQL to control your values.
+> Break from the limits of Data Extension data types. Use full power of SQL to control your values. CAST, CONVERT, TRY_CONVERT and Booleans in MCE SQL.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-22  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Break from the limits of source data types. Use the full power of SQL to transform your values.

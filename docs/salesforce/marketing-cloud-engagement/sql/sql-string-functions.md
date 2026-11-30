@@ -1,11 +1,13 @@
 # Marketing Cloud Engagement SQL String Functions
 
-> Take control over strings with built-in SQL functions. Let the query do the job.
+> Take control over strings with built-in SQL functions. Let the query do the job. LEFT, CHARINDEX, SUBSTRING, REPLACE and CONCAT in Marketing Cloud Engagement SQL.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-string-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Take control over strings with built-in SQL functions. Let the query do the job.
 
 Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) SQL implementation does not support user-defined functions. There are, however, multiple built-in functions that are useful on a day-to-day basis when working with queries.
 

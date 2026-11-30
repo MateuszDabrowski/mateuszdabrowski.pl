@@ -1,10 +1,10 @@
 # MCE SQL Select
 
-> Selected information on the SELECT statement in Marketing Cloud Engagement SQL.
+> Selected information on the SELECT statement in Marketing Cloud Engagement SQL. Aliases, TOP, DISTINCT, table prefixes, flow control and functions.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-12  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Selected information on the SELECT statement in Marketing Cloud Engagement SQL

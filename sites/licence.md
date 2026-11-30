@@ -1,10 +1,10 @@
 # License & Attribution
 
-> Let's talk copyrights in a human-readable way
+> Let's talk copyrights in a human-readable way. The licences for the site's writing, graphics, code and design, and how to credit them.
 
 Source: https://mateuszdabrowski.pl/sites/licence/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-06  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Let's talk copyrights in a human-readable way.

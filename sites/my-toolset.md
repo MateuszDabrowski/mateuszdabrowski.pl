@@ -1,10 +1,10 @@
 # Toolset
 
-> Show me your tools, and I will tell you who you are. Or so they say
+> Show me your tools, and I will tell you who you are. Or so they say. The operating system, browser, editor, terminal, LLM and other tools I use.
 
 Source: https://mateuszdabrowski.pl/sites/my-toolset/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-28  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Show me your tools, and I will tell you who you are. Or so they say.

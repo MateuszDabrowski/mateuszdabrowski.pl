@@ -1,11 +1,13 @@
 # MCE SQL Join
 
-> Data Extensions. System Data Views. With the JOIN statement, use one query to rule them all.
+> Data Extensions. System Data Views. With the JOIN statement, use one query to rule them all. JOIN types, UNION, INTERSECT, EXCEPT and a cheat sheet.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Data Extensions. System Data Views. With the JOIN statement, use one query to rule them all.
 
 There are cases where all you need is to pull (and maybe transform) data [`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) a single Data Extension. But the real magic of SQL is visible when you need to combine information from multiple data points. Here comes the `JOIN` statement.
 

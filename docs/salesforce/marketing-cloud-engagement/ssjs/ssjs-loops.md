@@ -1,11 +1,13 @@
 # SSJS Loops
 
-> Let's dive into limited looping options of the SSJS.
+> Let's dive into limited looping options of the SSJS. For, for in, while and do while loops in Marketing Cloud Engagement Server-Side JavaScript.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-loops/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Let's dive into limited looping options of the SSJS.
 
 Working with arrays and objects is one of the selling points of SSJS vs AMPScript. And the primary way to utilize those structures is to loop over them. While SSJS doesn't have all the magic of the modern JavaScript, it still has much more to offer than single `FOR` available in AMPScript.
 

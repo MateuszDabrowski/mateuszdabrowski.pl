@@ -1,11 +1,13 @@
 # Export, Import & Document MCE Roles
 
-> Backup, clone, and move cross-account the Marketing Cloud Engagement roles. In seconds.
+> Backup, clone, and move cross-account the Marketing Cloud Engagement roles. In seconds. Export and import a role between accounts, and back up the standard ones.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/export-import-document-sfmc-roles/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Backup, clone, and move cross-account the Marketing Cloud Engagement roles. In seconds.
 
 While you get a set of standard user Roles in Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), those are rarely enough. Instead, they are the base on which you can create custom-tailored solutions that align with your business architecture.
 
