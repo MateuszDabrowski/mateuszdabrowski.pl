@@ -1,10 +1,11 @@
 /**
  * AppPage.jsx
  *
- * The app-page layout piloted on the Diagramforce page (src/pages/diagramforce.mdx):
- * a first screen with the product picture beside the name and the button, and
- * feature rows with their picture beside a short text. The other app pages
- * still use the older stacked layout of src/pages/styles.module.css.
+ * The app-page layout piloted on the Diagramforce page (src/pages/diagramforce.mdx)
+ * and used by the SQL Studio page since 30 November 2026: a first screen with the
+ * product picture beside the name and the button, and feature rows with their
+ * picture beside a short text. The Apple app pages still use the older stacked
+ * layout of src/pages/styles.module.css.
  *
  * Both components take their text as children, written in the page as plain
  * tags and markdown, and their picture as src and alt. plugins/llms-txt reads

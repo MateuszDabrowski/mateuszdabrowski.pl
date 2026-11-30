@@ -50,7 +50,9 @@ html[data-theme='dark'] .closing {
   box-shadow: var(--md-card-shadow);
 }
 
+/* Balanced, so a two-line slogan never leaves one word on its second line. */
 .heroTagline {
+  text-wrap: balance;
   margin: 0 0 1rem;
   color: var(--ifm-color-primary);
   font-size: 1.5rem;
@@ -527,4 +529,172 @@ html[data-theme='light'] .closing h2 {
   .tile {
     padding: 1rem 0.75rem;
   }
+}
+
+/* ---- A how-to: option cards, a checklist and numbered steps (the SQL Studio deployment guide) ---- */
+
+.guide {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.guide > p {
+  font-size: 1.1rem;
+}
+
+.guide > h3 {
+  margin: 3rem 0 1.25rem;
+  color: var(--ifm-color-primary);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+/* Two tiles that lead to the install and the update. */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+}
+
+.tile .optionLabel {
+  color: var(--ifm-color-emphasis-600);
+  font-family: Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.options .tileTitle {
+  margin-top: 0.35rem;
+  color: var(--ifm-color-primary);
+}
+
+/* What you need: a tick for each item. */
+.checklist {
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.checklist li::before {
+  position: absolute;
+  top: 0;
+  left: 0.15rem;
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+  content: "✓";
+}
+
+/* Numbered steps joined by a line, from an <ol>, so the Markdown copy keeps the numbers. */
+.steps {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 2.25rem 3.5rem;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--ifm-color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  content: counter(step);
+}
+
+.steps > li::after {
+  position: absolute;
+  top: 2.75rem;
+  bottom: 0.5rem;
+  left: calc(1.125rem - 1px);
+  width: 2px;
+  background-color: var(--ifm-color-emphasis-300);
+  content: "";
+}
+
+.steps > li:last-child {
+  padding-bottom: 0.5rem;
+}
+
+.steps > li:last-child::after {
+  display: none;
+}
+
+.steps .stepWhere {
+  margin: 0;
+  color: var(--ifm-color-emphasis-600);
+  font-family: Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.steps .stepWhere em {
+  font-style: normal;
+}
+
+.steps .stepTitle {
+  margin: 0.15rem 0 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.steps p:not(.stepWhere):not(.stepTitle):not(.small) {
+  font-size: 1.05rem;
+}
+
+.steps table {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+.steps .small {
+  margin-top: 0;
+}
+
+.steps li ul {
+  margin: 0 0 1rem;
+}
+
+.steps > li > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 996px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps > li {
+    padding-left: 3rem;
+  }
+}
+
+/* The explanation under a checklist item, on a line of its own. */
+.checklist .detail {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem;
 }
