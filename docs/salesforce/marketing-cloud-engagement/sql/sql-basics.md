@@ -46,9 +46,9 @@ I always start in [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), and onl
 
 > **Note: You Should Know**
 >
-> Writing SQL with Claude? Using [MCP Server for MCE](https://developer.salesforce.com/docs/marketing/mce-mcp/guide/mce-mcp.html)? My SF MCE SQL skill gives it the lint, fixes and format of SQL Studio, so the queries Claude writes for you already avoid what MCE refuses and follow my style guide. It also knows the Data Views with their fields, and with the fields of your Data Extensions it checks your columns against the target. [See how it works](https://mateuszdabrowski.pl/sql-studio/#claude-skill).
+> Writing SQL with Claude? Using [MCP Server for MCE](https://developer.salesforce.com/docs/marketing/mce-mcp/guide/mce-mcp.html)? My SQL Studio plugin gives it the lint, fixes and format of SQL Studio, so the queries Claude writes for you already avoid what MCE refuses and follow my style guide. It also knows the Data Views with their fields, and with the fields of your Data Extensions it checks your columns against the target. [See how it works](https://mateuszdabrowski.pl/sql-studio/#claude-skill).
 >
-> [Download the SF MCE SQL skill](https://raw.githubusercontent.com/MateuszDabrowski/sqlstudio/main/skill/sf-mce-sql.skill)
+> [Download the SQL Studio plugin](https://raw.githubusercontent.com/MateuszDabrowski/sqlstudio/main/plugin/sql-studio.plugin)
 
 Once you have the right tool, it’s time to get the right knowledge. There are few formats available. If you like reading followed by small knowledge checks - this page is the right choice. But if you prefer watching a video or a doing a challenge - Cameron Roberts and Sabuhi Yahya got you covered:
 

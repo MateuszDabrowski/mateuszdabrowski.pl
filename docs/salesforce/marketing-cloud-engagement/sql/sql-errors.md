@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-11-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Write SQL in MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) long enough, and you will get an error that points somewhere else entirely. "Error while processing square brackets" for a query without a single bracket. "Old style JOIN (ANSI JOINs) syntax is not allowed" for a query without a join. Or no message at all, just "Automation failed due to system error." in Automation Studio.
@@ -517,7 +517,7 @@ A column with no field of its name in the target is left out without a word, and
 
 ## How to Avoid MCE SQL Errors
 
-The easiest way is to let a tool check for you. [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) lints your query before you run it, and my [SF MCE SQL skill](https://mateuszdabrowski.pl/sql-studio/#claude-skill) gives Claude the same lint, so the queries it writes avoid these errors from the start.
+The easiest way is to let a tool check for you. [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) lints your query before you run it, and my [SQL Studio plugin](https://mateuszdabrowski.pl/sql-studio/#claude-skill) gives Claude the same lint, so the queries it writes avoid these errors from the start.
 
 Without either, five habits rule out many of them:
 
