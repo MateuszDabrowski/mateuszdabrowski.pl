@@ -1,5 +1,5 @@
 ---
-title: Soar - Easy Bodyweight Workouts
+title: Soar - Bodyweight Workout Plan for iPhone and Apple Watch
 description: Bodyweight workouts planned for you on iPhone and Apple Watch. Pick your exercises and do the sets Soar shows. A test every two weeks plans the next two from where you are.
 keywords: [soar, bodyweight workouts, home workout app, workout plan, calisthenics, push-ups, pull-ups, apple watch workout, ios app, mateusz dąbrowski]
 slug: /soar
@@ -32,7 +32,13 @@ export const APP_STORE_URL = 'https://apps.apple.com/app/id6766879237';
 export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props} />;
 
 <Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'Soar - Bodyweight Workout Plan for iPhone and Apple Watch'}</title>
   <link rel="canonical" href="https://mateuszdabrowski.pl/soar/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/soar.md" />
+  {/* Smart App Banner: Safari on iPhone and iPad offers the app above the page. */}
+  <meta name="apple-itunes-app" content="app-id=6766879237" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/soar/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Soar - Easy Bodyweight Workouts" />
@@ -75,7 +81,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           color: '#ffffff',
           opacity: 0.9
         }}
-      >Soar is for everyone who keeps meaning to start training and never does. Pick the bodyweight exercises you want, and Soar plans every workout for you: which exercises today, how many sets and how many reps. Open the app, do the sets it shows and log them. Every two weeks a test of each exercise shows how far you have come, and Soar plans the next two weeks from your result, so the plan grows with you. I built it to be the easiest plan to keep following.</p>
+      >Soar is a bodyweight workout app for iPhone and Apple Watch, made for everyone who keeps meaning to start training and never does. Pick the bodyweight exercises you want, and Soar plans every workout for you: which exercises today, how many sets and how many reps. Open the app, do the sets it shows and log them. Every two weeks a test of each exercise shows how far you have come, and Soar plans the next two weeks from your result, so the plan grows with you. I built it to be the easiest plan to keep following.</p>
 
       {APP_STORE_URL ? (
         <p style={{margin: '0 0 0.5rem'}}>
@@ -368,6 +374,20 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 ### Frequently asked questions
 
     </div>
+
+<details className={styles.faqDetails}>
+  <summary>Which exercises does Soar plan?</summary>
+
+  Push-ups, pull-ups, dips, squats, lunges and plank. You pick the ones you want, and Soar plans every workout from them: which exercises today, how many sets and how many reps.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Is Soar a subscription?</summary>
+
+  No. Soar is one purchase on the App Store, with no subscription, no ads and no account to create. It runs on iPhone and Apple Watch, on iOS and watchOS 26 or later.
+
+</details>
 
 <details className={styles.faqDetails}>
   <summary>Is Soar for me?</summary>

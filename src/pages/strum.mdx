@@ -1,6 +1,6 @@
 ---
-title: Strum - Tabs Made Easy
-description: Tablature, chord and strum pattern editor for ukulele and guitar, on iPhone, iPad and Mac.
+title: Strum - Ukulele & Guitar Tab Editor for iPhone, iPad and Mac
+description: Strum is a tablature, chord and strum pattern editor for ukulele and guitar. Write tabs, hear them on a recorded instrument and practise with a metronome that scrolls the tab, on iPhone, iPad and Mac.
 keywords: [strum, ukulele, guitar, tablature, tab editor, chord editor, ios app, ipad app, mac app, mateusz dąbrowski]
 slug: /strum
 hide_table_of_contents: false
@@ -16,7 +16,13 @@ import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
 
 <Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'Strum - Ukulele & Guitar Tab Editor for iPhone, iPad and Mac'}</title>
   <link rel="canonical" href="https://mateuszdabrowski.pl/strum/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/strum.md" />
+  {/* Smart App Banner: Safari on iPhone and iPad offers the app above the page. */}
+  <meta name="apple-itunes-app" content="app-id=6764788253" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/strum/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Strum - Ukulele & Guitar Tabs Made Easy" />
@@ -59,7 +65,7 @@ import { AppJsonLd } from '/src/components/StructuredData.jsx';
           color: '#ffffff',
           opacity: 0.9
         }}
-      >A clean, focused tablature editor for ukulele and guitar. Write tabs, play them back to check your timing, tune your instrument, and practise with a metronome that auto-scrolls the tab and ramps the tempo to build muscle memory.</p>
+      >Strum is a clean, focused tablature editor for ukulele and guitar, on iPhone, iPad and Mac. Write tabs, play them back to check your timing, tune your instrument, and practise with a metronome that auto-scrolls the tab and ramps the tempo to build muscle memory.</p>
 
       <p style={{margin: '0 0 1.5rem'}}>
         <a
@@ -386,6 +392,27 @@ import { AppJsonLd } from '/src/components/StructuredData.jsx';
 ### Frequently asked questions
 
     </div>
+
+<details className={styles.faqDetails}>
+  <summary>Does Strum work for both ukulele and guitar?</summary>
+
+  Yes. Strum is a tablature editor for ukulele and guitar, with a built-in tuner, custom tunings and a capo that keeps the frets you hold in the tab.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Can I hear the tab I wrote?</summary>
+
+  Yes. Strum plays your tab back on a recorded instrument, and its metronome scrolls the tab as you play and can ramp up the tempo while you practise.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Which devices does Strum run on, and is it a subscription?</summary>
+
+  Strum runs on iPhone, iPad and Mac with Apple Silicon, on iOS, iPadOS and macOS 26 or later. It is one purchase on the App Store, with no subscription, no ads and no account to create.
+
+</details>
 
 <details className={styles.faqDetails}>
   <summary>Where are my songs stored?</summary>

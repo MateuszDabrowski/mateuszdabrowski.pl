@@ -1,5 +1,5 @@
 ---
-title: Slot - Your Inboxes in One App
+title: Slot - Gmail and Outlook Accounts in One Mac App
 description: Every Google and Microsoft account in one native Mac app, each with completely isolated data. Mail, Calendar, Drive, Meet, Outlook, Teams and more.
 keywords: [slot, gmail, outlook, mail app, multiple accounts, google workspace, microsoft 365, mac app, mateusz dąbrowski]
 slug: /slot
@@ -28,7 +28,11 @@ export const ASSETS = '1.6.0';
 export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props} />;
 
 <Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'Slot - Gmail and Outlook Accounts in One Mac App'}</title>
   <link rel="canonical" href="https://mateuszdabrowski.pl/slot/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/slot.md" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/slot/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Slot - Your Inboxes in One App" />
@@ -68,6 +72,8 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           <circle cx="21.5" cy="6" r="3.4" />
           <path d="M 29.3 5.2 L 38.3 5.2 M 33.8 5.2 L 33.8 17" />
         </svg>
+        {/* The name as text for search engines and AI assistants, which read no drawing. */}
+        <span style={{position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap'}}>Slot</span>
       </h1>
 
       <p style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--ifm-color-primary)', margin: '0 0 1.5rem' }}>Your tools, under your control</p>
@@ -81,7 +87,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
           color: '#ffffff',
           opacity: 0.9
         }}
-      >All your inboxes - and the rest of Google's and Microsoft's productivity apps - in one native Mac window, with everything a browser tab can never give you: unread on the Dock, notifications with per-account quiet hours, meeting countdowns, your call's mute one click away, and links that always open as the right account. All of them signed in at once, each in its own sealed session. No signing out, no private windows, no hunting through tabs.</p>
+      >Slot is a desktop app for everyone who works with one or more Google and Microsoft accounts on Mac. All your inboxes - and the rest of Google's and Microsoft's productivity apps - in one native Mac window, with everything a browser tab can never give you: unread on the Dock, notifications with per-account quiet hours, meeting countdowns, your call's mute one click away, and links that always open as the right account. All of them signed in at once, each in its own sealed session. No signing out, no private windows, no hunting through tabs.</p>
 
       <p style={{margin: '0 0 0.5rem'}}>
         <a
@@ -138,6 +144,20 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 ## <span style={{fontSize: '2.5rem'}}>Why Slot</span>
 
     </div>
+    {/* The author's own account (27 November 2026): he used Mailplane for a desktop Google
+        experience, tried many alternatives once it was gone for new buyers, and built Slot.
+        The Mailplane facts are from its own site, read the same day
+        (mailplaneapp.com/blog/entry/mailplane_is_still_flying.html, 10 September 2026): it
+        stopped selling licences in June 2021, as its makers did not know how long they could
+        keep it working, and it kept working for licence holders, so it was not discontinued.
+        Their announcement of 6 June 2021 (.../mailplane_stopped_selling_licenses.html) adds
+        that they stopped developing new features and could make no promises, because Google
+        had started to block embedded browsers from its login page. It says nothing on support.
+        That missing promise is why the author looked for something new. It handled several
+        Gmail accounts, so Slot did not add that.
+        Mailplane 5 is announced with a subscription and no release date. Leave that out
+        until it ships, as its facts may still change. */}
+    <p className="text--center" style={{fontSize: '1.2rem', maxWidth: '760px', margin: '0 auto 2rem'}}>Mailplane was my way to have Gmail as a desktop app on my Mac. In 2021 its makers stopped selling it and adding features, as they could no longer promise it would keep working. I tried many alternatives, and finally built Slot to replace it. It keeps several Google accounts side by side, and adds Microsoft accounts and everything I had missed in a browser tab.</p>
     <p className="text--center" style={{fontSize: '1.2rem', marginBottom: '2rem'}}>Everything Gmail and Outlook already give you - and:</p>
     <div className="row">
       <div className="col col--6" style={{padding: '0 2rem'}}>
@@ -351,6 +371,27 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
     </div>
 
 <details className={styles.faqDetails}>
+  <summary>Can I stay signed in to several Gmail and Outlook accounts at once on a Mac?</summary>
+
+  Yes, that is what Slot is for. Every Google and Microsoft account you add stays signed in at the same time, each in its own isolated session, so there is no signing out and no private window. Each account has its own tile on the rail, one click away from the others.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>How is Slot different from browser profiles or pinned tabs?</summary>
+
+  It keeps your accounts apart as strictly as separate browser profiles do, because every account runs in its own website data store, enforced by macOS. On top of that, it adds what a browser tab cannot give you: unread counts on the Dock, native notifications with quiet hours for each account, meeting reminders, your call's mute one click away, and links that open as the right account.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Is Slot a subscription?</summary>
+
+  No. Slot is one purchase on the Mac App Store, with no subscription, no ads and no account to create. It needs macOS 26 or later.
+
+</details>
+
+<details className={styles.faqDetails}>
   <summary>Is my mail stored on my Mac?</summary>
 
   No. Slot shows Google's and Microsoft's own web apps, so your mail, files and calendar stay on their servers exactly as they do in a browser. Slot is not an offline client and does not download your mailbox. What it keeps locally is small: your account list, its settings, and each account's session.
@@ -367,7 +408,9 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 <details className={styles.faqDetails}>
   <summary>My passkey doesn't work when signing in.</summary>
 
-  Passkeys and iCloud Keychain autofill need entitlements Apple grants only to browsers, so they cannot work inside any app that hosts a web view - Slot included. Choose another sign-in method, usually your password plus your normal second factor. Slot tells you this before you reach the sign-in page rather than letting it fail silently.
+  Passkeys and iCloud Keychain autofill need entitlements Apple grants only to browsers, so they cannot work inside any app that hosts a web view - Slot included. When Google asks for your passkey, choose "Try another way", then approve the sign-in on your phone or type your password. Microsoft offers the same choice among its other ways to sign in. Slot reminds you of this when you sign in.
+
+  To stop Google asking for your passkey first, turn off "Skip password when possible" in your Google Account, under Security. That applies wherever you sign in to Google, not only in Slot, and Google may still offer the passkey as a second step. Your passkey stays on your account.
 
 </details>
 
