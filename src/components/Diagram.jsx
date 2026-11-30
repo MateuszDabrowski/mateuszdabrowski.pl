@@ -15,6 +15,9 @@
  * Props:
  *   name      - image name in static/img/article/, without -light.webp or -dark.webp,
  *               and the key of its link in src/data/diagramforceLinks.js
+ *   src       - in place of name, for a diagram outside static/img/article/: its path
+ *               without -light.webp or -dark.webp, such as /img/apps/diagramforce/compare.
+ *               Such a diagram names its link with the link prop.
  *   alt       - what the diagram shows
  *   width     - the diagram's width in px, as drawn at 1x
  *   height    - the diagram's height in px, as drawn at 1x
@@ -24,23 +27,39 @@
  *   link      - the diagram's link, in place of the one in diagramforceLinks.js.
  *               A draft article names its link here: the link holds the whole
  *               diagram, and the shared file is public while the draft is not.
+ *   linkDark  - a second link, for a diagram whose dark picture is drawn in other
+ *               colours than its light one: the button then opens the version the
+ *               reader is looking at. Without it both themes open link.
  */
 import React from 'react';
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useIsBrowser from '@docusaurus/useIsBrowser';
+import { useColorMode } from '@docusaurus/theme-common';
 import diagramforceLinks from '../data/diagramforceLinks';
 import styles from './Diagram.module.css';
 
 export const themed = (base) => ({ light: `${base}-light.webp`, dark: `${base}-dark.webp` });
 
-export default function Diagram({ name, alt, width, height, caption, aside, link: ownLink }) {
-  const base = useBaseUrl(`/img/article/${name}`);
-  const link = ownLink ?? diagramforceLinks[name];
+// Both theme pictures are in the server HTML, and the build preloads every picture that is not
+// lazy. Without this a page fetched all its diagrams in both themes before its first picture
+// (463 KB on the Diagramforce page, 665 KB on Credit Consumption Alerts, measured 29 November
+// 2026). Lazy, a browser skips the hidden theme and fetches a diagram as the reader nears it.
+export const LAZY = { loading: 'lazy', decoding: 'async' };
+
+export default function Diagram({ name, src, alt, width, height, caption, aside, link: ownLink, linkDark }) {
+  const base = useBaseUrl(src ?? `/img/article/${name}`);
+  const { colorMode } = useColorMode();
+  // The server and the first render in the browser do not know the theme, so they carry
+  // the light link, as ThemedImage carries both pictures until then.
+  const isBrowser = useIsBrowser();
+  const darkLink = isBrowser && colorMode === 'dark' ? linkDark : undefined;
+  const link = darkLink ?? ownLink ?? diagramforceLinks[name];
   return (
     <figure className={styles.figure}>
       <div className={styles.canvas}>
         <div className={styles.image}>
-          <ThemedImage alt={alt} width={width} height={height} sources={themed(base)} />
+          <ThemedImage alt={alt} width={width} height={height} sources={themed(base)} {...LAZY} />
         </div>
         {aside}
       </div>

@@ -37,7 +37,8 @@ export function formatFeedDate(isoDate) {
  * An app's text says what the app is, then what the release brought: "The
  * small things you keep retyping... New: an Expiring section...". The row
  * shows the second part on its own line. Text without " New: " stays whole.
- * The feeds keep the text as one paragraph.
+ * A feed entry's body breaks at the same place (lines in
+ * plugins/whats-new-feed/feeds.js): change both together.
  *
  * @param {string} description - A row's text.
  * @return {Array} One or two lines.

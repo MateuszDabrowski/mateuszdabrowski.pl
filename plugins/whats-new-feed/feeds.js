@@ -10,9 +10,11 @@
  * The link, twice. A reader opens an entry's url from its title or its own
  * button, which is easy to miss, so each entry also carries a body: the
  * description, then a line that links to the url ("Read the full article").
- * RSS has it in content:encoded and Atom in content. The plain description
- * and summary stay as they were, for readers that list entries without a
- * body. The page needs no such line, as a row's title is the link there.
+ * RSS has it in content:encoded and Atom in content. An app's body puts the
+ * part from "New:" in a paragraph of its own, as the page's row does. The
+ * plain description and summary stay one piece of text, for readers that list
+ * entries without a body. The page needs no link line, as a row's title is
+ * the link there.
  *
  * Dates. An entry has a day and no time. The feeds give it noon UTC, so no
  * reader in any time zone shows it on the day before or after. The feed's own
@@ -33,8 +35,20 @@ const noon = (date) => new Date(`${date}T12:00:00Z`);
 /** What the link under an entry's text says, by the kind of page it opens. */
 const LINK_TEXT = { Doc: 'Read the full article', App: 'Open the app page' };
 
+/**
+ * A description as one or two lines. An app's text says what the app is, then
+ * " New: " and what the release brought, and the What's new page shows the
+ * second part on its own line (splitNews in src/components/WhatsNewFeed.jsx).
+ * The body does the same, so a reader sees the release on a line of its own.
+ * Text without " New: " stays whole.
+ */
+const lines = (description) => {
+    const at = description.indexOf(' New: ');
+    return at < 0 ? [description] : [description.slice(0, at), description.slice(at + 1)];
+};
+
 /** An entry's body as HTML: its description, then the link to its page. */
-const body = (item) => `<p>${xml(item.description)}</p><p><a href="${xml(item.link)}">${xml(LINK_TEXT[item.kind] ?? 'Read more')}</a></p>`;
+const body = (item) => `${lines(item.description).map((line) => `<p>${xml(line)}</p>`).join('')}<p><a href="${xml(item.link)}">${xml(LINK_TEXT[item.kind] ?? 'Read more')}</a></p>`;
 
 /**
  * @param {Array} entries - feedEntries() of src/data/whatsNew.mjs: newest first,
