@@ -1,480 +1,455 @@
 ---
-title: SQL Studio - The SQL Editor That Runs Inside Your Own Account
+title: SQL Studio - Better Query Studio Alternative for Marketing Cloud
 description: The free, open-source SQL editor for Marketing Cloud Engagement, and an alternative to Query Studio 2 that runs inside your own account. Write, run, save and document SQL, with no result ever leaving it.
-keywords: [sql studio, query studio, marketing cloud engagement, mce, sql editor, cloud page app, query activity, mateusz dąbrowski]
+keywords: [sql studio, query studio, query studio 2, marketing cloud engagement, mce, sfmc, sql editor, sql lint, cloud page app, query activity, mateusz dąbrowski]
 slug: /sql-studio
-hide_table_of_contents: false
+hide_table_of_contents: true
+wrapperClassName: app-page
 ---
 
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import React from 'react';
 import clsx from 'clsx';
-import SharedZoomImage from '/src/components/ZoomImage.jsx';
 import { Email } from '/src/components/Email.jsx';
 import { DownloadFile } from '/src/components/DownloadFile.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
+import { AppHero, FeatureRow, appPage as app } from '/src/components/AppPage.jsx';
 
-{/* The release these screenshots belong to, appended to every screenshot URL
-    below, the same cache-busting trick the other app pages use. Bump this
-    with SQL Studio's version and every screenshot becomes a new URL. */}
-export const ASSETS = '1.5.0';
+{/* The app-page layout of the Diagramforce page (src/components/AppPage.jsx), taken over
+    on 30 November 2026: the picture and the buttons on the first screen, a short "is it
+    for you" block, feature rows with the picture beside a short text, the comparison below
+    the features, then the FAQ, the deployment guide and Your data. The page as it was
+    before is at .claude/reviews/sql-studio.mdx.before-app-page-2026-11-30.
+    All text is written out as tags, never mapped from a list, so the Markdown copy for AI
+    assistants (plugins/llms-txt) keeps it. Salesforce product names in the text are
+    :product[...] markers (plugins/product-names). The first one, in the first-screen text,
+    prints "(MCE, formerly Salesforce Marketing Cloud)" itself. Headings, the links that
+    mirror them, FAQ questions and attributes stay plain text.
+    Product facts come from the SQL Studio repository (README, CHANGELOG, docs/DEPLOYMENT.md,
+    docs/research), read on 30 November 2026 for release 1.5.1. */}
 
-{/* The shared screenshot viewer (src/components/ZoomImage.jsx), with this
-    page's ASSETS version for screenshots that have no responsive copies. */}
-export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props} />;
+{/* The day these screenshots were taken, appended to every screenshot URL below, the same
+    cache-busting trick the other app pages use. Change it when a screenshot changes.
+    Taken on 30 November 2026 from SQL Studio 1.5.1's mock (dev/serve.js, ?realistic=1&parentbu=1
+    in the SQL Studio repository) with a script based on its dev/screenshots/shots.js, in the
+    dark and the light theme, with the time zone set to Europe/London. The queries come from
+    the SQL snippets on this site, mostly the email sends debugging one. The first-screen
+    picture is 1 px per CSS px, so the MCE header keeps its own pixels, the rest are 2x. */}
+export const ASSETS = '2026-11-30';
+
+export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
+export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'SQL Studio - Better Query Studio Alternative for Marketing Cloud'}</title>
   <link rel="canonical" href="https://mateuszdabrowski.pl/sql-studio/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/sql-studio.md" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/sql-studio/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SQL Studio - The SQL Editor That Runs Inside Your Own Account" />
+  <meta property="og:title" content="SQL Studio - Understand, Test and Document Every Query in Your Account" />
   <meta property="og:description" content="The free, open-source SQL editor for Marketing Cloud Engagement, and an alternative to Query Studio 2 that runs inside your own account. Write, run, save and document SQL, with no result ever leaving it." />
   <meta property="og:image" content="https://mateuszdabrowski.pl/img/og/og-image-sql-studio.png" />
   <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-sql-studio.png" />
 </Head>
 
-{/* schema.org SoftwareApplication, from src/data/apps.js. */}
-<AppJsonLd title="SQL Studio" type="WebApplication" extra={{ softwareRequirements: 'A Salesforce Marketing Cloud Engagement account' }} />
+{/* schema.org WebApplication, from src/data/apps.js. */}
+<AppJsonLd title="SQL Studio" type="WebApplication" extra={{ softwareRequirements: 'A Salesforce Marketing Cloud Engagement account, Enterprise 2.0 or Core edition', license: 'https://github.com/MateuszDabrowski/sqlstudio/blob/main/LICENSE' }} />
 
-{/* Hero section */}
-<header className={styles.hero} style={{ borderRadius: '44px', marginTop: '1rem', marginBottom: '2rem' }}>
-  <div className={styles.heroInner}>
-    <div style={{textAlign: 'center', paddingBottom: '2rem'}}>
-      {/* The same MD mark as Diagramforce (the author's decision, 2026-09-29). */}
-      <img
-        src="/img/apps/diagramforce-icon.webp"
-        alt="SQL Studio logo"
-        width={96}
-        height={96}
-        style={{
-          width: 96,
-          height: 96,
-          borderRadius: '16px',
-          boxShadow: 'var(--md-card-shadow)',
-          marginBottom: '1rem'
-        }}
-      />
-
-      <h1 className={styles.heroProjectTagline} style={{marginBottom: '0.5rem'}}>SQL Studio</h1>
-
-      <p style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--ifm-color-primary)', margin: '0 0 1.5rem' }}>The SQL editor that runs inside your own account</p>
-
-      <p
-        style={{
-          fontSize: '1.15rem',
-          maxWidth: '640px',
-          margin: '0 auto 2rem',
-          lineHeight: 1.55,
-          color: '#ffffff',
-          opacity: 0.9
-        }}
-      >SQL Studio is a free, open-source SQL editor for Marketing Cloud Engagement (MCE). Write a query, run it, check the results right below it and save it as a Query Activity once it works. Lint flags what MCE would refuse before you run anything, most of it with a one-click fix, and History keeps your past runs with their SQL. It runs inside your own MCE account as a <Link to="/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/">Cloud Page App</Link> your admin deploys and updates, and everyone signs in with their own MCE login and permissions. No result ever leaves your account, and a query leaves it only when you open it in Diagramforce, my diagramming app, which has no server of its own.</p>
-
-      <p style={{margin: '0 0 1rem', display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap'}}>
-        <a href="https://github.com/MateuszDabrowski/sqlstudio" className={clsx('button', styles.readButton)}>View on GitHub</a>
-        <a href="#deployment-guide" className={clsx('button', styles.readButton)}>Read the deployment guide</a>
-      </p>
-      <p style={{margin: '0 0 1.5rem', fontSize: '0.95rem', color: '#ffffff', opacity: 0.75}}>Free and open source.</p>
-    </div>
-  </div>
-</header>
-
-{/* Main screenshot */}
-<section className={styles.section}>
-  <div className="container">
-    <div className={clsx('row', styles.centeredRow)} style={{alignItems: 'center'}}>
-      <div className="col col--12" style={{textAlign: 'center'}}>
-        <ZoomImage
-          priority
-          src="/img/apps/sql-studio/hero.webp"
-          alt="SQL Studio in Marketing Cloud Engagement, running the email sends debugging query from my SQL snippets, with its results below and the Data Views, Data Extensions and Snippets on the right"
-          imgStyle={{maxWidth: '100%', height: 'auto', boxShadow: 'var(--md-card-shadow)', borderRadius: '12px'}}
-        />
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Why SQL Studio */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '4rem 2rem' }}>
-
-    <div className="text--center" style={{marginBottom: '1rem'}}>
-
-## <span style={{fontSize: '2.5rem'}}>Why SQL Studio</span>
-
-    </div>
-    {/* Sources: Query Studio 2's AgentExchange listing (listed on 9 October 2026, read on 11 October 2026: its Overview, its Specs with the
-        login allowlist, and its Support tab on Salesforce Labs apps), the author's own install of it, and, for the original Query Studio,
-        docs/research/01-query-studio-product.md in the SQL Studio dev repo. */}
-    <p className="text--center" style={{fontSize: '1.2rem', maxWidth: '760px', margin: '0 auto 2rem'}}>Query Studio was the fast, easy way to write and test SQL in MCE. When it was removed from AgentExchange, I built SQL Studio to replace it. Then, on 9 October 2026, Query Studio made a comeback: Salesforce Labs put Query Studio 2 on AgentExchange, with a Query Builder and its own query check. I still believe that for many, SQL Studio will be the better solution, so let's dive deeper into the differences.</p>
-    <p className="text--center" style={{fontSize: '1.2rem', maxWidth: '760px', margin: '0 auto 2rem'}}>SQL Studio does the same job from inside your own account, where it runs on MCE's own servers as a Cloud Page and two Code Resources. No query or result passes through any other server, and there is nothing to add to your login allowlist. Everything it creates, changes or runs for you uses your own login and permissions. It sends your SQL to MCE exactly as you wrote it and runs it as a real Query Activity, so **a query that works in SQL Studio works in Automation Studio**, and the other way round. And as all of its code is open on GitHub, your admin or security team can check what it does before deploying it.</p>
-
-    {/* The Query Studio 2 column holds only what its listing, its author's announcement and the author's own install of version 2.2 show
-        (its Help, Security and Change Log tabs, read on 11 October 2026), and Nobuyuki Watanabe's review of versions 2.0 to 2.2 (Medium, October 2026: autocomplete, Format, marks as you type with Fix all, sorting across pages). Its Security tab lists every MCE API it calls, and MCE's validate
-        endpoint is not among them, so Check Query is its own check. It says the traffic runs from the browser to Query Studio 2, and from
-        Query Studio 2 to MCE. Its source code is not on the Salesforce Labs GitHub (checked on 11 October 2026). The author's tests of version 2.2 on
-        11 October 2026: Check Query and Run both refuse STRING_AGG ... WITHIN GROUP (ORDER BY ...) as a syntax error, and Run skips Check Query's alias check. The author confirmed on 15 November 2026 that version 2.2 has no Venn of a JOIN
-        and no timeline of a date condition, the row Join and date diagrams: check it again with each new version. */}
-    <div className="text--center" style={{marginTop: '2.5rem', marginBottom: '1rem'}}>
-
-### SQL Studio or Query Studio 2?
-
-    </div>
-    <div style={{overflowX: 'auto'}}>
-      <table>
-        <thead>
-          <tr><th></th><th>Query Studio 2</th><th>SQL Studio</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row" style={{whiteSpace: 'nowrap'}}>Install and updates</th><td>From AgentExchange in a few clicks, and updates arrive on their own</td><td>By hand with the <a href="#deployment-guide">deployment guide</a>, and your admin pastes each release, following the <a href="#updating">update guide</a></td></tr>
-          <tr><th scope="row" style={{whiteSpace: 'nowrap'}}>Where it runs</th><td>Outside your MCE account: its calls come from four IP addresses, which you add to the login allowlist if your account restricts logins by IP</td><td>Inside your MCE account, as a Cloud Page and two Code Resources, with nothing to add</td></tr>
-          <tr><th scope="row" style={{whiteSpace: 'nowrap'}}>Source and support</th><td>Salesforce Labs: source not published, and the community boards, with no guaranteed support from Salesforce</td><td>Open on GitHub under the EUPL 1.2, with support from me through GitHub and the feedback address below</td></tr>
-          <tr><th scope="row" style={{whiteSpace: 'nowrap'}}>Checking a query</th><td>Check Query, which also asks MCE whether the SQL is valid, and live error marks with a Fix All</td><td><a href="#lint">Lint</a> shaped by 400 tests of MCE's SQL engine, with one-click fixes, and the same rules for Claude in the <a href="#claude-skill">SF MCE SQL skill</a></td></tr>
-          <tr><th scope="row" style={{whiteSpace: 'nowrap'}}>Join and date diagrams</th><td>None</td><td>A <a href="#join-venn">Venn</a> of the rows each JOIN returns and a <a href="#date-timeline">timeline</a> of the dates each condition keeps, in the hover</td></tr>
-          <tr><th scope="row" style={{whiteSpace: 'nowrap'}}>Documenting a query</th><td>None</td><td><a href="#document">Document</a>, as a ready document for Confluence, Jira or Markdown, and in Diagramforce as a data model or a field lineage</td></tr>
-          <tr><th scope="row" style={{whiteSpace: 'nowrap'}}>Shared snippets</th><td>None</td><td><a href="#snippets">Snippets</a> shared with your team</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p className="text--center" style={{fontSize: '1.1rem', maxWidth: '760px', margin: '1.5rem auto 0'}}>So which one should you pick? If you want a one-click install that you can then forget about, get Query Studio 2. If you want the power, with everything kept inside your own account, get SQL Studio.</p>
-
-    {/* SQL Studio's key features, each card linking to its section under What's inside. The original Query Studio had none of them. Keeping or sharing queries took
-        the separate SFMC Query Saver extension, built because Query Studio stored no runs, and a target Data Extension was built by hand
-        in Contact Builder. */}
-    <div className="text--center" style={{marginTop: '3rem', marginBottom: '1rem'}}>
-
-### Key features of SQL Studio
-
-    </div>
-    <div className="row">
-      {[
-        { title: 'See what a JOIN returns', text: 'Draws a Venn of every table in the FROM as you hover a JOIN, and shows which rows a WHERE removes.', to: '#join-venn' },
-        { title: 'See which dates a condition keeps', text: 'Draws a timeline of the window a date condition keeps, relative to the run, in MCE server time and your own.', to: '#date-timeline' },
-        { title: 'Document this query', text: 'Turns your query into a document for Confluence, Jira or Markdown, or opens it in Diagramforce as a data model or a field lineage.', to: '#document' },
-        { title: 'Lint with one-click fixes', text: 'Flags what MCE refuses before you run anything, and fixes most of it in one click.', to: '#lint' },
-        { title: 'Autocomplete and Join to the query', text: 'Suggests tables, fields and even the known values of fields such as bounce categories, and writes a table\'s whole join into your query.', to: '#sidebar' },
-        { title: 'Four queries at once', text: 'Runs a query in each of four tabs, so a long one keeps going while you work in another.', to: '#tabs' },
-        { title: 'Shared snippets', text: 'Keeps the SQL your team writes again and again, for everyone in the Business Unit.', to: '#snippets' },
-        { title: 'Save to DE', text: 'Puts your results into a new Data Extension, typed field by field, or into one you already have with Append, Update or Overwrite.', to: '#save-to-de' },
-        { title: 'Query history', text: 'Keeps your past runs with their SQL, in your browser or, when your admin turns it on, in MCE across your devices.', to: '#history' },
-      ].map((feature) => (
-        <div key={feature.title} className={clsx('col col--4', styles.gridCol)}>
-          <a href={feature.to} className="card" style={{height: '100%', color: 'inherit', textDecoration: 'none'}}>
-            <div className="card__body">
-              <p style={{margin: '0 0 0.5rem', fontWeight: 'bold', color: 'var(--ifm-color-primary)'}}>{feature.title}</p>
-              <p style={{margin: 0}}>{feature.text}</p>
-            </div>
-          </a>
-        </div>
-      ))}
-    </div>
-    <p style={{fontSize: '0.95rem', color: 'var(--ifm-color-emphasis-700)', marginTop: '1rem'}}>Query Studio was a huge timesaver for a quick query or a check on a Data View. My <Link to="/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/#query-studio-2">AgentExchange Solutions</Link> overview now covers its successor, Query Studio 2. SQL Studio keeps what made it useful and fixes the gaps my SQL articles point out, from valid SQL that the original Query Studio refused to error messages that are hard to debug. It also adds the tools I missed in it, from lint and shared snippets to saving results in a Data Extension.</p>
-  </div>
-</section>
-
-{/* What's inside Header */}
 <div className="container">
-  <div className="text--center" style={{marginTop: '4rem', marginBottom: '1rem'}}>
 
-## <span style={{fontSize: '2.5rem'}}>What's inside</span>
+{/* First screen. The picture shows a query with its results, the four tabs in their four
+    states (finished, running, failed, not run yet) and the sidebar, so the Run and tabs
+    features further down have no picture of their own. */}
+<Hero themed src="/img/apps/sql-studio/hero.webp" alt="SQL Studio in Marketing Cloud Engagement, running the email sends debugging query from my SQL snippets, with its results below and the Data Views, Data Extensions and Snippets on the right">
+
+{/* The same MD mark as Diagramforce (the author's decision, 2026-09-29). */}
+<img className={app.heroIcon} src="/img/apps/diagramforce-icon.webp" alt="SQL Studio logo" width={72} height={72} />
+
+<h1>SQL Studio</h1>
+
+{/* The slogan is the author's own (30 November 2026), after Query Studio 2 caught up on tabs and
+    checks: understand and document are what it lacks, test is the job both do, and "in your
+    account" is where SQL Studio runs. The three points under the first screen follow its verbs.
+    The first marker is {bare} with a hand-written "(MCE)", as the author wants no longer bracket
+    on this screen. The "formerly Salesforce Marketing Cloud" bracket prints in Why SQL Studio. */}
+<p className={app.heroTagline}>Understand, test and document every query in your account</p>
+
+<p className={app.heroLead}>SQL Studio is a free, open-source SQL editor for :product[Marketing Cloud Engagement]{bare} (MCE) that runs inside your own account as a Cloud Page App. Your admin deploys it once for all your Business Units, and everyone signs in with their own MCE login and permissions.</p>
+
+<p className={app.heroActions}>
+  <a href="#install" className={clsx('button', styles.actionButton)}>Deploy SQL Studio</a>
+  <a href="https://github.com/MateuszDabrowski/sqlstudio" className={clsx('button', styles.readButton)}>View on GitHub</a>
+</p>
+
+<p className={app.heroNote}>Free and open source.</p>
+
+</Hero>
+
+<div className={app.points}>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Understand</p>
+    <p>Rest the pointer on a JOIN or a date condition to see the rows or dates it keeps, or on a function for notes from my articles and Salesforce's and Microsoft's documentation.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Test</p>
+    <p>Run four queries at once, with lint that flags what :product[MCE]{bare} would refuse and fixes most of it in one click.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Document</p>
+    <p>Turn a query into a page for Confluence, Jira or Markdown, or open it in Diagramforce as a data model or a field lineage.</p>
+  </div>
+</div>
+
+{/* The page's contents, in its own order. The table of contents column is off on this layout. */}
+<nav className={app.jump} aria-label="On this page">
+  <p className={app.jumpTitle}>On this page</p>
+  <a href="#why-sql-studio">Who it is for</a>
+  <a href="#lint">Lint</a>
+  <a href="#join-venn">JOIN and date diagrams</a>
+  <a href="#document">Documenting a query</a>
+  <a href="#sidebar">Autocomplete and joins</a>
+  <a href="#save-to-de">Saving to a Data Extension</a>
+  <a href="#claude-skill">Claude plugin</a>
+  <a href="#sql-studio-or-query-studio-2">How it compares</a>
+  <a href="#faq">FAQ</a>
+  <a href="#deployment-guide">Deployment guide</a>
+</nav>
+
+{/* Why, and who it is for. Query Studio 2 is not named above "How it compares" (the
+    author's rule from the Diagramforce page: a competitor does not lead the page). The
+    original Query Studio is named, as SQL Studio was built to replace it. */}
+<div className={app.sectionTitle}>
+
+## Why SQL Studio
+
+</div>
+
+<div className={app.narrow}>
+
+<p>Query Studio was the fast, easy way to write and test SQL in :product[MCE]. When it was removed from AgentExchange, I built SQL Studio to replace it, and to fix the gaps my SQL articles point out - from valid SQL that Query Studio refused to <Link to="/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/">error messages that are hard to debug</Link>. Salesforce Labs has since published a successor (<a href="#sql-studio-or-query-studio-2">compared below</a>), and I still believe SQL Studio is the better pick for many teams. It sends your SQL to MCE exactly as you wrote it and runs it as a real Query Activity, so **a query that works in SQL Studio works in Automation Studio**. Its lint and its diagrams of joins and dates show you what MCE will refuse and which rows your query keeps, before you run anything.</p>
+
+</div>
+
+<div className={app.pair}>
+  <div className={app.box}>
+    <p className={app.boxTitle}>A good fit if you</p>
+    <ul>
+      <li>write SQL in :product[MCE] every week, for automations, audiences or a quick check on a Data View</li>
+      <li>want a tool your security team can read before you deploy it, with nothing to add to the login allowlist and no result leaving your account</li>
+      <li>want your team's SQL shared as snippets, and documented for the next person who opens it</li>
+    </ul>
+  </div>
+  <div className={app.box}>
+    <p className={app.boxTitle}>Look elsewhere if you</p>
+    <ul>
+      <li>want an install of a few clicks that updates on its own (an admin deploys SQL Studio and pastes each release)</li>
+    </ul>
+  </div>
+</div>
+
+<div className={app.sectionTitle}>
+
+## What's inside
+
+</div>
+
+{/* Feature 1: Lint. The rules and the "--" finding: CHANGELOG.md 1.4.2 ("Built on 400 tests
+    of MCE's SQL engine") and docs/ORG-VERIFICATION.md in the SQL Studio repository. The
+    count of tests is that release's own: later rounds are in no total yet. */}
+<Feature themed src="/img/apps/sql-studio/lint.webp" alt="A query with four lint errors: an apostrophe and a line comment in its first line, a column with no name and tables separated by commas. Each finding in the Status tab has its one-click fix, and Fix all applies all four">
+
+### Lint for the SQL that MCE refuses {#lint}
+
+<p>Some SQL looks fine and still fails in :product[MCE], sometimes only when an automation runs it. SQL Studio's lint flags it in the editor before you run anything, and every finding says in plain words what is wrong and how to fix it. Its rules come from 400 tests of MCE's SQL engine on a real account.</p>
+
+<ul>
+  <li>Flags what MCE refuses to save or run, such as a query that opens with a common table expression, tables separated by commas (MCE's "old style JOIN") or a window function in WHERE</li>
+  <li>Catches a <code>--</code> line comment, which MCE's save treats as never closed (everything below it becomes part of the comment)</li>
+  <li>Knows the date traps, from a BETWEEN with reversed bounds to a <code>GETDATE() AT TIME ZONE</code> that converts nothing</li>
+  <li>Reports nothing for valid SQL that MCE runs, such as GROUPING SETS, join hints and TABLESAMPLE</li>
+</ul>
+
+<p>**Fix all** applies every safe fix at once. Run and Save stop on a lint error, and Save anyway takes you past it when you know better.</p>
+
+</Feature>
+
+{/* Feature 2: See what a JOIN returns */}
+<Feature reverse themed src="/img/apps/sql-studio/join-venn.webp" alt="The hover of the last LEFT JOIN in a query of _Sent, _Job, _Open and _Subscribers: a Venn of its FROM, with the areas the joins return filled in green and the area the WHERE on _Subscribers removes hatched in red, and the documentation of LEFT JOIN beside it">
+
+### See what a JOIN returns {#join-venn}
+
+<p>Rest the pointer on a JOIN, or on the FROM of a query that joins, and the hover draws a Venn of every table in that FROM. The areas the joins return are green. An area your WHERE removes is hatched in red, with a line that says why.</p>
+
+<ul>
+  <li>Warns you when a WHERE turns a LEFT JOIN into an inner one - the usual reason a LEFT JOIN seems to lose rows</li>
+  <li>Draws two or three tables as circles and four as ellipses, with a key that names the table behind each alias</li>
+  <li>Keeps the keyword's documentation beside the drawing</li>
+</ul>
+
+</Feature>
+
+{/* Feature 3: See which dates a condition keeps */}
+<Feature themed src="/img/apps/sql-studio/timeline.webp" alt="The hover of a BETWEEN over last week's whole days: a timeline of the window it keeps, relative to now, with its times in MCE server time and in the user's own time zone, under a warning that a date alone ends the window at midnight and leaves out the rest of the day">
+
+### See which dates a condition keeps {#date-timeline}
+
+<p>Rest the pointer on a date function in a condition, such as DATEADD, or on its BETWEEN or its date column, and the hover draws a timeline of the moments the condition accepts. The window is green, with a mark for now, and <code>DATEADD(DAY, -30, GETDATE())</code> reads as the last 30 days before the run.</p>
+
+<ul>
+  <li>Gives the window in :product[MCE] server time and in your own time zone, and reads AT TIME ZONE too</li>
+  <li>Warns that DATEDIFF counts midnights and not elapsed time, and that a date alone ends a window at midnight and leaves out the rest of that day</li>
+  <li>Flags a window that matches no row, such as one in the future or a BETWEEN with its bounds the wrong way round</li>
+</ul>
+
+</Feature>
+
+{/* Feature 4: Document */}
+<Feature reverse themed src="/img/apps/sql-studio/document-panel.webp" alt="The Document panel of a query of four Data Views: its title and description, then what each join returns, the date filter's window and the output columns with their types, and the buttons that open the query in Diagramforce as a data model or a lineage">
+
+### Document a query, in text or in diagrams {#document}
+
+<p>A query that feeds an automation stays in your account long after you wrote it, and the next person who opens it wants to know what it reads and where its rows end up. **Document**, in the toolbar, turns it into a document with the Query Activity and its target, the SQL, each source with its fields, what each join returns and each date filter.</p>
+
+<ul>
+  <li>Copies as rich text for Confluence or Jira, or as Markdown, or downloads a <code>.md</code> file</li>
+  <li>Marks the columns that copy personal data, such as an email address, and lists the lint findings of the moment</li>
+  <li>Opens the query in <Link to="/diagramforce/">Diagramforce</Link>, my diagramming app, as a data model or as a lineage from each source field to the target</li>
+  <li>Sends the document nowhere, and gives Diagramforce only names and expressions, never a row of your data</li>
+</ul>
+
+</Feature>
+
+{/* Feature 5: Autocomplete and the sidebar. Taken in a 1,120 px window, so the query sits
+    close to the sidebar and the picture fits beside the text like the other rows. */}
+<Feature themed src="/img/apps/sql-studio/join.webp" alt="A query on _Sent whose _Job join Join to the query wrote, with the pointer on the Join to the query icon of _Open in the Data Views list of the sidebar">
+
+### Find any table and join it in one click {#sidebar}
+
+<p>The sidebar lists the System Data Views and your Business Unit's Data Extensions, and finds any of them as you type, even in a Business Unit with thousands. Every table there has a **Join to the query** icon. Click it on <code>_Job</code> in a query on <code>_Sent</code>, and SQL Studio writes the whole join into your query (the <code>LEFT JOIN</code>, a free alias and the <code>ON</code> conditions).</p>
+
+<ul>
+  <li>Join to the query knows the relationships between the System Data Views, a Data Extension's send relationship and the key fields two Data Extensions share</li>
+  <li>Autocomplete suggests keywords, functions, tables and fields, and keeps what you type (<code>SELECT ID</code> and Enter stays <code>ID</code>)</li>
+  <li>After <code>=</code> or inside <code>IN (...)</code>, it suggests the known values of fields such as status codes and bounce categories</li>
+  <li>Hover over a table or function to see what it does, with links to my <Link to="/docs/salesforce/marketing-cloud-engagement/config/system-data-views/">System Data Views</Link> reference, Salesforce's documentation and Microsoft's T-SQL reference</li>
+</ul>
+
+</Feature>
+
+{/* Feature 6: Save to DE */}
+<Feature reverse themed src="/img/apps/sql-studio/save-to-de.webp" alt="The Save to DE dialog, with its choice of a new or an existing Data Extension at the top, drafted from a run's results with a field for each column, the retention and the send relationship to Subscribers">
+
+### Save results to a Data Extension {#save-to-de}
+
+<p>Results you want to keep, such as an audience to send to or an extract for a colleague, go into a Data Extension with **Save to DE**. SQL Studio drafts a new one from your results, with a field for each column, and moves the rows with the tab's own Query Activity. There is no export and no import to do.</p>
+
+<ul>
+  <li>A field you selected keeps its type and length, and a computed column gets the type its SQL gives, such as a Number for COUNT</li>
+  <li>You pick the folder, the retention and the relationship to Subscribers, and see how many API calls the save takes before you click Save</li>
+  <li>Adds the rows to a Data Extension you already have with Append, Update or Overwrite, after checking that every required field has a column</li>
+  <li>Overwrite asks first, with the number of rows it will replace</li>
+</ul>
+
+</Feature>
+
+{/* Features 7 to 10, without pictures. Run and the tabs are in the first-screen picture. */}
+<div className={app.pair}>
+  <div className={app.box}>
+
+### Run a query and page through every row {#results}
+
+<p>Run creates a temporary Data Extension, runs your query into it and opens the results in a paged, sortable grid with a filter on every column. Dates sort as dates and numbers as numbers, and a date passed through a derived table or a function such as LAG or MAX still shows as its field does. Export CSV downloads every row, across all pages. When a run fails, you see MCE's own error, followed by SQL Studio's explanation and fix wherever it recognises the error. Every run also shows the API calls it used, because they count against your <Link to="/docs/salesforce/marketing-cloud-engagement/config/licence-limits/">yearly API limit</Link>.</p>
+
+  </div>
+  <div className={app.box}>
+
+### Four queries at once {#tabs}
+
+<p>Four query tabs sit above the editor. Each keeps its query, results and messages, and runs on a separate Query Activity. Start a long query in one tab and keep working in another. A tab shows a spinner while its query runs, then the row count and run time, or an error mark. Come back later, and your tabs return with their last results while their temporary Data Extensions exist.</p>
 
   </div>
 </div>
 
-{/* Feature 1: Query tabs */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+<div className={app.pair}>
+  <div className={app.box}>
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Four Queries, Running at Once</span> {#tabs}
+### Snippets shared with your team {#snippets}
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Four query tabs sit above the editor, and each keeps its own query, results and messages. Every tab runs on its own Query Activity, so you can start a long query in one tab and keep working in another. The tabs also show where each query is at a glance: a spinner while it runs, a check with the row count and run time when it finishes, and an error mark when it fails. Close SQL Studio and come back later, and your tabs in that Business Unit return with their last results, as long as their temporary Data Extensions still exist.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/tabs.webp"
-        alt="Four query tabs above the editor: one finished with its row count, one running, one failed and one not run yet"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
+<p>Save the SQL your team writes again and again as a snippet, such as the filter that leaves out test sends. Everyone who uses SQL Studio in your Business Unit can insert it with a click, and a hover shows its SQL, who saved it and when. Only its author can rename or delete it in SQL Studio. However, the snippets live in a Data Extension in your account, and anyone with Data Extension access there can change them in Contact Builder.</p>
+
   </div>
-</section>
+  <div className={app.box}>
 
-{/* Feature 2: Autocomplete and the sidebar */}
-<section className={styles.section}>
-  <div className="container">
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+### Save, open, history and Format {#history}
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Every Data Extension and Data View, One Search Away</span> {#sidebar}
+<p>Save as turns your query into a Query Activity with the target and action you pick, after checking your columns against the target's fields. Open loads any saved Query Activity into a tab. History keeps your past runs with their SQL - in your browser, or in :product[MCE] across your devices when your admin turns it on. Format lays your query out by <Link to="/docs/salesforce/marketing-cloud-engagement/sql/sql-style-guide/">my SQL style guide</Link>.</p>
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>The sidebar lists the System Data Views and your Business Unit's Data Extensions, and finds any of them as you type. It reads the list page by page, so it opens quickly even in a Business Unit with thousands of Data Extensions. Autocomplete suggests keywords, functions, tables and fields, and it keeps what you type, so `SELECT ID` and Enter stays `ID`. After `=` or inside `IN (...)`, it even suggests the known values of fields such as status codes and bounce categories, so you do not have to look them up elsewhere. Hover over a table or function to see what it does, with links to my field references for the System Data Views, Salesforce's documentation and Microsoft's T-SQL reference.</p>
-      <p style={{fontSize: '1.1rem'}}>Every table in the sidebar also has a **Join to the query** icon. Click it, and SQL Studio writes that table's whole join into your query: the `LEFT JOIN`, a free alias and the `ON` conditions to the table it relates to, lined up the way Format would lay them out. It knows the relationships between the System Data Views, a Data Extension's send relationship and the key fields two Data Extensions share, so a query on `_Sent` gets its `_Job` join in one click.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/join.webp"
-        alt="A query on _Sent with the _Job join that Join to the query wrote, and the pointer on the Join to the query icon of _Open in the sidebar"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
   </div>
-</section>
+</div>
 
-{/* Feature 3: Shared snippets */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+{/* Feature 11: The Claude plugin. The words follow the plugin's README and CHANGELOG.md 1.5.1
+    in the SQL Studio repository. The update advice matches the Diagramforce page (the author,
+    30 November 2026): no promise that Claude updates the plugin itself, as Claude Desktop kept
+    an old version as latest in his test, so only "The marketplace always holds the latest
+    release" and the Claude Code update command. 1.5.1 is a silent release, so most installs run 1.5.0,
+    whose Help > Write SQL with Claude still downloads the earlier skill file: the page
+    sends readers to its own download button, not to the Help menu. The anchor keeps its
+    old name, as articles and the app link to it. */}
+<div className={app.box} style={{marginTop: '1.5rem'}}>
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Snippets Shared with Your Team</span> {#snippets}
+### A Claude plugin that checks SQL with the same rules {#claude-skill}
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Some SQL you write again and again, such as the joins around a sales table or the filter that leaves out test sends. Save it once as a snippet, with the save icon in the Snippets title, and everyone who uses SQL Studio in your Business Unit can insert it into their query with a click. Hover over a snippet to see its SQL, who saved it and when. Only its author can rename or delete it, and the snippets live in a Data Extension in your own account, which SQL Studio creates on the first save.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/snippets.webp"
-        alt="The Snippets section of the sidebar, with the tip of a snippet showing its SQL and who saved it"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
+<p>With the SQL Studio plugin, Claude checks the SQL it writes for you with SQL Studio's lint rules, applies the safe fixes and formats the result, before you paste it anywhere.</p>
+
+<ul>
+  <li>Knows the System Data Views with their fields, my SQL style guide and the quirks I found on real :product[MCE] accounts</li>
+  <li>Checks your columns against the target before a Query Activity runs, once you give it the fields of your Data Extensions</li>
+  <li>Helps most with the <a href="https://developer.salesforce.com/docs/marketing/mce-mcp/guide/mce-mcp.html">MCP Server for MCE</a>, where Claude saves and runs queries for you</li>
+</ul>
+
+<p>To add it in the Claude app or on claude.ai, open Customize &gt; Plugins &gt; Add &gt; Add marketplace, enter <code>MateuszDabrowski/claude</code> and add SQL Studio. <a href="https://github.com/MateuszDabrowski/claude">The marketplace</a> always holds the latest release. In Claude Code, run <code>claude plugin marketplace add MateuszDabrowski/claude</code>, then <code>claude plugin install sql-studio@mateuszdabrowski</code>, and <code>claude plugin update sql-studio@mateuszdabrowski</code> to update it. You can also download the plugin file and add it with Add &gt; Upload plugin.</p>
+
+<p className={app.small}>Did you add the earlier SF MCE SQL skill? Remove it under Customize &gt; Skills, so Claude does not have two copies.</p>
+
+<p className={app.heroActions} style={{margin: '1.5rem 0 0'}}>
+  <DownloadFile path="plugin/sql-studio.plugin" className={clsx('button', styles.actionButton, styles.wrapButton)} fallback={<>The download failed. Get it from the <a href="https://github.com/MateuszDabrowski/sqlstudio/tree/main/plugin">plugin folder on GitHub</a>.</>}>Download the SQL Studio plugin</DownloadFile>
+  <a href="https://github.com/MateuszDabrowski/sqlstudio/tree/main/plugin" className={clsx('button', styles.readButton, styles.wrapButton)}>See the plugin on GitHub</a>
+</p>
+
+</div>
+
+{/* Privacy posture and licence, as two panels. */}
+<div className={app.pair} style={{marginTop: '3rem'}}>
+  <div className={app.box}>
+
+### Nothing Reaches Me
+
+<p>SQL Studio has no account of its own and no server of mine. It runs on :product[MCE]'s own servers as a Cloud Page and two Code Resources, and apart from shared snippets, everything it creates, changes or runs uses your own login and permissions. No result ever leaves your account. <a href="#your-data">Your data</a> below has the details.</p>
+
   </div>
-</section>
+  <div className={app.box}>
 
-{/* Feature 4: Lint */}
-<section className={styles.section}>
-  <div className="container">
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+### Free, Commercial Use Included
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Lint for What Marketing Cloud Engagement Refuses</span> {#lint}
+<p>SQL Studio is free for any :product[MCE] account, your company's and your clients' included, under the European Union Public Licence 1.2 (EUPL 1.2). You can change it and share it, as long as a shared copy comes with its source code, keeps my credit and stays under the EUPL 1.2. The SQL Studio name and the MD logo are not part of the licence - a changed copy needs a name and logo of its own. Read the <a href="https://github.com/MateuszDabrowski/sqlstudio/blob/main/LICENSE">full text</a> on GitHub, or the <a href="https://github.com/MateuszDabrowski/sqlstudio#licence">plain-language summary</a> in the README.</p>
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Some SQL looks fine and still fails in MCE, sometimes only once MCE saves or runs it. SQL Studio's lint flags these problems in the editor, before you run anything, and Validate and Run then check your query against MCE's own Query Activity rules. The lint catches an unpaired apostrophe in a comment, which stops MCE from saving the query, and a query that opens with a common table expression, which MCE does not support. It knows the valid T-SQL that MCE's own query check refuses, such as tables separated by commas, which MCE calls an old style JOIN, and a window function in WHERE. It flags functions newer than the SQL Server 2022 that MCE runs, such as REGEXP_LIKE, and a Text column compared to a Number column in a join, which fails as soon as one value is not a number, and more. And it reports nothing for valid SQL that MCE runs, such as GROUPING SETS, join hints and TABLESAMPLE. These rules come from 400 tests on a real MCE account, which also showed that MCE's save treats a <code>--</code> line comment as never closed, so everything below it becomes part of the comment. The lint flags every line comment and writes it as a block comment in one click. It also catches the date and time traps: a BETWEEN whose bounds are reversed, Y in DATEADD or DATEDIFF read as day of year, a <code>GETDATE() AT TIME ZONE</code> that converts nothing, a time zone name SQL Studio does not know, a WHERE that turns a LEFT JOIN into an inner one, and dates compared across time zones. For a query that can return a key of its target twice, the fix is yours to choose: keep the newest row per key, or keep one row per key. Every finding says in plain words what is wrong and how to fix it. Most come with a one-click fix, and **Fix all** applies every safe fix at once.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/lint.webp"
-        alt="Lint findings in the Status tab, each with a one-click fix, and Fix all"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
   </div>
-</section>
+</div>
 
-{/* Feature 5: See what a JOIN returns */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+{/* The comparison with Query Studio 2, below the features, so the page shows SQL Studio first.
+    Sources: Query Studio 2's AgentExchange listing (listed on 9 October 2026, read on
+    11 October 2026: its Overview, its Specs with the login allowlist, and its Support tab on
+    Salesforce Labs apps), the author's own install of version 2.2 (its Help, Security and
+    Change Log tabs, read on 11 October 2026), and Nobuyuki Watanabe's review of versions 2.0
+    to 2.2 (Medium, October 2026: autocomplete, Format, marks as you type with Fix all, sorting
+    across pages). Check Query calls query/check on Query Studio 2's own server
+    (docs/research/04-query-studio-2-tests.md in the SQL Studio repository), which asks MCE's
+    validation API, the same check SQL Studio's Validate runs (the author, 30 November 2026). Its source code is not on the Salesforce Labs GitHub (checked on
+    11 October 2026). The author confirmed on 15 November 2026 that version 2.2 has no Venn
+    of a JOIN and no timeline of a date condition: check it again with each new version.
+    Its listing, read again on 30 November 2026, has caught up on much of SQL Studio: up to four
+    query tabs, light and dark themes, live error marks with Fix All, autocomplete, a Query
+    Builder, join warnings, a target Data Extension built for you and a local history. Its Specs
+    tab still lists four IP addresses for the login allowlist. So the rows on tabs and on building
+    a query by clicking were dropped that day (the author: SQL Studio's sidebar adds fields and
+    joins too), and the "No" cells are what the listing does not name: diagrams of joins and
+    dates, documenting a query, shared snippets and a Claude plugin. Both query-check cells say
+    "flags errors as you type", as both do.
+    The heading keeps the anchor of the earlier "SQL Studio or Query Studio 2?" section, as
+    links to it exist. */}
+<div className={app.sectionTitle}>
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>See What a JOIN Returns</span> {#join-venn}
+## How it compares {#sql-studio-or-query-studio-2}
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Rest the pointer on a JOIN, on the LEFT, RIGHT, FULL, INNER or OUTER before it, or on the FROM of a query that joins, and the hover draws a Venn of every table in that FROM. The areas the joins return are green, so you see which rows each table keeps. Two or three tables are circles and four are the classic four ellipses, each alias sits in its own area, and a key under the drawing names the table behind each alias. Beside it, the hover keeps the keyword's own documentation.</p>
-      <p style={{fontSize: '1.1rem'}}>The Venn reads your WHERE too. An area the WHERE removes is hatched in red, with a line that says why, such as <code>YEAR(o.EventDate) = 2026</code> needing a row of <code>o</code>, so it removes the rows that have none. When that happens to a LEFT JOIN, SQL Studio warns you that the join now works as an inner one, which is the usual reason a LEFT JOIN seems to lose rows. The Venn covers joins of up to four tables, as more would not read clearly.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/join-venn.webp"
-        alt="The hover of a JOIN in a query of three or four tables with a WHERE: a Venn of its FROM, with the areas the joins return filled in green and the areas the WHERE removes hatched in red"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
-  </div>
-</section>
+</div>
 
-{/* Feature 6: See which dates a condition keeps */}
-<section className={styles.section}>
-  <div className="container">
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+<div className={app.narrow}>
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>See Which Dates a Condition Keeps</span> {#date-timeline}
+<p>Query Studio made a comeback on 9 October 2026, when Salesforce Labs put Query Studio 2 on AgentExchange. So which one should you install? Query Studio 2 is ready in a few clicks and updates on its own. SQL Studio needs your admin to deploy it and paste each release, and the rest of the table shows what you get for that effort.</p>
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Rest the pointer on a date function in a condition, such as GETDATE or DATEADD, or on its BETWEEN or its date column, and the hover draws a timeline of the moments the condition accepts. The window is green, with a mark for now, so <code>DATEADD(DAY, -30, GETDATE())</code> reads as the last 30 days, relative to the run. The lines under it give the window in MCE server time and in your own time zone, and it reads AT TIME ZONE too.</p>
-      <p style={{fontSize: '1.1rem'}}>The lines also warn of the traps that catch people: DATEDIFF counts midnights and not elapsed time, a date alone ends a window at midnight and leaves out the rest of that day, and a window in the future or one that is empty matches no row. A BETWEEN with its bounds the wrong way round draws as empty, and tells you to swap them.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/timeline.webp"
-        alt="The hover of a date condition: the documentation of its function, and a timeline of the window the condition keeps, relative to the run, with its times in MCE server time and in the user's own time zone"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
-  </div>
-</section>
+</div>
 
-{/* Feature 7: Run, results and export */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+<div style={{overflowX: 'auto'}}>
+  <table className={app.compare}>
+    <thead>
+      <tr><th></th><th>SQL Studio</th><th>Query Studio 2</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Install</th><td>By your admin, with the <a href="#deployment-guide">deployment guide</a></td><td>From AgentExchange, in a few clicks</td></tr>
+      <tr><th scope="row">Updates</th><td>Your admin pastes each release</td><td>Arrive on their own</td></tr>
+      <tr><th scope="row">Where it runs</th><td>Inside your :product[MCE] account</td><td>Outside your MCE account</td></tr>
+      <tr><th scope="row">Login allowlist</th><td>Nothing to add</td><td>Four IP addresses to add, if your account restricts logins by IP</td></tr>
+      <tr><th scope="row">Source code</th><td>Open, under the EUPL 1.2</td><td>Not published</td></tr>
+      <tr><th scope="row">Support</th><td>From me, through GitHub and email</td><td>Community boards, with no guaranteed support from Salesforce</td></tr>
+      <tr><th scope="row">Query check</th><td><a href="#lint">Lint</a> that flags errors as you type, from 400 tests of MCE's SQL engine</td><td>Check Query, which also flags errors as you type</td></tr>
+      <tr><th scope="row">Join and date diagrams</th><td>A <a href="#join-venn">Venn</a> of each JOIN and a <a href="#date-timeline">timeline</a> of each date condition</td><td>No</td></tr>
+      <tr><th scope="row">Documenting a query</th><td><a href="#document">Document</a>, as text or as Diagramforce diagrams</td><td>No</td></tr>
+      <tr><th scope="row">Shared snippets</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">Claude plugin</th><td>The <a href="#claude-skill">SQL Studio plugin</a>, with the same lint and Format</td><td>No</td></tr>
+    </tbody>
+  </table>
+</div>
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Paged Results and a Full CSV Export</span> {#results}
+<div className={app.narrow}>
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Run creates a temporary Data Extension, runs your query into it and opens the results in a paged, sortable grid with a filter on every column. Columns that select a Date, Number, Decimal or Boolean field keep that type, so dates sort as dates and numbers as numbers. That holds through a derived table, a CTE and functions such as LAG and MAX too, so a date shows as its field does. Export CSV downloads every row, across all pages. Edit the query after a run, and its rows grey out under "Edited since this run" until the query matches again, so you always know which SQL they came from. When a run fails, you see MCE's own error message, followed by SQL Studio's explanation and fix wherever it recognises the error. That includes a query that fails while it runs, which would otherwise look like a run that found no rows.</p>
-      {/* Sources: docs/ORG-VERIFICATION.md finding 16 (the SELECT TOP 10, measured on
-          2026-09-28) and CHANGELOG.md 0.6.0 (the 5-minute query). */}
-      <p style={{fontSize: '1.1rem'}}>Every run also shows how many API calls it used, and About shows the total for your session. Why does it matter? Because API calls count against your licence's <Link to="/docs/salesforce/marketing-cloud-engagement/config/licence-limits/">yearly API limit</Link>. In my tests, a simple <code>SELECT TOP 10</code> cost 10 calls in all, and a 5-minute query about 13, as SQL Studio checks on a long query less often the longer it runs.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/results.webp"
-        alt="A finished run's results grid, with the run summary, Export CSV and Save to DE above it"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
-  </div>
-</section>
+<ul style={{marginTop: '1.5rem', fontSize: '1.1rem'}}>
+  <li><strong>Pick SQL Studio</strong> if you want the power and an admin can deploy it, or if your security team will not add Query Studio 2's four IP addresses to the login allowlist.</li>
+  <li><strong>Pick Query Studio 2</strong> if you want an install of a few clicks that you can then forget about.</li>
+</ul>
 
-{/* Feature 8: Save to DE */}
-<section className={styles.section}>
-  <div className="container">
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+</div>
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Save Results to a Data Extension</span> {#save-to-de}
+<div className={app.sectionTitle}>
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Results you want to keep, such as an audience to send to or an extract for a colleague, go into a Data Extension with **Save to DE**, right next to Export CSV. SQL Studio drafts a new one from your results: a name from the query's first table and today's date, the folder you saved into last, and a field for each column. A field you selected keeps its type and length, such as a Date, a Number or an EmailAddress. A computed column gets the type its SQL gives, such as a Number for COUNT or a Date for DATEADD, and when every row is on screen, a column of dates or whole numbers takes that type from its values. Anything else becomes Text, 254 characters long unless its values need more. You pick the retention and, when you want to send to it, its relationship to Subscribers, and SQL Studio says how many API calls the save takes before you click Save.</p>
-      <p style={{fontSize: '1.1rem'}}>SQL Studio then creates the Data Extension with your own login and moves the rows into it with the tab's own Query Activity, so there is no export and no import to do. A Text field with no length, which holds values past 4,000 characters, is there too, but only when you clear the length yourself, as such a field can slow queries down and its long values count against your account's Data Extension storage.</p>
-      <p style={{fontSize: '1.1rem'}}>To add the rows to a Data Extension you already have, choose Existing Data Extension and find it by its name or the start of its key. Each column goes to the field of the same name, and you pick Append, Update or Overwrite. Before anything moves, SQL Studio checks that every required field has a column and warns of a value on screen that its field cannot hold, such as a decimal in a Number field. Overwrite asks first, with the number of rows the Data Extension holds, as it replaces all of them. When you choose a Data Extension, SQL Studio also checks that it still exists, and points you to MCE's Recycle Bin when it is gone.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/save-to-de.webp"
-        alt="The Save to DE dialog, with its choice of a new or an existing Data Extension at the top, drafted from a run's results with a field for each column, the retention and the send relationship to Subscribers"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
-  </div>
-</section>
+## Frequently asked questions {#faq}
 
-{/* Feature 9: Save, open, history, format */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+</div>
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Save, Open, History and Format</span> {#history}
+<div className={app.narrow}>
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Save as turns your query into a new Query Activity, with the target Data Extension and the Overwrite, Update or Append action you pick, and checks your columns against the target's fields before it saves. Save and Save As stop on lint errors, as Run does, and so does Save to DE when it runs your query again, because MCE accepts some broken queries at the save and fails them only when an automation runs them. **Save anyway** takes you past the stop when you know better. Open loads any saved Query Activity into a tab, and Save then updates it, asking before it overwrites its SQL. History keeps your past runs in your browser, and hovering over an entry, or over a tab you are not on, shows its SQL. Your admin can also turn on server-side history, which follows you across devices, but anyone with Data Extension access in the Business Unit can read it. Format lays your query out by <Link to="/docs/salesforce/marketing-cloud-engagement/sql/sql-style-guide/">my SQL style guide</Link>, the one my SQL articles follow.</p>
-      <p style={{fontSize: '1.1rem'}}>Open filters your saved queries as you type and keeps them for your session, with a Reload button for the ones saved since. Open, History and every list you choose from work from the keyboard: the arrow keys move, Enter opens or chooses, and Escape closes. In Save as, the target Data Extension and the folder are searches too, and the target list leaves out synchronized Data Extensions, as Automation Studio does not offer them either.</p>
-    </div>
-  </div>
-</section>
+<details className={styles.faqDetails}>
+  <summary>Is SQL Studio a replacement for Query Studio?</summary>
 
-{/* Feature 10: Document */}
-<section className={styles.section}>
-  <div className="container">
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+  Yes. It does what Query Studio did: you write a query, run it into a temporary Data Extension and check the results right below your SQL. It also adds lint with one-click fixes, four query tabs, shared snippets and saving results to a Data Extension. If you are choosing between SQL Studio and Query Studio 2, [How it compares](#sql-studio-or-query-studio-2) sets them side by side.
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Document This Query, in Text or in Diagrams</span> {#document}
+</details>
 
-      </div>
-      <p style={{fontSize: '1.1rem'}}>A query that feeds an automation stays in your account long after you wrote it, and the next person who opens it wants to know what it reads, how its tables join and where its rows end up. **Document**, in the toolbar, opens your query as a document inside SQL Studio. Type a Title and a Description, and the document lists the Query Activity and its target, the SQL, each source with its fields, what each join returns, each date filter and the query's output columns.</p>
-      <p style={{fontSize: '1.1rem'}}>For a query tied to a Query Activity, it adds a Target section, with the target's fields and what the update type does with a repeated key, and a Checks section with the lint findings of the moment. It also marks the columns that copy personal data, such as an email address, and says when and with what it was documented. **Copy as rich text** pastes it into Confluence or Jira, **Copy Markdown** and **Download .md** give you the same text for wikis and files. SQL Studio makes the document in your browser, and sends it nowhere.</p>
-      <p style={{fontSize: '1.1rem'}}>The diagrams are still one click away. At the bottom left of the panel, <a href="https://diagramforce.com">Diagramforce</a>, my free and open source diagramming app, opens your query in a new tab as a data model or as a lineage from each source field to the target. Only names leave SQL Studio for it, inside your browser, never a row of your data. <a href="#your-data">Your data</a> below has the details.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <ZoomImage
-        src="/img/apps/sql-studio/document-panel.webp"
-        alt="The Document panel's rendered view of a query with joins and a date filter: its title and description, the Query Activity and target, the sources, what each join returns and the date filter's window"
-        imgStyle={{maxWidth: '100%', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
-  </div>
-</section>
+<details className={styles.faqDetails}>
+  <summary>Is SQL Studio free, also for client work?</summary>
 
-{/* Feature 11: The companion Claude skill */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
+  Yes, for any :product[MCE] account, your company's and your clients' included. It is open source under the EUPL 1.2, and there is no subscription.
 
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>The Same Rules for Claude</span> {#claude-skill}
-
-      </div>
-      <p style={{fontSize: '1.1rem'}}>SQL Studio's lint also works outside SQL Studio. The SF MCE SQL skill gives Claude the same rules, fixes and Format, so a query Claude writes for you is checked against what MCE refuses before you paste it anywhere. It knows the Data Views with their fields, my SQL style guide and the quirks I found on real MCE accounts, from the comma join that MCE calls an old style JOIN to the window function it refuses in WHERE. Give it the fields of your Data Extensions, and it also checks your columns against the target before a Query Activity runs. That makes it especially useful with the <a href="https://developer.salesforce.com/docs/marketing/mce-mcp/guide/mce-mcp.html">MCP Server for MCE</a>, where Claude saves and runs queries for you.</p>
-      <p style={{fontSize: '1.1rem'}}>Download the skill below, or from Help → Write SQL with Claude in SQL Studio. Then open Settings &gt; Skills in the Claude app or on claude.ai and upload the <code>sf-mce-sql.skill</code> file, or unzip it into <code>~/.claude/skills/</code> for Claude Code. It comes with every SQL Studio release, and wherever Claude can reach GitHub, it tells you when a newer version is out.</p>
-      <p className="text--center" style={{marginTop: '2rem'}}>
-        <DownloadFile path="skill/sf-mce-sql.skill" className={clsx('button button--lg', styles.actionButton, styles.wrapButton)} fallback={<>The download failed. Get it from the <a href="https://github.com/MateuszDabrowski/sqlstudio/tree/main/skill">skill folder on GitHub</a>.</>}>Download the SF MCE SQL skill</DownloadFile>
-      </p>
-    </div>
-  </div>
-</section>
-
-{/* Feature 12: Licence */}
-<section className={styles.section} style={{ margin: '4rem 0' }}>
-  <div className="container app-dark-band" style={{ borderRadius: '16px', padding: '4rem 3rem' }}>
-    <div className="row">
-      <div className="col col--6" style={{padding: '1rem 2rem'}}>
-
-        <div style={{marginBottom: '1rem'}}>
-
-### <span style={{color: 'var(--ifm-color-white)', fontSize: '1.75rem'}}>Free, Commercial Use Included</span>
-
-        </div>
-
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>SQL Studio is free for any Marketing Cloud Engagement account, your company's and your clients' included, under the European Union Public Licence 1.2 (EUPL 1.2). Read the <a href="https://github.com/MateuszDabrowski/sqlstudio/blob/main/LICENSE">full text</a> on GitHub, or the <a href="https://github.com/MateuszDabrowski/sqlstudio#licence">plain-language summary</a> in the README.</p>
-      </div>
-      <div className="col col--6" style={{padding: '1rem 2rem'}}>
-
-        <div style={{marginBottom: '1rem'}}>
-
-### <span style={{color: 'var(--ifm-color-white)', fontSize: '1.75rem'}}>Change It, Keep the Credit</span>
-
-        </div>
-
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>You can change SQL Studio and share it, changed or not, and installing it in someone else's account, such as a client's, counts as sharing. A shared copy comes with its source code, keeps its copyright and licence notices intact, and stays under the EUPL 1.2. The SQL Studio name and the MD logo are not licensed under the EUPL, so only an unchanged copy may keep them. A changed copy gets its own name and logo, keeps my credit in its notices, and says that it is changed, and when. Filling in the settings sections is not a change.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section className={styles.section}>
-  <div className="container">
-
-## Support {#support}
-
-<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="sqlstudio_feedback" />**. Include your MCE edition, whether you are in a parent or child Business Unit, and the Frontend and Backend versions from Help → About SQL Studio. It makes most issues quicker to diagnose.</p>
-
-    <div style={{marginTop: '2rem'}}>
-
-### Frequently asked questions
-
-    </div>
+</details>
 
 <details className={styles.faqDetails}>
   <summary>Does any of my data or SQL reach you?</summary>
 
-  No. Your browser makes up to four kinds of request outside your MCE account: one for the code editor's files, one for a daily update check, one for the Claude skill when you download it from the Help menu, and one for Diagramforce when you open one of Document's diagrams. None of them carries your query, your results or your login. Document's diagrams hand the query's table and field names and its expressions to Diagramforce inside your browser, once its tab has loaded, and Diagramforce has no server to send them to. [Your data](#your-data) below says what each one sends.
+  No. Your browser makes up to four kinds of request outside your MCE account: one for the code editor's files, one for a daily update check, one for the Claude plugin (the skill before 1.5.1) when you download it from the Help menu, and one for Diagramforce when you open one of Document's diagrams. None of them carries your query, your results or your login. Document's diagrams hand the query's table and field names and its expressions to Diagramforce inside your browser, once its tab has loaded, and Diagramforce has no server to send them to. [Your data](#your-data) below says what each one sends.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>Which Marketing Cloud Engagement edition and permissions do I need?</summary>
 
-  Enterprise 2.0 or Core edition, with Data Extension and Automation Studio permissions for every user. The "Data Extension | Manage Data Extension Retention" permission is recommended, so temporary Data Extensions expire on their own. Without it, each new run deletes the previous run's temporary Data Extension, and SQL Studio deletes your own leftovers older than six hours when you open it.
+  Enterprise 2.0 or Core edition, with Data Extension and Automation Studio permissions for every user. The "Data Extension | Manage Data Extension Retention" permission is recommended. With it, temporary Data Extensions expire on their own. Without it, each new run deletes the previous run's temporary Data Extension, and SQL Studio deletes your own leftovers older than six hours when you open it.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Do I deploy SQL Studio in every Business Unit?</summary>
+
+  No. Deploy it once, in the parent (Enterprise) Business Unit, and it serves every child Business Unit. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, such as the ones from Marketing Cloud Connect, with their fields for autocomplete. Installed in a child Business Unit, it sees only that Business Unit's own Data Extensions.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>Who can see my snippets?</summary>
 
-  Everyone who uses SQL Studio in your Business Unit, as sharing them is the point. In SQL Studio, only you can rename or delete your own. However, the snippets live in a Data Extension in the Business Unit that holds SQL Studio Backend, so anyone with Data Extension access there can read, change or delete them in Contact Builder. **Keep values you would not share out of a snippet's SQL.** If your team should not have snippets at all, your admin can turn them off with one line in the Backend's settings.
+  Everyone who uses SQL Studio in your Business Unit, as sharing them is the point. In SQL Studio, only you can rename or delete your own. However, the snippets live in a Data Extension in the Business Unit that holds SQL Studio Backend, and anyone with Data Extension access there can read, change or delete them in Contact Builder. **Keep values you would not share out of a snippet's SQL.** If your team should not have snippets at all, your admin can turn them off with one line in the Backend's settings.
 
 </details>
 
@@ -488,21 +463,28 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 <details className={styles.faqDetails}>
   <summary>Why did SQL Studio turn blue after Cmd+A?</summary>
 
-  Because the shortcut went to Marketing Cloud Engagement's own page. MCE's page has the keyboard focus right after you click its top bar, for example to switch Business Units, so Cmd+A (Ctrl+A on Windows) selects everything on it, and the browser highlights SQL Studio's whole frame along with it. SQL Studio cannot clear a selection that belongs to MCE's page, and MCE keeps it even as you move between its apps. To clear it, open the Business Unit menu and click the MID number of your current Business Unit, or reload the page. To avoid it, **move the pointer over SQL Studio before you press the shortcut**, as SQL Studio takes the keyboard focus back as soon as the pointer is over it.
+  Because the shortcut went to Marketing Cloud Engagement's own page. MCE's page has the keyboard focus right after you click its top bar (for example to switch Business Units). Cmd+A (Ctrl+A on Windows) then selects everything on it, and the browser highlights SQL Studio's whole frame along with it. SQL Studio cannot clear a selection that belongs to MCE's page, and MCE keeps it even as you move between its apps. To clear it, open the Business Unit menu and click the MID number of your current Business Unit, or reload the page. To avoid it, **move the pointer over SQL Studio before you press the shortcut**. SQL Studio takes the keyboard focus back as soon as the pointer is over it.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>How do I update to a new release?</summary>
 
-  Replace all of SQL Studio Frontend with the new release's file, as it has no settings. In SQL Studio Backend, and in the SQL Studio Landing Page when the release changed it (1.5.0 changed both), replace everything from the "APP CODE - replace from here on update" line down, then publish. Your settings sit above that line and stay as they are. [Updating](#updating) below has the rest.
+  Replace all of SQL Studio Frontend with the new release's file - it has no settings. In SQL Studio Backend, and in the SQL Studio Landing Page when the release changed it (1.5.0 changed both), replace everything from the "APP CODE - replace from here on update" line down, then publish. Your settings sit above that line and stay as they are. [Update SQL Studio](#updating) below has the steps.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>Can I deploy SQL Studio for a client under my own brand?</summary>
 
-  Yes, as a changed copy. Installing it in a client's account counts as sharing it, so the copy comes with its source code and stays under the EUPL 1.2. Give it your own name and logo, keep my credit in its copyright and licence notices, and say that it is changed, and when. An unchanged copy keeps the SQL Studio name and logo.
+  Yes, as a changed copy. Installing it in a client's account counts as sharing it. The copy comes with its source code and stays under the EUPL 1.2. Give it your own name and logo, keep my credit in its copyright and licence notices, and say that it is changed, and when. An unchanged copy keeps the SQL Studio name and logo. Filling in the settings sections is not a change.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Is SQL Studio a Salesforce product?</summary>
+
+  No. It is my own project. It is not created, sponsored or endorsed by Salesforce, or otherwise affiliated with it.
 
 </details>
 
@@ -513,7 +495,17 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
 </details>
 
-<br/>
+</div>
+
+<div className={app.sectionTitle}>
+
+## Support {#support}
+
+</div>
+
+<div className={app.narrow}>
+
+<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="sqlstudio_feedback" />**.</p>
 
 :::note Reporting a bug
 **Useful details to include:**
@@ -525,46 +517,63 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 * A screenshot, if relevant - with anything private cropped out.
 :::
 
-  </div>
-</section>
+</div>
 
 {/* Deployment guide, in place of the usual Privacy Policy section.
-    Source: docs/DEPLOYMENT.md in the SQL Studio repo. */}
-<section className={styles.section} style={{ marginBottom: '4rem' }}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '4rem 3rem' }}>
+    Source: docs/DEPLOYMENT.md in the SQL Studio repository, which links to this anchor
+    for the one-file downloads: keep #deployment-guide and the download links. The app's
+    update notice and the FAQ link to #updating.
+    Laid out on 30 November 2026 at the author's request: two option cards (install, update),
+    a checklist, and each task as a numbered step (an <ol> with app.steps, so the Markdown copy
+    keeps the numbers) with where it happens, one instruction, its table and the fine print in
+    small text. The install became six steps: the URLs and the publish got steps of their own. */}
+<div className={app.sectionTitle}>
 
 ## Deployment guide {#deployment-guide}
 
-<p>SQL Studio is one Cloud Page, two Code Resources and an Installed Package, built on the pattern from my <Link to="/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/">Solve with Cloud Page Apps</Link> article. The release files are ready to paste, so there is no external hosting and no build step. This section gives you the order and what to fill in. For the Data Extension fields, the troubleshooting table and every other detail, follow the full guide in the repository.</p>
+</div>
 
-<p><a href="https://github.com/MateuszDabrowski/sqlstudio/blob/main/docs/DEPLOYMENT.md">Full deployment guide on GitHub »</a></p>
+<div className={app.guide}>
 
-    <div style={{marginTop: '2rem'}}>
+<p>SQL Studio is one Cloud Page, two Code Resources and an Installed Package, built on the pattern from my <Link to="/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/">Solve with Cloud Page Apps</Link> article. The release files are ready to paste - there is no external hosting and no build step. For the Data Extension fields, the troubleshooting table and every other detail, follow the <a href="https://github.com/MateuszDabrowski/sqlstudio/blob/main/docs/DEPLOYMENT.md">full guide on GitHub</a>.</p>
 
-### What you need
+<div className={app.options}>
+  <div className={app.tile}>
+    <p className={app.optionLabel}>First time</p>
+    <p className={app.tileTitle}><a href="#install">Install SQL Studio</a></p>
+    <p>Six steps in the parent Business Unit, from the release files to the first query.</p>
+  </div>
+  <div className={app.tile}>
+    <p className={app.optionLabel}>New release</p>
+    <p className={app.tileTitle}><a href="#updating">Update SQL Studio</a></p>
+    <p>Three steps that replace the code and keep your settings.</p>
+  </div>
+</div>
 
-    </div>
+### Install SQL Studio {#install}
 
-<ul>
-  <li>Marketing Cloud Engagement, Enterprise 2.0 or Core edition.</li>
-  <li>An admin who can create Installed Packages, Code Resources and Cloud Pages.</li>
-  <li>The parent (Enterprise) Business Unit to install it in, also when your team works in one child BU and the parent is an empty shell. One deployment there serves every child BU. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, such as the ones from Marketing Cloud Connect, with their fields for autocomplete.</li>
-  <li>Data Extension and Automation Studio permissions for every SQL Studio user. The "Data Extension | Manage Data Extension Retention" permission is recommended, so temporary Data Extensions expire on their own. Without it, each new run deletes the previous run's temporary Data Extension, and SQL Studio deletes a user's own leftovers older than six hours when they open it.</li>
-  <li>A modern desktop browser that can reach <code>cdn.jsdelivr.net</code>, where the code editor loads from. If a network policy blocks it, SQL Studio falls back to a plain text box after 15 seconds, and Run and Save still work.</li>
-  <li>For Document, a browser that can reach <code>diagramforce.com</code> and allows pop-ups from SQL Studio's page.</li>
-</ul>
+<div className={app.box}>
+  <p className={app.boxTitle}>What you need</p>
+  <ul className={app.checklist}>
+    <li>Marketing Cloud Engagement, Enterprise 2.0 or Core edition.</li>
+    <li>An admin who can create Installed Packages, Code Resources and Cloud Pages.</li>
+    <li>The parent (Enterprise) Business Unit to install it in. <span className={app.detail}>One deployment there serves every child BU, also when your team works in one child BU and the parent is an empty shell. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, such as the ones from Marketing Cloud Connect, with their fields for autocomplete.</span></li>
+    <li>Data Extension and Automation Studio permissions for every SQL Studio user, ideally with "Data Extension | Manage Data Extension Retention". <span className={app.detail}>With the retention permission, temporary Data Extensions expire on their own. Without it, each new run deletes the previous run's temporary Data Extension, and SQL Studio deletes a user's own leftovers older than six hours when they open it.</span></li>
+    <li>A desktop browser that can reach <code>cdn.jsdelivr.net</code>, and for Document <code>diagramforce.com</code> with pop-ups allowed. <span className={app.detail}>The code editor loads from jsDelivr. If a network policy blocks it, SQL Studio falls back to a plain text box after 15 seconds, and Run and Save still work.</span></li>
+  </ul>
+</div>
 
-    <div style={{marginTop: '2rem'}}>
+:::note You Should Know
 
-### The steps
+**Publish nothing until step 5.** A piece published early, with empty settings, can keep answering with them for a few minutes after you publish the finished version, and sign-in fails until it catches up.
 
-    </div>
+:::
 
-<p><strong>Publish nothing until step 4.</strong> A piece published early, with empty settings, can keep answering with them for a few minutes after you publish the finished version, and sign-in fails until it catches up.</p>
-
-<ol>
+<ol className={app.steps}>
   <li>
-    <strong>Get the code.</strong> Download the three release files, and open them in a code editor such as the free VS Code, not in Word or TextEdit, which can turn the code's straight quotes into curly ones:
+    <p className={app.stepWhere}><em>On your computer</em></p>
+    <p className={app.stepTitle}><strong>Download the three release files</strong></p>
+    <p>Each link downloads the file from the latest release on GitHub. Open the files in a code editor such as the free VS Code, not in Word or TextEdit - they can turn the code's straight quotes into curly ones.</p>
     <table>
       <thead><tr><th>Piece</th><th>Download</th><th>Its first line</th></tr></thead>
       <tbody>
@@ -573,11 +582,12 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <tr><td>SQL Studio</td><td><DownloadFile path="src/cloud-page/sql-studio.html" /></td><td><code>{'<script runat="server">'}</code></td></tr>
       </tbody>
     </table>
-    Each link downloads the file from the latest release on GitHub. You can also download everything as one ZIP, <a href="https://github.com/MateuszDabrowski/sqlstudio/archive/refs/heads/main.zip"><code>sqlstudio-main.zip</code></a>, and use the same three files from its <code>src</code> folder. Next to the Frontend's <code>.min.js</code> it also has <code>sql-studio-frontend.js</code>, the same code with its comments, for reading. Paste the <code>.min.js</code>: it is the same code made a third of the size, so MCE serves it much faster. The Backend has a copy too, <code>sql-studio-backend.readable.html</code>, which is the same code with its comments, for reading. Paste <code>sql-studio-backend.html</code>, not the readable one.
+    <p className={app.small}>You can also download everything as one ZIP, <a href="https://github.com/MateuszDabrowski/sqlstudio/archive/refs/heads/main.zip"><code>sqlstudio-main.zip</code></a>, and use the same three files from its <code>src</code> folder. Beside them sit <code>sql-studio-frontend.js</code> and <code>sql-studio-backend.readable.html</code>, the same code with its comments, for reading. Paste the <code>.min.js</code> and <code>sql-studio-backend.html</code>: the <code>.min.js</code> is the same code at a third of the size, and MCE serves it much faster.</p>
   </li>
   <li>
-    <strong>Create the three pieces in a folder in Web Studio → CloudPages of the parent Business Unit, without publishing them.</strong> Save each one and open it, then copy its URL from the top of the editor.
-    <span style={{display: 'block', marginTop: '0.75rem'}}><strong>If your account has private domains</strong>, CloudPages asks for URL settings as you create each piece: pick your domain, give each piece its own Site Key, such as <code>sql-studio</code>, <code>sql-studio-backend</code> and <code>sql-studio-frontend</code>, never a blank one, and turn HTTPS on.</span>
+    <p className={app.stepWhere}><em>Web Studio → CloudPages, in the parent Business Unit</em></p>
+    <p className={app.stepTitle}><strong>Create the three pieces, without publishing them</strong></p>
+    <p>Create them in one folder. Save each one and open it, then copy its URL from the top of the editor.</p>
     <table>
       <thead><tr><th>Name it</th><th>Create it with</th></tr></thead>
       <tbody>
@@ -586,7 +596,12 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <tr><td>SQL Studio</td><td>Landing Page, in Code View, with no layout</td></tr>
       </tbody>
     </table>
-    Start SQL Studio from a blank page with no layout, as with any Cloud Page App, since a layout adds its own HTML and styles around SQL Studio and breaks its full-height screen. Then paste the three URLs into two of your downloaded files:
+    <p className={app.small}>Start SQL Studio from a blank page with no layout, as with any Cloud Page App, since a layout adds its own HTML and styles around SQL Studio and breaks its full-height screen. <strong>If your account has private domains</strong>, CloudPages asks for URL settings as you create each piece: pick your domain, give each piece its own Site Key, such as <code>sql-studio</code>, <code>sql-studio-backend</code> and <code>sql-studio-frontend</code>, never a blank one, and turn HTTPS on.</p>
+  </li>
+  <li>
+    <p className={app.stepWhere}><em>In your code editor</em></p>
+    <p className={app.stepTitle}><strong>Paste the three URLs into the settings</strong></p>
+    <p>The settings are lines near the top of two of the files, under <code>1. CONFIGURATION</code>. Find each one by searching the file for its placeholder with Ctrl+F (Cmd+F on a Mac), paste the URL over the placeholder, keep the quotes, and save the file.</p>
     <table>
       <thead><tr><th>In this file</th><th>On this line</th><th>Paste the URL of</th></tr></thead>
       <tbody>
@@ -594,110 +609,146 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
         <tr><td>line 23: <code>var backendURL = 'SQL_STUDIO_BACKEND_URL';</code></td><td>SQL Studio Backend</td></tr>
         <tr><td rowSpan={2}><code>sql-studio.html</code></td><td>line 19: <code>var backendURL = 'SQL_STUDIO_BACKEND_URL';</code></td><td>SQL Studio Backend</td></tr>
         <tr><td>line 20: <code>var frontendURL = 'SQL_STUDIO_FRONTEND_URL';</code></td><td>SQL Studio Frontend</td></tr>
-        <tr><td><code>sql-studio-frontend.min.js</code></td><td>none</td><td>nothing: it has no settings, and you paste it as it is in step 4</td></tr>
       </tbody>
     </table>
-    These settings are not a menu in MCE. They are lines near the top of each file, under <code>1. CONFIGURATION</code>. Find each one by searching the file for its placeholder with Ctrl+F (Cmd+F on a Mac), paste the URL over the placeholder, keep the quotes, and save the file, so <code>var backendURL = 'SQL_STUDIO_BACKEND_URL';</code> becomes <code>{"var backendURL = 'https://pages.example.com/sql-studio-backend';"}</code>.
+    <p className={app.small}>These settings are not a menu in MCE. A filled-in line keeps its quotes: <code>var backendURL = 'SQL_STUDIO_BACKEND_URL';</code> becomes <code>{"var backendURL = 'https://pages.example.com/sql-studio-backend';"}</code>. <code>sql-studio-frontend.min.js</code> has no settings, and you paste it as it is in step 5.</p>
   </li>
   <li>
-    <strong>Create the Installed Package</strong> in Setup → Platform Tools → Apps → Installed Packages → New, with two components:
+    <p className={app.stepWhere}><em>Setup → Platform Tools → Apps → Installed Packages</em></p>
+    <p className={app.stepTitle}><strong>Create the Installed Package</strong></p>
+    <p>Choose New and add two components:</p>
     <ul>
       <li><strong>Marketing Cloud App:</strong> the login and the logout endpoint are both SQL Studio Backend's URL.</li>
       <li><strong>API Integration</strong>, Web App type: the Redirect URI is SQL Studio Backend's URL too. Tick Data Extensions read and write, and Automations read, write and execute. Leave "offline access" off.</li>
     </ul>
-    A new package can take a couple of minutes to show up in the Installed Packages list. If it is not there right after you save it, wait and refresh the list, as creating it again gives you a second package. On its Access tab, pick the Business Units and roles that should see SQL Studio in the AppExchange menu. Then paste three of its values into the settings of <code>sql-studio-backend.html</code>, the same way as the URLs: the Client ID into <code>clientID</code> (line 24), the Client Secret into <code>clientSecret</code> (line 25), and the tenant subdomain of the API Base URI into <code>clientBase</code> (line 26). The subdomain is the 28 characters that start with <code>mc</code>, not the Client ID. Select it by dragging, as a double-click stops at its hyphen.
-  </li>
-  <li>
-    <strong>Paste the code, then publish.</strong> Paste each file, with its settings filled in, into its piece: select the whole file in your code editor with Ctrl+A (Cmd+A on a Mac), copy it, and paste it over everything in the piece's code in Web Studio.
+    <p>On its Access tab, pick the Business Units and roles that should see SQL Studio in the AppExchange menu. Then paste three of its values into the settings of <code>sql-studio-backend.html</code>, the same way as the URLs:</p>
     <table>
-      <thead><tr><th>Piece</th><th>File</th></tr></thead>
+      <thead><tr><th>Setting</th><th>Paste</th></tr></thead>
       <tbody>
-        <tr><td>SQL Studio Backend</td><td><code>sql-studio-backend.html</code></td></tr>
-        <tr><td>SQL Studio Frontend</td><td><code>sql-studio-frontend.min.js</code></td></tr>
-        <tr><td>SQL Studio</td><td><code>sql-studio.html</code></td></tr>
+        <tr><td>line 24: <code>clientID</code></td><td>the Client ID</td></tr>
+        <tr><td>line 25: <code>clientSecret</code></td><td>the Client Secret</td></tr>
+        <tr><td>line 26: <code>clientBase</code></td><td>the tenant subdomain of the API Base URI: the 28 characters that start with <code>mc</code>, not the Client ID</td></tr>
       </tbody>
     </table>
-    Leave the other settings as they are. The one choice to make is <code>historyDE</code>: whether query history stays in each browser, or is also kept in MCE, where anyone with Data Extension access in SQL Studio's Business Unit can read it. Snippets are on by default, and the <a href="https://github.com/MateuszDabrowski/sqlstudio/blob/main/docs/DEPLOYMENT.md#7-data-extensions">full guide's step 7</a> has the one line that turns them off. <code>sql-studio-frontend.min.js</code> has no settings at all. Publish the two Code Resources first and SQL Studio last. SQL Studio loads the other two, so this way it never opens before they are live.
+    <p className={app.small}>A new package can take a couple of minutes to show up in the Installed Packages list. If it is not there right after you save it, wait and refresh the list. Creating it again gives you a second package. Select the subdomain by dragging - a double-click stops at its hyphen.</p>
   </li>
   <li>
-    <strong>Open it.</strong> Wait about five minutes after publishing, then open SQL Studio from the AppExchange menu. On this first open, it creates its sign-in log and error log and sets their retention, and the Status tab says so once: "First run: SQL Studio created its Data Extensions in the SQL Studio folder." Only if MCE does not let it set the retention does a second notice ask you to set it by hand: 1 day for SQL Studio Auth Log and 180 days for SQL Studio Error Log. Then run <code>SELECT TOP 10 SubscriberKey FROM _Subscribers</code> to check that rows come back.
+    <p className={app.stepWhere}><em>Web Studio → CloudPages</em></p>
+    <p className={app.stepTitle}><strong>Paste the code, then publish</strong></p>
+    <p>Select the whole file in your code editor with Ctrl+A (Cmd+A on a Mac), copy it, and paste it over everything in its piece. Publish the two Code Resources first and SQL Studio last. SQL Studio loads the other two, and published last it never opens before they are live.</p>
+    <table>
+      <thead><tr><th>Piece</th><th>File</th><th>Publish</th></tr></thead>
+      <tbody>
+        <tr><td>SQL Studio Backend</td><td><code>sql-studio-backend.html</code></td><td>first</td></tr>
+        <tr><td>SQL Studio Frontend</td><td><code>sql-studio-frontend.min.js</code></td><td>first</td></tr>
+        <tr><td>SQL Studio</td><td><code>sql-studio.html</code></td><td>last</td></tr>
+      </tbody>
+    </table>
+    <p>Leave the other settings as they are. Three of them are choices you may want to make before you publish:</p>
+    <ul>
+      <li><code>historyDE</code>: whether query history stays in each browser, or is also kept in MCE, where anyone with Data Extension access in SQL Studio's Business Unit can read it.</li>
+      <li>Snippets are on by default, and the <a href="https://github.com/MateuszDabrowski/sqlstudio/blob/main/docs/DEPLOYMENT.md#7-data-extensions">full guide's step 7</a> has the one line that turns them off.</li>
+      <li>Saving into existing Data Extensions is on by default too, and the full guide names the one risk to weigh and the line that turns it off.</li>
+    </ul>
+  </li>
+  <li>
+    <p className={app.stepWhere}><em>The AppExchange menu</em></p>
+    <p className={app.stepTitle}><strong>Open SQL Studio</strong></p>
+    <p>Wait about five minutes after publishing, then open SQL Studio from the AppExchange menu. Run <code>SELECT TOP 10 SubscriberKey FROM _Subscribers</code> to check that rows come back.</p>
+    <p className={app.small}>On this first open, SQL Studio creates its sign-in log and error log and sets their retention, and the Status tab says so once: "First run: SQL Studio created its Data Extensions in the SQL Studio folder." Only if MCE does not let it set the retention does a second notice ask you to set it by hand: 1 day for SQL Studio Auth Log and 180 days for SQL Studio Error Log.</p>
   </li>
 </ol>
 
-    <div style={{marginTop: '2rem'}}>
+### Update SQL Studio {#updating}
 
-### Updating {#updating}
+<p>An update replaces code and keeps your settings, in the same order as the first deployment. You do not have to watch the repository: once a day, SQL Studio checks for a new release and shows an Update badge in the toolbar, with the key changes and a link to this guide.</p>
 
-    </div>
-
-<p>An update replaces code and keeps your settings, in the same order as the first deployment:</p>
-
-<ol>
-  <li>Replace all of SQL Studio Frontend with the new <code>sql-studio-frontend.min.js</code>, and publish. Up to 1.0 the Frontend was <code>sql-studio-frontend.js</code>: the <code>.min.js</code> is the same code without its comments, and opens much faster.</li>
-  <li>In SQL Studio Backend, and in SQL Studio when the release changed it, replace everything from the "APP CODE - replace from here on update" line down, and publish. Your settings sit above that line and stay as they are.</li>
+<ol className={app.steps}>
+  <li>
+    <p className={app.stepWhere}><em>Web Studio → CloudPages</em></p>
+    <p className={app.stepTitle}><strong>Replace SQL Studio Frontend</strong></p>
+    <p>Paste the new <code>sql-studio-frontend.min.js</code> over all of SQL Studio Frontend, and publish. It has no settings to keep.</p>
+    <p className={app.small}>Up to 1.0 the Frontend was <code>sql-studio-frontend.js</code>. The <code>.min.js</code> is the same code without its comments, and opens much faster.</p>
+  </li>
+  <li>
+    <p className={app.stepWhere}><em>Web Studio → CloudPages</em></p>
+    <p className={app.stepTitle}><strong>Replace the app code of the other two</strong></p>
+    <p>In SQL Studio Backend, and in SQL Studio when the release changed it, select from the "APP CODE - replace from here on update" line to the end, paste the same range from the new file, and publish. Your settings sit above that line and stay as they are.</p>
+    <p className={app.small}>A release that adds or renames a setting says so in the changelog, and until you copy its new settings section across, SQL Studio shows a message that yours is from an older release. If you added the <code>snippetsDE</code> line to the Backend's settings, carry it over into the new section - the release file never has it.</p>
+  </li>
+  <li>
+    <p className={app.stepWhere}><em>In SQL Studio</em></p>
+    <p className={app.stepTitle}><strong>Check the build</strong></p>
+    <p>Hard refresh and open Help &gt; About SQL Studio. Its Build row shows "Frontend" and eight letters and digits. They must equal the end of the first line of the Frontend file you pasted.</p>
+    <p className={app.small}>If they differ, MCE is still serving the older file: paste, save and publish again.</p>
+  </li>
 </ol>
 
-<p><strong>For 1.5.0, paste all three files:</strong> the Frontend, the Backend and the Cloud Page, in that order, with the Cloud Page last. The new Cloud Page keeps the Frontend in your browser, so a later open of the same build skips the download. An older Cloud Page still works with the new Frontend, but opens slower. 1.5.0 adds no setting. For the Backend and the Cloud Page, select from the "APP CODE - replace from here on update" line to the end, paste the same range from the new file, and keep the settings above it.</p>
+:::note You Should Know
 
-<p>After an update, hard refresh and open Help &gt; About SQL Studio. Its Build row shows "Frontend" and eight letters and digits, which must equal the end of the first line of the Frontend file you pasted. If they differ, MCE is still serving the older file: paste, save and publish again.</p>
+**For 1.5.0, paste all three files:** the Frontend, the Backend and the Cloud Page, in that order, with the Cloud Page last. The new Cloud Page keeps the Frontend in your browser, so a later open of the same build skips the download. An older Cloud Page still works with the new Frontend, but opens slower. 1.5.0 adds no setting.
 
-<p>A release that adds or renames a setting says so in the changelog, and until you copy its new settings section across, SQL Studio shows a message that yours is from an older release. If you added the <code>snippetsDE</code> line to the Backend's settings, carry it over into the new section, as the release file never has it. You also do not have to watch the repository: once a day, SQL Studio checks for a new release and shows an Update badge in the toolbar, with the key changes and a link to the update guide.</p>
+:::
 
-  </div>
-</section>
+</div>
 
 {/* Your data, in place of the usual Privacy Policy section.
     Sources: docs/DEPLOYMENT.md step 7, and in src/: the Cloud Page's script tags,
     UPDATE_CHECK_URL and UpdateCheck in sqlstudio.js, the Backend's API hosts. */}
-<section className={styles.section} style={{ marginBottom: '4rem' }}>
-  <div className="container app-dark-band" style={{ borderRadius: '16px', padding: '4rem 3rem' }}>
+<div className={app.sectionTitle}>
 
-## <span style={{color: 'var(--ifm-color-white)'}}>Your data</span> {#your-data}
+## Your data {#your-data}
 
-<p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem', maxWidth: '760px'}}>SQL Studio has no account of its own and no server of mine. Everything it creates, changes or runs for you in Marketing Cloud Engagement uses your own login, in your own account. Shared snippets are the one exception, as the Backend keeps them in its own Data Extension and checks every change against your sign-in. It reads the status and results of its own runs, and the names and fields of the parent Business Unit's shared Data Extensions, through WSProxy inside MCE. The requests your browser makes outside MCE carry no query and no result, and the one way a query leaves your account is Document, which hands its names and expressions to Diagramforce inside your browser.</p>
+</div>
 
-    <div className="row" style={{marginTop: '2rem'}}>
-      <div className="col col--6" style={{padding: '1rem 2rem'}}>
+<div className={app.narrow}>
 
-        <div style={{marginBottom: '1rem'}}>
+<p>SQL Studio has no account of its own and no server of mine. Everything it creates, changes or runs for you in :product[MCE] uses your own login, in your own account. Shared snippets are the one exception. The Backend keeps them in its own Data Extension and checks every change against your sign-in. It reads the status and results of its own runs, and the names and fields of the parent Business Unit's shared Data Extensions, through WSProxy inside MCE. The requests your browser makes outside MCE carry no query and no result, and the one way a query leaves your account is Document. It hands the query's names and expressions to Diagramforce inside your browser.</p>
 
-### <span style={{color: 'var(--ifm-color-white)', fontSize: '1.5rem'}}>Where it lives</span>
+### Where it lives
 
-        </div>
+<p>Your queries and their results stay in MCE, in objects SQL Studio creates in your account:</p>
 
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.05rem'}}>Your queries and their results stay in MCE, in objects SQL Studio creates in your account:</p>
-        <ul style={{color: 'var(--ifm-color-white)', fontSize: '1.05rem'}}>
-          <li><strong>A sign-in log</strong>, holding a hash of your session id, your access token encrypted and valid for about 20 minutes, and your MCE user id, name and email, with a 1-day retention.</li>
-          <li><strong>An error log</strong>, holding backend error messages cut to 2,000 characters, never with a token, a session id or the client secret, with a 180-day retention.</li>
-          <li><strong>A temporary Data Extension per run</strong>, with a 1-day retention. A new run in the same tab deletes the previous one, and once a day SQL Studio deletes your own leftovers older than six hours when you open it.</li>
-          <li><strong>An optional history Data Extension</strong>, only if your admin turns it on, holding every user's own SQL text with its row count and run time, with a 90-day retention.</li>
-          <li><strong>Up to four Query Activities per user</strong>, each keeping the SQL of the last query it ran, and up to four more, named like those with " - move" at the end, that Save to DE uses to move rows. SQL Studio never deletes them.</li>
-          <li><strong>The Action Log of those Query Activities</strong>, which MCE keeps for every run. When a run fails, the entry can quote the value of the row that failed, such as an email address the query tried to turn into a number. Anyone who can open the activity in Automation Studio can read it, and deleting the activity does not delete its log. TRY_CAST and TRY_CONVERT return NULL for such a value instead, and leave nothing in the log.</li>
-          <li><strong>A shared snippets Data Extension</strong>, unless your admin turns snippets off, created on the first save. It holds each snippet's name and SQL with its author's MCE user id and email, with no retention.</li>
-          <li><strong>The Data Extensions you save results into</strong>, in the folder and with the retention you pick. SQL Studio never deletes them, and it replaces the rows of one you already have only with Overwrite, after asking.</li>
-        </ul>
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '0.95rem', opacity: 0.85}}>Any user with Data Extension access in the Business Unit can read these Data Extensions while they exist, your results included. The sign-in log gives them nothing to use: the session id is stored as a hash, and the token is encrypted with a key derived from the client secret. Its rows still last one day, and SQL Studio requests no refresh tokens, so even someone who reads the client secret in the Backend finds only tokens that expire within 20 minutes. In your browser, the new Cloud Page keeps a copy of the Frontend's code, which is the app's code and no data of yours, in the browser's Cache Storage, so a later open of the same build skips the download. SQL Studio also keeps your tabs' query text, your local history, the Business Unit's Data Extension list, the folder of your last Save to DE and your settings, in local storage for your Cloud Page's address.</p>
-      </div>
-      <div className="col col--6" style={{padding: '1rem 2rem'}}>
+<ul>
+  <li><strong>A sign-in log</strong>, holding a hash of your session id, your access token encrypted and valid for about 20 minutes, and your MCE user id, name and email, with a 1-day retention.</li>
+  <li><strong>An error log</strong>, holding backend error messages cut to 2,000 characters, never with a token, a session id or the client secret, with a 180-day retention.</li>
+  <li><strong>A temporary Data Extension per run</strong>, with a 1-day retention. A new run in the same tab deletes the previous one, and once a day SQL Studio deletes your own leftovers older than six hours when you open it.</li>
+  <li><strong>An optional history Data Extension</strong>, only if your admin turns it on, holding every user's own SQL text with its row count and run time, with a 90-day retention.</li>
+  <li><strong>Up to four Query Activities per user</strong>, each keeping the SQL of the last query it ran, and up to four more, named like those with " - move" at the end, that Save to DE uses to move rows. SQL Studio never deletes them.</li>
+  <li><strong>The Action Log of those Query Activities</strong>, which MCE keeps for every run. When a run fails, the entry can quote the value of the row that failed, such as an email address the query tried to turn into a number. Anyone who can open the activity in Automation Studio can read it, and deleting the activity does not delete its log. TRY_CAST and TRY_CONVERT return NULL for such a value instead, and leave nothing in the log.</li>
+  <li><strong>A shared snippets Data Extension</strong>, unless your admin turns snippets off, created on the first save. It holds each snippet's name and SQL with its author's MCE user id and email, with no retention.</li>
+  <li><strong>The Data Extensions you save results into</strong>, in the folder and with the retention you pick. SQL Studio never deletes them, and it replaces the rows of one you already have only with Overwrite, after asking.</li>
+</ul>
 
-        <div style={{marginBottom: '1rem'}}>
+<p className={app.small}>Any user with Data Extension access in the Business Unit can read these Data Extensions while they exist, your results included. The sign-in log gives them nothing to use: the session id is stored as a hash, and the token is encrypted with a key derived from the client secret. Its rows still last one day, and SQL Studio requests no refresh tokens, so even someone who reads the client secret in the Backend finds only tokens that expire within 20 minutes. In your browser, the new Cloud Page keeps a copy of the Frontend's code - the app's code, no data of yours - in the browser's Cache Storage, and a later open of the same build skips the download. SQL Studio also keeps your tabs' query text, your local history, the Business Unit's Data Extension list, the folder of your last Save to DE and your settings, in local storage for your Cloud Page's address.</p>
 
-### <span style={{color: 'var(--ifm-color-white)', fontSize: '1.5rem'}}>What leaves your account</span>
+### What leaves your account
 
-        </div>
+<p>Four kinds of request, all from your browser, and the last two only when you ask for them. The Backend, which runs on MCE's servers, calls only MCE's own APIs.</p>
 
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.05rem'}}>Four kinds of request, all from your browser, and the last two only when you ask for them. The Backend, which runs on MCE's servers, calls only MCE's own APIs.</p>
-        <ul style={{color: 'var(--ifm-color-white)', fontSize: '1.05rem'}}>
-          <li><strong>The code editor</strong>, Monaco, loads from the jsDelivr CDN, pinned to version 0.52.2. Its loader file carries a Subresource Integrity hash, so your browser refuses it if it differs from the file SQL Studio expects, and the loader then fetches the rest of the editor from the same pinned path.</li>
-          <li><strong>An update check</strong>, once a day per browser, reads a small release file from SQL Studio's GitHub repository, sending no cookies and no page address.</li>
-          <li><strong>The skill download</strong>, only when you click Download skill under Help → Write SQL with Claude, fetches the SF MCE SQL skill file from the same repository, also with no cookies and no page address.</li>
-          <li><strong>Document</strong>, only when you click one of its diagrams, opens Diagramforce, my free and open source diagramming app, at diagramforce.com in a new tab. Once that tab is ready, SQL Studio hands it the diagram inside your browser, addressed to diagramforce.com alone. The diagram holds table and field names, the Query Activity's name and the query's expressions as written, never rows. Diagramforce has no server of its own, no cookies and no analytics, and it keeps the diagram in your browser, or in your own Google Drive if you connected one.</li>
-        </ul>
-        {/* CHECK: the Cloud Page's domain on the editor requests is the browser's default
-            referrer policy. Confirm in DevTools (Referer header on loader.js). */}
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.05rem'}}>None of the requests carries a query, a result or your login, as Document's diagram goes from one tab to the other inside your browser. jsDelivr, GitHub and Cloudflare, which serves Diagramforce, see what any server sees on a request: your IP address and your browser. For the editor's files, that usually includes your Cloud Page's domain as well. There is no analytics, no telemetry and no crash reporting. The links in the Help menu, the About dialog and hover documentation, to my articles, Microsoft Learn and Salesforce Help, open only when you click them.</p>
-      </div>
-    </div>
+<ul>
+  <li><strong>The code editor</strong>, Monaco, loads from the jsDelivr CDN, pinned to version 0.52.2. Its loader file carries a Subresource Integrity hash, and your browser refuses it if it differs from the file SQL Studio expects, and the loader then fetches the rest of the editor from the same pinned path.</li>
+  <li><strong>An update check</strong>, once a day per browser, reads a small release file from SQL Studio's GitHub repository, sending no cookies and no page address.</li>
+  <li><strong>The plugin download</strong>, only when you click the download button under Help → Write SQL with Claude, fetches the SQL Studio plugin file (before 1.5.1, the skill file it replaced) from the same repository, also with no cookies and no page address.</li>
+  <li><strong>Document</strong>, only when you click one of its diagrams, opens Diagramforce, my free and open source diagramming app, at diagramforce.com in a new tab. Once that tab is ready, SQL Studio hands it the diagram inside your browser, addressed to diagramforce.com alone. The diagram holds table and field names, the Query Activity's name and the query's expressions as written, never rows. Diagramforce has no server of its own, no cookies and no analytics, and it keeps the diagram in your browser, or in your own Google Drive if you connected one.</li>
+</ul>
 
-  </div>
-</section>
+{/* CHECK: the Cloud Page's domain on the editor requests is the browser's default
+    referrer policy. Confirm in DevTools (Referer header on loader.js). */}
+<p>None of the requests carries a query, a result or your login - Document's diagram goes from one tab to the other inside your browser. jsDelivr, GitHub and Cloudflare, which serves Diagramforce, see what any server sees on a request: your IP address and your browser. For the editor's files, that usually includes your Cloud Page's domain as well. There is no analytics, no telemetry and no crash reporting. The links in the Help menu, the About dialog and hover documentation, to my articles, Microsoft Learn and Salesforce Help, open only when you click them.</p>
+
+</div>
+
+{/* The closing band: the same two buttons as the first screen. */}
+<div className={app.closing}>
+
+## Get SQL Studio {#start}
+
+<p className={app.heroActions}>
+  <a href="#install" className={clsx('button', styles.actionButton)}>Deploy SQL Studio</a>
+  <a href="https://github.com/MateuszDabrowski/sqlstudio" className={clsx('button', styles.readButton)}>View on GitHub</a>
+</p>
+
+</div>
+
+</div>

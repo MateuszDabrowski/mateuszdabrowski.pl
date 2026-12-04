@@ -235,7 +235,7 @@ This one might make or break your decision if your use case leans on web or mobi
 Web & Mobile SDK |  **Single Business Unit**  | **Multiple Business Units**
 -- | -- | --
 **Pros** | All web and app event data lands in one Data Space; can still be team/region-stamped for controlled visibility. Simplifies global communication use cases and management of anonymous/travelling users. | Event data ends up correctly walled per Business Unit once routed.
-**Cons** | None | Event data has to be routed to the right Data Space, and anonymous or travelling users can end up fragmented across Data Spaces. If you also want globally managed communication (one Global BU), the same event data needs duplicating into two Data Spaces - a real cost for real-time use cases like [:product[Salesforce Personalization]](/sites/faq/salesforce/what-is-the-difference-between-sf-marketing-clouds).
+**Cons** | None | Event data has to be routed to the right Data Space, and anonymous or travelling users can end up fragmented across Data Spaces. If you also want globally managed communication (one Global BU), the same event data has to serve two Data Spaces, each with its own Identity Resolution and data graphs over it. That is a real cost for real-time use cases like [:product[Salesforce Personalization]](/sites/faq/salesforce/what-is-the-difference-between-sf-marketing-clouds), which use the real-time version of both. Every event then bills twice, once per real-time data graph.
 
 Where the event data lands deserves more detail than the other trade-offs, because multi-BU rollouts scoped per country tend to assume a visitor's real location decides which Data Space their activity ends up in. It doesn't. There's no native mechanism in :product[MCN] that geolocates a person and routes their activity to the matching country's Data Space.
 
@@ -281,7 +281,15 @@ Cost shouldn't be the key point that decides the architecture on its own, but it
 Licensing |  **Single Business Unit**  | **Multiple Business Units**
 -- | -- | --
 **Pros** | No licensing beyond the two Business Units included with Advanced Edition - no Data Spaces add-on, one Identity Resolution ruleset and one Segmentation/Calculated Insight publish schedule to build, run and monitor. | None. Splitting adds licencing costs - but it can save you from compliance penalties ;)
-**Cons** | None | Every Business Unit beyond the first two needs **two** account-executive-quoted add-ons moving in together - a :product[MC Next]{as-written} Business Unit SKU and a :product[Data 360] **Data Spaces** SKU, since the two are strictly 1:1. On top of that flat licensing cost, Identity Resolution, Segmentation and Calculated Insight credits don't multiply per record with Business Unit count, but they do multiply **operationally** - and that might hurt especially around unification and real-time actions.
+**Cons** | None | Every Business Unit beyond the first two needs **two** add-ons from your Account Executive, always bought as a pair - a :product[MC Next]{as-written} Business Unit SKU and a :product[Data 360] **Data Spaces** SKU, since the two are strictly 1:1. Credits come on top. Each Business Unit unifies only its own customers, so Identity Resolution costs the same as before - unless more than one Data Space gets the same customer (a local and a [Global Business Unit](#mc-next-global-bu-pattern), for example). Segments and Calculated Insights can cost more. A segment you ran once now runs once per Business Unit. And if your Business Units share a source object (one Contact object split by Data Space filters, for example), each run is billed for [every record in it](https://help.salesforce.com/s/articleView?id=data.c360_a_data_space_aware_features.htm&type=5), not only for that Business Unit's part. The upkeep multiplies too - every Business Unit has its own rulesets and publish schedules to build, run and monitor.
+
+The credit rates, and how a Profiles licence counts a customer who sits in two Data Spaces, are in [Data 360 Licensing](/docs/salesforce/data-360/config/licensing.mdx#data-360-licensing-for-marketing-cloud-next).
+
+:::note You Should Know
+
+This may change. Salesforce is working on billing that takes the Data Space filter into account, and a segment in a Business Unit would then count only that Business Unit's records. Until that ships, size every segment on the whole source object.
+
+:::
 
 ---
 
@@ -385,9 +393,9 @@ A common ask once a Multi BU rollout is on the table: add one more Business Unit
 
 **There's no such thing as a Global Business Unit, technically.** No distinct Business Unit type, edition gate, or setup path exists for it - it's an ordinary Business Unit that a team has agreed to use for worldwide campaigns, bound by exactly the same 1:1 Data Space relationship as every other Business Unit in the org.
 
-**The ceiling**: a Global Business Unit's Data Space is exactly as walled off from every regional Data Space as any other Business Unit's. It cannot assemble a live, unified segment out of every region's underlying customer data. You can use Data Kits to deploy a *copy* of a segment or Calculated Insight into another Data Space, but first you need to bring the copy of the data to that Data Space - and the only way to do that is to ingest it a second time, in parallel with its regional ingestion.
+**The ceiling**: a Global Business Unit's Data Space is exactly as walled off from every regional Data Space as any other Business Unit's. It cannot assemble a live, unified segment out of every region's underlying customer data. You can use Data Kits to deploy a *copy* of a segment or Calculated Insight into another Data Space, but first that Data Space needs the data itself - the same DLOs [added to it as well](https://help.salesforce.com/s/articleView?id=data.c360_a_add_data_lake_objects_to_a_data_space.htm&type=5), or a second ingestion.
 
-**That duplication is the real cost driver here, not just another Business Unit's worth of overhead**. Ordinary regional splitting (an EMEA Business Unit and an APAC Business Unit with fully distinct customers) doesn't duplicate anyone - each person's data lives in exactly one Data Space, and what multiplies is operational overhead, not record volume, per the [licensing and consumption costs](#licensing--consumption-costs) covered earlier. A Global Business Unit built to *reach* the same customers who already live in the regional Data Spaces is a different case entirely: the only way to get their data into the Global Data Space is to **ingest it a second time**, in parallel with its regional ingestion. That's real per-record multiplication - Identity Resolution runs (and bills) twice for that person, Segmentation/Calculated Insight publishes process them twice, and storage holds two copies.
+**The cost**: a Global Business Unit built to *reach* the customers who already live in the regional Data Spaces unifies each of them a second time. Identity Resolution runs (and bills) again for that person, and a second unified profile is stored. On a Profiles licence, that person counts as two billable profiles. Segments in the Global Data Space bill every record of their source object, like those of any other Data Space. A real-time data graph there bills its events a second time, as each graph counts on its own. Ordinary regional splitting is different. An EMEA Business Unit and an APAC Business Unit with fully distinct customers duplicate no one, so each person is unified and billed once (the [licensing and consumption costs](#licensing--consumption-costs) above cover what does grow).
 
 ```mermaid
 graph LR
@@ -400,8 +408,8 @@ graph LR
 
     srcA --> dsA
     srcB --> dsB
-    srcA -. second ingestion<br/>duplicate IR + Segmentation .-> dsg
-    srcB -. second ingestion<br/>duplicate IR + Segmentation .-> dsg
+    srcA -. same data again<br/>second IR + own segments .-> dsg
+    srcB -. same data again<br/>second IR + own segments .-> dsg
     dsA --> org
     dsg --> org
     dsB --> org
@@ -412,7 +420,7 @@ graph LR
     classDef check fill:#f6b355,color:#ffffff
 ```
 
-*Diagram: regional data A and B feed their own Data Spaces, and the Global Data Space ingests the same data again, duplicating Identity Resolution and Segmentation.*
+*Diagram: regional data A and B feed their own Data Spaces, and the Global Data Space takes the same data again, with a second Identity Resolution and its own segments.*
 
 What a Global Business Unit realistically does, given the query ceiling above:
 
@@ -421,7 +429,7 @@ What a Global Business Unit realistically does, given the query ceiling above:
 3. **Captures enterprise-level Marketing Performance** - a reporting rollup, not campaign execution. This one doesn't even need duplicated data: analytics DLOs include every Business Unit's data unless filtered, so a rollup Business Unit gets cross-Business-Unit dashboards by [aggregating its DLO Filters](https://help.salesforce.com/s/articleView?id=mktg.configure_dlo_filters_for_bu.htm&type=5) on purpose.
 4. **Hides global campaign work from regional users.** Business Unit membership gates access - [only members of a Business Unit can use its segments, flows, personalisation and Marketing Performance](https://help.salesforce.com/s/articleView?id=mktg.bu_add_users_to_business_units.htm&type=5) - so a Global Business Unit doubles as a clean visibility boundary around global campaigns and content until they're distributed.
 
-If the requirement is one unified send or segment reaching every region's existing customers, a Global Business Unit *can* be built to hold a duplicated copy of everyone - but budget it as exactly that: full duplicate ingestion, Identity Resolution, and storage costs for whatever population it mirrors, on top of what's already being processed regionally.
+If the requirement is one unified send or segment reaching every region's existing customers, a Global Business Unit *can* be built to cover everyone - but budget it as exactly that: a second Identity Resolution, a second set of unified profiles and its own segments for whatever population it mirrors, on top of what's already being processed regionally.
 
 Compare that against the alternatives before committing: a single-Data-Space architecture with no Business Unit split at all reaches everyone natively with zero duplication, and for a true multi-*org* federation need (see the residency discussion below), **Data 360-to-Data 360 Data Sharing** is a zero-copy mechanism built for exactly this - sharing computed results between separate :product[Data 360] orgs without duplicating the underlying records.
 
@@ -546,13 +554,13 @@ graph LR
 1. :product[MCN] Business Units have no MCE-style hierarchy and no per-BU login context - users see everything they have access to at once, tagged with a badge, which shifts risk toward misclicks rather than data leaks. [🔗](#mcn-vs-mce-business-units)
 2. A Business Unit can't be deleted, only deactivated - deactivation is permanent, its Data Space stays unusable by anything else, and whether the Business Unit slot itself returns to your entitlement is undocumented. Get the architecture right before you create anything. [🔗](#decision-you-cant-undo)
 3. Splitting Data Spaces buys structural data separation at the cost of shared segmentation, shared Flows, shared content and unified reporting - don't split by default. [🔗](#mcn-business-unit-trade-offs)
-4. Every Business Unit past the first two needs two account-executive-quoted add-ons in lockstep (:product[MC Next]{as-written} Business Units and :product[Data 360] Data Spaces, up to 150 per org), plus operationally multiplied - not per-record multiplied - Identity Resolution and Segmentation credits. [🔗](#licensing--consumption-costs)
+4. Every Business Unit past the first two needs two add-ons from your Account Executive, always as a pair (:product[MC Next]{as-written} Business Units and :product[Data 360] Data Spaces, up to 150 per org). Identity Resolution credits stay the same, but Segmentation credits can grow where Business Units share a source object. [🔗](#licensing--consumption-costs)
 5. :product[Data 360]'s RBAC/ABAC governance does restrict object, field and row-level access within a single Data Space - but row-level security isn't enforced during segment creation, as of current documentation, so a segment still needs a manual region filter regardless of Business Unit count. [🔗](#governance-and-market-scoped-access)
 6. Brand, business line and channel separation usually doesn't need a second Business Unit - Marketing Workspaces, Brands, separate sender domains and :product[Data 360] governance cover it inside one. Consider that relating a Workspace to its Business Unit is a one-way step: it locks sharing to same-BU targets, and it is also the only way to get data-graph personalisation in that Workspace. [🔗](#governance-and-market-scoped-access)
 7. Consent doesn't follow Business Unit boundaries - it's anchored to a Contact Point inside a specific Data Space, so a person duplicated across Business Units has duplicated, independent consent records, and no documented sync propagates a regional opt-out into the other copies. [🔗](#consent)
 8. Web and app events aren't geo-routed - the capturing connector or endpoint decides the Data Space by default, and while DLO-to-Data-Space attribute filters can split one global property by a captured country field, an anonymous profile still only ever becomes known inside the Data Space it landed in. Get ingestion boundaries right before traffic flows; there's no retroactive fix for a fragmented profile. [🔗](#web--mobile-sdk)
 9. An authenticated domain serves all Business Units or exactly one - so per-BU sending identities mean per-BU (sub)domains, each with its own SPF/DKIM to maintain. Sharing one domain means sharing it with every Business Unit, reputation included. [🔗](#domains)
 10. Sending IPs are managed at the org level regardless of Business Unit architecture - deliverability separation comes from domain authentication and list hygiene, not from splitting Business Units. [🔗](#sending-ip)
-11. A "Global" Business Unit is an ordinary Business Unit with a naming convention - it can't read other Data Spaces live, and making it hold a duplicate copy of every region's existing customers adds real per-record duplication cost. Its duplication-free jobs: separately-ingested global audiences, Common Assets distribution, DLO-filter-aggregated enterprise reporting, and hiding global campaign work from regional users. [🔗](#mc-next-global-bu-pattern)
+11. A "Global" Business Unit is an ordinary Business Unit with a naming convention - it can't read other Data Spaces live, and making it cover every region's existing customers means a second Identity Resolution and a second unified profile for each of them. Its duplication-free jobs: separately-ingested global audiences, Common Assets distribution, DLO-filter-aggregated enterprise reporting, and hiding global campaign work from regional users. [🔗](#mc-next-global-bu-pattern)
 12. For a global batch-and-blast send that only needs copy varied by market, Actionable Lists (List Flow) plus Marketing Objects skip :product[Data 360] for targeting and personalisation - no Identity Resolution, no Segmentation, no duplication tax - but not for permission: consent records are still checked at send. [🔗](#mc-next-global-bu-workaround)
 13. :product[Data Cloud]{as-written} One consolidates multiple Salesforce orgs onto one shared :product[Data 360] - the opposite of a residency-splitting tool. For a real US-vs-EU requirement, use separate :product[Data 360] orgs, with Data 360-to-Data 360 Data Sharing as the native, zero-copy way to keep a federated rollup across them. [🔗](#multi-org-expansion)

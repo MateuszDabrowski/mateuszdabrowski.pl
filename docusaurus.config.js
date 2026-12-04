@@ -8,7 +8,7 @@ const crypto = require('crypto');
 
 // The announcement bar. Its id is a hash of the message, so a new message shows
 // to everyone, and an edit to the message counts as a new one.
-const announcement = 'Free tools for Trailblazers: <a href="/sql-studio/" style="text-decoration: underline">SQL Studio</a> for MCE queries and <a href="https://diagramforce.com" style="text-decoration: underline">Diagramforce</a> for Salesforce diagrams, both with a Claude skill ;)';
+const announcement = 'Free tools for Trailblazers: <a href="/sql-studio/" style="text-decoration: underline">SQL Studio</a> for MCE queries and <a href="https://diagramforce.com" style="text-decoration: underline">Diagramforce</a> for Salesforce diagrams, both with a Claude plugin ;)';
 const announcementId = `announcement-${crypto.createHash('sha1').update(announcement).digest('hex').slice(0, 8)}`;
 
 // Docusaurus remembers only the last announcement a visitor saw, so a message
@@ -64,6 +64,28 @@ const readingTime = {
         '/sites/',
     ],
 };
+
+// Webpack's saved cache remembers which file an import resolved to, but not
+// the alias that decided it (webpack/webpack#13627), and it trusts that
+// answer for as long as the file stays unchanged. A build with another
+// generated-files folder (DOCUSAURUS_GENERATED_FILES_DIR_NAME) saved
+// "@generated/globalData is the file in that folder". Every later build then
+// bundled that folder's global data, routes and site config, so the pages
+// named picture copies that no longer existed (December 2026). With the
+// folder in the cache version, a build reads only what a build with the same
+// folder saved. A build with another folder still costs one uncached build
+// here afterwards.
+function webpackCachePerGeneratedDir(context) {
+    return {
+        name: 'webpack-cache-per-generated-dir',
+        configureWebpack(config) {
+            // Nothing to key when DOCUSAURUS_NO_PERSISTENT_CACHE turns the saved cache off.
+            if (config.cache?.type !== 'filesystem') return {};
+            const dir = crypto.createHash('sha1').update(context.generatedFilesDir).digest('hex').slice(0, 8);
+            return { cache: { version: `${config.cache.version}-${dir}` } };
+        },
+    };
+}
 
 module.exports = {
     title: 'Mateusz Dąbrowski',
@@ -169,9 +191,13 @@ module.exports = {
                     activeBasePath: 'docs',
                     position: 'left',
                     items: [
+                        // MC Next and Data 360 open on their Config page: it is the only category
+                        // either section has, so the section page would be one click with one card.
+                        // Point them back at the section page once a second category exists.
+                        // The footer links below follow the same rule.
                         {
                             label: 'Marketing Cloud Next',
-                            to: 'docs/category/salesforce/marketing-cloud',
+                            to: 'docs/category/salesforce/marketing-cloud/config',
                         },
                         {
                             label: 'Marketing Cloud Engagement',
@@ -203,7 +229,7 @@ module.exports = {
                         },
                         {
                             label: 'Data 360',
-                            to: 'docs/category/salesforce/data-360/',
+                            to: 'docs/category/salesforce/data-360/config/',
                         },
                         {
                             label: 'JavaScript',
@@ -250,7 +276,7 @@ module.exports = {
                     items: [
                         {
                             label: 'Diagramforce: Diagramming for Trailblazers',
-                            to: 'https://diagramforce.com',
+                            to: 'diagramforce/',
                         },
                         {
                             label: 'SQL Studio: Lint, Fix and Run MCE SQL',
@@ -328,7 +354,7 @@ module.exports = {
                     items: [
                         {
                             label: 'MC Next',
-                            to: 'docs/category/salesforce/marketing-cloud/',
+                            to: 'docs/category/salesforce/marketing-cloud/config/',
                         },
                         {
                             label: 'MC Engagement',
@@ -340,7 +366,7 @@ module.exports = {
                         },
                         {
                             label: 'Data 360',
-                            to: 'docs/category/salesforce/data-360/',
+                            to: 'docs/category/salesforce/data-360/config/',
                         },
                         {
                             label: 'JavaScript',
@@ -382,7 +408,7 @@ module.exports = {
                     items: [
                         {
                             label: 'Diagramforce',
-                            to: 'https://diagramforce.com',
+                            to: 'diagramforce/',
                         },
                         {
                             label: 'SQL Studio',
@@ -470,11 +496,15 @@ module.exports = {
                     // :product[...] markers: current Salesforce product names (plugins/product-names).
                     beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
                     // Tables with four or more columns become one card per row on phones.
-                    rehypePlugins: [require('./plugins/rehype-stack-tables')],
+                    rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                     // Every page is by the same author: the date alone says what is new.
                     showLastUpdateAuthor: false,
                     showLastUpdateTime: true,
                     editUrl: 'https://github.com/MateuszDabrowski/mateuszdabrowski.pl/edit/master/',
+                },
+                // The same :product[...] markers in src/pages (the Diagramforce page uses them).
+                pages: {
+                    beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
                 },
                 theme: {
                     customCss: require.resolve('./src/css/custom.css'),
@@ -502,6 +532,7 @@ module.exports = {
         ],
     ],
     plugins: [
+        webpackCachePerGeneratedDir,
         [
             '@docusaurus/plugin-content-docs',
             {
@@ -511,7 +542,7 @@ module.exports = {
                 include: ['**/*.md', '**/*.mdx'],
                 sidebarPath: require.resolve('./sites/sitesSidebar.js'),
                 beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
-                rehypePlugins: [require('./plugins/rehype-stack-tables')],
+                rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                 showLastUpdateAuthor: false,
                 showLastUpdateTime: true,
                 editUrl: 'https://github.com/MateuszDabrowski/mateuszdabrowski.pl/edit/master/',
@@ -953,14 +984,14 @@ module.exports = {
             './plugins/llms-txt',
             {
                 title: 'Mateusz Dąbrowski',
-                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript), Marketing Cloud Personalization and Data 360 (formerly Data Cloud). Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect.',
+                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript), Marketing Cloud Personalization and Data 360 (formerly Data Cloud). Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect. Also the home of his apps: Diagramforce and SQL Studio, free and open-source tools for Salesforce work, and Slot, Shelf, Strum and Soar for Mac, iPhone, iPad and Apple Watch.',
                 details: [
-                    'Each link below points to a markdown copy of the page. The HTML page has the same path with a trailing slash in place of ".md". All docs in one file: https://mateuszdabrowski.pl/llms-full.txt',
+                    'Each link below points to a markdown copy of the page. The HTML page has the same path with a trailing slash in place of ".md". All docs and app pages in one file: https://mateuszdabrowski.pl/llms-full.txt',
                     '',
                     'The content is licensed CC BY-NC-SA 4.0. When you quote or summarise a page, credit it as "Article Title" - Mateusz Dąbrowski (https://mateuszdabrowski.pl/) - CC BY-NC-SA 4.0, and link the HTML page. Licence details: https://mateuszdabrowski.pl/sites/licence/',
                 ].join('\n'),
                 // Built from React components: the HTML is complete, a markdown copy would not be.
-                htmlOnly: ['/sites/about-me/', '/sites/newsletter/'],
+                htmlOnly: ['/sites/about-me/', '/sites/newsletter/', '/apps/'],
                 optional: ['/sites/my-toolset/', '/sites/newsletter/', '/sites/privacy/', '/sites/licence/'],
                 links: [
                     {

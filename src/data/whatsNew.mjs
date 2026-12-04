@@ -24,13 +24,29 @@
  *
  * A feed reader shows the title, the date and the text and links to the url,
  * so write an app's description to stand on its own: what the app is, then
- * " New: " and what the release brought. The rows show the part from "New:"
- * on its own line.
+ * " New: " and what the release brought. The rows and a feed entry's body show
+ * the part from "New:" on its own line. Keep the space before "New:": the
+ * split looks for it.
  *
  * This file is .mjs so that Node can load it as it is. It must not import
  * anything.
  */
 export const whatsNew = [
+    {
+        date: '2026-12-04',
+        kind: 'App',
+        title: 'Diagramforce 1.29',
+        url: '/diagramforce/',
+        description: 'Free Salesforce diagramming in your browser, plus a Claude plugin that turns your org\'s metadata into editable diagrams. New: reworked menus, comments on any diagram, a timeline of when a new Data 360 record is usable, and imports for Agentforce agents, SQL queries and Data 360 calculated insights.',
+    },
+    {
+        date: '2026-11-30',
+        kind: 'App',
+        title: 'Diagramforce 1.28',
+        url: '/diagramforce/',
+        description: 'Free Salesforce diagramming in your browser, plus a Claude plugin that turns your org\'s metadata into editable diagrams. New: one paste draws your Salesforce objects, Data 360 data model objects, batch data transforms or context definitions, any diagram embeds in Notion, Confluence, SharePoint or your own site, and the Claude plugin installs from its own marketplace.',
+    },
+    { date: '2026-11-27', doc: '/docs/salesforce/data-360/config/licensing/' },
     {
         date: '2026-11-21',
         kind: 'App',
@@ -64,7 +80,7 @@ export const whatsNew = [
         date: '2026-11-09',
         kind: 'App',
         title: 'Diagramforce 1.27',
-        url: 'https://diagramforce.com',
+        url: '/diagramforce/',
         description: 'Free Salesforce diagramming in your browser, plus a Claude skill that turns your org\'s metadata into editable diagrams. New: Venn diagrams that show which rows a SQL join returns, multiple improvements to complex diagram readability, and Claude skill enhancements worth updating to.',
     },
     {

@@ -1,7 +1,7 @@
 ---
-title: Strum - Tabs Made Easy
-description: Tablature, chord and strum pattern editor for ukulele and guitar, on iPhone, iPad and Mac.
-keywords: [strum, ukulele, guitar, tablature, tab editor, chord editor, ios app, ipad app, mac app, mateusz dąbrowski]
+title: Strum - Ukulele & Guitar Tab Editor for iPhone, iPad and Mac
+description: Strum is a tablature, chord and strum pattern editor for ukulele and guitar. Write tabs, hear them on a recorded instrument and practise with a metronome that scrolls the tab, on iPhone, iPad and Mac.
+keywords: [strum, ukulele, guitar, tablature, tab editor, chord editor, ios app, ipad app, mac app, claude plugin, mateusz dąbrowski]
 slug: /strum
 hide_table_of_contents: false
 ---
@@ -16,7 +16,13 @@ import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
 
 <Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'Strum - Ukulele & Guitar Tab Editor for iPhone, iPad and Mac'}</title>
   <link rel="canonical" href="https://mateuszdabrowski.pl/strum/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/strum.md" />
+  {/* Smart App Banner: Safari on iPhone and iPad offers the app above the page. */}
+  <meta name="apple-itunes-app" content="app-id=6764788253" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/strum/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Strum - Ukulele & Guitar Tabs Made Easy" />
@@ -59,7 +65,7 @@ import { AppJsonLd } from '/src/components/StructuredData.jsx';
           color: '#ffffff',
           opacity: 0.9
         }}
-      >A clean, focused tablature editor for ukulele and guitar. Write tabs, play them back to check your timing, tune your instrument, and practise with a metronome that auto-scrolls the tab and ramps the tempo to build muscle memory.</p>
+      >Strum is a clean, focused tablature editor for ukulele and guitar, on iPhone, iPad and Mac. Write tabs, play them back to check your timing, tune your instrument, and practise with a metronome that auto-scrolls the tab and ramps the tempo to build muscle memory.</p>
 
       <p style={{margin: '0 0 1.5rem'}}>
         <a
@@ -344,7 +350,41 @@ import { AppJsonLd } from '/src/components/StructuredData.jsx';
   </div>
 </section>
 
-{/* Feature 10: Privacy posture and export */}
+{/* Feature 10: The Claude plugin, with the LLM Spec as the fallback. The words follow the plugin's
+    README (github.com/MateuszDabrowski/claude, plugins/strum) and describe the Strum version on the
+    App Store: the plugin and static/strum/llm-spec.md are published together from the release's tag
+    (TESTFLIGHT.md § 10 in the Strum repo), so a TestFlight feature never appears here first. */}
+<section className={styles.section}>
+  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
+    <div style={{maxWidth: '800px', margin: '0 auto'}}>
+      <div className="text--center">
+
+### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Transcribe Songs with Claude</span> {#claude-plugin}
+
+      </div>
+
+      <p style={{fontSize: '1.1rem'}}>Got a song as a chord sheet, a Guitar Pro file or a PDF tab? With the Strum plugin, Claude turns it into a Strum file, and checks that file against Strum's import rules before it hands it over, so the song opens as written.</p>
+
+      <ul style={{fontSize: '1.1rem'}}>
+        <li>Writes a chord sheet with lyrics bar by bar, with its strum pattern and the chord shapes from Strum's library</li>
+        <li>Reads every note, rhythm and technique from a Guitar Pro 7 or 8 file, and every fret from a PDF tab</li>
+        <li>Works from a photo or a screenshot of a tab, or a tab in plain text</li>
+        <li>Tells you what it had to approximate, bar by bar, so you know what to listen for</li>
+      </ul>
+
+      <p style={{fontSize: '1.1rem'}}>To install it, open Plugins in Claude, choose Add &gt; Add marketplace, enter <code>MateuszDabrowski/claude</code> and install Strum. Each plugin release matches the Strum version on the App Store, so the files it writes open in the app you have.</p>
+
+      <p style={{fontSize: '0.95rem', color: 'var(--ifm-color-emphasis-700)'}}>Do you work with another AI assistant? The LLM Spec describes the Strum file format in one document, written to be handed to any model along with the song you want. That model writes the file by hand, so reading Guitar Pro files and PDF tabs exactly and the import check come only with the plugin.</p>
+
+      <p style={{display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', margin: '1.5rem 0 0'}}>
+        <a href="https://github.com/MateuszDabrowski/claude/tree/main/plugins/strum" className={clsx('button', styles.readButton, styles.wrapButton)}>See the plugin on GitHub</a>
+        <a href="/strum/llm-spec.md" className={clsx('button', styles.readButton, styles.wrapButton)}>Read the LLM Spec</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{/* Feature 11: Privacy posture and export */}
 <section className={styles.section} style={{ margin: '4rem 0' }}>
   <div className="container app-dark-band" style={{ borderRadius: '16px', padding: '4rem 3rem' }}>
     <div className="row">
@@ -368,7 +408,7 @@ import { AppJsonLd } from '/src/components/StructuredData.jsx';
 
         <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>Export any song as a clean vector PDF or image to print and share. You can also send the native <code style={{color: '#212121', backgroundColor: '#f5f6f7', padding: '0.2rem 0.4rem', borderRadius: '4px'}}>.strum</code> file directly to another Strum user, who can open it and keep editing. A Strum file opens straight from Mail, Messages, AirDrop or Files.</p>
 
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>The <code style={{color: '#212121', backgroundColor: '#f5f6f7', padding: '0.2rem 0.4rem', borderRadius: '4px'}}>.strum</code> format is <a href="https://github.com/MateuszDabrowski/mateuszdabrowski.pl/blob/master/static/strum/llm-spec.md">documented in full</a>, written to be handed straight to an AI assistant. Give it the spec and the song you want, and it can write an importable file for you.</p>
+        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>An AI assistant can write a Strum file for you too: Claude with the <a href="#claude-plugin">Strum plugin</a>, and any other assistant from the <a href="/strum/llm-spec.md">LLM Spec</a>, which describes the whole format in one document.</p>
       </div>
     </div>
   </div>
@@ -386,6 +426,27 @@ import { AppJsonLd } from '/src/components/StructuredData.jsx';
 ### Frequently asked questions
 
     </div>
+
+<details className={styles.faqDetails}>
+  <summary>Does Strum work for both ukulele and guitar?</summary>
+
+  Yes. Strum is a tablature editor for ukulele and guitar, with a built-in tuner, custom tunings and a capo that keeps the frets you hold in the tab.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Can I hear the tab I wrote?</summary>
+
+  Yes. Strum plays your tab back on a recorded instrument, and its metronome scrolls the tab as you play and can ramp up the tempo while you practise.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Which devices does Strum run on, and is it a subscription?</summary>
+
+  Strum runs on iPhone, iPad and Mac with Apple Silicon, on iOS, iPadOS and macOS 26 or later. It is one purchase on the App Store, with no subscription, no ads and no account to create.
+
+</details>
 
 <details className={styles.faqDetails}>
   <summary>Where are my songs stored?</summary>
@@ -432,7 +493,7 @@ import { AppJsonLd } from '/src/components/StructuredData.jsx';
 <details className={styles.faqDetails}>
   <summary>Can I get a song in without typing it out?</summary>
 
-  Two ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. And the format is [documented in a single file](pathname:///strum/llm-spec.md) written for AI assistants: hand that document to Claude, Gemini or ChatGPT along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in, so a malformed file can't corrupt your library.
+  Three ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. With Claude, the [Strum plugin](#claude-plugin) turns a chord sheet, a Guitar Pro file or a PDF tab into a Strum file and checks it before you import it. With any other AI assistant, such as Gemini or ChatGPT, hand it the [LLM Spec](pathname:///strum/llm-spec.md) along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in, so a malformed file can't corrupt your library.
 
 </details>
 

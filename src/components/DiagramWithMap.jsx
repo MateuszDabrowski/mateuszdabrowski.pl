@@ -25,7 +25,7 @@
 import React from 'react';
 import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import Diagram, { themed } from './Diagram';
+import Diagram, { themed, LAZY } from './Diagram';
 import diagramforceLinks from '../data/diagramforceLinks';
 import styles from './DiagramWithMap.module.css';
 
@@ -34,7 +34,7 @@ const MAP_WIDTH = 96;
 export default function DiagramWithMap({ name, alt, width, height, caption, mapName, mapAlt, mapHeight, mapLinkName }) {
   const map = useBaseUrl(`/img/article/${mapName}`);
   const mapLink = diagramforceLinks[mapLinkName];
-  const mapImage = <ThemedImage alt={mapAlt} width={MAP_WIDTH} height={mapHeight} sources={themed(map)} />;
+  const mapImage = <ThemedImage alt={mapAlt} width={MAP_WIDTH} height={mapHeight} sources={themed(map)} {...LAZY} />;
   const aside = (
     <div className={styles.map}>
       {mapLink ? (

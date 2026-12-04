@@ -1,0 +1,632 @@
+---
+title: Diagramforce - Free Salesforce Diagramming Tool for Architects
+description: Diagramforce is a free, open-source diagram editor for Salesforce architects. Draw architecture, data models, Data 360 mappings, Flows, processes, sequence diagrams, org charts and Gantt charts in your browser, with no account.
+keywords: [diagramforce, salesforce diagram tool, salesforce architecture diagram, salesforce erd, data model diagram, data 360 data mapping, data cloud mapping, salesforce flow documentation, agentforce agent diagram, sql lineage, bpmn, claude plugin, mateusz dąbrowski]
+slug: /diagramforce
+hide_table_of_contents: true
+wrapperClassName: app-page
+---
+
+import Head from '@docusaurus/Head';
+import Link from '@docusaurus/Link';
+import React from 'react';
+import clsx from 'clsx';
+import { Email } from '/src/components/Email.jsx';
+import styles from './styles.module.css';
+import { AppJsonLd } from '/src/components/StructuredData.jsx';
+import { AppHero, FeatureRow, TypeIcon, appPage as app } from '/src/components/AppPage.jsx';
+import pageLinks from '/src/data/diagramforcePageLinks.js';
+import Diagram from '/src/components/Diagram.jsx';
+
+{/* The earlier Diagramforce page was removed because every release asked for an edit.
+    This one is written to last: no version numbers, no counts of types, templates or
+    shapes, and no feature that is marked as new. A new diagram type still needs a line
+    under "A diagram type for every part of a project". The facts come from the
+    Diagramforce repository's README and Documentation folder, read on 27 November 2026.
+    Two competitors are named in "How it compares" only, at the author's request.
+    Salesforce product names in the text are :product[...] markers (plugins/product-names),
+    so they follow a rename. The first Data 360 prints "(formerly Data Cloud)" itself. The
+    Marketing Cloud ones are {bare}: no bracket, as each sits inside a compound noun.
+    Headings, the links that mirror them, FAQ questions and attributes stay plain text. */}
+
+{/* The pilot of a new app-page layout (src/components/AppPage.jsx), 28 November 2026:
+    the picture and the buttons on the first screen, a short "is it for you" block,
+    feature rows with the picture beside 40 to 60 words, then the FAQ. Each feature
+    has one heading that names it (the slogan lines above them were removed). No table of
+    contents: the links under the first screen stand in for it. All text is written
+    out as tags, never mapped from a list, so the Markdown copy for AI assistants
+    (plugins/llms-txt) keeps it. */}
+
+{/* The day these screenshots were taken, appended to every screenshot URL below, the
+    same cache-busting trick the other app pages use. Change it when a screenshot changes. */}
+export const ASSETS = '2026-12-04';
+
+export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
+export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
+
+<Head>
+  {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
+  <title>{'Diagramforce - Free Salesforce Diagramming Tool for Architects'}</title>
+  <link rel="canonical" href="https://mateuszdabrowski.pl/diagramforce/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/diagramforce.md" />
+  <meta property="og:url" content="https://mateuszdabrowski.pl/diagramforce/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Diagramforce - Diagramming for Trailblazers" />
+  <meta property="og:description" content="Free, open-source diagramming for Salesforce in your browser. Architecture, data models, Data 360 mappings, Flows and more, with no account and no server of mine." />
+  <meta property="og:image" content="https://mateuszdabrowski.pl/img/og/og-image-diagramforce.png" />
+  <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-diagramforce.png" />
+</Head>
+
+{/* schema.org WebApplication, from src/data/apps.js. The app itself lives on its own
+    domain, so url names it, and this page stays the page about it. */}
+<AppJsonLd title="Diagramforce" type="WebApplication" extra={{ url: 'https://diagramforce.com/', sameAs: ['https://diagramforce.com/', 'https://github.com/MateuszDabrowski/diagramforce'], browserRequirements: 'A current desktop browser. Tested in Chrome, Vivaldi and Safari.', license: 'https://github.com/MateuszDabrowski/diagramforce/blob/main/LICENSE' }} />
+
+<div className="container">
+
+{/* First screen. The picture is an example diagram: the burn plan alert Flow of the Credit
+    Consumption Alerts article (.claude/diagrams/burn-chart-flowbuilder.json). The diagram
+    types, which the first picture used to show as the app's dialog, are tiles further down. */}
+<Hero themed src="/img/apps/diagramforce/hero.webp" alt="A Salesforce Flow open in Diagramforce: Loop, Get Records, Decision, Assignment and Wait elements joined by their outcomes, with the Flow shapes on the right">
+
+<img className={app.heroIcon} src="/img/apps/diagramforce-icon.webp" alt="Diagramforce logo" width={72} height={72} />
+
+<h1>Diagramforce</h1>
+
+<p className={app.heroTagline}>Diagramming for Trailblazers</p>
+
+<p className={app.heroLead}>Diagramforce is a free, open-source diagram editor for Salesforce architects, consultants and engineers. It runs in your browser, with no account to create and nothing to install.</p>
+
+<p className={app.heroActions}>
+  <a href="https://diagramforce.com" className={clsx('button', styles.actionButton)}>Open Diagramforce</a>
+  <a href="https://github.com/MateuszDabrowski/diagramforce" className={clsx('button', styles.readButton)}>View on GitHub</a>
+</p>
+
+<p className={app.heroNote}>Free and open source.</p>
+
+</Hero>
+
+<div className={app.points}>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Eight diagram types</p>
+    <p>Architecture, data models, :product[Data 360] mappings, Flows, processes, sequence diagrams, org charts and Gantt charts.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Import from your org</p>
+    <p>Load a Flow, your objects, your :product[Agentforce]{of=agentforce-360 as-written} agents, a SQL query, or your :product[Data 360] mappings, transforms and calculated insights, and Diagramforce draws them as editable diagrams.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>No server of mine</p>
+    <p>Your diagrams stay in your browser or in your own Google Drive.</p>
+  </div>
+</div>
+
+{/* The page's contents, in its own order. The table of contents column is off on this layout. */}
+<nav className={app.jump} aria-label="On this page">
+  <p className={app.jumpTitle}>On this page</p>
+  <a href="#why-diagramforce">Who it is for</a>
+  <a href="#diagram-types">Diagram types</a>
+  <a href="#salesforce-metadata">Import from your org</a>
+  <a href="#data-mapping">Data 360 mappings and lineage</a>
+  <a href="#table-view">Table view and exports</a>
+  <a href="#data-model">Data models</a>
+  <a href="#draw-by-hand">Drawing by hand</a>
+  <a href="#claude-plugin">Claude plugin and LLM Spec</a>
+  <a href="#comparison">How it compares</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+{/* Why, and who it is for. The second list is the project's own non-goals. */}
+<div className={app.sectionTitle}>
+
+## Why Diagramforce
+
+</div>
+
+<div className={app.narrow}>
+
+<p>A Salesforce diagram drawn by hand is out of date with the next release. General diagramming tools do not fix that - of the two closest ones, one imports nothing from a Salesforce org and the other only objects, on its Enterprise plan (<a href="#comparison">compared below</a>). So I built Diagramforce for my own projects (the diagrams in <Link to="/docs/salesforce/data-360/config/licensing/">my articles</Link> are drawn with it).</p>
+
+</div>
+
+<div className={app.pair}>
+  <div className={app.box}>
+    <p className={app.boxTitle}>A good fit if you</p>
+    <ul>
+      <li>document Salesforce projects - the architecture, the data model, the Flows and the processes</li>
+      <li>work with :product[Data 360] or Marketing Cloud, and want to import your mappings, batch data transforms and calculated insights, see when a new record is usable, and start from ready Data Views</li>
+      <li>build :product[Agentforce]{of=agentforce-360 as-written} agents, and want a map of each agent's topics, actions and the flows and Apex classes they call</li>
+    </ul>
+  </div>
+  <div className={app.box}>
+    <p className={app.boxTitle}>Look elsewhere if you</p>
+    <ul>
+      <li>need several people editing one diagram at the same time</li>
+      <li>draw mostly on a phone or a tablet (Diagramforce is built for a mouse or a trackpad)</li>
+    </ul>
+  </div>
+</div>
+
+<div className={app.sectionTitle}>
+
+## What's inside
+
+</div>
+
+{/* Feature 1: Diagram types, as the tiles of the app's New Diagram dialog. The icons are
+    the app's own (src/data/diagramforceTypeIcons.js), and the texts are the dialog's own (the
+    app writes Data 360 since 1.28). The Flow tile carries the line the dialog gets in the
+    release after 1.28.2 (given by the author on 30 November 2026): batch transforms load as
+    Flow diagrams since 1.28.2, and the 1.28.2 dialog does not name them yet. Each tile opens a blank diagram of its type through the
+    app's #new= address. The tiles are written out, never mapped from a list, so the
+    Markdown copy keeps them. */}
+<div className={app.block}>
+
+### Diagram types {#diagram-types}
+
+<p>Each diagram type has its own shapes and Auto Layout. They all follow the Salesforce Lightning Design System, with 1,700+ SLDS icons for clouds, products and integrations. Pick a tile to start a blank diagram of that type.</p>
+
+<div className={app.tiles}>
+  <div className={app.tile}>
+    <TypeIcon type="architecture" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=architecture">Architecture</a></p>
+    <p>Map system architecture, integrations, and infrastructure landscape.</p>
+  </div>
+  <div className={app.tile}>
+    <TypeIcon type="datamodel" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=datamodel">Data Model</a></p>
+    <p>Define objects, fields, and relationships like Schema Builder.</p>
+  </div>
+  <div className={app.tile}>
+    <TypeIcon type="datamapping" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=datamapping">Data Mapping</a></p>
+    <p>Map how fields flow from source to target, in :product[Data 360] or any other pipeline.</p>
+  </div>
+  <div className={app.tile}>
+    <TypeIcon type="flow" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=flow">Flow</a></p>
+    <p>Document Salesforce Flows, :product[Data 360] batch transforms and marketing journeys.</p>
+  </div>
+  <div className={app.tile}>
+    <TypeIcon type="process" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=process">Process</a></p>
+    <p>Design generic business processes and BPMN workflows.</p>
+  </div>
+  <div className={app.tile}>
+    <TypeIcon type="sequence" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=sequence">Sequence</a></p>
+    <p>Document request/response interactions between systems.</p>
+  </div>
+  <div className={app.tile}>
+    <TypeIcon type="gantt" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=gantt">Gantt Chart</a></p>
+    <p>Plan project timelines, tasks, milestones, and dependencies.</p>
+  </div>
+  <div className={app.tile}>
+    <TypeIcon type="org" />
+    <p className={app.tileTitle}><a href="https://diagramforce.com/#new=org">Org Chart</a></p>
+    <p>Document team hierarchy, roles, and responsibilities.</p>
+  </div>
+</div>
+
+</div>
+
+{/* Feature 2: Salesforce metadata. The picture is the result of an import: a journey from
+    the author's Salesforce demo org (Spring Arrivals Promotion Flow), read through the
+    Tooling API on 29 November 2026, converted with the Diagramforce plugin's
+    flow-to-diagramforce.mjs and rendered in both themes with its render-diagram.mjs. It is
+    shown as the articles show a diagram (Diagram.jsx), with a caption and the Open in
+    Diagramforce button, whose link is in src/data/diagramforcePageLinks.js. The app's Load dialog lists what it takes,
+    on its Paste and File tabs: a Flow (.flow-meta.xml or its Tooling API JSON), Data Cloud
+    mappings, a Data Cloud data graph, a role hierarchy query result, Mermaid, and
+    Diagramforce's own files. Since 1.28 Load also takes Salesforce objects (one FieldDefinition
+    query result), Data 360 data model objects (one REST response, with a picker) and a
+    context definition from Revenue Cloud or Industries, and since 1.28.2 a Data 360 batch data
+    transform (one REST response, drawn as a Flow diagram). Since 1.29 Load also takes Agentforce
+    agents (one query result, or an agent's planner file, drawn as an Architecture diagram), a SQL
+    query (a Data Mapping with the join Venn), a Data 360 calculated insight (its SQL as the same
+    mapping, the insight's columns marked dimension or measure) and five Data 360 lists for the
+    latency timeline (a Gantt chart in hours, also a template: Data 360 Latency Timeline). The New
+    Diagram tiles below keep the app's own texts, which 1.29 did not change. "Agentforce" is
+    :product[Agentforce]{of=agentforce-360 as-written}: of= because the name is shared, as-written so it
+    reads "Agentforce agents" as the app writes it, with the name history on hover (the author, 4 December 2026). The app's own words are in its Help >
+    Use Salesforce Metadata text (js/toolbar.js in its repository): read it again before
+    changing this list. */}
+<Feature reverse diagram="/img/apps/diagramforce/import-flow" width={1148} height={1164} link={pageLinks['import-flow']} caption="Diagram: a journey from a Salesforce demo org, converted from its metadata and rendered headless by the Claude plugin." alt="A marketing journey imported from a Salesforce demo org into Diagramforce: three Send Email steps with waits between them, a Wait Until Event that ends in Forward to Bot or in a timeout, and a table of the Flow's facts beside it">
+
+### Import a Salesforce Flow as an editable diagram {#salesforce-metadata}
+
+<p>Load the Flow, by file or by paste, and Diagramforce draws it from the org's own metadata, laid out the way Flow Builder had it. Each card keeps the detail behind it, such as the fields a Create or Update writes.</p>
+
+<ul>
+  <li>Takes the Flow's <code>.flow-meta.xml</code> source file or its Tooling API response, and detects the format itself</li>
+  <li>Draws your objects as a data model from one pasted query result, and your :product[Data 360] data model objects from one REST response</li>
+  <li>Draws a :product[Data 360] batch data transform as on the transform canvas - inputs, filters, joins, aggregates and outputs, each card holding its settings</li>
+  <li>Does the same for :product[Data 360] mappings, a data graph, a context definition and the role hierarchy</li>
+  <li>Maps your :product[Agentforce]{of=agentforce-360 as-written} agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call</li>
+  <li>Draws a timeline in hours of when a new :product[Data 360] record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through</li>
+  <li>Converts the metadata in your browser, so <strong>everything stays on your machine</strong></li>
+  <li>Takes anything else through an LLM (the <a href="#claude-plugin">Claude plugin or the LLM Spec</a> maps it to one of the diagram types)</li>
+</ul>
+
+<p className={app.small}>The Flow at the top of this page comes from my <Link to="/docs/salesforce/data-360/config/credit-consumption-alerts/">Data 360 Credit Consumption Alerts</Link> article, where you can open it in Diagramforce yourself.</p>
+
+</Feature>
+
+{/* Feature 3: Data Mapping. The picture starts at the mapping's top-left corner, so no
+    object is cut at the top or the sides. */}
+<Feature themed src="/img/apps/diagramforce/mapping.webp" alt="A Data 360 mapping of the Salesforce CRM Contact from its top: the source object, the Contact_Home Data Lake Object and the Individual, Contact Point Email and Contact Point Phone Data Model Objects, joined field by field">
+
+### Data 360 mapping diagrams, from source to Data Model Object {#data-mapping}
+
+<p>Where does this field come from, and what breaks if I change it? A Data Mapping diagram answers that, because it follows every field from its source through the Data Lake Object and the Data Model Object to the Activation.</p>
+
+<ul>
+  <li>Every link carries its mapping type, from Standard and Formula to Calculated Insight, and can hold its expression</li>
+  <li>Templates for the Salesforce CRM Contact mapping and the :product[Marketing Cloud Next]{bare} email, push and SMS mappings</li>
+  <li>Works for any other pipeline too, such as an ETL job or a set of SQL views</li>
+</ul>
+
+</Feature>
+
+{/* Feature 4: Lineage, pictured on a calculated insight since 4 December 2026, so the row
+    does not repeat the Contact mapping of the row above and the SQL import has a picture. The
+    insight is an example written for this page (.claude/reviews/clip-test-2026-12-04/
+    insight3.json): Individual, Sales Order and Sales Order Product with two LEFT JOINs, two
+    dimensions and three measures. It is pasted into Load as the app takes an insight (the Data
+    360 REST response), and the layout is the app's own, with the Venn on the right. Two things
+    are changed by hand: the app's question about join colours is answered "Keep grey", and the
+    four cards are 300 wide (260 on import), so the longest object name fits its header. The
+    pointer is on Days to First Order, the one column that reads two objects. Taken headless
+    with a drawn pointer, as a headless capture has none. */}
+<Feature reverse themed src="/img/apps/diagramforce/lineage.webp" alt="A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed">
+
+### Field-level lineage, also for SQL queries and calculated insights {#lineage}
+
+<p>Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. That works on a SQL query or a :product[Data 360] calculated insight too, because Diagramforce draws either one as a mapping. You get a card per table with the columns the query reads, each result column traced to the columns it comes from, and a Venn of the rows the joins return.</p>
+
+<p>In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return: every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.</p>
+
+</Feature>
+
+{/* Feature 5: Table view */}
+<Feature themed src="/img/apps/diagramforce/table.webp" alt="The Field Mapping table of the same diagram: one row per mapped field, with the data layer, object, field, data type and mapping type of its source and target">
+
+### Table view with CSV and Markdown export {#table-view}
+
+<p>The Diagram and Table switch turns a Data Mapping, Data Model, Flow or Gantt chart into a table of the same content. You can filter and sort it.</p>
+
+<ul>
+  <li>Exports to CSV, or copies as Markdown for your documentation</li>
+  <li>On a Data Mapping, warns you when a source field and its target have types that do not match</li>
+</ul>
+
+</Feature>
+
+{/* Feature 6: Data Model. Five Data Views cut from the app's own MCE Email Data Views
+    template to the fields queried most (.claude/diagrams/build-data-views.py), so the cards,
+    the keys and the relationships read at this size. Shown as the articles show a diagram. */}
+<Feature reverse diagram="/img/apps/diagramforce/data-model" width={1162} height={822} link={pageLinks['data-model']} caption="Diagram: the core email Data Views of Marketing Cloud Engagement, cut to the fields you query most." alt="A data model of five Marketing Cloud Engagement Data Views in three groups: _Job under Send, _Sent, _Open and _Click under Tracking, and _Subscribers. Each tracking view joins _Job on JobID and _Subscribers on SubscriberID, drawn in crow's foot notation with primary and foreign keys marked">
+
+### Data model diagrams with Marketing Cloud Data Views {#data-model}
+
+<p>The :product[Marketing Cloud Engagement]{bare} <Link to="/docs/salesforce/marketing-cloud-engagement/config/system-data-views/">Data Views</Link> and the :product[Marketing Cloud Next]{bare} Data Model Objects come as shape packs, fields included - you do not rebuild <code>_Sent</code> or <code>_Job</code> by hand. Relationships use crow's foot notation, with primary and foreign keys marked.</p>
+
+<ul>
+  <li>Draws your own objects from one pasted query result, with keys only, the top 25 fields or all of them on each card</li>
+  <li>Does the same for :product[Data 360] data model objects - pick the ones you want, and Add related brings in those linked to your pick</li>
+  <li>Imports fields from a CSV file, and shows API names, field lengths or key fields only (View menu)</li>
+  <li>Turns the model into a Data Mapping with the Map button</li>
+</ul>
+
+</Feature>
+
+{/* Feature 7: Drawing by hand, at the author's request (30 November 2026). It is the last
+    of the picture rows: the page leads with imports and the plugin, which is how he draws
+    most of his own diagrams and what the two closest tools lack. His framing for this row:
+    drawing by hand is a fully valid way to work, though not the default he recommends, for
+    people who think by drawing, for small edits and for working with people who use the web
+    app only. It is not "for what the org cannot give you": the plugin draws those too. The picture is a shape held
+    in the middle of a drag, so the guides and the spacing marks are in it: Streaming insights
+    in the pipeline diagram of the Data 360 Licensing article
+    (.claude/diagrams/licensing-pipeline.json), taken headless in both themes. The four
+    bullets are from the README's "Editing & layout" list in the Diagramforce repository. */}
+<Feature themed src="/img/apps/diagramforce/draw.webp" alt="An architecture diagram in the Diagramforce editor with one shape held in the middle of a drag: dashed guides line it up with the shape beside it, two marks show 32px gaps to the shapes above, and the zone around it is highlighted. The shape's properties are on the left and the shapes panel on the right">
+
+### Draw and edit any diagram by hand {#draw-by-hand}
+
+<p>You can do all of your work by hand, with no plugin and no import. That suits you when drawing is how you think, when a diagram needs a small edit, or when you work with people who use the web app only.</p>
+
+<ul>
+  <li>Guides snap a shape into line with its neighbours as you drag, and show the gaps in pixels</li>
+  <li>Containers, zones and pools grow and shrink with what you put in them</li>
+  <li>Auto Layout arranges a connected diagram in one click</li>
+  <li>Select a few shapes and save them as a template of your own, synced through your Google Drive once you connect it</li>
+</ul>
+
+<p className={app.small}>The diagram in the picture comes from my <Link to="/docs/salesforce/data-360/config/licensing/">Data 360 Licensing</Link> article.</p>
+
+</Feature>
+
+{/* Features 8 and 9, without pictures: comparing and presenting, storing and sharing. */}
+<div className={app.pair}>
+  <div className={app.box}>
+
+### Comment on a diagram and compare its versions {#compare}
+
+<p>Right-click any shape or connector to add a comment with your name on it. Select a shape, and its own comments stand out while the rest fade. Compare, in the View menu, sets your diagram against another tab or an earlier version from Google Drive, and marks what was added, changed or removed. Present puts one diagram on the full screen, and it stays editable while you talk.</p>
+
+  </div>
+  <div className={app.box}>
+
+### Save to your browser or Google Drive, share with a link or an embed {#share}
+
+<p>Your diagrams save to your browser, or to your own Google Drive with a version history. A Diagramforce link holds the whole diagram and opens with no sign-in, and a Google Drive link shares the live file with the people you choose. Share also copies an embed code - a read-only view of the diagram for Notion, Confluence, SharePoint or your own site. You can export JSON, PNG, WEBP, SVG or an animated GIF, and import Mermaid (in beta).</p>
+
+  </div>
+</div>
+
+{/* Feature 10: The Claude plugin. The words and the install steps follow the app's own
+    Help > Diagram with AI text (js/toolbar.js in its repository). Since 1.28 the marketplace
+    (github.com/MateuszDabrowski/claude) leads, as it brings updates, and the file upload is
+    the route for updating by hand. */}
+<div className={app.box} style={{marginTop: '1.5rem'}}>
+
+### A Claude plugin that draws diagrams from your org {#claude-plugin}
+
+<p>With the Diagramforce plugin, Claude draws the diagram for you. The plugin validates every diagram before it hands it over, so it opens intact.</p>
+
+<ul>
+  <li>Draws from a description, a screenshot, a whiteboard photo, or draw.io or Mermaid source</li>
+  <li>Reads your org through the Salesforce CLI on your machine: Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents, :product[Data 360] mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline</li>
+  <li>Renders a diagram to PNG, WEBP or SVG in a headless browser, ready for your documentation</li>
+  <li>Hands back an embed code for the page you are writing, when you ask for one</li>
+</ul>
+
+<p>To install it, open Plugins in Claude, choose Add &gt; Add marketplace, enter <code>MateuszDabrowski/claude</code> and install Diagramforce. <a href="https://github.com/MateuszDabrowski/claude">The marketplace</a> always holds the latest release. For control over what gets installed, download the plugin file from Help → Diagram with AI in Diagramforce and add it with Add &gt; Upload plugin - nothing changes until you upload a newer one.</p>
+
+<p className={app.small}>Do you work with another LLM? The LLM Spec describes the diagram format in one document. Any model can write a diagram from it, and Diagramforce loads it. The validator, the org import and the image rendering come only with the plugin.</p>
+
+<p className={app.heroActions} style={{margin: '1.5rem 0 0'}}>
+  <a href="https://github.com/MateuszDabrowski/diagramforce/tree/main/claude-plugin/diagramforce" className={clsx('button', styles.readButton, styles.wrapButton)}>See the plugin on GitHub</a>
+  <a href="https://github.com/MateuszDabrowski/diagramforce/blob/main/DIAGRAM_JSON_SPEC.md" className={clsx('button', styles.readButton, styles.wrapButton)}>Read the LLM Spec</a>
+</p>
+
+</div>
+
+{/* Feature 11: The other apps, one card each. */}
+<div className={app.sectionTitle}>
+
+### Works with SQL Studio and Slot {#integrations}
+
+</div>
+
+<div className={app.pair}>
+  <div className={app.box}>
+    <p className={app.boxTitle}><img src="/img/apps/diagramforce-icon.webp" alt="SQL Studio logo" width={32} height={32} style={{width: 32, height: 32, borderRadius: '7px', verticalAlign: 'middle', marginRight: '0.6rem'}} /><Link to="/sql-studio/#document">SQL Studio</Link></p>
+    <p>My SQL editor for :product[Marketing Cloud Engagement]{bare} opens a query in Diagramforce as a data model, or as a lineage from each source field to the target.</p>
+  </div>
+  <div className={app.box}>
+    <p className={app.boxTitle}><img src="/img/apple/slot/Slot_light.webp" alt="Slot app icon" width={32} height={32} style={{width: 32, height: 32, borderRadius: '7px', verticalAlign: 'middle', marginRight: '0.6rem'}} /><Link to="/slot/">Slot</Link></p>
+    <p>My Mac app for your Google and Microsoft accounts offers Diagramforce as an add-on for each account, with its own diagrams and its own Google Drive connection.</p>
+  </div>
+</div>
+
+<div className={app.narrow}>
+
+<p className={app.small} style={{textAlign: 'center'}}>The diagrams in my articles also come with an Open in Diagramforce button, so you can take any of them as the starting point for your own.</p>
+
+</div>
+
+{/* Privacy posture and licence, as two panels. */}
+<div className={app.pair} style={{marginTop: '3rem'}}>
+  <div className={app.box}>
+
+### Nothing Reaches Me
+
+<p>Diagramforce has no server of its own, no user accounts, no cookies, and no analytics or tracking. The app is a set of static files, and Google is contacted only when you connect your own Drive. <a href="#your-data">Your data</a> below has the details.</p>
+
+  </div>
+  <div className={app.box}>
+
+### Free, Commercial Use Included
+
+<p>Diagramforce is free under the European Union Public Licence 1.2 (EUPL 1.2). Any use is allowed as long as it keeps my credit, commercial use included. The diagrams you make are yours. Read the <a href="https://github.com/MateuszDabrowski/diagramforce/blob/main/LICENSE">full text</a> on GitHub, or the <a href="https://diagramforce.com/terms.html">Terms of Use</a>. The Diagramforce name and the MD logo are not part of the licence.</p>
+
+  </div>
+</div>
+
+{/* The comparison with the two closest general tools, at the author's request
+    (29 November 2026). It sits below the features, so the page shows Diagramforce first. Every draw.io and Lucidchart cell comes from that tool's own site,
+    read on 29 November 2026. Check them again before a rewrite, as plans and features change.
+    draw.io: drawio.com (free forever, no sign-up, Apache 2.0, "we cannot access" your data),
+    drawio.com/docs/features (storage in Google Drive, OneDrive, GitHub, the browser or the
+    device, and real-time editing with shared cursors through Google Drive, OneDrive and
+    Confluence), drawio.com/docs/diagram-types/salesforce-diagrams (the Salesforce shape
+    library), drawio.com/docs/manual/import/import-formats (diagram files, SQL, CSV, Mermaid:
+    no Salesforce source), drawio.com/docs/reference/diagram-generation (MCP server, plugins).
+    Lucidchart: lucid.co/pricing/lucidchart (Free with 3 editable documents and 75 shapes per
+    document, Individual at 9 USD and Team at 10 USD per user and month billed yearly, Lucid
+    AI on Free, Salesforce integration on Enterprise), and the help centre's "Overview of the
+    Salesforce integrations for Lucidchart" (templates and shape library on every plan) and
+    "Create an Entity Relationship Diagram in Lucidchart" (Schema Import from Salesforce on
+    Enterprise accounts only). That Lucidchart publishes no source is common knowledge, not a
+    line on its site. The prices stay out of the table, as they change most often. Headless
+    rendering is the plugin's render-diagram.mjs (its SKILL.md), and the import list for
+    Diagramforce is the one on the app's own Load dialog. The Pick lines name each tool's
+    own strengths: draw.io's integrations are the list on its homepage, and Lucidchart's
+    SAML sign-on and Salesforce integration are on the Enterprise column of its pricing page.
+    The Venn above the table (.claude/diagrams/diagramforce-compare-venn.json) repeats four
+    of its rows: Price and Account (one area, as Lucidchart has a free plan but needs an account),
+    Import from your org and Real-time co-editing. Change both together.
+    Its colours follow the theme: Diagramforce is blue in the light picture and red in the dark
+    one, as the page's primary colour is, so the figure carries a link per theme. In the light
+    picture Lucidchart is red and draw.io amber, in the dark one Lucidchart is amber and draw.io
+    blue (.claude/diagrams/build-compare-venn.py). */}
+<div className={app.sectionTitle}>
+
+## How it compares {#comparison}
+
+</div>
+
+<div className={app.narrow}>
+
+<p>draw.io and Lucidchart are the two general diagramming tools closest to Diagramforce.</p>
+
+<Diagram src="/img/apps/diagramforce/compare" width={878} height={701} link={pageLinks['compare']} linkDark={pageLinks['compare-dark']} caption="Diagram: free with no account, import from a Salesforce org and real-time co-editing. Each tool has two of the three." alt="A Venn diagram of Diagramforce, Lucidchart and draw.io. Diagramforce and draw.io are free and need no account, Diagramforce and Lucidchart share Salesforce import, Lucidchart and draw.io share real-time co-editing, and no area holds all three" />
+
+</div>
+
+<div style={{overflowX: 'auto'}}>
+  <table className={app.compare}>
+    <thead>
+      <tr><th></th><th>Diagramforce</th><th>draw.io</th><th>Lucidchart</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Price</th><td>Free</td><td>Free</td><td>Free with three editable documents, then paid per user</td></tr>
+      <tr><th scope="row">Account</th><td>Not needed</td><td>Not needed</td><td>Needed</td></tr>
+      <tr><th scope="row">Where your diagrams live</th><td>Your browser or your own Google Drive</td><td>Your device, your browser or your own cloud storage</td><td>Your Lucid account</td></tr>
+      <tr><th scope="row">Salesforce shapes</th><td>1,700+ SLDS icons, with Data Views and Data Model Object packs</td><td>A Salesforce shape library</td><td>A Salesforce shape library and templates</td></tr>
+      <tr><th scope="row">Import from your org</th><td>Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents, :product[Data 360] mappings, data model objects, batch data transforms, calculated insights and job schedules, data graphs, context definitions and the role hierarchy</td><td>No</td><td>Objects, on Enterprise plans</td></tr>
+      <tr><th scope="row">Real-time co-editing</th><td>No</td><td>Yes, with Google Drive or OneDrive</td><td>Yes</td></tr>
+      <tr><th scope="row">AI</th><td>A <a href="#claude-plugin">Claude plugin</a>, an LLM Spec for any other model, and headless rendering to an image</td><td>An MCP server and plugins for AI assistants</td><td>Lucid AI</td></tr>
+      <tr><th scope="row">Source code</th><td>Open, under the EUPL 1.2</td><td>Open, under Apache 2.0</td><td>Not published</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div className={app.narrow}>
+
+<ul style={{marginTop: '1.5rem', fontSize: '1.1rem'}}>
+  <li><strong>Pick Diagramforce</strong> if your diagrams are about Salesforce. It draws Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents and :product[Data 360] mappings from your org's metadata, and it is free with no account.</li>
+  <li><strong>Pick draw.io</strong> if you need a free, general editor inside the tools your team already uses, such as Confluence, Jira, Google Drive or VS Code.</li>
+  <li><strong>Pick Lucidchart</strong> if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.</li>
+</ul>
+
+</div>
+
+<div className={app.sectionTitle}>
+
+## Frequently asked questions {#faq}
+
+</div>
+
+<div className={app.narrow}>
+
+<details className={styles.faqDetails}>
+  <summary>Is Diagramforce free, also at work?</summary>
+
+  Yes, commercial use included, as long as my credit stays. It is open source under the EUPL 1.2, and there is no subscription.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Do I need an account or an install?</summary>
+
+  No. Open [diagramforce.com](https://diagramforce.com) and start drawing. It is tested in Chrome, Vivaldi and Safari, keeps working offline once it has loaded, and you can install it from the browser as an app of its own.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Can Diagramforce draw my existing Salesforce Flow or Data 360 mapping?</summary>
+
+  Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the metadata of your objects, your :product[Agentforce]{of=agentforce-360 as-written} agents, your :product[Data 360] mappings, data model objects, batch data transforms and calculated insights, a data graph, a context definition or the role hierarchy, and Diagramforce draws the diagram. A SQL query draws as a mapping of the tables it reads, and the schedules of your :product[Data 360] jobs as a timeline of when a new record is usable. The [Claude plugin](#claude-plugin) fetches that metadata for you through the Salesforce CLI.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Where are my diagrams stored?</summary>
+
+  In your browser's storage, until you connect your own Google Drive. A browser can clear a site's storage after a few weeks without a visit, so **save a diagram you care about as a file, or connect Drive**. Diagramforce marks a diagram that lives only on your device.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Can two people edit a diagram at the same time?</summary>
+
+  No, not at the same time. A Google Drive link shares the live file with the people you choose, and a Diagramforce link gives them a copy of their own.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Can I embed a diagram in Confluence, Notion or my own site?</summary>
+
+  Yes. Share copies an embed code - a read-only view that shows the diagram alone, fitted to its frame, with a way to open it in Diagramforce. Nothing is uploaded, as the diagram travels inside the code. A diagram you share publicly from Google Drive can get a live embed, which always shows the latest version.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Can I import a diagram from Mermaid or draw.io?</summary>
+
+  Mermaid source imports as an editable diagram, and the import is still in beta. It covers flowcharts, state, entity relationship and sequence diagrams and Gantt charts. There is no converter for draw.io files, but the [Claude plugin](#claude-plugin) reads a draw.io source or a screenshot and redraws it.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Does it work on a phone or a tablet?</summary>
+
+  It opens and has a layout for small screens, and touch works with limits. Diagramforce is built for drawing with a mouse or a trackpad, so use a computer for anything more than a look or a small fix.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Is Diagramforce a Salesforce product?</summary>
+
+  No. It is my own project. It is not created, sponsored or endorsed by Salesforce, or otherwise affiliated with it.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Does Diagramforce support [feature X]?</summary>
+
+  What Diagramforce does today is listed above. If the feature you need isn't there, write in, as feature requests inform what ships next.
+
+</details>
+
+</div>
+
+<div className={app.sectionTitle}>
+
+## Support {#support}
+
+</div>
+
+<div className={app.narrow}>
+
+<p>Found a bug? Open an issue on <a href="https://github.com/MateuszDabrowski/diagramforce/issues">GitHub</a>. For a question or a feature idea, email **<Email user="support_diagramforce" />**. Help → Copy diagnostics in Diagramforce gives you a plain-text report of your version, browser and recent errors to paste in. It makes most issues quicker to diagnose.</p>
+
+</div>
+
+<div className={app.sectionTitle}>
+
+## Your data {#your-data}
+
+</div>
+
+<div className={app.narrow}>
+
+<p>Diagramforce is a set of static files served from GitHub Pages through Cloudflare. Those two see what any web host sees when the files load - your IP address and your browser. Nothing else is sent, as there is no Diagramforce server to send it to.</p>
+
+<p>Your diagrams live in your browser's storage. They leave it in three cases, each one started by you:</p>
+
+* **An export or a copy**, which hands the file or the image to you.
+* **A Diagramforce link**, which holds the diagram after the `#` of the address. A browser never sends that part to a server, but anyone who has the link can open the diagram, and a link you have shared cannot be taken back.
+* **Google Drive**, once you connect it. Diagramforce asks only for the files it created itself or that you opened with it, and saves your diagrams into your own Drive.
+
+<p>The <a href="https://diagramforce.com/privacy.html">Privacy Policy</a> on diagramforce.com has the full text.</p>
+
+</div>
+
+{/* The closing band: the same two buttons as the first screen. */}
+<div className={app.closing}>
+
+## Start drawing {#start}
+
+<p className={app.heroActions}>
+  <a href="https://diagramforce.com" className={clsx('button', styles.actionButton)}>Open Diagramforce</a>
+  <a href="https://github.com/MateuszDabrowski/diagramforce" className={clsx('button', styles.readButton)}>View on GitHub</a>
+</p>
+
+</div>
+
+</div>

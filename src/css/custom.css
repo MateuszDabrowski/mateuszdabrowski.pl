@@ -146,12 +146,15 @@ html[data-theme='dark'] {
 
 /* Tooltips for the navbar icons. The profile links show their aria-label, the
    colour mode toggle (src/theme/ColorModeToggle) its data-tooltip. Only on
-   devices with hover, so a tap on a phone does not leave one open. */
+   devices with hover, so a tap on a phone does not leave one open.
+   icon-tooltip is the same tooltip for an icon link in a page: the GitHub mark
+   of an app row (src/components/AppShowcase.js). */
 .header-rss-link,
 .header-linkedin-link,
 .header-salesforce-link,
 .header-github-link,
-.navbar [data-tooltip] {
+.navbar [data-tooltip],
+.icon-tooltip {
   position: relative;
 }
 
@@ -160,7 +163,8 @@ html[data-theme='dark'] {
   .header-linkedin-link:is(:hover, :focus-visible)::after,
   .header-salesforce-link:is(:hover, :focus-visible)::after,
   .header-github-link:is(:hover, :focus-visible)::after,
-  .navbar [data-tooltip]:is(:hover, :focus-visible)::after {
+  .navbar [data-tooltip]:is(:hover, :focus-visible)::after,
+  .icon-tooltip:is(:hover, :focus-visible)::after {
     content: attr(aria-label);
     position: absolute;
     top: calc(100% + 0.4rem);
@@ -181,6 +185,13 @@ html[data-theme='dark'] {
 
   .navbar [data-tooltip]:is(:hover, :focus-visible)::after {
     content: attr(data-tooltip);
+  }
+
+  /* In a page the tooltip opens above its icon: the icon sits at the bottom
+     of a card that clips what leaves it. */
+  .icon-tooltip:is(:hover, :focus-visible)::after {
+    top: auto;
+    bottom: calc(100% + 0.4rem);
   }
 }
 
@@ -496,6 +507,18 @@ article {
 /* The page's own container only caps the width; the MDX page around it
    already pads the sides, so two paddings would double the phone gutter. */
 .apps-page article .container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* An app page on the new layout (src/components/AppPage.jsx, piloted on the
+   Diagramforce page) sets a picture beside its text, so it lifts the reading
+   width in the same way. Its text-only blocks cap themselves at 800px. */
+.app-page article {
+  max-width: none;
+}
+
+.app-page article .container {
   padding-left: 0;
   padding-right: 0;
 }
@@ -862,6 +885,14 @@ html[data-theme='dark'] article header>h1 {
   font-size: 0.9rem;
   color: var(--ifm-color-emphasis-700);
   text-align: center;
+}
+
+/* The paragraph in italics right under a table is that table's caption
+   (plugins/rehype-table-captions marks it). It takes the look of the caption
+   under a <Diagram>: smaller than body text, and 0.75rem from its table. */
+.markdown p.table-caption {
+  margin-top: -0.25rem;
+  font-size: 1rem;
 }
 
 /* Salesforce product names written as :product[...] (plugins/product-names).
