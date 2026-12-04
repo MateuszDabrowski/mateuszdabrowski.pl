@@ -1,6 +1,6 @@
-# Slot - Gmail and Outlook Accounts in One Mac App
+# Slot - Gmail and Outlook Desktop App for Mac
 
-> Every Google and Microsoft account in one native Mac app, each with completely isolated data. Mail, Calendar, Drive, Meet, Outlook, Teams and more.
+> Slot is a Gmail and Outlook desktop app for Mac. Every Google and Microsoft account signed in at once, with unread on the Dock and call controls.
 
 Source: https://mateuszdabrowski.pl/slot/  
 Author: Mateusz Dąbrowski  
@@ -8,112 +8,191 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ![Slot app icon](https://mateuszdabrowski.pl/img/apple/slot/Slot_light.webp)
 
-Your tools, under your control
+Gmail and Outlook as a desktop app on your Mac
 
-Slot is a desktop app for everyone who works with one or more Google and Microsoft accounts on Mac. All your inboxes - and the rest of Google's and Microsoft's productivity apps - in one native Mac window, with everything a browser tab can never give you: unread on the Dock, notifications with per-account quiet hours, meeting countdowns, your call's mute one click away, and links that always open as the right account. All of them signed in at once, each in its own sealed session. No signing out, no private windows, no hunting through tabs.
+Slot is a desktop app for everyone who works with one or more Google and Microsoft accounts on Mac. Gmail, Outlook and the other Google and Microsoft apps open in one Mac window, with all your accounts signed in at once.
 
 [![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6796483262)
 
-One purchase. No subscription, ever.
+One purchase. No subscription, ever. For Mac, with macOS 26 or later.
 
-Mac\
-Requires macOS 26 or later
+![Slot's main window on a Gmail inbox with the agenda open beside the account rail: today's meetings of three accounts in their colours and the countdown to the next one. The rail shows unread counts, a New marker and a signed-out account](https://mateuszdabrowski.pl/img/apple/slot/page/hero.webp)
 
-![Slot showing a Gmail account, with the account rail on the left](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Mail.webp)
+Your mail as a Mac app
+Unread counts on the Dock and on each account's tile, and notifications that name the sender and subject.
+
+Every account at once
+Work and personal signed in at the same time, one click apart, in sessions macOS keeps apart.
+
+Meetings and calls
+A countdown to each account's next meeting, one agenda across all of them, and your call's mute from any window.
 
 ## Why Slot
 
 Mailplane was my way to have Gmail as a desktop app on my Mac. In 2021 its makers stopped selling it and adding features, as they could no longer promise it would keep working. I tried many alternatives, and finally built Slot to replace it. It keeps several Google accounts side by side, and adds Microsoft accounts and everything I had missed in a browser tab.
-Everything Gmail and Outlook already give you - and:
 
-› Unread counts on the Dock and on every account tile\
-› A New badge for what arrived since you last looked\
-› Native notifications that name the sender and subject\
-› Quiet hours and alert pauses, per account\
-› Meeting countdowns under each account's tile\
-› An agenda of every account's day on one timeline - today, tomorrow, or a month\
-› A live pill for the call you are on - mute camera or mic from any window\
-› Draw over the page while you share your screen, and keep your name off Slot's bars\
-› Idle tabs give their memory back, and reload when you return
+A good fit if you
 
-› mailto: links that ask which account should send\
-› Each account's links routed to the browser you chose\
-› Meeting and document links from any app, opened as the right account\
-› Docs, Sheets, Slides, Word, Excel and PowerPoint in their own windows\
-› All nineteen Google and Microsoft apps, each on or off per account\
-› Up to four notes and a list of favourite files, one click from any window\
-› Every account in its own isolated session, enforced by macOS\
-› Diagramforce, a free diagramming tool, as an optional add-on\
-› One purchase - no subscription, ever
+- spend your day in Meet or Teams calls, and want your mute and your next meeting within reach in every window
+- keep work, personal or several clients' accounts apart, but easy to reach in one place
+- want each account's links to open in its own browser
+- want Calendar, Drive, Teams and OneDrive in the same window as your mail
+- want to pay once, with no subscription
+
+Look elsewhere if you
+
+- need one search across all your accounts, or a unified inbox
+- work on Windows, an iPhone or an iPad, or on a Mac older than macOS 26
+- want a mail client that works offline and keeps your mailbox on your Mac
+- use a mail provider other than Google or Microsoft
 
 ## What's inside
 
-### Unread You Can Actually See
+### Unread counts for every Gmail and Outlook account
 
-Slot watches every account for new mail, so counts appear on the Dock icon and on every account tile without you opening a single tab, and a **New** marker tells you a new message arrived since you last looked. Notifications are native, name the sender and subject, and are configurable per account - including quiet hours and a pause for a set number of days, so a work account can go quiet at 18\:00 while a personal one does not.
+Do you keep a Gmail tab open only to see whether something arrived? Slot watches every account for new mail, and shows the counts on the Dock icon and on every account tile without you opening a single tab.
 
-![Unread badges on the account rail and a native notification](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Notifications.webp)
+- Marks an account **New** when a message arrived since you last looked
+- Names the sender and subject in a native notification, and lets a meeting that is starting now through a Focus as a Time Sensitive alert
+- Gives each account its own quiet hours and pauses, so a work account can go quiet at 18\:00 while a personal one stays on
+- Flags a signed-out account on its tile and on the Dock, so it never reads as zero unread
 
-### Meetings Before They Start
+Gmail's count covers the whole Inbox, Promotions and Social included, so it can read higher than Gmail's Primary tab.
 
-Paste your calendar's private address once and Slot shows what is coming up under each account, with a reminder at the lead times you choose. The calendar is parsed on your Mac - recurring events, exceptions, time zones and all - with no sign-in and no account access beyond that one address. All-day blocks stay out of the way, and a Join button takes you straight into the call. Once you are on it, the call becomes a live pill under its account's tile, and the camera and microphone controls follow it into every window - so you can mute while reading a spreadsheet, without going back to find the call. When you share your screen, a pencil in every window's bar draws over the page for the people watching - pen, highlighter, rectangle, arrow and numbered markers you can move - and clears when you are done.
-If your microphone does not start, its icon turns amber and Slot shows the fix, with a button to rejoin. If another app takes your AirPods mid-call, **Meeting → Restart Call Sound** brings the call back to them. And quitting Slot during a call asks first, so a stray ⌘Q never drops you out of a meeting.
+![The account rail beside a Gmail inbox: unread counts on the account tiles, a New marker and a meeting countdown on the Outlook tile, and a signed-out Gmail tile marked with an exclamation mark](https://mateuszdabrowski.pl/img/apple/slot/page/unread.webp)
 
-![A live call and the next meeting, as pills under the account tile](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Meetings.webp)
+### Multiple Gmail and Outlook accounts, signed in side by side
 
-### Your Day and Your Mute, in the Menu Bar
+Work and personal stay signed in at the same time, one click apart, and you never sign out of one to check the other. Give each account its own colour, and the whole window tells you which identity you are in before you read a word.
 
-Today's date and the time to your next meeting sit in the menu bar, accessible in every app you use - with the status of microphone and camera your call is holding. Click it and today's agenda opens right there. Right-click to mute, open the call's window, open a favourite, or start a timer (count up, count down, stay on time during presentations and work) - without bringing Slot forward first. Slot stays in the Dock with its unread badge.
+- Keeps every account in a session of its own, with separate cookies and caches. macOS enforces the separation, and no page in one account can reach anything in another
+- Shows the apps you choose for each account, out of nineteen from Google and Microsoft
+- Pulls any tab out into its own window to tile beside another account's, and every window says whose it is
 
-![Slot's menu bar item with its menu open over a document window: mute, the call, a running timer, accounts and favourites](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Documents.webp)
+![Two Slot windows: the main window in front on an Outlook mailbox, in amber, with the rail of four accounts, and a Gmail inbox behind it in a window of its own, in blue](https://mateuszdabrowski.pl/img/apple/slot/page/accounts.webp)
 
-### Your Whole Day, Across Every Account
+### Links and mailto: that open in the right account
 
-One column holding every account's meetings at once, drawn to scale, with a line for now - so a clash between work and personal is a thing you can see rather than a thing you find out about. Overlaps are marked even when the two meetings belong to different accounts. Today, tomorrow, or a month of dates to plan against, and you can mark the days you are not fully free: recurring blockers, a day of travel, a week taken off. Those marks are your own and are not shared with any calendar.
-Track the time zones you work with - per account, so the Dubai partner's clock belongs to the work calendar and never to the personal one. The line for now says the time there, an empty slot says what the meeting you are about to propose would be there, and resting on any meeting opens a card with the organiser, the guests and your reply, the location, the description, and the times in every zone that account tracks.
+Which account should answer when you click an email address? With Slot as your Mac's handler for `mailto:` links, it asks, and shows every account by its picture and colour.
 
-![Every account's meetings in one column, with the time in Casablanca and Dubai on the line for now](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Agenda.webp)
+- Sends each account's links to the browser you chose for it, so the Jira link in a work mail opens in the browser that is signed in as work
+- Sends one account's links to Chrome and another's to Safari, and opens a Google account's Drive files in Slot or in the browser you choose
+- Opens a meeting or document link from Slack, Notes or a ticket as the right account, with a right-click and **Services → Open in Slot**, or with ⌘⇧O
+- Opens a SharePoint file shared to your Gmail address, or a Google Doc shared to your Outlook one, in the account it was sent to
 
-### Notes and Files That Follow You
+![The account chooser that a mail link opens: send to an address from Personal, Outlook, Work or Gmail, each with its picture and colour](https://mateuszdabrowski.pl/img/apple/slot/page/links.webp)
 
-Up to four notes, one click from any window - each shared everywhere, or belonging to the account you are in. Type `- `, `1. `, `[] ` or `# ` and the line becomes what you meant; tick a checkbox and the count on the rail goes down. They are files on your Mac and sync nowhere, and each account comes back to the note it last had open. Beside them, the documents you keep coming back to: bookmark any Drive, Docs or Office file and it joins one list spanning every account - each row wearing its file type in its account's colour, filterable by account, type and tag - and each one opens in the account that owns it.
+### One agenda for every account's calendar
 
-![A note open beside the mailbox, one click from the rail](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Notes.webp)
+Are you double-booked between your work and your personal calendar? One column holds every account's meetings at once, drawn to scale, with a line for now. Overlaps are marked even when the two meetings belong to different accounts.
 
-### Every Link, the Right Account
+- Joins a Meet or Teams call with one click on its meeting, and the call opens in the account it belongs to
+- Tracks the time zones you work with, per account - the Dubai partner's clock belongs to the work calendar and never to the personal one
+- Says what a meeting you are about to propose would be in those zones, and opens a time zone converter with ⌘⇧T
+- Starts an event in the account you choose from a click on an empty hour, and opens a card with the organiser, the guests and your reply for any meeting
+- Switches to tomorrow or to a month of dates, where you mark the days you are not fully free. You set those marks yourself, and no calendar sees them
 
-Make Slot your mail handler and every `mailto:` asks which account should send. Links going the other way are routed per account too: send one account's links to Chrome and another's to Safari, or keep them inside Slot - so the Jira link in a work mail opens in the browser that is signed in as work. Any tab can be pulled out into its own window and tiled beside another account's, and every window says whose it is.
-A meeting or document link that reaches you somewhere else - Slack, Notes, a ticket - gets the same care: right-click it, choose **Services → Open in Slot**, and it opens as the right account. A SharePoint file shared to your Gmail address, or a Google Doc shared to your Outlook one, opens in Slot too, in the account it was sent to.
+Slot reads each account's calendar on your Mac from its private calendar address, with no sign-in and no account access beyond that one address.
 
-![Per-account settings: colours, apps, quiet hours, and which account answers links](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Compose.webp)
+![The agenda over an Outlook mailbox: meetings of three accounts in their colours, two overlapping meetings side by side, the line for now with Dubai's time, and a meeting's card that names the overlap and gives its time in Dubai](https://mateuszdabrowski.pl/img/apple/slot/page/agenda.webp)
 
-### Accounts That Cannot See Each Other
+### Meet and Teams calls, with mute in every window
 
-Every account runs in its own website data store - separate cookies, separate sessions, separate caches. This is not a profile switcher and not a private window: the separation is the architecture, not a setting - enforced by macOS, so no page in one account can reach anything in another. Give each account its own colour and the whole window tells you which identity you are in before you read a word.
+Where is the tab with your call? In Slot a Meet or Teams call has a window of its own, and its camera and microphone controls sit in every window's bar and in the menu bar. A live pill on the rail brings the call back to the front.
 
-![A Microsoft account in its own colour, every other account one click away on the rail](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-TwoAccounts.webp)
+- Keeps the agenda, your notes and your favourite files in the call window's bar
+- Draws over the page while you share your screen, with a pen, a highlighter, rectangles, arrows and numbered markers
+- Counts down to a meeting under its account's tile within the hour before it, reminds you at the lead times you choose, and joins a Meet or Teams call with a click
+- Warns you when your microphone did not start, and asks before a stray ⌘Q drops you out of a meeting
+
+![The top of a Teams call in its own Slot window: Slot's bar with the camera and microphone muted, the agenda, notes and favourites buttons, and Teams' toolbar under it](https://mateuszdabrowski.pl/img/apple/slot/page/calls.webp)
+
+### Your agenda, next meeting and mute in the menu bar
+
+Today's date and the time to your next meeting sit in the menu bar, in every app you use, with the status of the microphone and camera your call is holding. Click it, and your full agenda opens right there.
+
+- Mutes your call, opens its window or opens a favourite file from a right-click, without bringing Slot forward first
+- Starts a timer that counts up, counts down or runs to the end of the current meeting
+
+![The top right of a Mac's screen: Slot's menu bar item with the date, a call's muted microphone and camera and the countdown to the next meeting, and the top of the agenda open under it](https://mateuszdabrowski.pl/img/apple/slot/page/menu-bar.webp)
+
+![The Notes panel open on a note for a release: a heading, a checklist with two boxes ticked and two open, a short list, and tabs for a shared note and the account's own](https://mateuszdabrowski.pl/img/apple/slot/page/notes.webp)
+
+### Notes, one click from any window
+
+Where do you write down what was agreed in a call? Up to four notes sit one click from every window, the call's included. A note is shared across all your accounts or belongs to one, so a client's notes open with that client's account.
+
+- Formats headings, lists and checklists as you type, and shows your unfinished checkboxes as a count on the rail and on every window's bar
+- Keeps every note as a file on your Mac that syncs nowhere, and that TextEdit, Pages or Word can open
+
+![The Favourites panel: six files from four accounts, each with its type in its account's colour and a tag, under filters by account, type and tag](https://mateuszdabrowski.pl/img/apple/slot/page/favourites.webp)
+
+### Favourite files across every account
+
+Drive's Starred list covers one account. Slot's favourites hold the documents of every account in one list, and each opens as the account that owns it.
+
+- Takes any Drive, Docs or Office file, and shows its type in its account's colour
+- Filters the list by account, type and tag
+- Opens from the call window's bar and from the menu bar too
+
+Also in Slot
+
+- Idle tabs give their memory back, and reload when you return
+- Docs, Sheets, Slides, Word, Excel and PowerPoint in their own windows
+- [Diagramforce](https://mateuszdabrowski.pl/diagramforce/), a free diagramming tool, as an optional add-on
+- Behaves like a Mac app: printing, drag-and-drop attachments, find in page, keyboard shortcuts between accounts and launch at login
+- One purchase - no subscription, ever
 
 ### Nothing Reaches Me
 
-No account to create, no servers of mine, no analytics, no telemetry, no crash reporting and no third-party code of any kind. Slot never asks for, reads or stores your password - sign-in happens on your provider's own page.
+Is it safe to sign in to a work account here? Sign-in happens on your provider's own page, and Slot never asks for, reads or stores your password. Nothing reaches me either: there is no account to create, no server of mine, no analytics, no telemetry, no crash reporting and no third-party code of any kind. The [privacy policy](https://mateuszdabrowski.pl/slot/#privacy-policy) below has the details.
 
 ### Yours to Lock
 
-Require Touch ID to open Slot, and while it is locked every window but your call's is covered, with no account names or pictures showing. Camera and microphone go only to Meet and Teams - no other page can even ask. Presenting? One switch hides Slot from your screen share: the main window, everything but one account, or every window - the audience sees a black card, you keep seeing it all. A second switch takes your name, address and picture off Slot's own bars and window titles for the share; what the page shows of you stays. Removing an account deletes all of its data.
+Require Touch ID to open Slot, and while it is locked every window but your call's is covered, with no account names or pictures showing.
 
-## Support
+- Hides Slot from your screen share with one switch: the main window, everything but one account, or every window. The audience sees a black card, and you keep seeing it all
+- Takes your name, address and picture off Slot's own bars and window titles for the share. It cannot hide what Gmail or Teams show of you on the page
+- Gives the camera and microphone only to Meet and Teams, and refuses every other page before macOS is asked
+- Deletes all of an account's data when you remove the account
 
-Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at] mateuszdabrowski.pl**. Include your macOS version and which provider the account is with - it makes most issues quicker to diagnose. I read every email.
+## How it compares
 
-### Frequently asked questions
+Mailplane, the app I used before Slot, and Smails, the closest one you can buy today, work the way Slot does, with the providers' web apps in a Mac window. Mailplane takes only Google accounts, and of the two, only Smails is still on sale.
+
+|                          | Slot                                                                                                                                         | Smails                                                                        | Mailplane                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| On sale                  | Yes, on the Mac App Store                                                                                                                    | Yes                                                                           | No: Mailplane 4 is no longer sold, and Mailplane 5 has no release date   |
+| Price                    | $2.99 once                                                                                                                                   | Free for one account, $9.99 once for unlimited accounts                       | Mailplane 5 is announced as a subscription                               |
+| Platforms                | Mac, macOS 26 or later                                                                                                                       | Mac, macOS 15 or later, and Windows                                           | Mac                                                                      |
+| Accounts                 | Google and Microsoft                                                                                                                         | Google and Microsoft                                                          | Google                                                                   |
+| Apps of each account     | Nineteen, such as Gmail, Calendar, Drive, Meet, Outlook, Teams and OneDrive, each on or off per account                                      | Gmail, Outlook and Google Calendar                                            | Gmail, Calendar and Contacts                                             |
+| Unread and notifications | On the Dock and every account tile, with quiet hours per account                                                                             | Unread badges, a Dock count and native notifications, with a mute per account | Unread count in the menu bar, notifications with archive and quick reply |
+| Meet and Teams calls     | Run in a window of their own, with mute in every window and the menu bar, and a countdown to the next meeting                                | Open in your default browser                                                  | Open in your default browser                                             |
+| Links in your mail       | Open in the browser you choose for each account                                                                                              | Open in your default browser                                                  | Open in your default browser                                             |
+| Search across accounts   | No, on purpose: one search box would send the same words to every account, and a client's name would land in another client's search history | Across Gmail accounts                                                         | Across Gmail accounts                                                    |
+
+- **Pick Slot** if you want meeting countdowns and call controls beside your mail, or more than Gmail, Outlook and Calendar, such as Drive, Teams and OneDrive.
+- **Pick Smails** if you also work on Windows, or need a single account for free.
+- **Keep Mailplane** if you already own a Mailplane 4 licence and don't need more features.
+
+## Frequently asked questions
+
+**Can I use Gmail and Outlook as a desktop app on a Mac?**
+
+Yes. Slot opens Gmail, Outlook and the rest of Google's and Microsoft's web apps in one native Mac window, with unread counts on the Dock, native notifications and call controls that a browser tab does not have. Your mail stays with Google and Microsoft, as it does in a browser.
+
+**Is Slot a Mailplane alternative?**
+
+Yes. I built Slot to replace Mailplane, which stopped selling licences in 2021. Slot keeps several Google accounts side by side, as Mailplane did, and adds Microsoft accounts, meetings and calls. [How it compares](https://mateuszdabrowski.pl/slot/#comparison) sets Slot beside Mailplane and Smails.
 
 **Can I stay signed in to several Gmail and Outlook accounts at once on a Mac?**
 
-Yes, that is what Slot is for. Every Google and Microsoft account you add stays signed in at the same time, each in its own isolated session, so there is no signing out and no private window. Each account has its own tile on the rail, one click away from the others.
+Yes. Every Google and Microsoft account you add stays signed in at the same time, each in its own isolated session. Each account has its own tile on the rail, one click away from the others.
 
 **How is Slot different from browser profiles or pinned tabs?**
 
-It keeps your accounts apart as strictly as separate browser profiles do, because every account runs in its own website data store, enforced by macOS. On top of that, it adds what a browser tab cannot give you: unread counts on the Dock, native notifications with quiet hours for each account, meeting reminders, your call's mute one click away, and links that open as the right account.
+It keeps your accounts apart as strictly as separate browser profiles do, because every account runs in its own website data store, enforced by macOS. On top of that, it adds what a browser tab cannot give you: unread counts on the Dock, native notifications with quiet hours for each account, meeting reminders, your call's mute one click away, and links that open in the browser you chose for each account.
 
 **Is Slot a subscription?**
 
@@ -121,11 +200,11 @@ No. Slot is one purchase on the Mac App Store, with no subscription, no ads and 
 
 **Is my mail stored on my Mac?**
 
-No. Slot shows Google's and Microsoft's own web apps, so your mail, files and calendar stay on their servers exactly as they do in a browser. Slot is not an offline client and does not download your mailbox. What it keeps locally is small: your account list, its settings, and each account's session.
+No. Slot shows Google's and Microsoft's web apps, so your mail, files and calendar stay on their servers exactly as they do in a browser. Slot is not an offline client and does not download your mailbox. What it keeps locally is small: your account list, its settings, and each account's session and website cache, as a browser keeps them.
 
 **Do my accounts share a login?**
 
-Never. Each account has its own website data store, so cookies and sessions from one are invisible to the others. That is the whole point of the app - you can be signed into two Google accounts at once without either knowing about the other, and without a private window.
+Never. Each account has its own website data store, and cookies and sessions from one are invisible to the others. You can be signed into two Google accounts at once without either knowing about the other.
 
 **My passkey doesn't work when signing in.**
 
@@ -139,7 +218,9 @@ Google accounts - personal Gmail or Workspace - and Microsoft accounts, both con
 
 **My admin has disabled calendar feed addresses.**
 
-Some Workspace administrators hide the secret iCal address. For Google accounts, Slot can instead read today's Meet-linked meetings from the Meet page - switch on the fallback in **Settings → Accounts → Calendar feed**. It only finds meetings that have a Meet link, and it reads Google's own page, so it can stop working when they redesign it.
+Some Workspace administrators hide the secret iCal address. For Google accounts, Slot can instead read today's Meet-linked meetings from the Meet page - switch on the fallback in **Settings → Accounts → Calendar feed**. It finds only today's meetings that have a Meet link, takes each one as an hour long, offers no join link, and can use over a gigabyte of memory. It reads Google's own page and can stop working when Google redesigns it.
+
+Many Microsoft work tenants turn calendar publishing off too. There is no fallback there, and such an account shows no meeting countdown.
 
 **Can I open two accounts side by side?**
 
@@ -147,11 +228,21 @@ Yes. Right-click any tab and choose **Open as Window**. The tab stays in the str
 
 **Does Diagramforce's Google file picker work in Slot?**
 
-On macOS 27.2 and later, yes - the whole-Drive search and Add to Shared Drive included. The first time you open it in an account, Google asks you to allow cookies, and then macOS asks the same. Allow both, and after that it opens straight away. On earlier macOS, WebKit sends the picker's frame no cookies inside an app, so it cannot sign in (reported to Apple as FB24880571, WebKit bug 324733). There, saving, loading and sharing work in Slot as they do in a browser, and the two doors that need the picker need Diagramforce in a browser.
+On macOS 27.2 and later, yes - the whole-Drive search and Add to Shared Drive included. The first time you open it in an account, Google asks you to allow cookies, and then macOS asks the same. Allow both, and after that it opens straight away. On earlier macOS, WebKit sends the picker's frame no cookies inside an app, so it cannot sign in (reported to Apple as FB24880571, WebKit bug 324733). There, saving, loading and sharing work in Slot as they do in a browser, and the whole-Drive search and Add to Shared Drive need Diagramforce in a browser.
 
 **Does Slot support \[feature X]?**
 
-The current scope is described above. If the feature you need isn't there, write in - I read every email and feature requests inform what ships next.
+If it is not on this page, Slot does not do it yet. Write in - I read every email and weigh every request for the next release.
+
+## Get Slot
+
+[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6796483262)
+
+One purchase. No subscription, ever.
+
+## Support
+
+Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at] mateuszdabrowski.pl**. I read every email.
 
 > **Note: Reporting a bug**
 >
@@ -166,7 +257,7 @@ The current scope is described above. If the feature you need isn't there, write
 
 ## Privacy Policy
 
-Last updated: November 18, 2026
+Last updated: 18 November 2026
 
 Slot is built by Mateusz Dąbrowski. This policy explains what the Slot app does with your data. The short version: Slot sends nothing to me, and it keeps every account apart from every other one. The longer version matters, because Slot is a container for accounts you already have with Google and Microsoft, and a lot of what happens inside it is between you and them.
 
