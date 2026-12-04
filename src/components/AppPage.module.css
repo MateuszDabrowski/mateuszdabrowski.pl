@@ -1,0 +1,790 @@
+/* The app-page layout piloted on the Diagramforce page. See AppPage.jsx.
+
+   It takes the look of the homepage and About Me: full-width dark bands
+   (.aboutHero and .darkBand in AboutMe.module.css), cards as panels (.panel in
+   src/pages/styles.module.css: 8px corner, the card background and
+   --md-card-shadow), section headings as .sectionHeading (Courier, uppercase,
+   between < and />), panel titles in the primary colour, and buttons by the
+   site's two fills: actionButton acts, readButton leads to a page to read. */
+
+/* ---- First screen ---- */
+
+/* A full-width band: the colour is carried sideways by a spread shadow and
+   clipped back to the band's own height, as on About Me and the Apps page. */
+.hero,
+.closing {
+  --band: #212121;
+  border-radius: 0;
+  background-color: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .hero,
+html[data-theme='dark'] .closing {
+  --band: var(--ifm-card-background-color);
+}
+
+/* Pulled up by the page's top margin, so the band meets the navbar. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin: -2rem 0 0;
+  padding: 3rem 0;
+}
+
+.heroText h1 {
+  margin: 0.75rem 0 0.25rem;
+  color: #ffffff;
+  font-size: 3.25rem;
+  line-height: 1.1;
+}
+
+.heroIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  box-shadow: var(--md-card-shadow);
+}
+
+/* Balanced, so a two-line slogan never leaves one word on its second line. */
+.heroTagline {
+  text-wrap: balance;
+  margin: 0 0 1rem;
+  color: var(--ifm-color-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.heroLead {
+  margin: 0 0 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.heroNote {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+/* ---- A picture per theme (themed in AppPage.jsx) ---- */
+
+.onlyDark,
+.onlyLight {
+  display: contents;
+}
+
+html[data-theme='dark'] .onlyLight,
+html[data-theme='light'] .onlyDark {
+  display: none;
+}
+
+/* ---- Three points under the first screen ---- */
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.point {
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--ifm-color-primary);
+}
+
+.point p {
+  margin: 0;
+}
+
+/* As the rule titles on the Apps page. */
+.point .pointTitle {
+  margin: 0 0 0.35rem;
+  color: var(--ifm-color-primary);
+  font-family: Courier, monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---- Links to the sections, in place of the table of contents ---- */
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 2rem 0 0;
+}
+
+/* Its header, on a line of its own above the links. */
+.jumpTitle {
+  flex-basis: 100%;
+  margin: 0 0 0.25rem;
+  color: var(--ifm-color-emphasis-700);
+  font-family: Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.jump a {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.jump a:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+/* ---- Section titles and reading-width blocks ---- */
+
+.sectionTitle {
+  margin: 4.5rem 0 1.5rem;
+  text-align: center;
+}
+
+/* The site's .sectionHeading, for a heading written in markdown. */
+.sectionTitle h2 {
+  margin: 0;
+  color: var(--ifm-color-primary);
+  font-family: Courier, monospace;
+  font-size: var(--ifm-h3-font-size);
+  text-transform: uppercase;
+}
+
+.sectionTitle h2::before {
+  content: "<";
+  color: var(--ifm-color-secondary);
+  font-family: Courier, monospace;
+}
+
+.sectionTitle h2::after {
+  content: "/>";
+  color: var(--ifm-color-secondary);
+  font-family: Courier, monospace;
+}
+
+.sectionTitle h3 {
+  margin: 0;
+  color: var(--ifm-color-primary);
+  font-size: 1.6rem;
+}
+
+/* The link-to-this-heading mark sat between the words and the closing "/>". */
+.sectionTitle h2 :global(.hash-link),
+.closing h2 :global(.hash-link) {
+  display: none;
+}
+
+.narrow {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.narrow > p {
+  font-size: 1.1rem;
+}
+
+/* ---- Links inside text ----
+   The homepage's text link (.toolGithubLink in src/pages/styles.module.css), for every link in
+   a sentence, a bullet or a table cell of an app page. The words keep the colour of the text
+   around them and amber marks them as a link: on light the marker sits behind the lower part
+   of the words, on dark there is a 2px amber underline (the --md-link-* variables in
+   src/css/custom.css), and on hover the marker rises behind the words on both.
+   Until 3 December 2026 these links had the docs style, the primary colour with no underline.
+   Red text on a dark card is 3.99:1, below the 4.5:1 that body text needs, colour was the only
+   cue, and the same colour marks headings, card titles and bullets here, none of them a link.
+   Left out: a link that is a title (.boxTitle, .tileTitle) keeps its look, as titles do on the
+   homepage. Buttons and the App Store badge keep theirs. The pills under "On this page" and the
+   button of a diagram figure are in no paragraph, so the rule does not reach them. */
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)) {
+  color: inherit;
+  background: linear-gradient(var(--md-link-marker), var(--md-link-marker)) no-repeat 0 100% / 100% var(--md-link-marker-rest);
+  text-decoration: underline;
+  text-decoration-color: var(--md-link-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: background-size 150ms ease;
+}
+
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)):hover {
+  color: inherit;
+  text-decoration-color: var(--md-link-underline);
+  background-size: 100% 100%;
+}
+
+/* A link around a code chip (the download links in the SQL Studio guide). The chip's own
+   background covers the link's marker, and the chip then looks like the plain code beside it,
+   so the chip carries the marker itself. On dark the link's underline shows through the chip. */
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)) code {
+  background-image: linear-gradient(var(--md-link-marker), var(--md-link-marker));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--md-link-marker-rest);
+  transition: background-size 150ms ease;
+}
+
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)):hover code {
+  background-size: 100% 100%;
+}
+
+/* ---- Two cards side by side: who it is for, and the text-only features ---- */
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+}
+
+/* The site's .panel. */
+.box {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: var(--ifm-card-background-color);
+  box-shadow: var(--md-card-shadow);
+}
+
+html[data-theme='dark'] .box {
+  background-color: #212121;
+}
+
+/* A picture at the top of a card (CardPicture in AppPage.jsx). */
+.boxMedia {
+  margin: 0 0 1rem;
+  line-height: 0;
+}
+
+/* The site's .panelTitle. */
+.box h3 {
+  margin: 0 0 0.5rem;
+  color: var(--ifm-color-primary);
+  font-size: var(--ifm-h4-font-size);
+  line-height: 1.25;
+}
+
+.box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.box li {
+  margin-bottom: 0.4rem;
+}
+
+.box p:last-child {
+  margin-bottom: 0;
+}
+
+.boxTitle {
+  margin: 0 0 0.5rem;
+  color: var(--ifm-color-primary);
+  font-size: var(--ifm-h4-font-size);
+  font-weight: 700;
+}
+
+/* ---- Tiles: the diagram types, as the app's New Diagram dialog shows them ---- */
+
+.block {
+  padding: 3rem 0;
+}
+
+.block > h3 {
+  margin: 0 0 1rem;
+  color: var(--ifm-color-primary);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.block > p {
+  max-width: 800px;
+  font-size: 1.05rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+}
+
+/* A panel that lifts on hover, with its link stretched over the whole tile. */
+.tile {
+  position: relative;
+  padding: 1.5rem 1.25rem;
+  border-radius: 8px;
+  background-color: var(--ifm-card-background-color);
+  box-shadow: var(--md-card-shadow);
+  text-align: center;
+  transition: transform 150ms ease;
+}
+
+html[data-theme='dark'] .tile {
+  background-color: #212121;
+}
+
+.tile:hover,
+.tile:focus-within {
+  transform: translateY(-3px);
+}
+
+.tile p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.tile .tileTitle {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.tileTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tileTitle a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* The app's colour variables, set to this site's colours. */
+.typeIcon {
+  --color-primary: var(--ifm-color-primary);
+  --color-accent: var(--ifm-color-secondary);
+  --bg-app: var(--ifm-card-background-color);
+  --text-muted: var(--ifm-color-emphasis-600);
+  --text-secondary: var(--ifm-color-emphasis-600);
+  width: 88px;
+  height: 66px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+}
+
+/* ---- The comparison table: the full width, with this app's column set apart ---- */
+
+.compare {
+  display: table;
+  width: 100%;
+}
+
+.compare th[scope='row'] {
+  width: 16%;
+  text-align: left;
+}
+
+.compare td {
+  width: 28%;
+  vertical-align: top;
+}
+
+.compare td:nth-child(2),
+.compare thead th:nth-child(2) {
+  font-weight: 600;
+}
+
+.compare thead th:nth-child(2) {
+  color: var(--ifm-color-primary);
+}
+
+/* ---- Feature rows ---- */
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+.feature + .feature {
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+/* The picture keeps the wider column on either side. */
+.featureReverse {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.featureReverse .featureText {
+  order: 2;
+}
+
+.featureTextOnly {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* A diagram figure (Diagram.jsx) ends with its caption row, so it needs no margin
+   of its own inside a row. */
+.featureDiagram figure {
+  margin: 0;
+}
+
+.featureText h3 {
+  margin: 0 0 1rem;
+  color: var(--ifm-color-primary);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.featureText li::marker,
+.box li::marker {
+  color: var(--ifm-color-primary);
+}
+
+.featureText p {
+  font-size: 1.05rem;
+}
+
+.featureText ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.featureText li {
+  margin-bottom: 0.4rem;
+}
+
+.featureText p:last-child {
+  margin-bottom: 0;
+}
+
+/* The diagram types, two to a line. */
+.types {
+  columns: 2;
+  column-gap: 2rem;
+}
+
+.types li {
+  break-inside: avoid;
+}
+
+.small {
+  margin-top: 1rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem !important;
+}
+
+/* ---- The closing band ---- */
+
+.closing {
+  margin: 4rem 0 -2rem;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+/* A closing band with more of the page under it (the Slot page: Support and the privacy
+   policy follow) has no footer to meet, so it gives up the pull at its lower edge. */
+.closing.inPage {
+  margin-bottom: 0;
+}
+
+/* The site's .sectionHeading on a dark band (.sectionHeadingDark). */
+.closing h2 {
+  margin: 0 0 0.75rem;
+  color: var(--ifm-color-primary);
+  font-family: Courier, monospace;
+  font-size: var(--ifm-h3-font-size);
+  text-transform: uppercase;
+}
+
+html[data-theme='light'] .closing h2 {
+  color: var(--ifm-color-tertiary);
+}
+
+.closing h2::before {
+  content: "<";
+  color: var(--ifm-color-secondary);
+}
+
+.closing h2::after {
+  content: "/>";
+  color: var(--ifm-color-secondary);
+}
+
+.closing p {
+  color: #ffffff;
+}
+
+.closing .heroActions {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* ---- One column below 997px ---- */
+
+@media (max-width: 996px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 0;
+    text-align: center;
+  }
+
+  .heroText h1 {
+    font-size: 2.5rem;
+  }
+
+  .heroActions {
+    justify-content: center;
+  }
+
+  .points,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 2rem 0;
+  }
+
+  .featureReverse .featureText {
+    order: 0;
+  }
+
+  .types {
+    columns: 1;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tile {
+    padding: 1rem 0.75rem;
+  }
+}
+
+/* ---- A how-to: option cards, a checklist and numbered steps (the SQL Studio deployment guide) ---- */
+
+.guide {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.guide > p {
+  font-size: 1.1rem;
+}
+
+.guide > h3 {
+  margin: 3rem 0 1.25rem;
+  color: var(--ifm-color-primary);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+/* Two tiles that lead to the install and the update. */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+}
+
+.tile .optionLabel {
+  color: var(--ifm-color-emphasis-600);
+  font-family: Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.options .tileTitle {
+  margin-top: 0.35rem;
+  color: var(--ifm-color-primary);
+}
+
+/* What you need: a tick for each item. */
+.checklist {
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.checklist li::before {
+  position: absolute;
+  top: 0;
+  left: 0.15rem;
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+  content: "✓";
+}
+
+/* Numbered steps joined by a line, from an <ol>, so the Markdown copy keeps the numbers. */
+.steps {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 2.25rem 3.5rem;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--ifm-color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  content: counter(step);
+}
+
+.steps > li::after {
+  position: absolute;
+  top: 2.75rem;
+  bottom: 0.5rem;
+  left: calc(1.125rem - 1px);
+  width: 2px;
+  background-color: var(--ifm-color-emphasis-300);
+  content: "";
+}
+
+.steps > li:last-child {
+  padding-bottom: 0.5rem;
+}
+
+.steps > li:last-child::after {
+  display: none;
+}
+
+.steps .stepWhere {
+  margin: 0;
+  color: var(--ifm-color-emphasis-600);
+  font-family: Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.steps .stepWhere em {
+  font-style: normal;
+}
+
+.steps .stepTitle {
+  margin: 0.15rem 0 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.steps p:not(.stepWhere):not(.stepTitle):not(.small) {
+  font-size: 1.05rem;
+}
+
+.steps table {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+.steps .small {
+  margin-top: 0;
+}
+
+.steps li ul {
+  margin: 0 0 1rem;
+}
+
+.steps > li > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 996px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps > li {
+    padding-left: 3rem;
+  }
+}
+
+/* The explanation under a checklist item, on a line of its own. */
+.checklist .detail {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.95rem;
+}
+
+/* A long checklist in two columns (the Slot page's list of what a browser tab lacks). */
+.checklist.columns {
+  columns: 2;
+  column-gap: 2.5rem;
+}
+
+.checklist.columns li {
+  break-inside: avoid;
+}
+
+@media (max-width: 996px) {
+  .checklist.columns {
+    columns: 1;
+  }
+}
+
+/* ---- Heading sizes on a phone ----
+   A feature's heading is 1.75rem and a section's heading is 1.25rem. On a desktop the section
+   heading stands alone in the middle of the page, far above the first feature, and reads as the
+   higher one. On a phone the two sit close together in one narrow column, and the feature's
+   heading looked like the bigger title. There the feature headings come down to the section
+   heading's size, where its capitals and brackets keep it the stronger of the two. */
+@media (max-width: 768px) {
+  .block > h3,
+  .featureText h3,
+  .guide > h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .sectionTitle h3 {
+    font-size: 1.25rem;
+  }
+}

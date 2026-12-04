@@ -6,7 +6,9 @@
  *   sidebars (format: https://llmstxt.org).
  * - a .md copy of every doc page at the page path with ".md" in place of the
  *   trailing slash: /docs/.../sql-basics/ -> /docs/.../sql-basics.md
- * - /llms-full.txt: all doc copies in one file.
+ * - the same copy of every MDX page under src/pages that has a title, which
+ *   are the app pages: /slot/ -> /slot.md
+ * - /llms-full.txt: all doc copies in one file, then the page copies.
  *
  * The copies come from the MDX source, not the HTML, because the source has
  * what the HTML lacks for a reader without JavaScript: Mermaid diagrams (drawn
@@ -15,6 +17,11 @@
  * Image becomes a markdown image, Button a link, SidebarDocList a list of
  * links read from the same sidebar, admonitions a quote. Unknown
  * components keep their children and lose the wrapper.
+ *
+ * The app pages are written in HTML tags more than in markdown, so the plain
+ * tags convert too: p, h2 to h6, ul, ol and li, table, and summary as a bold
+ * line. A page's own h1 is left out, as its copy opens with its title, and a
+ * list built in JavaScript ({items.map(...)}) has no text to copy.
  *
  * Pages built mostly from React components (options.htmlOnly) get no copy;
  * llms.txt links their HTML, which is server-rendered and complete.
@@ -37,7 +44,7 @@ const DOCS_PLUGIN = 'docusaurus-plugin-content-docs';
 const PAGES_PLUGIN = 'docusaurus-plugin-content-pages';
 const ADMONITIONS = ['note', 'tip', 'info', 'warning', 'danger', 'caution', 'important', 'secondary', 'success'];
 // Components that render nothing useful as text.
-const DROP = new Set(['Head', 'DocCardList', 'Countdown', 'AboutJsonLd', 'script', 'style', 'iframe', 'NewsletterForm', 'Form']);
+const DROP = new Set(['Head', 'DocCardList', 'Countdown', 'AboutJsonLd', 'AppJsonLd', 'AppsListJsonLd', 'script', 'style', 'iframe', 'svg', 'nav', 'TypeIcon', 'NewsletterForm', 'Form']);
 
 /** /docs/a/b/ -> /docs/a/b.md */
 function markdownPath(permalink) {
@@ -166,6 +173,36 @@ function sidebarDocs(version, category, exclude = []) {
 const text = (value) => ({ type: 'text', value });
 const paragraph = (children) => ({ type: 'paragraph', children });
 const strong = (children) => ({ type: 'strong', children });
+const BLOCKS = new Set(['paragraph', 'table', 'list', 'code', 'blockquote', 'heading', 'thematicBreak', 'html']);
+
+/** Loose text between blocks gets a paragraph of its own, so a table or a list never runs into it. */
+function toBlocks(nodes) {
+    const out = [];
+    let run = [];
+    const flush = () => {
+        if (run.some((node) => node.type !== 'text' || node.value.trim())) out.push(paragraph(run));
+        run = [];
+    };
+    for (const node of nodes) {
+        if (BLOCKS.has(node.type)) {
+            flush();
+            out.push(node);
+        } else {
+            run.push(node);
+        }
+    }
+    flush();
+    return out;
+}
+
+/** The space a line break leaves at the start of the next line would be written as "&#x20;". */
+function tidyBreaks(nodes) {
+    nodes.forEach((node, idx) => {
+        const next = nodes[idx + 1];
+        if (node.type === 'break' && next?.type === 'text') next.value = next.value.replace(/^\s+/, '');
+    });
+    return nodes;
+}
 
 /**
  * Converts one MDX file to plain markdown.
@@ -250,9 +287,15 @@ async function convertDoc(doc, ctx) {
             transformChildren(node);
             return node.children;
         };
-        const inline = () => children().flatMap((child) => (child.type === 'paragraph' ? child.children : [child]));
+        const inline = () => tidyBreaks(children().flatMap((child) => (child.type === 'paragraph' ? child.children : [child])));
 
         if (DROP.has(node.name)) return [];
+        /** A Diagramforce diagram figure: its light picture with the alt text, then its caption. */
+        const diagramBlocks = (base, element) => {
+            const caption = stringAttribute(element, 'caption');
+            const picture = paragraph([{ type: 'image', url: resolveUrl(`${base}-light.webp`), alt: stringAttribute(element, 'alt') || '' }]);
+            return caption ? [picture, paragraph([text(caption)])] : [picture];
+        };
         switch (node.name) {
             case 'Tabs':
                 return convertTabs(node);
@@ -291,6 +334,8 @@ async function convertDoc(doc, ctx) {
                 }];
             }
             case 'Image':
+            case 'ZoomImage':
+            case 'SharedZoomImage':
             case 'img': {
                 const url = imageSource(node);
                 return url ? place([{ type: 'image', url, alt: stringAttribute(node, 'alt') || '' }]) : [];
@@ -310,21 +355,113 @@ async function convertDoc(doc, ctx) {
             case 'Link':
             case 'a': {
                 const href = stringAttribute(node, 'to') || stringAttribute(node, 'href');
+                // A target written as an expression (href={links.x}) cannot be read here. Its
+                // text is a button label, which says nothing without the target, so the copy
+                // leaves the element out. An element with no target at all keeps its text.
+                const computed = (name) => typeof attribute(node, name) === 'object';
+                if (!href && (computed('to') || computed('href'))) return [];
                 const content = inline();
                 return href ? place([{ type: 'link', url: resolveUrl(href), children: content }]) : place(content);
             }
             case 'br':
                 return flow ? [] : [{ type: 'break' }];
+            case 'p': {
+                const content = inline();
+                return content.length ? place(content) : [];
+            }
+            case 'h1':
+                // A page's copy opens with its title already.
+                if (doc.isPage) return [];
+            // falls through
+            case 'h2':
+            case 'h3':
+            case 'h4':
+            case 'h5':
+            case 'h6': {
+                const content = inline();
+                return content.length ? [{ type: 'heading', depth: Number(node.name[1]), children: content }] : [];
+            }
+            case 'summary': {
+                const content = inline();
+                return content.length ? place([strong(content)]) : [];
+            }
+            case 'ul':
+            case 'ol': {
+                const items = node.children
+                    .flatMap((child) => (child.type === 'paragraph' ? child.children : [child]))
+                    .filter((child) => child.name === 'li')
+                    .map((item) => {
+                        transformChildren(item);
+                        const blocks = toBlocks(item.children);
+                        return { type: 'listItem', spread: blocks.length > 1, children: blocks };
+                    });
+                return items.length ? [{ type: 'list', ordered: node.name === 'ol', spread: false, children: items }] : children();
+            }
+            case 'table': {
+                const unwrap = (parent) => (parent.children || []).flatMap((child) => (child.type === 'paragraph' ? child.children : [child]));
+                const rows = [];
+                const collect = (parent) => {
+                    for (const child of unwrap(parent)) {
+                        if (child.name === 'tr') rows.push(child);
+                        else if (['thead', 'tbody', 'tfoot'].includes(child.name)) collect(child);
+                    }
+                };
+                collect(node);
+                const cell = (item) => {
+                    transformChildren(item);
+                    return { type: 'tableCell', children: unwrap(item) };
+                };
+                const tableRows = rows.map((row) => ({
+                    type: 'tableRow',
+                    children: unwrap(row).filter((child) => child.name === 'th' || child.name === 'td').map(cell),
+                }));
+                return tableRows.length ? [{ type: 'table', align: [], children: tableRows }] : children();
+            }
             case 'strong':
             case 'b':
                 return place([strong(inline())]);
             case 'em':
             case 'i':
                 return place([{ type: 'emphasis', children: inline() }]);
-            case 'code':
-                return place([{ type: 'inlineCode', value: ctx.toString(node) }]);
+            case 'code': {
+                // <code>{'<script>'}</code> holds its text as a quoted expression.
+                const only = node.children.length === 1 ? node.children[0] : null;
+                const quoted = only && /Expression$/.test(only.type) && /^\s*(['"`])([\s\S]*)\1\s*$/.exec(only.value);
+                return place([{ type: 'inlineCode', value: quoted ? quoted[2] : ctx.toString(node) }]);
+            }
+            case 'AppHero':
+            case 'Hero':
+            case 'FeatureRow':
+            case 'Feature': {
+                // src/components/AppPage.jsx: the text is the children, the picture is src and alt.
+                const blocks = toBlocks(children());
+                const diagram = stringAttribute(node, 'diagram');
+                if (diagram) return [...blocks, ...diagramBlocks(diagram, node)];
+                const url = imageSource(node);
+                return url ? [...blocks, paragraph([{ type: 'image', url, alt: stringAttribute(node, 'alt') || '' }])] : blocks;
+            }
+            case 'CardPicture': {
+                // src/components/AppPage.jsx: a picture at the top of a card, with no text of its own.
+                const url = imageSource(node);
+                return url ? [paragraph([{ type: 'image', url, alt: stringAttribute(node, 'alt') || '' }])] : [];
+            }
+            case 'Diagram':
+            case 'DiagramWithMap': {
+                // src/components/Diagram.jsx: the picture is named by src, or by name in static/img/article/.
+                const name = stringAttribute(node, 'name');
+                const base = stringAttribute(node, 'src') || (name && `/img/article/${name}`);
+                return base && flow ? diagramBlocks(base, node) : [];
+            }
+            case 'DownloadFile': {
+                // The file in SQL Studio's repository, as src/components/DownloadFile.jsx links it.
+                const file = stringAttribute(node, 'path');
+                const content = inline();
+                if (!file) return place(content);
+                const label = content.length ? content : [{ type: 'inlineCode', value: file.split('/').pop() }];
+                return place([{ type: 'link', url: `https://raw.githubusercontent.com/MateuszDabrowski/sqlstudio/main/${file}`, children: label }]);
+            }
             default:
-                return children();
+                return flow ? toBlocks(children()) : children();
         }
     };
 
@@ -466,8 +603,23 @@ module.exports = function llmsTxtPlugin(context, options) {
 
             const htmlOnlyPaths = htmlOnly.map(pagePath);
             const withCopy = docs.filter((doc) => !htmlOnlyPaths.includes(pagePath(doc.permalink)));
+            // MDX pages with a title (the app pages), in the shape convertDoc takes a doc in.
+            const pages = plugins
+                .filter((plugin) => plugin.name === PAGES_PLUGIN)
+                .flatMap((plugin) => plugin.content || [])
+                .filter((page) => page.type === 'mdx' && !page.unlisted && page.frontMatter?.title)
+                .map((page) => ({
+                    ...page,
+                    title: page.frontMatter.title,
+                    description: page.frontMatter.description,
+                    isPage: true,
+                }));
+            for (const page of pages) {
+                sourceToPermalink.set(path.join(context.siteDir, page.source.replace(/^@site\//, '')), page.permalink);
+            }
+            const pagesWithCopy = pages.filter((page) => !htmlOnlyPaths.includes(pagePath(page.permalink)));
             const copies = new Map();
-            await Promise.all(withCopy.map(async (doc) => {
+            await Promise.all([...withCopy, ...pagesWithCopy].map(async (doc) => {
                 const markdown = await convertDoc(doc, ctx);
                 copies.set(doc, markdown);
                 const file = path.join(outDir, markdownPath(doc.permalink));
@@ -483,10 +635,6 @@ module.exports = function llmsTxtPlugin(context, options) {
             const optionalPaths = optional.map(pagePath);
             const isOptional = (doc) => optionalPaths.includes(pagePath(doc.permalink));
 
-            const pages = plugins
-                .filter((plugin) => plugin.name === PAGES_PLUGIN)
-                .flatMap((plugin) => plugin.content || [])
-                .filter((page) => page.type === 'mdx' && !page.unlisted && page.frontMatter?.title);
             const extra = (section) => links
                 .filter((link) => link.section === section)
                 .map((link) => `- [${link.title}](${link.url.startsWith('/') ? siteUrl + link.url : link.url})${link.description ? `: ${link.description}` : ''}`);
@@ -502,15 +650,15 @@ module.exports = function llmsTxtPlugin(context, options) {
             if (more.length) lines.push('## More', '', ...more.map(entry), '');
             const apps = [
                 ...extra('Apps'),
-                ...pages.map((page) => `- [${page.frontMatter.title}](${siteUrl}${pagePath(page.permalink)})${page.frontMatter.description ? `: ${page.frontMatter.description}` : ''}`),
+                ...pages.map(entry),
             ];
             if (apps.length) lines.push('## Apps', '', ...apps, '');
             const optionalDocs = docs.filter(isOptional);
             if (optionalDocs.length) lines.push('## Optional', '', ...optionalDocs.map(entry), '');
             await fs.writeFile(path.join(outDir, 'llms.txt'), lines.join('\n'));
 
-            // Everything with a copy, in llms.txt order.
-            const ordered = [...sections.flatMap((section) => section.entries), ...unplaced].filter((doc) => copies.has(doc) && !isOptional(doc));
+            // Everything with a copy, in llms.txt order: the docs, then the pages.
+            const ordered = [...sections.flatMap((section) => section.entries), ...unplaced, ...pages].filter((doc) => copies.has(doc) && !isOptional(doc));
             await fs.writeFile(
                 path.join(outDir, 'llms-full.txt'),
                 `${ordered.map((doc) => copies.get(doc).trim()).join('\n\n---\n\n')}\n`,

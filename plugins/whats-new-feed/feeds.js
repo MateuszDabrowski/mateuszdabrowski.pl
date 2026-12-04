@@ -7,6 +7,15 @@
  * The What's new page shows the same four things in the same order, so that
  * page is the preview of the feed.
  *
+ * The link, twice. A reader opens an entry's url from its title or its own
+ * button, which is easy to miss, so each entry also carries a body: the
+ * description, then a line that links to the url ("Read the full article").
+ * RSS has it in content:encoded and Atom in content. An app's body puts the
+ * part from "New:" in a paragraph of its own, as the page's row does. The
+ * plain description and summary stay one piece of text, for readers that list
+ * entries without a body. The page needs no link line, as a row's title is
+ * the link there.
+ *
  * Dates. An entry has a day and no time. The feeds give it noon UTC, so no
  * reader in any time zone shows it on the day before or after. The feed's own
  * "updated" date is the newest entry's, not the build's, so a build that adds
@@ -22,6 +31,24 @@ const xml = (text) => String(text)
     .replace(/'/g, '&apos;');
 
 const noon = (date) => new Date(`${date}T12:00:00Z`);
+
+/** What the link under an entry's text says, by the kind of page it opens. */
+const LINK_TEXT = { Doc: 'Read the full article', App: 'Open the app page' };
+
+/**
+ * A description as one or two lines. An app's text says what the app is, then
+ * " New: " and what the release brought, and the What's new page shows the
+ * second part on its own line (splitNews in src/components/WhatsNewFeed.jsx).
+ * The body does the same, so a reader sees the release on a line of its own.
+ * Text without " New: " stays whole.
+ */
+const lines = (description) => {
+    const at = description.indexOf(' New: ');
+    return at < 0 ? [description] : [description.slice(0, at), description.slice(at + 1)];
+};
+
+/** An entry's body as HTML: its description, then the link to its page. */
+const body = (item) => `${lines(item.description).map((line) => `<p>${xml(line)}</p>`).join('')}<p><a href="${xml(item.link)}">${xml(LINK_TEXT[item.kind] ?? 'Read more')}</a></p>`;
 
 /**
  * @param {Array} entries - feedEntries() of src/data/whatsNew.mjs: newest first,
@@ -44,7 +71,7 @@ function buildFeeds(entries, site) {
 
     const rss = [
         '<?xml version="1.0" encoding="utf-8"?>',
-        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
         '<channel>',
         `<title>${xml(site.title)}</title>`,
         `<link>${xml(page)}</link>`,
@@ -60,6 +87,7 @@ function buildFeeds(entries, site) {
             `<pubDate>${item.when.toUTCString()}</pubDate>`,
             `<category>${xml(item.kind)}</category>`,
             `<description>${xml(item.description)}</description>`,
+            `<content:encoded>${xml(body(item))}</content:encoded>`,
             '</item>',
         ].join('\n')),
         '</channel>',
@@ -86,6 +114,7 @@ function buildFeeds(entries, site) {
             `<updated>${item.when.toISOString()}</updated>`,
             `<category term="${xml(item.kind)}"/>`,
             `<summary>${xml(item.description)}</summary>`,
+            `<content type="html">${xml(body(item))}</content>`,
             '</entry>',
         ].join('\n')),
         '</feed>',

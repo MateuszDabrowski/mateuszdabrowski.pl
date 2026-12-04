@@ -92,13 +92,13 @@
 }
 
 @media only screen and (max-width: 768px) {
+  /* The band keeps its 48px above and below the text in both themes. Until
+     4 December 2026 a rule from June 2020 took the padding below away in the
+     dark theme on a phone. The band is #212121 on a darker page, so its edge
+     sat right under the last line of the text. */
   .hero {
     padding-left: 20px;
     padding-right: 20px;
-  }
-
-  html[data-theme='dark'] .hero {
-    padding-bottom: 0px;
   }
 
   .heroInner {
@@ -832,6 +832,46 @@ html[data-theme='dark'] .appRow {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+/* The GitHub mark and the button or store badge, as one unit that never wraps
+   apart. */
+.appRowAct {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+}
+
+/* A tool's source on GitHub: the mark alone, beside the button. Its box is as
+   tall as the button and the App Store badge (40px), so it is a full tap
+   target, and the drawing takes the text colour in both themes. On hover it
+   does what the navbar's icons do: the drawing dims and keeps its colour. The
+   theme's primary colour is red on dark, which clashed with the blue button
+   beside it. The tooltip is icon-tooltip in src/css/custom.css. */
+.githubMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ifm-font-color-base);
+}
+
+.githubMark svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.githubMark:hover,
+.githubMark:focus-visible {
+  color: var(--ifm-font-color-base);
+}
+
+.githubMark:hover svg,
+.githubMark:focus-visible svg {
+  opacity: 0.6;
 }
 
 .platformChipsInline .platformChip {

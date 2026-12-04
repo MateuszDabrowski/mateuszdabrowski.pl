@@ -1,8 +1,8 @@
 /**
  * StructuredData.jsx
  *
- * schema.org markup for the pages that are not docs: WebSite on the homepage
- * and SoftwareApplication on each app page. Docs get TechArticle from
+ * schema.org markup for the pages that are not docs: WebSite on the homepage,
+ * SoftwareApplication on each app page and an ItemList of them on the Apps page. Docs get TechArticle from
  * plugins/structured-data, and the About page its Person from AboutSummary.jsx.
  * All of them name the author by the same @id, so a crawler joins them into
  * one graph.
@@ -73,6 +73,7 @@ export function AppJsonLd({ title, type = 'SoftwareApplication', extra = {} }) {
   const url = absolute(app.url);
   const free = app.badge === 'FREE';
   const price = free ? '0' : app.price;
+  const sameAs = [app.appStoreUrl, app.githubUrl].filter(Boolean);
   return (
     <JsonLd
       data={{
@@ -84,15 +85,56 @@ export function AppJsonLd({ title, type = 'SoftwareApplication', extra = {} }) {
         url,
         mainEntityOfPage: url,
         image: absolute(app.imageUrl),
-        applicationCategory: app.category,
+        screenshot: absolute(app.imageUrl),
+        applicationCategory: app.schemaCategory ?? app.category,
         operatingSystem: app.appStoreUrl ? app.platforms.join(', ') : undefined,
         installUrl: app.appStoreUrl,
-        sameAs: app.githubUrl ? [app.githubUrl] : undefined,
+        // The same app elsewhere: its App Store page and its repository.
+        sameAs: sameAs.length ? sameAs : undefined,
+        inLanguage: 'en',
         featureList: app.features,
         isAccessibleForFree: free || undefined,
         offers: price ? { '@type': 'Offer', price, priceCurrency: 'USD', url: app.appStoreUrl } : undefined,
         author: AUTHOR,
+        publisher: AUTHOR,
         ...extra,
+      }}
+    />
+  );
+}
+
+/**
+ * The Apps page as a list: every app in src/data/apps.js with its name, its
+ * one-sentence pitch and its page here, in the page's order. Each item points
+ * at the @id its own page gives the app, so the list and the pages describe
+ * the same things.
+ */
+export function AppsListJsonLd() {
+  const { siteConfig } = useDocusaurusContext();
+  const siteUrl = siteConfig.url.replace(/\/+$/, '');
+  const absolute = (path) => (/^https?:/.test(path) ? path : `${siteUrl}/${path.replace(/^\//, '')}`);
+  return (
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        '@id': `${siteUrl}/apps/#list`,
+        name: 'Apps by Mateusz Dąbrowski',
+        numberOfItems: apps.length,
+        itemListElement: apps.map((app, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': app.appStoreUrl ? 'SoftwareApplication' : 'WebApplication',
+            '@id': `${absolute(app.url)}#app`,
+            name: app.title,
+            description: app.pitch,
+            url: absolute(app.url),
+            applicationCategory: app.schemaCategory ?? app.category,
+            operatingSystem: app.appStoreUrl ? app.platforms.join(', ') : undefined,
+            offers: { '@type': 'Offer', price: app.badge === 'FREE' ? '0' : app.price, priceCurrency: 'USD' },
+          },
+        })),
       }}
     />
   );

@@ -1,5 +1,5 @@
 ---
-title: Apps
+title: Apps for Salesforce, Mac, iPhone and Apple Watch
 description: Apps by Mateusz Dąbrowski. Diagramforce and SQL Studio, free and open-source tools for Salesforce and Marketing Cloud Engagement, plus Slot, Shelf, Strum and Soar for Mac, iPhone, iPad and Apple Watch.
 keywords: [apps, diagramforce, sql studio, query studio, slot, shelf, strum, soar, salesforce diagrams, bodyweight workouts, mac app, ios app, mateusz dąbrowski]
 slug: /apps
@@ -7,14 +7,25 @@ hide_table_of_contents: true
 wrapperClassName: apps-page
 ---
 
+import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { apps } from '@site/src/data/apps';
 import { AppRow } from '@site/src/components/AppShowcase';
+import { AppsListJsonLd } from '@site/src/components/StructuredData';
 import styles from './styles.module.css';
 
 {/* The app list and both card layouts come from the homepage (src/data/apps.js
     and src/components/AppShowcase.js), so an app changed there changes here too.
     Clockforce stays off this page on purpose. */}
+
+<Head>
+  {/* The tab title without the site name, and the share title as it was. */}
+  <title>Apps for Salesforce, Mac, iPhone and Apple Watch</title>
+  <meta property="og:title" content="Apps | Mateusz Dąbrowski" />
+</Head>
+
+{/* schema.org ItemList of the apps, from src/data/apps.js. */}
+<AppsListJsonLd />
 
 <div className="container">
 
@@ -47,7 +58,7 @@ export const AppLinks = () => (
 
 <h1 className="apps-hero__title">Apps</h1>
 
-<p className="apps-hero__intro">Diagram your Salesforce org, write Marketing Cloud Engagement SQL inside your own account, keep every Google and Microsoft account in one Mac window, copy what you keep retyping, show the codes a till or a gate scans, learn songs on ukulele or guitar and train with bodyweight workouts planned for you.</p>
+<p className="apps-hero__intro">Diagram your Salesforce org and write Marketing Cloud Engagement SQL inside your own account. Keep every Google and Microsoft account in one Mac window, copy what you keep retyping, show the codes a till or a gate scans, learn songs on ukulele or guitar and train with bodyweight workouts.</p>
 
 <AppLinks />
 
@@ -55,7 +66,7 @@ export const AppLinks = () => (
     <div className="col col--3">
         <div className="apps-rule">
             <p className="apps-rule__title">No ads</p>
-            <p>No banners or sponsored content in any of them.</p>
+            <p>Not in the two free ones either.</p>
         </div>
     </div>
     <div className="col col--3">
@@ -67,13 +78,13 @@ export const AppLinks = () => (
     <div className="col col--3">
         <div className="apps-rule">
             <p className="apps-rule__title">No new accounts</p>
-            <p>Nothing to sign up for. SQL Studio uses your Marketing Cloud Engagement login, and Slot the Google and Microsoft accounts you already have.</p>
+            <p>SQL Studio uses your Marketing Cloud Engagement login, and Slot the Google and Microsoft accounts you already have.</p>
         </div>
     </div>
     <div className="col col--3">
         <div className="apps-rule">
             <p className="apps-rule__title">No server of mine</p>
-            <p>Your data stays in your browser, your own iCloud, your own Google and Microsoft accounts or your own Marketing Cloud Engagement account.</p>
+            <p>Your data stays in your browser, your iCloud, or your Google, Microsoft and Marketing Cloud Engagement accounts.</p>
         </div>
     </div>
 </div>
