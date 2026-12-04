@@ -39,7 +39,7 @@ import Diagram from '/src/components/Diagram.jsx';
 
 {/* The day these screenshots were taken, appended to every screenshot URL below, the
     same cache-busting trick the other app pages use. Change it when a screenshot changes. */}
-export const ASSETS = '2026-11-29';
+export const ASSETS = '2026-12-04';
 
 export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
 export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
@@ -264,19 +264,28 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <ul>
   <li>Every link carries its mapping type, from Standard and Formula to Calculated Insight, and can hold its expression</li>
   <li>Templates for the Salesforce CRM Contact mapping and the :product[Marketing Cloud Next]{bare} email, push and SMS mappings</li>
-  <li>Draws a SQL query or a :product[Data 360] calculated insight as a mapping - each result column traced to the columns it comes from, with a Venn of the rows the joins return</li>
   <li>Works for any other pipeline too, such as an ETL job or a set of SQL views</li>
 </ul>
 
 </Feature>
 
-{/* Feature 4: Lineage. A close view of the same mapping at about 100%, with the pointer on
-    FirstName in the Data Lake Object, so it does not repeat the picture above it. */}
-<Feature reverse themed src="/img/apps/diagramforce/lineage.webp" alt="A close view of the mapping with the pointer on FirstName in the Contact_Home Data Lake Object: a highlighted line runs to First Name on the Individual Data Model Object, and every other field is dimmed">
+{/* Feature 4: Lineage, pictured on a calculated insight since 4 December 2026, so the row
+    does not repeat the Contact mapping of the row above and the SQL import has a picture. The
+    insight is an example written for this page (.claude/reviews/clip-test-2026-12-04/
+    insight3.json): Individual, Sales Order and Sales Order Product with two LEFT JOINs, two
+    dimensions and three measures. It is pasted into Load as the app takes an insight (the Data
+    360 REST response), and the layout is the app's own, with the Venn on the right. Two things
+    are changed by hand: the app's question about join colours is answered "Keep grey", and the
+    four cards are 300 wide (260 on import), so the longest object name fits its header. The
+    pointer is on Days to First Order, the one column that reads two objects. Taken headless
+    with a drawn pointer, as a headless capture has none. */}
+<Feature reverse themed src="/img/apps/diagramforce/lineage.webp" alt="A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed">
 
-### Field-level lineage on hover {#lineage}
+### Field-level lineage, also for SQL queries and calculated insights {#lineage}
 
-<p>Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. In the picture, FirstName in the Contact_Home Data Lake Object leads to First Name on the Individual Data Model Object.</p>
+<p>Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. That works on a SQL query or a :product[Data 360] calculated insight too, because Diagramforce draws either one as a mapping. You get a card per table with the columns the query reads, each result column traced to the columns it comes from, and a Venn of the rows the joins return.</p>
+
+<p>In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return: every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.</p>
 
 </Feature>
 
