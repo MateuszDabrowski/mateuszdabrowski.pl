@@ -440,6 +440,11 @@ async function convertDoc(doc, ctx) {
                 const url = imageSource(node);
                 return url ? [...blocks, paragraph([{ type: 'image', url, alt: stringAttribute(node, 'alt') || '' }])] : blocks;
             }
+            case 'CardPicture': {
+                // src/components/AppPage.jsx: a picture at the top of a card, with no text of its own.
+                const url = imageSource(node);
+                return url ? [paragraph([{ type: 'image', url, alt: stringAttribute(node, 'alt') || '' }])] : [];
+            }
             case 'Diagram':
             case 'DiagramWithMap': {
                 // src/components/Diagram.jsx: the picture is named by src, or by name in static/img/article/.

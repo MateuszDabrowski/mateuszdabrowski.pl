@@ -205,6 +205,49 @@ html[data-theme='light'] .onlyDark {
   font-size: 1.1rem;
 }
 
+/* ---- Links inside text ----
+   The homepage's text link (.toolGithubLink in src/pages/styles.module.css), for every link in
+   a sentence, a bullet or a table cell of an app page. The words keep the colour of the text
+   around them and amber marks them as a link: on light the marker sits behind the lower part
+   of the words, on dark there is a 2px amber underline (the --md-link-* variables in
+   src/css/custom.css), and on hover the marker rises behind the words on both.
+   Until 3 December 2026 these links had the docs style, the primary colour with no underline.
+   Red text on a dark card is 3.99:1, below the 4.5:1 that body text needs, colour was the only
+   cue, and the same colour marks headings, card titles and bullets here, none of them a link.
+   Left out: a link that is a title (.boxTitle, .tileTitle) keeps its look, as titles do on the
+   homepage. Buttons and the App Store badge keep theirs. The pills under "On this page" and the
+   button of a diagram figure are in no paragraph, so the rule does not reach them. */
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)) {
+  color: inherit;
+  background: linear-gradient(var(--md-link-marker), var(--md-link-marker)) no-repeat 0 100% / 100% var(--md-link-marker-rest);
+  text-decoration: underline;
+  text-decoration-color: var(--md-link-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: background-size 150ms ease;
+}
+
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)):hover {
+  color: inherit;
+  text-decoration-color: var(--md-link-underline);
+  background-size: 100% 100%;
+}
+
+/* A link around a code chip (the download links in the SQL Studio guide). The chip's own
+   background covers the link's marker, and the chip then looks like the plain code beside it,
+   so the chip carries the marker itself. On dark the link's underline shows through the chip. */
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)) code {
+  background-image: linear-gradient(var(--md-link-marker), var(--md-link-marker));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--md-link-marker-rest);
+  transition: background-size 150ms ease;
+}
+
+:global(.app-page) article :is(p, li, td):not(.boxTitle, .tileTitle, .heroActions) a:not(:global(.button), :has(img)):hover code {
+  background-size: 100% 100%;
+}
+
 /* ---- Two cards side by side: who it is for, and the text-only features ---- */
 
 .pair {
@@ -224,6 +267,12 @@ html[data-theme='light'] .onlyDark {
 
 html[data-theme='dark'] .box {
   background-color: #212121;
+}
+
+/* A picture at the top of a card (CardPicture in AppPage.jsx). */
+.boxMedia {
+  margin: 0 0 1rem;
+  line-height: 0;
 }
 
 /* The site's .panelTitle. */
@@ -451,6 +500,12 @@ html[data-theme='dark'] .tile {
   margin: 4rem 0 -2rem;
   padding: 3rem 0;
   text-align: center;
+}
+
+/* A closing band with more of the page under it (the Slot page: Support and the privacy
+   policy follow) has no footer to meet, so it gives up the pull at its lower edge. */
+.closing.inPage {
+  margin-bottom: 0;
 }
 
 /* The site's .sectionHeading on a dark band (.sectionHeadingDark). */
@@ -697,4 +752,39 @@ html[data-theme='light'] .closing h2 {
   margin-top: 0.2rem;
   color: var(--ifm-color-emphasis-700);
   font-size: 0.95rem;
+}
+
+/* A long checklist in two columns (the Slot page's list of what a browser tab lacks). */
+.checklist.columns {
+  columns: 2;
+  column-gap: 2.5rem;
+}
+
+.checklist.columns li {
+  break-inside: avoid;
+}
+
+@media (max-width: 996px) {
+  .checklist.columns {
+    columns: 1;
+  }
+}
+
+/* ---- Heading sizes on a phone ----
+   A feature's heading is 1.75rem and a section's heading is 1.25rem. On a desktop the section
+   heading stands alone in the middle of the page, far above the first feature, and reads as the
+   higher one. On a phone the two sit close together in one narrow column, and the feature's
+   heading looked like the bigger title. There the feature headings come down to the section
+   heading's size, where its capitals and brackets keep it the stronger of the two. */
+@media (max-width: 768px) {
+  .block > h3,
+  .featureText h3,
+  .guide > h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .sectionTitle h3 {
+    font-size: 1.25rem;
+  }
 }

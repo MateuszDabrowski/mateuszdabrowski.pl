@@ -65,6 +65,28 @@ const readingTime = {
     ],
 };
 
+// Webpack's saved cache remembers which file an import resolved to, but not
+// the alias that decided it (webpack/webpack#13627), and it trusts that
+// answer for as long as the file stays unchanged. A build with another
+// generated-files folder (DOCUSAURUS_GENERATED_FILES_DIR_NAME) saved
+// "@generated/globalData is the file in that folder". Every later build then
+// bundled that folder's global data, routes and site config, so the pages
+// named picture copies that no longer existed (December 2026). With the
+// folder in the cache version, a build reads only what a build with the same
+// folder saved. A build with another folder still costs one uncached build
+// here afterwards.
+function webpackCachePerGeneratedDir(context) {
+    return {
+        name: 'webpack-cache-per-generated-dir',
+        configureWebpack(config) {
+            // Nothing to key when DOCUSAURUS_NO_PERSISTENT_CACHE turns the saved cache off.
+            if (config.cache?.type !== 'filesystem') return {};
+            const dir = crypto.createHash('sha1').update(context.generatedFilesDir).digest('hex').slice(0, 8);
+            return { cache: { version: `${config.cache.version}-${dir}` } };
+        },
+    };
+}
+
 module.exports = {
     title: 'Mateusz Dąbrowski',
     tagline: 'Automate Marketing Automation',
@@ -510,6 +532,7 @@ module.exports = {
         ],
     ],
     plugins: [
+        webpackCachePerGeneratedDir,
         [
             '@docusaurus/plugin-content-docs',
             {

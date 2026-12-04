@@ -92,13 +92,13 @@
 }
 
 @media only screen and (max-width: 768px) {
+  /* The band keeps its 48px above and below the text in both themes. Until
+     4 December 2026 a rule from June 2020 took the padding below away in the
+     dark theme on a phone. The band is #212121 on a darker page, so its edge
+     sat right under the last line of the text. */
   .hero {
     padding-left: 20px;
     padding-right: 20px;
-  }
-
-  html[data-theme='dark'] .hero {
-    padding-bottom: 0px;
   }
 
   .heroInner {
