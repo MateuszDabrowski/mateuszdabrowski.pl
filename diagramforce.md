@@ -23,7 +23,7 @@ Eight diagram types
 Architecture, data models, Data 360 (formerly Data Cloud) mappings, Flows, processes, sequence diagrams, org charts and Gantt charts.
 
 Import from your org
-Load a Flow, your objects, or your Data 360 mappings and batch data transforms, and Diagramforce draws them as editable diagrams.
+Load a Flow, your objects, your Agentforce agents, a SQL query, or your Data 360 mappings, transforms and calculated insights, and Diagramforce draws them as editable diagrams.
 
 No server of mine
 Your diagrams stay in your browser or in your own Google Drive.
@@ -35,7 +35,8 @@ A Salesforce diagram drawn by hand is out of date with the next release. General
 A good fit if you
 
 - document Salesforce projects - the architecture, the data model, the Flows and the processes
-- work with Data 360 or Marketing Cloud, and want to import your mappings and batch data transforms, and start from ready Data Views
+- work with Data 360 or Marketing Cloud, and want to import your mappings, batch data transforms and calculated insights, see when a new record is usable, and start from ready Data Views
+- build Agentforce agents, and want a map of each agent's topics, actions and the flows and Apex classes they call
 
 Look elsewhere if you
 
@@ -80,6 +81,8 @@ Load the Flow, by file or by paste, and Diagramforce draws it from the org's own
 - Draws your objects as a data model from one pasted query result, and your Data 360 data model objects from one REST response
 - Draws a Data 360 batch data transform as on the transform canvas - inputs, filters, joins, aggregates and outputs, each card holding its settings
 - Does the same for Data 360 mappings, a data graph, a context definition and the role hierarchy
+- Maps your Agentforce agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call
+- Draws a timeline in hours of when a new Data 360 record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through
 - Converts the metadata in your browser, so **everything stays on your machine**
 - Takes anything else through an LLM (the [Claude plugin or the LLM Spec](https://mateuszdabrowski.pl/diagramforce/#claude-plugin) maps it to one of the diagram types)
 
@@ -99,11 +102,13 @@ Where does this field come from, and what breaks if I change it? A Data Mapping 
 
 ![A Data 360 mapping of the Salesforce CRM Contact from its top: the source object, the Contact_Home Data Lake Object and the Individual, Contact Point Email and Contact Point Phone Data Model Objects, joined field by field](https://mateuszdabrowski.pl/img/apps/diagramforce/mapping.webp)
 
-### Field-level lineage on hover
+### Field-level lineage, also for SQL queries and calculated insights
 
-Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. In the picture, FirstName in the Contact_Home Data Lake Object leads to First Name on the Individual Data Model Object.
+Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. That works on a SQL query or a Data 360 calculated insight too, because Diagramforce draws either one as a mapping. You get a card per table with the columns the query reads, each result column traced to the columns it comes from, and a Venn of the rows the joins return.
 
-![A close view of the mapping with the pointer on FirstName in the Contact_Home Data Lake Object: a highlighted line runs to First Name on the Individual Data Model Object, and every other field is dimmed](https://mateuszdabrowski.pl/img/apps/diagramforce/lineage.webp)
+In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return: every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.
+
+![A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed](https://mateuszdabrowski.pl/img/apps/diagramforce/lineage.webp)
 
 ### Table view with CSV and Markdown export
 
@@ -140,9 +145,9 @@ The diagram in the picture comes from my [Data 360 Licensing](https://mateuszdab
 
 ![An architecture diagram in the Diagramforce editor with one shape held in the middle of a drag: dashed guides line it up with the shape beside it, two marks show 32px gaps to the shapes above, and the zone around it is highlighted. The shape's properties are on the left and the shapes panel on the right](https://mateuszdabrowski.pl/img/apps/diagramforce/draw.webp)
 
-### Compare two versions of a diagram
+### Comment on a diagram and compare its versions
 
-Compare, in the View menu, sets your diagram against another tab or an earlier version from Google Drive, and marks what was added, changed or removed. Present puts one diagram on the full screen, and it stays editable while you talk.
+Right-click any shape or connector to add a comment with your name on it. Select a shape, and its own comments stand out while the rest fade. Compare, in the View menu, sets your diagram against another tab or an earlier version from Google Drive, and marks what was added, changed or removed. Present puts one diagram on the full screen, and it stays editable while you talk.
 
 ### Save to your browser or Google Drive, share with a link or an embed
 
@@ -153,7 +158,7 @@ Your diagrams save to your browser, or to your own Google Drive with a version h
 With the Diagramforce plugin, Claude draws the diagram for you. The plugin validates every diagram before it hands it over, so it opens intact.
 
 - Draws from a description, a screenshot, a whiteboard photo, or draw\.io or Mermaid source
-- Reads your org through the Salesforce CLI on your machine: Flows, objects, Data 360 mappings and batch data transforms, data graphs and the role hierarchy
+- Reads your org through the Salesforce CLI on your machine: Flows, objects, Agentforce agents, Data 360 mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline
 - Renders a diagram to PNG, WEBP or SVG in a headless browser, ready for your documentation
 - Hands back an embed code for the page you are writing, when you ask for one
 
@@ -190,18 +195,18 @@ draw\.io and Lucidchart are the two general diagramming tools closest to Diagram
 
 Diagram: free with no account, import from a Salesforce org and real-time co-editing. Each tool has two of the three.
 
-|                          | Diagramforce                                                                                                                                    | draw\.io                                            | Lucidchart                                             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ |
-| Price                    | Free                                                                                                                                            | Free                                                | Free with three editable documents, then paid per user |
-| Account                  | Not needed                                                                                                                                      | Not needed                                          | Needed                                                 |
-| Where your diagrams live | Your browser or your own Google Drive                                                                                                           | Your device, your browser or your own cloud storage | Your Lucid account                                     |
-| Salesforce shapes        | 1,700+ SLDS icons, with Data Views and Data Model Object packs                                                                                  | A Salesforce shape library                          | A Salesforce shape library and templates               |
-| Import from your org     | Flows, objects, Data 360 mappings, data model objects and batch data transforms, data graphs, context definitions and the role hierarchy        | No                                                  | Objects, on Enterprise plans                           |
-| Real-time co-editing     | No                                                                                                                                              | Yes, with Google Drive or OneDrive                  | Yes                                                    |
-| AI                       | A [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin), an LLM Spec for any other model, and headless rendering to an image | An MCP server and plugins for AI assistants         | Lucid AI                                               |
-| Source code              | Open, under the EUPL 1.2                                                                                                                        | Open, under Apache 2.0                              | Not published                                          |
+|                          | Diagramforce                                                                                                                                                                                    | draw\.io                                            | Lucidchart                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ |
+| Price                    | Free                                                                                                                                                                                            | Free                                                | Free with three editable documents, then paid per user |
+| Account                  | Not needed                                                                                                                                                                                      | Not needed                                          | Needed                                                 |
+| Where your diagrams live | Your browser or your own Google Drive                                                                                                                                                           | Your device, your browser or your own cloud storage | Your Lucid account                                     |
+| Salesforce shapes        | 1,700+ SLDS icons, with Data Views and Data Model Object packs                                                                                                                                  | A Salesforce shape library                          | A Salesforce shape library and templates               |
+| Import from your org     | Flows, objects, Agentforce agents, Data 360 mappings, data model objects, batch data transforms, calculated insights and job schedules, data graphs, context definitions and the role hierarchy | No                                                  | Objects, on Enterprise plans                           |
+| Real-time co-editing     | No                                                                                                                                                                                              | Yes, with Google Drive or OneDrive                  | Yes                                                    |
+| AI                       | A [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin), an LLM Spec for any other model, and headless rendering to an image                                                 | An MCP server and plugins for AI assistants         | Lucid AI                                               |
+| Source code              | Open, under the EUPL 1.2                                                                                                                                                                        | Open, under Apache 2.0                              | Not published                                          |
 
-- **Pick Diagramforce** if your diagrams are about Salesforce. It draws Flows, objects and Data 360 mappings from your org's metadata, and it is free with no account.
+- **Pick Diagramforce** if your diagrams are about Salesforce. It draws Flows, objects, Agentforce agents and Data 360 mappings from your org's metadata, and it is free with no account.
 - **Pick draw\.io** if you need a free, general editor inside the tools your team already uses, such as Confluence, Jira, Google Drive or VS Code.
 - **Pick Lucidchart** if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.
 
@@ -217,7 +222,7 @@ No. Open [diagramforce.com](https://diagramforce.com) and start drawing. It is t
 
 **Can Diagramforce draw my existing Salesforce Flow or Data 360 mapping?**
 
-Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the metadata of your objects, your Data 360 mappings, data model objects and batch data transforms, a data graph, a context definition or the role hierarchy, and Diagramforce draws the diagram. The [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin) fetches that metadata for you through the Salesforce CLI.
+Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the metadata of your objects, your Agentforce agents, your Data 360 mappings, data model objects, batch data transforms and calculated insights, a data graph, a context definition or the role hierarchy, and Diagramforce draws the diagram. A SQL query draws as a mapping of the tables it reads, and the schedules of your Data 360 jobs as a timeline of when a new record is usable. The [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin) fetches that metadata for you through the Salesforce CLI.
 
 **Where are my diagrams stored?**
 

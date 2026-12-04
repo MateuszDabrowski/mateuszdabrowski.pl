@@ -95,6 +95,22 @@ Unfold an iPhone Duo and your library sits beside the song, as it does on iPad. 
 
 ![Library beside the song on an unfolded iPhone Duo](https://mateuszdabrowski.pl/img/apple/strum/Strum-Duo-Library.webp)
 
+### Transcribe Songs with Claude
+
+Got a song as a chord sheet, a Guitar Pro file or a PDF tab? With the Strum plugin, Claude turns it into a Strum file, and checks that file against Strum's import rules before it hands it over, so the song opens as written.
+
+- Writes a chord sheet with lyrics bar by bar, with its strum pattern and the chord shapes from Strum's library
+- Reads every note, rhythm and technique from a Guitar Pro 7 or 8 file, and every fret from a PDF tab
+- Works from a photo or a screenshot of a tab, or a tab in plain text
+- Tells you what it had to approximate, bar by bar, so you know what to listen for
+
+To install it, open Plugins in Claude, choose Add > Add marketplace, enter `MateuszDabrowski/claude` and install Strum. Each plugin release matches the Strum version on the App Store, so the files it writes open in the app you have.
+
+Do you work with another AI assistant? The LLM Spec describes the Strum file format in one document, written to be handed to any model along with the song you want. That model writes the file by hand, so reading Guitar Pro files and PDF tabs exactly and the import check come only with the plugin.
+
+[See the plugin on GitHub](https://github.com/MateuszDabrowski/claude/tree/main/plugins/strum)
+[Read the LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/)
+
 ### Your Songs Stay Yours
 
 Your songs, folders and preferences are stored on your devices and synced through your private iCloud database, which only you can read. There is no Strum server, no analytics, no telemetry, no crash reporting and no third-party code, so nothing about your songs reaches me. No account to create, and without iCloud the app keeps working with a library on the device. Beyond iCloud, a song leaves your device only when you share it yourself.
@@ -103,7 +119,7 @@ Your songs, folders and preferences are stored on your devices and synced throug
 
 Export any song as a clean vector PDF or image to print and share. You can also send the native `.strum` file directly to another Strum user, who can open it and keep editing. A Strum file opens straight from Mail, Messages, AirDrop or Files.
 
-The `.strum` format is [documented in full](https://github.com/MateuszDabrowski/mateuszdabrowski.pl/blob/master/static/strum/llm-spec.md), written to be handed straight to an AI assistant. Give it the spec and the song you want, and it can write an importable file for you.
+An AI assistant can write a Strum file for you too: Claude with the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin), and any other assistant from the [LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/), which describes the whole format in one document.
 
 ## Support
 
@@ -149,7 +165,7 @@ Yes. In a song, open the song menu (**â‹¯** at the top on iPad and Mac, **More â
 
 **Can I get a song in without typing it out?**
 
-Two ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. And the format is [documented in a single file](pathname:///strum/llm-spec.md) written for AI assistants: hand that document to Claude, Gemini or ChatGPT along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in, so a malformed file can't corrupt your library.
+Three ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. With Claude, the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin) turns a chord sheet, a Guitar Pro file or a PDF tab into a Strum file and checks it before you import it. With any other AI assistant, such as Gemini or ChatGPT, hand it the [LLM Spec](pathname:///strum/llm-spec.md) along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in, so a malformed file can't corrupt your library.
 
 **Does Strum support \[feature X]?**
 

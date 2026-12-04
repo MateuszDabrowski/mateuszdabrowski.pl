@@ -478,7 +478,7 @@ When an alert (or the dashboard) flags a spike, work through it in this order:
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-27  
+Last updated: 2026-12-04  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## MCN vs MCE Business Units
@@ -746,6 +746,10 @@ Cost shouldn't be the key point that decides the architecture on its own, but it
 
 The credit rates, and how a Profiles licence counts a customer who sits in two Data Spaces, are in [Data 360 Licensing](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next).
 
+> **Note: You Should Know**
+>
+> This may change. Salesforce is working on billing that takes the Data Space filter into account, and a segment in a Business Unit would then count only that Business Unit's records. Until that ships, size every segment on the whole source object.
+
 ---
 
 ## Governance and Market-Scoped Access
@@ -846,7 +850,7 @@ A common ask once a Multi BU rollout is on the table: add one more Business Unit
 
 **The ceiling**: a Global Business Unit's Data Space is exactly as walled off from every regional Data Space as any other Business Unit's. It cannot assemble a live, unified segment out of every region's underlying customer data. You can use Data Kits to deploy a *copy* of a segment or Calculated Insight into another Data Space, but first that Data Space needs the data itself - the same DLOs [added to it as well](https://help.salesforce.com/s/articleView?id=data.c360_a_add_data_lake_objects_to_a_data_space.htm\&type=5), or a second ingestion.
 
-**The cost**: a Global Business Unit built to *reach* the customers who already live in the regional Data Spaces unifies each of them a second time. Identity Resolution runs (and bills) again for that person, and a second unified profile is stored. On a Profiles licence, that person counts as two billable profiles. Segments and Calculated Insights in the Global Data Space bill every record of their source object, like those of any other Data Space. A real-time data graph there bills its events a second time, as each graph counts on its own. Ordinary regional splitting is different. An EMEA Business Unit and an APAC Business Unit with fully distinct customers duplicate no one, so each person is unified and billed once (the [licensing and consumption costs](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs) above cover what does grow).
+**The cost**: a Global Business Unit built to *reach* the customers who already live in the regional Data Spaces unifies each of them a second time. Identity Resolution runs (and bills) again for that person, and a second unified profile is stored. On a Profiles licence, that person counts as two billable profiles. Segments in the Global Data Space bill every record of their source object, like those of any other Data Space. A real-time data graph there bills its events a second time, as each graph counts on its own. Ordinary regional splitting is different. An EMEA Business Unit and an APAC Business Unit with fully distinct customers duplicate no one, so each person is unified and billed once (the [licensing and consumption costs](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs) above cover what does grow).
 
 ```mermaid
 graph LR
@@ -1001,7 +1005,7 @@ The diagram above deliberately shows Org 1 running Single BU and Org 2 running M
 1. MCN Business Units have no MCE-style hierarchy and no per-BU login context - users see everything they have access to at once, tagged with a badge, which shifts risk toward misclicks rather than data leaks. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#mcn-vs-mce-business-units)
 2. A Business Unit can't be deleted, only deactivated - deactivation is permanent, its Data Space stays unusable by anything else, and whether the Business Unit slot itself returns to your entitlement is undocumented. Get the architecture right before you create anything. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#decision-you-cant-undo)
 3. Splitting Data Spaces buys structural data separation at the cost of shared segmentation, shared Flows, shared content and unified reporting - don't split by default. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#mcn-business-unit-trade-offs)
-4. Every Business Unit past the first two needs two add-ons from your Account Executive, always as a pair (MC Next Business Units and Data 360 Data Spaces, up to 150 per org). Identity Resolution credits stay the same, but Segmentation and Calculated Insight credits can grow where Business Units share a source object. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs)
+4. Every Business Unit past the first two needs two add-ons from your Account Executive, always as a pair (MC Next Business Units and Data 360 Data Spaces, up to 150 per org). Identity Resolution credits stay the same, but Segmentation credits can grow where Business Units share a source object. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs)
 5. Data 360's RBAC/ABAC governance does restrict object, field and row-level access within a single Data Space - but row-level security isn't enforced during segment creation, as of current documentation, so a segment still needs a manual region filter regardless of Business Unit count. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#governance-and-market-scoped-access)
 6. Brand, business line and channel separation usually doesn't need a second Business Unit - Marketing Workspaces, Brands, separate sender domains and Data 360 governance cover it inside one. Consider that relating a Workspace to its Business Unit is a one-way step: it locks sharing to same-BU targets, and it is also the only way to get data-graph personalisation in that Workspace. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#governance-and-market-scoped-access)
 7. Consent doesn't follow Business Unit boundaries - it's anchored to a Contact Point inside a specific Data Space, so a person duplicated across Business Units has duplicated, independent consent records, and no documented sync propagates a regional opt-out into the other copies. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#consent)
@@ -21556,7 +21560,7 @@ I created the current version of the solution with an easy-to-use, straightforwa
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-27  
+Last updated: 2026-12-04  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data 360 Licensing Models
@@ -21640,7 +21644,11 @@ The rate card adds a few rules of its own:
 - **One Real-Time Pipeline line.** Every profile event, engagement event and API call in the real-time layer bills at 250,000 credits per million once a real-time data graph uses it. That's what drives the cost of Salesforce Personalization on web and mobile - every decision [reads the real-time profile](https://help.salesforce.com/s/articleView?id=mktg.persnl_personalization_point_real_time_profile_data_graphs.htm\&type=5), and that read costs more than the decision itself. Each real-time data graph counts its events on its own. An event that feeds two graphs bills twice.
 - **One pool with other products.** Flex Credits also pay for Agentforce actions, Personalization decisioning and [Slackbot actions](https://help.salesforce.com/s/articleView?id=slack.slack_billable_usage_types.htm\&type=5) (once your Slack plan's included allowance runs out). An agent rollout and your data processing draw on the same credits.
 
-A segment, insight or query in a data space bills [every record of its source object](https://help.salesforce.com/s/articleView?id=data.c360_a_data_space_aware_features.htm\&type=5), not only the part that data space shows.
+A segment or query in a data space bills [every record of its source object](https://help.salesforce.com/s/articleView?id=data.c360_a_data_space_aware_features.htm\&type=5), not only the part that data space shows.
+
+> **Note: You Should Know**
+>
+> This may change. Salesforce is working on billing that takes the data space filter into account, and a segment would then count only its own data space's records. Until that ships, size every segment on the whole source object.
 
 ---
 
@@ -21679,6 +21687,8 @@ The table lists everything that differs between the three models:
 
 Every Free above comes with a limit, and each limit can change what you planned to build. Segments, calculated insights and batch transforms have [hard limits](https://help.salesforce.com/s/articleView?id=data.c360_a_limits_and_guidelines_d360_profiles.htm\&type=5). Once you reach one, you buy more from your Account Executive: segments in blocks of 10, insights and batch transforms in blocks of 2. Deactivated segments don't count. Streaming insights aren't limited at all (they bill the Streaming Pipeline), and a real-time segment keeps billing the Real-Time Pipeline for the events it processes. The batch activation cap is the only soft limit, and Help doesn't say what happens above it.
 
+For segments, Free covers the Segmentation line only. A segment also [runs queries](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_segmentation.htm\&type=5): the member count in the editor, every preview, and the query that builds each publish. Those bill with or without the add-on.
+
 Identity resolution rulesets get no number in the Profiles limits table. That leaves the general Data 360 limit of [5 rulesets per primary DMO per data space](https://help.salesforce.com/s/articleView?id=data.c360_a_limits_and_guidelines.htm\&type=5), a hard one.
 
 The limits cover the home org and its Data Cloud One companion orgs together - segments and calculated insights in companion orgs count toward the home org's limits. Each sandbox inherits the home org's limits, and its own segments, insights and batch transforms count toward that sandbox's limit. Both tiers include 10 companion connections, and every org in the cluster, sandboxes included, must hold the same type of Data 360 licence.
@@ -21707,7 +21717,7 @@ Check any sizing against that formula before it turns into a quote that costs mu
 
 Every active ruleset adds its unified profiles to the count. An extra ruleset looks free on a Profiles licence, as it burns no credits. It isn't. Put a second ruleset over the same 500,000 customers and they count twice. A ruleset you run only by hand counts as well. Deleting it takes its profiles out of the count. Delete a test ruleset as soon as you finish with it, and question every extra one.
 
-The third number, the records you map to a Profile DMO outside your rulesets, is the one that grows unnoticed. A staging or test source mapped to a Profile DMO counts in full. The same goes for any object you map to a Profile DMO but leave out of the ruleset. If your CRM data is in Data 360, check Account and Lead first. Filters don't lower the count. A DLO counts with all its records, however few of them a data space shows. Salesforce doesn't document how rows count once a ruleset filter keeps them out of unification, and I size them in full. A DLO stays out if you leave it unmapped or map it to a DMO of another category.
+The third number, the records you map to a Profile DMO outside your rulesets, is the one that grows unnoticed. A staging or test source mapped to a Profile DMO counts in full. The same goes for any object you map to a Profile DMO but leave out of the ruleset. If your CRM data is in Data 360, check Account and Lead first. Data space filters don't lower the count. A DLO counts with all its records, however few of them a data space shows. A ruleset filter does: the records it keeps out of unification don't count at all. If a ruleset over 1 million contacts filters out 200,000 business accounts and unifies the rest into 700,000 known profiles, you are billed for 700,000. A DLO stays out if you leave it unmapped or map it to a DMO of another category.
 
 > **Note: You Should Know**
 >
@@ -21718,7 +21728,7 @@ Sandboxes add to the count too. The profile entitlement covers the [whole cluste
 The two models bill a sandbox for different things:
 
 - **With Profiles.** A sandbox adds 80% of the profiles it holds, however little it runs. Data 360 copies [no data into a sandbox](https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud_sandbox_create.htm\&type=5), but a Full Copy sandbox brings your whole CRM, and its CRM streams ingest it once they run. With one such sandbox of the same size, the 590,000 profiles from the example become 1,062,000 (590,000 plus 80% of the sandbox's 590,000).
-- **On Flex alone.** A [sandbox bills only the processing it runs](https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud_sandbox_billing_considerations.htm\&type=5), at 80% of the production rate. The same idle sandbox costs close to nothing.
+- **On Flex alone.** A [sandbox bills only the processing it runs](https://help.salesforce.com/s/articleView?id=data.c360_a_data_cloud_sandbox_billing_considerations.htm\&type=5), at 80% of the production rate. The same idle sandbox costs close to nothing. Its usage shows on production's card in Digital Wallet, where you can filter it by org.
 
 Keep lower environments on Developer or Partial Copy sandboxes with a small, representative data set, and map Profile streams there only when a test needs them. If you need a loaded Full Copy sandbox anyway, size your entitlement for its profiles before the first stream runs.
 
@@ -21804,7 +21814,11 @@ Segments are 84% of that bill. The second table changes only them: how often the
 
 Weekly publishing never pays for Profiles here. Daily publishing does once a publish reads about 20 rows per profile, and the lookback window decides that number.
 
-Identity resolution never pays for the add-on on its own. After the first run, a ruleset counts only new or modified source profiles. You would have to reprocess every customer's records dozens of times a month to reach the break-even. Even a full rerun after a ruleset change costs little on Flex. For a million customers with three source profiles each, it takes 225,000 credits, about USD 1,125 - under 0.5% of a year of Profiles for the same customers.
+Identity resolution rarely pays for the add-on on its own. After the first run, a ruleset counts only new or modified source profiles, at 0.075 credits each on the Base tier. The break-even of 3.9 credits a month is 52 of them per customer. With one source record per customer, that record would have to change almost twice a day.
+
+The number of sources changes that. A customer who arrives from five systems is five source profiles, and each one counts again whenever it changes. If all five change twice a week, identity resolution alone comes to about 3.3 credits per customer a month - close to the break-even. Profiles counts that customer once, as one unified profile, as long as your ruleset unifies the five. So many sources for a small pool of customers move the answer towards Profiles.
+
+Even a full rerun after a ruleset change costs little on Flex. For a million customers with three source profiles each, it takes 225,000 credits, about USD 1,125 - under 0.5% of a year of Profiles for the same customers.
 
 #### Data 360 Pricing Calculators
 
@@ -21823,6 +21837,8 @@ The more profiles you have in your sandboxes, the better value you might get fro
 ### Profiles Ideal Client
 
 Profiles fits a smaller base whose segments, insights and activations run often. Salesforce's pricing FAQ names the same profile-based use cases, "personalized marketing journeys or proactive service efforts using a unified profile". Think of a marketing team that publishes dozens of engagement-based segments every day and refreshes its calculated insights as often.
+
+It also fits a small pool of customers fed by many sources. Flex bills identity resolution [per source record](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#break-even-for-an-example-workload), and Profiles counts the unified customer once.
 
 It also buys some predictability. The price is fixed per profile, so that part of your budget follows your billable profile count (something finance can forecast). Rows processed are much harder to predict, especially in the first year. And some of them stay on your bill. In Marketing Cloud Next, every flow lookup on a DMO and every send-time read is a [query that Profiles doesn't cover](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next).
 
@@ -21844,7 +21860,7 @@ An older contract can show both cards in Digital Wallet. For example, its Data S
 
 ### Flex vs Data Services Rate Cards
 
-Data Services has none of the [Flex rules above](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#how-flex-credits-bill): no monthly tiers and no shared pool. It also bills what Flex leaves free - 2,000 credits per million rows for batch ingestion from external sources, and 70 for zero-copy federation. Streaming ingestion, transforms, insights and data actions each have their own rate. Ingestion from Salesforce orgs is free on both cards.
+Data Services has none of the [Flex rules above](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#how-flex-credits-bill): no monthly tiers and no shared pool. It also bills what Flex leaves free - 2,000 credits per million rows for batch ingestion from external sources, and 70 for zero-copy federation. Accelerated zero-copy is the expensive kind, as its cache refresh [bills as batch ingestion](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm\&type=5) - at 2,000, not at 70. Streaming ingestion, transforms, insights and data actions each have their own rate. Ingestion from Salesforce orgs is free on both cards.
 
 The table compares the same processing on both cards, in credits per million rows:
 
@@ -21900,9 +21916,12 @@ Your segments decide it. In the [example workload](https://mateuszdabrowski.pl/d
 | Calculated insights                                       | Batch calculated insights     | 15            | 40                                                    | **Free**, within the [insight limit](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-billing-and-limits)               |
 | Streaming insights                                        | Streaming calculated insights | 800           | 3,500                                                 | 3,500                                                                                                                                                           |
 | Segments                                                  | Segmentation                  | 20            | 50                                                    | **Free**, within the [segment limit](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-billing-and-limits)               |
+| Segment member counts, previews and publish queries       | Queries                       | 2             | 3                                                     | 3                                                                                                                                                               |
 | Data graph refresh                                        | Transforms                    | 400           | 40                                                    | **Free**, not counted toward the [transform limit](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-billing-and-limits) |
 | Data graph read at send time or in a decision split       | Queries                       | 2             | 3                                                     | 3                                                                                                                                                               |
 | Get Records on a DMO in a flow                            | Queries                       | 2             | 3                                                     | 3                                                                                                                                                               |
+| Re-entry check of a flow set to After Completion or Never | Queries                       | 2             | 3                                                     | 3                                                                                                                                                               |
+| Contact points of a segment-triggered flow                | Queries                       | 2             | 3                                                     | 3                                                                                                                                                               |
 | Wait Until Event                                          | Streaming data actions        | 800           | 3,500                                                 | 3,500                                                                                                                                                           |
 | Real-time data graph events and lookups                   | Real-time layer               | 70,000        | 250,000                                               | 250,000                                                                                                                                                         |
 | Tableau Next dashboards                                   | Queries                       | 2             | Free for users with an unmetered Tableau Next licence | Free for users with an unmetered Tableau Next licence                                                                                                           |
@@ -21911,7 +21930,7 @@ Your segments decide it. In the [example workload](https://mateuszdabrowski.pl/d
 
 ### Ingestion, Identity Resolution and Data Graphs
 
-Customer and consent data both have to be ingested and unified before a segment or a send can use them. Ingestion from Salesforce orgs is free. The cost comes from external sources, streamed events and identity resolution.
+Customer and consent data both have to be ingested and unified before a segment or a send can use them. Ingestion from Salesforce orgs is [free](https://help.salesforce.com/s/articleView?id=005132106\&type=1), and that [covers consent](https://help.salesforce.com/s/articleView?id=005389887\&type=1) kept in your CRM. The cost comes from external sources, streamed events and identity resolution.
 
 A data graph [creates a transform in the background](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_graphs.htm\&type=5), and a standard graph needs a full refresh every day. Each refresh bills as a transform, at 40 credits per million rows on Flex (Prep) against 400 on Data Services. A graph over 10 million rows costs 4,000 credits a day on Data Services and 400 on Flex. With Profiles, the refresh is free like any batch transform, but the graph doesn't count as one toward your batch transform limit.
 
@@ -21919,7 +21938,9 @@ A data graph [creates a transform in the background](https://help.salesforce.com
 
 The read side costs the same on Flex with or without Profiles. Send-time personalisation reads the data graph, flows read DMOs with Get Records, and a real-time data graph bills every event it includes. The add-on covers none of that. The tiers don't change it either - each usage type has [its own monthly counter](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#how-flex-credits-bill), so your queries reach the same tier with or without Profiles. Data Services bills the same reads at fewer credits per row (2 against 3 for queries, 800 against 3,500 for Wait Until Event), but its credits have their own price.
 
-A single flow lookup on a large object can cost over ten credits a run. On both a Flex and a Profiles contract, size the Flex Credits against your send and flow volume, not your profile count.
+A flow lookup bills the rows Data 360 reads to find a record, not the record it returns. On a large object, that is over ten credits a run. Flows also query with no lookup on the canvas. Salesforce's [own credit tips](https://help.salesforce.com/s/articleView?id=004633782\&type=1) name two cases: the re-entry check of a flow set to After Completion or Never, and contact point selection in a segment-triggered flow.
+
+On both a Flex and a Profiles contract, size the Flex Credits against your send and flow volume, not your profile count.
 
 Reporting gives Flex one more win. Tableau Next queries started by a user with an unmetered licence don't consume credits, but [only with Flex Credits](https://help.salesforce.com/s/articleView?id=analytics.tua_about_unmetered_usage.htm\&type=5). On Data Services, the same dashboard views bill Data Queries. The sends themselves bill message credits on their own cards, whichever Data 360 model you have.
 
@@ -24538,7 +24559,7 @@ Eight diagram types
 Architecture, data models, Data 360 (formerly Data Cloud) mappings, Flows, processes, sequence diagrams, org charts and Gantt charts.
 
 Import from your org
-Load a Flow, your objects, or your Data 360 mappings and batch data transforms, and Diagramforce draws them as editable diagrams.
+Load a Flow, your objects, your Agentforce agents, a SQL query, or your Data 360 mappings, transforms and calculated insights, and Diagramforce draws them as editable diagrams.
 
 No server of mine
 Your diagrams stay in your browser or in your own Google Drive.
@@ -24550,7 +24571,8 @@ A Salesforce diagram drawn by hand is out of date with the next release. General
 A good fit if you
 
 - document Salesforce projects - the architecture, the data model, the Flows and the processes
-- work with Data 360 or Marketing Cloud, and want to import your mappings and batch data transforms, and start from ready Data Views
+- work with Data 360 or Marketing Cloud, and want to import your mappings, batch data transforms and calculated insights, see when a new record is usable, and start from ready Data Views
+- build Agentforce agents, and want a map of each agent's topics, actions and the flows and Apex classes they call
 
 Look elsewhere if you
 
@@ -24595,6 +24617,8 @@ Load the Flow, by file or by paste, and Diagramforce draws it from the org's own
 - Draws your objects as a data model from one pasted query result, and your Data 360 data model objects from one REST response
 - Draws a Data 360 batch data transform as on the transform canvas - inputs, filters, joins, aggregates and outputs, each card holding its settings
 - Does the same for Data 360 mappings, a data graph, a context definition and the role hierarchy
+- Maps your Agentforce agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call
+- Draws a timeline in hours of when a new Data 360 record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through
 - Converts the metadata in your browser, so **everything stays on your machine**
 - Takes anything else through an LLM (the [Claude plugin or the LLM Spec](https://mateuszdabrowski.pl/diagramforce/#claude-plugin) maps it to one of the diagram types)
 
@@ -24614,11 +24638,13 @@ Where does this field come from, and what breaks if I change it? A Data Mapping 
 
 ![A Data 360 mapping of the Salesforce CRM Contact from its top: the source object, the Contact_Home Data Lake Object and the Individual, Contact Point Email and Contact Point Phone Data Model Objects, joined field by field](https://mateuszdabrowski.pl/img/apps/diagramforce/mapping.webp)
 
-### Field-level lineage on hover
+### Field-level lineage, also for SQL queries and calculated insights
 
-Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. In the picture, FirstName in the Contact_Home Data Lake Object leads to First Name on the Individual Data Model Object.
+Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. That works on a SQL query or a Data 360 calculated insight too, because Diagramforce draws either one as a mapping. You get a card per table with the columns the query reads, each result column traced to the columns it comes from, and a Venn of the rows the joins return.
 
-![A close view of the mapping with the pointer on FirstName in the Contact_Home Data Lake Object: a highlighted line runs to First Name on the Individual Data Model Object, and every other field is dimmed](https://mateuszdabrowski.pl/img/apps/diagramforce/lineage.webp)
+In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return: every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.
+
+![A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed](https://mateuszdabrowski.pl/img/apps/diagramforce/lineage.webp)
 
 ### Table view with CSV and Markdown export
 
@@ -24655,9 +24681,9 @@ The diagram in the picture comes from my [Data 360 Licensing](https://mateuszdab
 
 ![An architecture diagram in the Diagramforce editor with one shape held in the middle of a drag: dashed guides line it up with the shape beside it, two marks show 32px gaps to the shapes above, and the zone around it is highlighted. The shape's properties are on the left and the shapes panel on the right](https://mateuszdabrowski.pl/img/apps/diagramforce/draw.webp)
 
-### Compare two versions of a diagram
+### Comment on a diagram and compare its versions
 
-Compare, in the View menu, sets your diagram against another tab or an earlier version from Google Drive, and marks what was added, changed or removed. Present puts one diagram on the full screen, and it stays editable while you talk.
+Right-click any shape or connector to add a comment with your name on it. Select a shape, and its own comments stand out while the rest fade. Compare, in the View menu, sets your diagram against another tab or an earlier version from Google Drive, and marks what was added, changed or removed. Present puts one diagram on the full screen, and it stays editable while you talk.
 
 ### Save to your browser or Google Drive, share with a link or an embed
 
@@ -24668,7 +24694,7 @@ Your diagrams save to your browser, or to your own Google Drive with a version h
 With the Diagramforce plugin, Claude draws the diagram for you. The plugin validates every diagram before it hands it over, so it opens intact.
 
 - Draws from a description, a screenshot, a whiteboard photo, or draw\.io or Mermaid source
-- Reads your org through the Salesforce CLI on your machine: Flows, objects, Data 360 mappings and batch data transforms, data graphs and the role hierarchy
+- Reads your org through the Salesforce CLI on your machine: Flows, objects, Agentforce agents, Data 360 mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline
 - Renders a diagram to PNG, WEBP or SVG in a headless browser, ready for your documentation
 - Hands back an embed code for the page you are writing, when you ask for one
 
@@ -24705,18 +24731,18 @@ draw\.io and Lucidchart are the two general diagramming tools closest to Diagram
 
 Diagram: free with no account, import from a Salesforce org and real-time co-editing. Each tool has two of the three.
 
-|                          | Diagramforce                                                                                                                                    | draw\.io                                            | Lucidchart                                             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ |
-| Price                    | Free                                                                                                                                            | Free                                                | Free with three editable documents, then paid per user |
-| Account                  | Not needed                                                                                                                                      | Not needed                                          | Needed                                                 |
-| Where your diagrams live | Your browser or your own Google Drive                                                                                                           | Your device, your browser or your own cloud storage | Your Lucid account                                     |
-| Salesforce shapes        | 1,700+ SLDS icons, with Data Views and Data Model Object packs                                                                                  | A Salesforce shape library                          | A Salesforce shape library and templates               |
-| Import from your org     | Flows, objects, Data 360 mappings, data model objects and batch data transforms, data graphs, context definitions and the role hierarchy        | No                                                  | Objects, on Enterprise plans                           |
-| Real-time co-editing     | No                                                                                                                                              | Yes, with Google Drive or OneDrive                  | Yes                                                    |
-| AI                       | A [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin), an LLM Spec for any other model, and headless rendering to an image | An MCP server and plugins for AI assistants         | Lucid AI                                               |
-| Source code              | Open, under the EUPL 1.2                                                                                                                        | Open, under Apache 2.0                              | Not published                                          |
+|                          | Diagramforce                                                                                                                                                                                    | draw\.io                                            | Lucidchart                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ |
+| Price                    | Free                                                                                                                                                                                            | Free                                                | Free with three editable documents, then paid per user |
+| Account                  | Not needed                                                                                                                                                                                      | Not needed                                          | Needed                                                 |
+| Where your diagrams live | Your browser or your own Google Drive                                                                                                                                                           | Your device, your browser or your own cloud storage | Your Lucid account                                     |
+| Salesforce shapes        | 1,700+ SLDS icons, with Data Views and Data Model Object packs                                                                                                                                  | A Salesforce shape library                          | A Salesforce shape library and templates               |
+| Import from your org     | Flows, objects, Agentforce agents, Data 360 mappings, data model objects, batch data transforms, calculated insights and job schedules, data graphs, context definitions and the role hierarchy | No                                                  | Objects, on Enterprise plans                           |
+| Real-time co-editing     | No                                                                                                                                                                                              | Yes, with Google Drive or OneDrive                  | Yes                                                    |
+| AI                       | A [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin), an LLM Spec for any other model, and headless rendering to an image                                                 | An MCP server and plugins for AI assistants         | Lucid AI                                               |
+| Source code              | Open, under the EUPL 1.2                                                                                                                                                                        | Open, under Apache 2.0                              | Not published                                          |
 
-- **Pick Diagramforce** if your diagrams are about Salesforce. It draws Flows, objects and Data 360 mappings from your org's metadata, and it is free with no account.
+- **Pick Diagramforce** if your diagrams are about Salesforce. It draws Flows, objects, Agentforce agents and Data 360 mappings from your org's metadata, and it is free with no account.
 - **Pick draw\.io** if you need a free, general editor inside the tools your team already uses, such as Confluence, Jira, Google Drive or VS Code.
 - **Pick Lucidchart** if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.
 
@@ -24732,7 +24758,7 @@ No. Open [diagramforce.com](https://diagramforce.com) and start drawing. It is t
 
 **Can Diagramforce draw my existing Salesforce Flow or Data 360 mapping?**
 
-Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the metadata of your objects, your Data 360 mappings, data model objects and batch data transforms, a data graph, a context definition or the role hierarchy, and Diagramforce draws the diagram. The [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin) fetches that metadata for you through the Salesforce CLI.
+Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the metadata of your objects, your Agentforce agents, your Data 360 mappings, data model objects, batch data transforms and calculated insights, a data graph, a context definition or the role hierarchy, and Diagramforce draws the diagram. A SQL query draws as a mapping of the tables it reads, and the schedules of your Data 360 jobs as a timeline of when a new record is usable. The [Claude plugin](https://mateuszdabrowski.pl/diagramforce/#claude-plugin) fetches that metadata for you through the Salesforce CLI.
 
 **Where are my diagrams stored?**
 
@@ -25040,9 +25066,9 @@ Questions about this policy or about Shelf's data handling: **shelf_support \[at
 
 ---
 
-# Slot - Gmail and Outlook Accounts in One Mac App
+# Slot - Gmail and Outlook Desktop App for Mac
 
-> Every Google and Microsoft account in one native Mac app, each with completely isolated data. Mail, Calendar, Drive, Meet, Outlook, Teams and more.
+> Slot is a Gmail and Outlook desktop app for Mac. Every Google and Microsoft account signed in at once, with unread on the Dock and call controls.
 
 Source: https://mateuszdabrowski.pl/slot/  
 Author: Mateusz Dąbrowski  
@@ -25050,112 +25076,191 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ![Slot app icon](https://mateuszdabrowski.pl/img/apple/slot/Slot_light.webp)
 
-Your tools, under your control
+Gmail and Outlook as a desktop app on your Mac
 
-Slot is a desktop app for everyone who works with one or more Google and Microsoft accounts on Mac. All your inboxes - and the rest of Google's and Microsoft's productivity apps - in one native Mac window, with everything a browser tab can never give you: unread on the Dock, notifications with per-account quiet hours, meeting countdowns, your call's mute one click away, and links that always open as the right account. All of them signed in at once, each in its own sealed session. No signing out, no private windows, no hunting through tabs.
+Slot is a desktop app for everyone who works with one or more Google and Microsoft accounts on Mac. Gmail, Outlook and the other Google and Microsoft apps open in one Mac window, with all your accounts signed in at once.
 
 [![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6796483262)
 
-One purchase. No subscription, ever.
+One purchase. No subscription, ever. For Mac, with macOS 26 or later.
 
-Mac\
-Requires macOS 26 or later
+![Slot's main window on a Gmail inbox with the agenda open beside the account rail: today's meetings of three accounts in their colours and the countdown to the next one. The rail shows unread counts, a New marker and a signed-out account](https://mateuszdabrowski.pl/img/apple/slot/page/hero.webp)
 
-![Slot showing a Gmail account, with the account rail on the left](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Mail.webp)
+Your mail as a Mac app
+Unread counts on the Dock and on each account's tile, and notifications that name the sender and subject.
+
+Every account at once
+Work and personal signed in at the same time, one click apart, in sessions macOS keeps apart.
+
+Meetings and calls
+A countdown to each account's next meeting, one agenda across all of them, and your call's mute from any window.
 
 ## Why Slot
 
 Mailplane was my way to have Gmail as a desktop app on my Mac. In 2021 its makers stopped selling it and adding features, as they could no longer promise it would keep working. I tried many alternatives, and finally built Slot to replace it. It keeps several Google accounts side by side, and adds Microsoft accounts and everything I had missed in a browser tab.
-Everything Gmail and Outlook already give you - and:
 
-› Unread counts on the Dock and on every account tile\
-› A New badge for what arrived since you last looked\
-› Native notifications that name the sender and subject\
-› Quiet hours and alert pauses, per account\
-› Meeting countdowns under each account's tile\
-› An agenda of every account's day on one timeline - today, tomorrow, or a month\
-› A live pill for the call you are on - mute camera or mic from any window\
-› Draw over the page while you share your screen, and keep your name off Slot's bars\
-› Idle tabs give their memory back, and reload when you return
+A good fit if you
 
-› mailto: links that ask which account should send\
-› Each account's links routed to the browser you chose\
-› Meeting and document links from any app, opened as the right account\
-› Docs, Sheets, Slides, Word, Excel and PowerPoint in their own windows\
-› All nineteen Google and Microsoft apps, each on or off per account\
-› Up to four notes and a list of favourite files, one click from any window\
-› Every account in its own isolated session, enforced by macOS\
-› Diagramforce, a free diagramming tool, as an optional add-on\
-› One purchase - no subscription, ever
+- spend your day in Meet or Teams calls, and want your mute and your next meeting within reach in every window
+- keep work, personal or several clients' accounts apart, but easy to reach in one place
+- want each account's links to open in its own browser
+- want Calendar, Drive, Teams and OneDrive in the same window as your mail
+- want to pay once, with no subscription
+
+Look elsewhere if you
+
+- need one search across all your accounts, or a unified inbox
+- work on Windows, an iPhone or an iPad, or on a Mac older than macOS 26
+- want a mail client that works offline and keeps your mailbox on your Mac
+- use a mail provider other than Google or Microsoft
 
 ## What's inside
 
-### Unread You Can Actually See
+### Unread counts for every Gmail and Outlook account
 
-Slot watches every account for new mail, so counts appear on the Dock icon and on every account tile without you opening a single tab, and a **New** marker tells you a new message arrived since you last looked. Notifications are native, name the sender and subject, and are configurable per account - including quiet hours and a pause for a set number of days, so a work account can go quiet at 18\:00 while a personal one does not.
+Do you keep a Gmail tab open only to see whether something arrived? Slot watches every account for new mail, and shows the counts on the Dock icon and on every account tile without you opening a single tab.
 
-![Unread badges on the account rail and a native notification](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Notifications.webp)
+- Marks an account **New** when a message arrived since you last looked
+- Names the sender and subject in a native notification, and lets a meeting that is starting now through a Focus as a Time Sensitive alert
+- Gives each account its own quiet hours and pauses, so a work account can go quiet at 18\:00 while a personal one stays on
+- Flags a signed-out account on its tile and on the Dock, so it never reads as zero unread
 
-### Meetings Before They Start
+Gmail's count covers the whole Inbox, Promotions and Social included, so it can read higher than Gmail's Primary tab.
 
-Paste your calendar's private address once and Slot shows what is coming up under each account, with a reminder at the lead times you choose. The calendar is parsed on your Mac - recurring events, exceptions, time zones and all - with no sign-in and no account access beyond that one address. All-day blocks stay out of the way, and a Join button takes you straight into the call. Once you are on it, the call becomes a live pill under its account's tile, and the camera and microphone controls follow it into every window - so you can mute while reading a spreadsheet, without going back to find the call. When you share your screen, a pencil in every window's bar draws over the page for the people watching - pen, highlighter, rectangle, arrow and numbered markers you can move - and clears when you are done.
-If your microphone does not start, its icon turns amber and Slot shows the fix, with a button to rejoin. If another app takes your AirPods mid-call, **Meeting → Restart Call Sound** brings the call back to them. And quitting Slot during a call asks first, so a stray ⌘Q never drops you out of a meeting.
+![The account rail beside a Gmail inbox: unread counts on the account tiles, a New marker and a meeting countdown on the Outlook tile, and a signed-out Gmail tile marked with an exclamation mark](https://mateuszdabrowski.pl/img/apple/slot/page/unread.webp)
 
-![A live call and the next meeting, as pills under the account tile](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Meetings.webp)
+### Multiple Gmail and Outlook accounts, signed in side by side
 
-### Your Day and Your Mute, in the Menu Bar
+Work and personal stay signed in at the same time, one click apart, and you never sign out of one to check the other. Give each account its own colour, and the whole window tells you which identity you are in before you read a word.
 
-Today's date and the time to your next meeting sit in the menu bar, accessible in every app you use - with the status of microphone and camera your call is holding. Click it and today's agenda opens right there. Right-click to mute, open the call's window, open a favourite, or start a timer (count up, count down, stay on time during presentations and work) - without bringing Slot forward first. Slot stays in the Dock with its unread badge.
+- Keeps every account in a session of its own, with separate cookies and caches. macOS enforces the separation, and no page in one account can reach anything in another
+- Shows the apps you choose for each account, out of nineteen from Google and Microsoft
+- Pulls any tab out into its own window to tile beside another account's, and every window says whose it is
 
-![Slot's menu bar item with its menu open over a document window: mute, the call, a running timer, accounts and favourites](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Documents.webp)
+![Two Slot windows: the main window in front on an Outlook mailbox, in amber, with the rail of four accounts, and a Gmail inbox behind it in a window of its own, in blue](https://mateuszdabrowski.pl/img/apple/slot/page/accounts.webp)
 
-### Your Whole Day, Across Every Account
+### Links and mailto: that open in the right account
 
-One column holding every account's meetings at once, drawn to scale, with a line for now - so a clash between work and personal is a thing you can see rather than a thing you find out about. Overlaps are marked even when the two meetings belong to different accounts. Today, tomorrow, or a month of dates to plan against, and you can mark the days you are not fully free: recurring blockers, a day of travel, a week taken off. Those marks are your own and are not shared with any calendar.
-Track the time zones you work with - per account, so the Dubai partner's clock belongs to the work calendar and never to the personal one. The line for now says the time there, an empty slot says what the meeting you are about to propose would be there, and resting on any meeting opens a card with the organiser, the guests and your reply, the location, the description, and the times in every zone that account tracks.
+Which account should answer when you click an email address? With Slot as your Mac's handler for `mailto:` links, it asks, and shows every account by its picture and colour.
 
-![Every account's meetings in one column, with the time in Casablanca and Dubai on the line for now](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Agenda.webp)
+- Sends each account's links to the browser you chose for it, so the Jira link in a work mail opens in the browser that is signed in as work
+- Sends one account's links to Chrome and another's to Safari, and opens a Google account's Drive files in Slot or in the browser you choose
+- Opens a meeting or document link from Slack, Notes or a ticket as the right account, with a right-click and **Services → Open in Slot**, or with ⌘⇧O
+- Opens a SharePoint file shared to your Gmail address, or a Google Doc shared to your Outlook one, in the account it was sent to
 
-### Notes and Files That Follow You
+![The account chooser that a mail link opens: send to an address from Personal, Outlook, Work or Gmail, each with its picture and colour](https://mateuszdabrowski.pl/img/apple/slot/page/links.webp)
 
-Up to four notes, one click from any window - each shared everywhere, or belonging to the account you are in. Type `- `, `1. `, `[] ` or `# ` and the line becomes what you meant; tick a checkbox and the count on the rail goes down. They are files on your Mac and sync nowhere, and each account comes back to the note it last had open. Beside them, the documents you keep coming back to: bookmark any Drive, Docs or Office file and it joins one list spanning every account - each row wearing its file type in its account's colour, filterable by account, type and tag - and each one opens in the account that owns it.
+### One agenda for every account's calendar
 
-![A note open beside the mailbox, one click from the rail](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Notes.webp)
+Are you double-booked between your work and your personal calendar? One column holds every account's meetings at once, drawn to scale, with a line for now. Overlaps are marked even when the two meetings belong to different accounts.
 
-### Every Link, the Right Account
+- Joins a Meet or Teams call with one click on its meeting, and the call opens in the account it belongs to
+- Tracks the time zones you work with, per account - the Dubai partner's clock belongs to the work calendar and never to the personal one
+- Says what a meeting you are about to propose would be in those zones, and opens a time zone converter with ⌘⇧T
+- Starts an event in the account you choose from a click on an empty hour, and opens a card with the organiser, the guests and your reply for any meeting
+- Switches to tomorrow or to a month of dates, where you mark the days you are not fully free. You set those marks yourself, and no calendar sees them
 
-Make Slot your mail handler and every `mailto:` asks which account should send. Links going the other way are routed per account too: send one account's links to Chrome and another's to Safari, or keep them inside Slot - so the Jira link in a work mail opens in the browser that is signed in as work. Any tab can be pulled out into its own window and tiled beside another account's, and every window says whose it is.
-A meeting or document link that reaches you somewhere else - Slack, Notes, a ticket - gets the same care: right-click it, choose **Services → Open in Slot**, and it opens as the right account. A SharePoint file shared to your Gmail address, or a Google Doc shared to your Outlook one, opens in Slot too, in the account it was sent to.
+Slot reads each account's calendar on your Mac from its private calendar address, with no sign-in and no account access beyond that one address.
 
-![Per-account settings: colours, apps, quiet hours, and which account answers links](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-Compose.webp)
+![The agenda over an Outlook mailbox: meetings of three accounts in their colours, two overlapping meetings side by side, the line for now with Dubai's time, and a meeting's card that names the overlap and gives its time in Dubai](https://mateuszdabrowski.pl/img/apple/slot/page/agenda.webp)
 
-### Accounts That Cannot See Each Other
+### Meet and Teams calls, with mute in every window
 
-Every account runs in its own website data store - separate cookies, separate sessions, separate caches. This is not a profile switcher and not a private window: the separation is the architecture, not a setting - enforced by macOS, so no page in one account can reach anything in another. Give each account its own colour and the whole window tells you which identity you are in before you read a word.
+Where is the tab with your call? In Slot a Meet or Teams call has a window of its own, and its camera and microphone controls sit in every window's bar and in the menu bar. A live pill on the rail brings the call back to the front.
 
-![A Microsoft account in its own colour, every other account one click away on the rail](https://mateuszdabrowski.pl/img/apple/slot/Slot-Mac-TwoAccounts.webp)
+- Keeps the agenda, your notes and your favourite files in the call window's bar
+- Draws over the page while you share your screen, with a pen, a highlighter, rectangles, arrows and numbered markers
+- Counts down to a meeting under its account's tile within the hour before it, reminds you at the lead times you choose, and joins a Meet or Teams call with a click
+- Warns you when your microphone did not start, and asks before a stray ⌘Q drops you out of a meeting
+
+![The top of a Teams call in its own Slot window: Slot's bar with the camera and microphone muted, the agenda, notes and favourites buttons, and Teams' toolbar under it](https://mateuszdabrowski.pl/img/apple/slot/page/calls.webp)
+
+### Your agenda, next meeting and mute in the menu bar
+
+Today's date and the time to your next meeting sit in the menu bar, in every app you use, with the status of the microphone and camera your call is holding. Click it, and your full agenda opens right there.
+
+- Mutes your call, opens its window or opens a favourite file from a right-click, without bringing Slot forward first
+- Starts a timer that counts up, counts down or runs to the end of the current meeting
+
+![The top right of a Mac's screen: Slot's menu bar item with the date, a call's muted microphone and camera and the countdown to the next meeting, and the top of the agenda open under it](https://mateuszdabrowski.pl/img/apple/slot/page/menu-bar.webp)
+
+![The Notes panel open on a note for a release: a heading, a checklist with two boxes ticked and two open, a short list, and tabs for a shared note and the account's own](https://mateuszdabrowski.pl/img/apple/slot/page/notes.webp)
+
+### Notes, one click from any window
+
+Where do you write down what was agreed in a call? Up to four notes sit one click from every window, the call's included. A note is shared across all your accounts or belongs to one, so a client's notes open with that client's account.
+
+- Formats headings, lists and checklists as you type, and shows your unfinished checkboxes as a count on the rail and on every window's bar
+- Keeps every note as a file on your Mac that syncs nowhere, and that TextEdit, Pages or Word can open
+
+![The Favourites panel: six files from four accounts, each with its type in its account's colour and a tag, under filters by account, type and tag](https://mateuszdabrowski.pl/img/apple/slot/page/favourites.webp)
+
+### Favourite files across every account
+
+Drive's Starred list covers one account. Slot's favourites hold the documents of every account in one list, and each opens as the account that owns it.
+
+- Takes any Drive, Docs or Office file, and shows its type in its account's colour
+- Filters the list by account, type and tag
+- Opens from the call window's bar and from the menu bar too
+
+Also in Slot
+
+- Idle tabs give their memory back, and reload when you return
+- Docs, Sheets, Slides, Word, Excel and PowerPoint in their own windows
+- [Diagramforce](https://mateuszdabrowski.pl/diagramforce/), a free diagramming tool, as an optional add-on
+- Behaves like a Mac app: printing, drag-and-drop attachments, find in page, keyboard shortcuts between accounts and launch at login
+- One purchase - no subscription, ever
 
 ### Nothing Reaches Me
 
-No account to create, no servers of mine, no analytics, no telemetry, no crash reporting and no third-party code of any kind. Slot never asks for, reads or stores your password - sign-in happens on your provider's own page.
+Is it safe to sign in to a work account here? Sign-in happens on your provider's own page, and Slot never asks for, reads or stores your password. Nothing reaches me either: there is no account to create, no server of mine, no analytics, no telemetry, no crash reporting and no third-party code of any kind. The [privacy policy](https://mateuszdabrowski.pl/slot/#privacy-policy) below has the details.
 
 ### Yours to Lock
 
-Require Touch ID to open Slot, and while it is locked every window but your call's is covered, with no account names or pictures showing. Camera and microphone go only to Meet and Teams - no other page can even ask. Presenting? One switch hides Slot from your screen share: the main window, everything but one account, or every window - the audience sees a black card, you keep seeing it all. A second switch takes your name, address and picture off Slot's own bars and window titles for the share; what the page shows of you stays. Removing an account deletes all of its data.
+Require Touch ID to open Slot, and while it is locked every window but your call's is covered, with no account names or pictures showing.
 
-## Support
+- Hides Slot from your screen share with one switch: the main window, everything but one account, or every window. The audience sees a black card, and you keep seeing it all
+- Takes your name, address and picture off Slot's own bars and window titles for the share. It cannot hide what Gmail or Teams show of you on the page
+- Gives the camera and microphone only to Meet and Teams, and refuses every other page before macOS is asked
+- Deletes all of an account's data when you remove the account
 
-Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at] mateuszdabrowski.pl**. Include your macOS version and which provider the account is with - it makes most issues quicker to diagnose. I read every email.
+## How it compares
 
-### Frequently asked questions
+Mailplane, the app I used before Slot, and Smails, the closest one you can buy today, work the way Slot does, with the providers' web apps in a Mac window. Mailplane takes only Google accounts, and of the two, only Smails is still on sale.
+
+|                          | Slot                                                                                                                                         | Smails                                                                        | Mailplane                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| On sale                  | Yes, on the Mac App Store                                                                                                                    | Yes                                                                           | No: Mailplane 4 is no longer sold, and Mailplane 5 has no release date   |
+| Price                    | $2.99 once                                                                                                                                   | Free for one account, $9.99 once for unlimited accounts                       | Mailplane 5 is announced as a subscription                               |
+| Platforms                | Mac, macOS 26 or later                                                                                                                       | Mac, macOS 15 or later, and Windows                                           | Mac                                                                      |
+| Accounts                 | Google and Microsoft                                                                                                                         | Google and Microsoft                                                          | Google                                                                   |
+| Apps of each account     | Nineteen, such as Gmail, Calendar, Drive, Meet, Outlook, Teams and OneDrive, each on or off per account                                      | Gmail, Outlook and Google Calendar                                            | Gmail, Calendar and Contacts                                             |
+| Unread and notifications | On the Dock and every account tile, with quiet hours per account                                                                             | Unread badges, a Dock count and native notifications, with a mute per account | Unread count in the menu bar, notifications with archive and quick reply |
+| Meet and Teams calls     | Run in a window of their own, with mute in every window and the menu bar, and a countdown to the next meeting                                | Open in your default browser                                                  | Open in your default browser                                             |
+| Links in your mail       | Open in the browser you choose for each account                                                                                              | Open in your default browser                                                  | Open in your default browser                                             |
+| Search across accounts   | No, on purpose: one search box would send the same words to every account, and a client's name would land in another client's search history | Across Gmail accounts                                                         | Across Gmail accounts                                                    |
+
+- **Pick Slot** if you want meeting countdowns and call controls beside your mail, or more than Gmail, Outlook and Calendar, such as Drive, Teams and OneDrive.
+- **Pick Smails** if you also work on Windows, or need a single account for free.
+- **Keep Mailplane** if you already own a Mailplane 4 licence and don't need more features.
+
+## Frequently asked questions
+
+**Can I use Gmail and Outlook as a desktop app on a Mac?**
+
+Yes. Slot opens Gmail, Outlook and the rest of Google's and Microsoft's web apps in one native Mac window, with unread counts on the Dock, native notifications and call controls that a browser tab does not have. Your mail stays with Google and Microsoft, as it does in a browser.
+
+**Is Slot a Mailplane alternative?**
+
+Yes. I built Slot to replace Mailplane, which stopped selling licences in 2021. Slot keeps several Google accounts side by side, as Mailplane did, and adds Microsoft accounts, meetings and calls. [How it compares](https://mateuszdabrowski.pl/slot/#comparison) sets Slot beside Mailplane and Smails.
 
 **Can I stay signed in to several Gmail and Outlook accounts at once on a Mac?**
 
-Yes, that is what Slot is for. Every Google and Microsoft account you add stays signed in at the same time, each in its own isolated session, so there is no signing out and no private window. Each account has its own tile on the rail, one click away from the others.
+Yes. Every Google and Microsoft account you add stays signed in at the same time, each in its own isolated session. Each account has its own tile on the rail, one click away from the others.
 
 **How is Slot different from browser profiles or pinned tabs?**
 
-It keeps your accounts apart as strictly as separate browser profiles do, because every account runs in its own website data store, enforced by macOS. On top of that, it adds what a browser tab cannot give you: unread counts on the Dock, native notifications with quiet hours for each account, meeting reminders, your call's mute one click away, and links that open as the right account.
+It keeps your accounts apart as strictly as separate browser profiles do, because every account runs in its own website data store, enforced by macOS. On top of that, it adds what a browser tab cannot give you: unread counts on the Dock, native notifications with quiet hours for each account, meeting reminders, your call's mute one click away, and links that open in the browser you chose for each account.
 
 **Is Slot a subscription?**
 
@@ -25163,11 +25268,11 @@ No. Slot is one purchase on the Mac App Store, with no subscription, no ads and 
 
 **Is my mail stored on my Mac?**
 
-No. Slot shows Google's and Microsoft's own web apps, so your mail, files and calendar stay on their servers exactly as they do in a browser. Slot is not an offline client and does not download your mailbox. What it keeps locally is small: your account list, its settings, and each account's session.
+No. Slot shows Google's and Microsoft's web apps, so your mail, files and calendar stay on their servers exactly as they do in a browser. Slot is not an offline client and does not download your mailbox. What it keeps locally is small: your account list, its settings, and each account's session and website cache, as a browser keeps them.
 
 **Do my accounts share a login?**
 
-Never. Each account has its own website data store, so cookies and sessions from one are invisible to the others. That is the whole point of the app - you can be signed into two Google accounts at once without either knowing about the other, and without a private window.
+Never. Each account has its own website data store, and cookies and sessions from one are invisible to the others. You can be signed into two Google accounts at once without either knowing about the other.
 
 **My passkey doesn't work when signing in.**
 
@@ -25181,7 +25286,9 @@ Google accounts - personal Gmail or Workspace - and Microsoft accounts, both con
 
 **My admin has disabled calendar feed addresses.**
 
-Some Workspace administrators hide the secret iCal address. For Google accounts, Slot can instead read today's Meet-linked meetings from the Meet page - switch on the fallback in **Settings → Accounts → Calendar feed**. It only finds meetings that have a Meet link, and it reads Google's own page, so it can stop working when they redesign it.
+Some Workspace administrators hide the secret iCal address. For Google accounts, Slot can instead read today's Meet-linked meetings from the Meet page - switch on the fallback in **Settings → Accounts → Calendar feed**. It finds only today's meetings that have a Meet link, takes each one as an hour long, offers no join link, and can use over a gigabyte of memory. It reads Google's own page and can stop working when Google redesigns it.
+
+Many Microsoft work tenants turn calendar publishing off too. There is no fallback there, and such an account shows no meeting countdown.
 
 **Can I open two accounts side by side?**
 
@@ -25189,11 +25296,21 @@ Yes. Right-click any tab and choose **Open as Window**. The tab stays in the str
 
 **Does Diagramforce's Google file picker work in Slot?**
 
-On macOS 27.2 and later, yes - the whole-Drive search and Add to Shared Drive included. The first time you open it in an account, Google asks you to allow cookies, and then macOS asks the same. Allow both, and after that it opens straight away. On earlier macOS, WebKit sends the picker's frame no cookies inside an app, so it cannot sign in (reported to Apple as FB24880571, WebKit bug 324733). There, saving, loading and sharing work in Slot as they do in a browser, and the two doors that need the picker need Diagramforce in a browser.
+On macOS 27.2 and later, yes - the whole-Drive search and Add to Shared Drive included. The first time you open it in an account, Google asks you to allow cookies, and then macOS asks the same. Allow both, and after that it opens straight away. On earlier macOS, WebKit sends the picker's frame no cookies inside an app, so it cannot sign in (reported to Apple as FB24880571, WebKit bug 324733). There, saving, loading and sharing work in Slot as they do in a browser, and the whole-Drive search and Add to Shared Drive need Diagramforce in a browser.
 
 **Does Slot support \[feature X]?**
 
-The current scope is described above. If the feature you need isn't there, write in - I read every email and feature requests inform what ships next.
+If it is not on this page, Slot does not do it yet. Write in - I read every email and weigh every request for the next release.
+
+## Get Slot
+
+[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6796483262)
+
+One purchase. No subscription, ever.
+
+## Support
+
+Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at] mateuszdabrowski.pl**. I read every email.
 
 > **Note: Reporting a bug**
 >
@@ -25208,7 +25325,7 @@ The current scope is described above. If the feature you need isn't there, write
 
 ## Privacy Policy
 
-Last updated: November 18, 2026
+Last updated: 18 November 2026
 
 Slot is built by Mateusz Dąbrowski. This policy explains what the Slot app does with your data. The short version: Slot sends nothing to me, and it keeps every account apart from every other one. The longer version matters, because Slot is a container for accounts you already have with Google and Microsoft, and a lot of what happens inside it is between you and them.
 
@@ -26017,6 +26134,22 @@ Unfold an iPhone Duo and your library sits beside the song, as it does on iPad. 
 
 ![Library beside the song on an unfolded iPhone Duo](https://mateuszdabrowski.pl/img/apple/strum/Strum-Duo-Library.webp)
 
+### Transcribe Songs with Claude
+
+Got a song as a chord sheet, a Guitar Pro file or a PDF tab? With the Strum plugin, Claude turns it into a Strum file, and checks that file against Strum's import rules before it hands it over, so the song opens as written.
+
+- Writes a chord sheet with lyrics bar by bar, with its strum pattern and the chord shapes from Strum's library
+- Reads every note, rhythm and technique from a Guitar Pro 7 or 8 file, and every fret from a PDF tab
+- Works from a photo or a screenshot of a tab, or a tab in plain text
+- Tells you what it had to approximate, bar by bar, so you know what to listen for
+
+To install it, open Plugins in Claude, choose Add > Add marketplace, enter `MateuszDabrowski/claude` and install Strum. Each plugin release matches the Strum version on the App Store, so the files it writes open in the app you have.
+
+Do you work with another AI assistant? The LLM Spec describes the Strum file format in one document, written to be handed to any model along with the song you want. That model writes the file by hand, so reading Guitar Pro files and PDF tabs exactly and the import check come only with the plugin.
+
+[See the plugin on GitHub](https://github.com/MateuszDabrowski/claude/tree/main/plugins/strum)
+[Read the LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/)
+
 ### Your Songs Stay Yours
 
 Your songs, folders and preferences are stored on your devices and synced through your private iCloud database, which only you can read. There is no Strum server, no analytics, no telemetry, no crash reporting and no third-party code, so nothing about your songs reaches me. No account to create, and without iCloud the app keeps working with a library on the device. Beyond iCloud, a song leaves your device only when you share it yourself.
@@ -26025,7 +26158,7 @@ Your songs, folders and preferences are stored on your devices and synced throug
 
 Export any song as a clean vector PDF or image to print and share. You can also send the native `.strum` file directly to another Strum user, who can open it and keep editing. A Strum file opens straight from Mail, Messages, AirDrop or Files.
 
-The `.strum` format is [documented in full](https://github.com/MateuszDabrowski/mateuszdabrowski.pl/blob/master/static/strum/llm-spec.md), written to be handed straight to an AI assistant. Give it the spec and the song you want, and it can write an importable file for you.
+An AI assistant can write a Strum file for you too: Claude with the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin), and any other assistant from the [LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/), which describes the whole format in one document.
 
 ## Support
 
@@ -26071,7 +26204,7 @@ Yes. In a song, open the song menu (**⋯** at the top on iPad and Mac, **More �
 
 **Can I get a song in without typing it out?**
 
-Two ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. And the format is [documented in a single file](pathname:///strum/llm-spec.md) written for AI assistants: hand that document to Claude, Gemini or ChatGPT along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in, so a malformed file can't corrupt your library.
+Three ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. With Claude, the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin) turns a chord sheet, a Guitar Pro file or a PDF tab into a Strum file and checks it before you import it. With any other AI assistant, such as Gemini or ChatGPT, hand it the [LLM Spec](pathname:///strum/llm-spec.md) along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in, so a malformed file can't corrupt your library.
 
 **Does Strum support \[feature X]?**
 

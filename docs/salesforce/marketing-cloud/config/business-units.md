@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-27  
+Last updated: 2026-12-04  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## MCN vs MCE Business Units
@@ -272,6 +272,10 @@ Cost shouldn't be the key point that decides the architecture on its own, but it
 
 The credit rates, and how a Profiles licence counts a customer who sits in two Data Spaces, are in [Data 360 Licensing](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next).
 
+> **Note: You Should Know**
+>
+> This may change. Salesforce is working on billing that takes the Data Space filter into account, and a segment in a Business Unit would then count only that Business Unit's records. Until that ships, size every segment on the whole source object.
+
 ---
 
 ## Governance and Market-Scoped Access
@@ -372,7 +376,7 @@ A common ask once a Multi BU rollout is on the table: add one more Business Unit
 
 **The ceiling**: a Global Business Unit's Data Space is exactly as walled off from every regional Data Space as any other Business Unit's. It cannot assemble a live, unified segment out of every region's underlying customer data. You can use Data Kits to deploy a *copy* of a segment or Calculated Insight into another Data Space, but first that Data Space needs the data itself - the same DLOs [added to it as well](https://help.salesforce.com/s/articleView?id=data.c360_a_add_data_lake_objects_to_a_data_space.htm\&type=5), or a second ingestion.
 
-**The cost**: a Global Business Unit built to *reach* the customers who already live in the regional Data Spaces unifies each of them a second time. Identity Resolution runs (and bills) again for that person, and a second unified profile is stored. On a Profiles licence, that person counts as two billable profiles. Segments and Calculated Insights in the Global Data Space bill every record of their source object, like those of any other Data Space. A real-time data graph there bills its events a second time, as each graph counts on its own. Ordinary regional splitting is different. An EMEA Business Unit and an APAC Business Unit with fully distinct customers duplicate no one, so each person is unified and billed once (the [licensing and consumption costs](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs) above cover what does grow).
+**The cost**: a Global Business Unit built to *reach* the customers who already live in the regional Data Spaces unifies each of them a second time. Identity Resolution runs (and bills) again for that person, and a second unified profile is stored. On a Profiles licence, that person counts as two billable profiles. Segments in the Global Data Space bill every record of their source object, like those of any other Data Space. A real-time data graph there bills its events a second time, as each graph counts on its own. Ordinary regional splitting is different. An EMEA Business Unit and an APAC Business Unit with fully distinct customers duplicate no one, so each person is unified and billed once (the [licensing and consumption costs](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs) above cover what does grow).
 
 ```mermaid
 graph LR
@@ -527,7 +531,7 @@ The diagram above deliberately shows Org 1 running Single BU and Org 2 running M
 1. MCN Business Units have no MCE-style hierarchy and no per-BU login context - users see everything they have access to at once, tagged with a badge, which shifts risk toward misclicks rather than data leaks. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#mcn-vs-mce-business-units)
 2. A Business Unit can't be deleted, only deactivated - deactivation is permanent, its Data Space stays unusable by anything else, and whether the Business Unit slot itself returns to your entitlement is undocumented. Get the architecture right before you create anything. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#decision-you-cant-undo)
 3. Splitting Data Spaces buys structural data separation at the cost of shared segmentation, shared Flows, shared content and unified reporting - don't split by default. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#mcn-business-unit-trade-offs)
-4. Every Business Unit past the first two needs two add-ons from your Account Executive, always as a pair (MC Next Business Units and Data 360 Data Spaces, up to 150 per org). Identity Resolution credits stay the same, but Segmentation and Calculated Insight credits can grow where Business Units share a source object. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs)
+4. Every Business Unit past the first two needs two add-ons from your Account Executive, always as a pair (MC Next Business Units and Data 360 Data Spaces, up to 150 per org). Identity Resolution credits stay the same, but Segmentation credits can grow where Business Units share a source object. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs)
 5. Data 360's RBAC/ABAC governance does restrict object, field and row-level access within a single Data Space - but row-level security isn't enforced during segment creation, as of current documentation, so a segment still needs a manual region filter regardless of Business Unit count. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#governance-and-market-scoped-access)
 6. Brand, business line and channel separation usually doesn't need a second Business Unit - Marketing Workspaces, Brands, separate sender domains and Data 360 governance cover it inside one. Consider that relating a Workspace to its Business Unit is a one-way step: it locks sharing to same-BU targets, and it is also the only way to get data-graph personalisation in that Workspace. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#governance-and-market-scoped-access)
 7. Consent doesn't follow Business Unit boundaries - it's anchored to a Contact Point inside a specific Data Space, so a person duplicated across Business Units has duplicated, independent consent records, and no documented sync propagates a regional opt-out into the other copies. [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#consent)
