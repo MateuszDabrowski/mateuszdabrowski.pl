@@ -93,7 +93,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   </div>
   <div className={app.point}>
     <p className={app.pointTitle}>Import from your org</p>
-    <p>Load a Flow, your objects, your Agentforce agents, a SQL query, or your :product[Data 360] mappings, transforms and calculated insights, and Diagramforce draws them as editable diagrams.</p>
+    <p>Load a Flow, your objects, your :product[Agentforce]{of=agentforce-360 as-written} agents, a SQL query, or your :product[Data 360] mappings, transforms and calculated insights, and Diagramforce draws them as editable diagrams.</p>
   </div>
   <div className={app.point}>
     <p className={app.pointTitle}>No server of mine</p>
@@ -135,7 +135,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
     <ul>
       <li>document Salesforce projects - the architecture, the data model, the Flows and the processes</li>
       <li>work with :product[Data 360] or Marketing Cloud, and want to import your mappings, batch data transforms and calculated insights, see when a new record is usable, and start from ready Data Views</li>
-      <li>build Agentforce agents, and want a map of each agent's topics, actions and the flows and Apex classes they call</li>
+      <li>build :product[Agentforce]{of=agentforce-360 as-written} agents, and want a map of each agent's topics, actions and the flows and Apex classes they call</li>
     </ul>
   </div>
   <div className={app.box}>
@@ -227,8 +227,9 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
     query (a Data Mapping with the join Venn), a Data 360 calculated insight (its SQL as the same
     mapping, the insight's columns marked dimension or measure) and five Data 360 lists for the
     latency timeline (a Gantt chart in hours, also a template: Data 360 Latency Timeline). The New
-    Diagram tiles below keep the app's own texts, which 1.29 did not change. "Agentforce" is plain
-    text, not a :product marker: the marker would print the platform's name, and these are agents. The app's own words are in its Help >
+    Diagram tiles below keep the app's own texts, which 1.29 did not change. "Agentforce" is
+    :product[Agentforce]{of=agentforce-360 as-written}: of= because the name is shared, as-written so it
+    reads "Agentforce agents" as the app writes it, with the name history on hover (the author, 4 December 2026). The app's own words are in its Help >
     Use Salesforce Metadata text (js/toolbar.js in its repository): read it again before
     changing this list. */}
 <Feature reverse diagram="/img/apps/diagramforce/import-flow" width={1148} height={1164} link={pageLinks['import-flow']} caption="Diagram: a journey from a Salesforce demo org, converted from its metadata and rendered headless by the Claude plugin." alt="A marketing journey imported from a Salesforce demo org into Diagramforce: three Send Email steps with waits between them, a Wait Until Event that ends in Forward to Bot or in a timeout, and a table of the Flow's facts beside it">
@@ -242,7 +243,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <li>Draws your objects as a data model from one pasted query result, and your :product[Data 360] data model objects from one REST response</li>
   <li>Draws a :product[Data 360] batch data transform as on the transform canvas - inputs, filters, joins, aggregates and outputs, each card holding its settings</li>
   <li>Does the same for :product[Data 360] mappings, a data graph, a context definition and the role hierarchy</li>
-  <li>Maps your Agentforce agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call</li>
+  <li>Maps your :product[Agentforce]{of=agentforce-360 as-written} agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call</li>
   <li>Draws a timeline in hours of when a new :product[Data 360] record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through</li>
   <li>Converts the metadata in your browser, so <strong>everything stays on your machine</strong></li>
   <li>Takes anything else through an LLM (the <a href="#claude-plugin">Claude plugin or the LLM Spec</a> maps it to one of the diagram types)</li>
@@ -368,7 +369,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <ul>
   <li>Draws from a description, a screenshot, a whiteboard photo, or draw.io or Mermaid source</li>
-  <li>Reads your org through the Salesforce CLI on your machine: Flows, objects, Agentforce agents, :product[Data 360] mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline</li>
+  <li>Reads your org through the Salesforce CLI on your machine: Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents, :product[Data 360] mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline</li>
   <li>Renders a diagram to PNG, WEBP or SVG in a headless browser, ready for your documentation</li>
   <li>Hands back an embed code for the page you are writing, when you ask for one</li>
 </ul>
@@ -477,7 +478,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
       <tr><th scope="row">Account</th><td>Not needed</td><td>Not needed</td><td>Needed</td></tr>
       <tr><th scope="row">Where your diagrams live</th><td>Your browser or your own Google Drive</td><td>Your device, your browser or your own cloud storage</td><td>Your Lucid account</td></tr>
       <tr><th scope="row">Salesforce shapes</th><td>1,700+ SLDS icons, with Data Views and Data Model Object packs</td><td>A Salesforce shape library</td><td>A Salesforce shape library and templates</td></tr>
-      <tr><th scope="row">Import from your org</th><td>Flows, objects, Agentforce agents, :product[Data 360] mappings, data model objects, batch data transforms, calculated insights and job schedules, data graphs, context definitions and the role hierarchy</td><td>No</td><td>Objects, on Enterprise plans</td></tr>
+      <tr><th scope="row">Import from your org</th><td>Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents, :product[Data 360] mappings, data model objects, batch data transforms, calculated insights and job schedules, data graphs, context definitions and the role hierarchy</td><td>No</td><td>Objects, on Enterprise plans</td></tr>
       <tr><th scope="row">Real-time co-editing</th><td>No</td><td>Yes, with Google Drive or OneDrive</td><td>Yes</td></tr>
       <tr><th scope="row">AI</th><td>A <a href="#claude-plugin">Claude plugin</a>, an LLM Spec for any other model, and headless rendering to an image</td><td>An MCP server and plugins for AI assistants</td><td>Lucid AI</td></tr>
       <tr><th scope="row">Source code</th><td>Open, under the EUPL 1.2</td><td>Open, under Apache 2.0</td><td>Not published</td></tr>
@@ -488,7 +489,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <div className={app.narrow}>
 
 <ul style={{marginTop: '1.5rem', fontSize: '1.1rem'}}>
-  <li><strong>Pick Diagramforce</strong> if your diagrams are about Salesforce. It draws Flows, objects, Agentforce agents and :product[Data 360] mappings from your org's metadata, and it is free with no account.</li>
+  <li><strong>Pick Diagramforce</strong> if your diagrams are about Salesforce. It draws Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents and :product[Data 360] mappings from your org's metadata, and it is free with no account.</li>
   <li><strong>Pick draw.io</strong> if you need a free, general editor inside the tools your team already uses, such as Confluence, Jira, Google Drive or VS Code.</li>
   <li><strong>Pick Lucidchart</strong> if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.</li>
 </ul>
@@ -520,7 +521,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Can Diagramforce draw my existing Salesforce Flow or Data 360 mapping?</summary>
 
-  Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the metadata of your objects, your Agentforce agents, your :product[Data 360] mappings, data model objects, batch data transforms and calculated insights, a data graph, a context definition or the role hierarchy, and Diagramforce draws the diagram. A SQL query draws as a mapping of the tables it reads, and the schedules of your :product[Data 360] jobs as a timeline of when a new record is usable. The [Claude plugin](#claude-plugin) fetches that metadata for you through the Salesforce CLI.
+  Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the metadata of your objects, your :product[Agentforce]{of=agentforce-360 as-written} agents, your :product[Data 360] mappings, data model objects, batch data transforms and calculated insights, a data graph, a context definition or the role hierarchy, and Diagramforce draws the diagram. A SQL query draws as a mapping of the tables it reads, and the schedules of your :product[Data 360] jobs as a timeline of when a new record is usable. The [Claude plugin](#claude-plugin) fetches that metadata for you through the Salesforce CLI.
 
 </details>
 
