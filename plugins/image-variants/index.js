@@ -17,6 +17,11 @@
  *
  * A new screenshot needs an `npm start` restart or a build to get its copies.
  * Until then the component shows the source file.
+ *
+ * After a build, `postBuild` compares the copies the pages and scripts name
+ * with the copies this build wrote, and fails the build when they differ.
+ * They differ when webpack bundled a list of copies from another run, as a
+ * stale webpack cache made it do in December 2026.
  */
 const fs = require('fs/promises');
 const path = require('path');
@@ -53,6 +58,48 @@ async function listFiles(root) {
         return entry.isDirectory() ? listFiles(full) : [full];
     }));
     return nested.flat();
+}
+
+// A copy's URL as a page or a script writes it: /img/variants/<path>.<hash>.<width>.<format>
+const VARIANT_URL = /\/img\/variants\/[^"'\s\\,<>)]+?\.(?:avif|webp)(?![\w.])/g;
+
+/** Every copy the built pages and scripts name, with the first file that names it. */
+async function listNamedVariants(outDir) {
+    const named = new Map();
+    const files = (await listFiles(outDir)).filter((file) => /\.(html|js)$/.test(file));
+    for (const file of files) {
+        const text = await fs.readFile(file, 'utf8');
+        for (const [url] of text.matchAll(VARIANT_URL)) {
+            if (!named.has(url)) named.set(url, path.relative(outDir, file));
+        }
+    }
+    return named;
+}
+
+/**
+ * What is wrong with the copies of a build, as lines for an error message.
+ * `images` is the list this build wrote (the plugin's content).
+ * - A named copy with no file is a broken image on the page.
+ * - A written copy that nothing names means the scripts hold another list,
+ *   as the whole list goes into the main script.
+ */
+async function checkVariants(outDir, images) {
+    const named = await listNamedVariants(outDir);
+    const missing = [];
+    for (const [url, file] of named) {
+        if (!(await exists(path.join(outDir, url)))) missing.push(`${url} (named in ${file})`);
+    }
+    const written = Object.values(images).flatMap((entry) => [...entry.avif, ...entry.webp].map(([url]) => url));
+    const unnamed = written.filter((url) => !named.has(url));
+    const problems = [];
+    const sample = (list) => list.slice(0, 5).map((line) => `    ${line}`).join('\n');
+    if (missing.length) {
+        problems.push(`${missing.length} of the ${named.size} copies the build names have no file in it:\n${sample(missing)}`);
+    }
+    if (unnamed.length) {
+        problems.push(`${unnamed.length} of the ${written.length} copies this build wrote are named nowhere in it:\n${sample(unnamed)}`);
+    }
+    return problems;
 }
 
 module.exports = function imageVariantsPlugin(context, options) {
@@ -115,5 +162,19 @@ module.exports = function imageVariantsPlugin(context, options) {
         async contentLoaded({ content, actions }) {
             actions.setGlobalData(content);
         },
+
+        async postBuild({ outDir, content }) {
+            const problems = await checkVariants(outDir, content.images);
+            if (problems.length) {
+                throw new Error(
+                    `[${PLUGIN_NAME}] The pages were not built from the list of copies this build wrote.\n`
+                    + `${problems.join('\n')}\n`
+                    + 'Do not deploy this build. Build again with DOCUSAURUS_NO_PERSISTENT_CACHE=true. '
+                    + 'If that build passes, the webpack cache is stale and `npm run clear` removes it.',
+                );
+            }
+        },
     };
 };
+
+module.exports.checkVariants = checkVariants;

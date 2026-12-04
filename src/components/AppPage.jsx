@@ -32,19 +32,22 @@ import { typeIcons, VIEW_BOX } from '@site/src/data/diagramforceTypeIcons';
 // The corner and the shadow of the site's cards.
 const PICTURE = { width: '100%', height: 'auto', borderRadius: '8px', boxShadow: 'var(--md-card-shadow)' };
 
+// A picture inside a card: the card already has the shadow, so the picture has none.
+const CARD_PICTURE = { width: '100%', height: 'auto', borderRadius: '6px' };
+
 /** hero.webp -> hero-light.webp */
 const lightOf = (src) => src.replace(/(\.[a-z0-9]+)$/i, '-light$1');
 
 /** One picture, or the dark and the light one with CSS choosing between them. */
-function Picture({ src, alt, version, themed, priority }) {
-    if (!themed) return <ZoomImage priority={priority} src={src} alt={alt} version={version} imgStyle={PICTURE} />;
+function Picture({ src, alt, version, themed, priority, imgStyle = PICTURE }) {
+    if (!themed) return <ZoomImage priority={priority} src={src} alt={alt} version={version} imgStyle={imgStyle} />;
     return (
         <>
             <div className={styles.onlyDark}>
-                <ZoomImage priority={priority} src={src} alt={alt} version={version} imgStyle={PICTURE} />
+                <ZoomImage priority={priority} src={src} alt={alt} version={version} imgStyle={imgStyle} />
             </div>
             <div className={styles.onlyLight}>
-                <ZoomImage priority={priority} src={lightOf(src)} alt={alt} version={version} imgStyle={PICTURE} />
+                <ZoomImage priority={priority} src={lightOf(src)} alt={alt} version={version} imgStyle={imgStyle} />
             </div>
         </>
     );
@@ -110,6 +113,25 @@ export function FeatureRow({ src, alt, version, themed = false, reverse = false,
                 </div>
             )}
         </section>
+    );
+}
+
+/**
+ * A picture at the top of a card (a box of a pair), for a feature that has a card and no row
+ * of its own: the Notes and Favourites cards of the Slot page. Two cards side by side need
+ * pictures of one size. plugins/llms-txt reads src and alt, as it does for a row.
+ *
+ * @param {string} src - Path of the picture in static/.
+ * @param {string} alt - What the picture shows.
+ * @param {string} [version] - Appended to the picture's URL (see ZoomImage).
+ * @param {boolean} [themed] - A -light file exists for the light theme.
+ * @return {JSX.Element} The picture.
+ */
+export function CardPicture({ src, alt, version, themed = false }) {
+    return (
+        <div className={styles.boxMedia}>
+            <Picture src={src} alt={alt} version={version} themed={themed} imgStyle={CARD_PICTURE} />
+        </div>
     );
 }
 
