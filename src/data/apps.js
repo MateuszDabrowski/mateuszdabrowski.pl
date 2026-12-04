@@ -63,7 +63,7 @@ export const apps = [
         layout: 'row',
         features: [
             'Architecture diagrams, data models, Data 360 mappings with field-level lineage, Salesforce Flows, processes, sequence diagrams, org charts and Gantt charts',
-            'Imports Flows, objects, Data 360 mappings, data model objects and batch data transforms, data graphs, context definitions and the role hierarchy, by file or by paste',
+            'Imports Flows, objects, Agentforce agents, SQL queries, Data 360 mappings, data model objects, batch data transforms and calculated insights, data graphs, context definitions and the role hierarchy, by file or by paste',
             'A Claude plugin that reads your org through the Salesforce CLI and validates each diagram so it opens intact',
             '1,700+ SLDS icons for clouds, products and integrations',
             'Diagrams stay in your browser or your own Google Drive, and you share them as a link or an embed',

@@ -33,6 +33,13 @@
  */
 export const whatsNew = [
     {
+        date: '2026-12-04',
+        kind: 'App',
+        title: 'Diagramforce 1.29',
+        url: '/diagramforce/',
+        description: 'Free Salesforce diagramming in your browser, plus a Claude plugin that turns your org\'s metadata into editable diagrams. New: reworked menus, comments on any diagram, a timeline of when a new Data 360 record is usable, and imports for Agentforce agents, SQL queries and Data 360 calculated insights.',
+    },
+    {
         date: '2026-11-30',
         kind: 'App',
         title: 'Diagramforce 1.28',
