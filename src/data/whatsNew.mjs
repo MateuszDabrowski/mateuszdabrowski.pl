@@ -33,6 +33,13 @@
  */
 export const whatsNew = [
     {
+        date: '2026-12-05',
+        kind: 'App',
+        title: 'Shelf 1.2.1',
+        url: '/shelf/',
+        description: 'The small things you keep retyping, encrypted on your device and one tap from your clipboard. New: an Expired group at the end of the list, Code 93, MSI and UPC-E barcodes, barcodes drawn across the full width, the kind of barcode filled in when you tap the number printed on a card, and a 10 m Range for arrival reminders.',
+    },
+    {
         date: '2026-12-04',
         kind: 'App',
         title: 'Diagramforce 1.29',
