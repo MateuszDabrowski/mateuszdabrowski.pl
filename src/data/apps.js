@@ -42,6 +42,17 @@
  * rounded corners and a navy shadow, and no text in the image. Slot shows its
  * Mac window, Strum its iPad, Shelf two iPhones and two Watches, Soar the
  * same mirrored. imageUrl stays the image of the app's own row elsewhere.
+ *
+ * Slot's pictures come from the Slot project's Showcase capture since
+ * 4 December 2026. imageUrl is its page's first picture. The card
+ * (slot/page/home-card.webp) is the two-window picture of its accounts row, an
+ * amber Outlook window over a blue Gmail one, on the site blue with the cards'
+ * navy shadow: at card size two windows in two colours read at once, and one
+ * dark window did not. Make it again when that picture changes (the picture
+ * 1362px wide, centred on 1600x1000).
+ * Diagramforce's row keeps its architecture diagram of April 2026. Its page's
+ * first picture, a Flow, was tried here the same day and looked sparse at row
+ * size, where most of it is empty canvas.
  */
 export const apps = [
     {
@@ -103,8 +114,8 @@ export const apps = [
         url: '/slot/',
         appStoreUrl: 'https://apps.apple.com/app/id6796483262',
         price: '2.99',
-        imageUrl: 'img/apple/slot/Slot-Mac-Card.webp',
-        cardImageUrl: 'img/apple/slot/Slot-HomeCard.webp',
+        imageUrl: 'img/apple/slot/page/hero.webp',
+        cardImageUrl: 'img/apple/slot/page/home-card.webp',
         description: 'If you work across several Google and Microsoft accounts, Slot gives you one agenda for the day across all of them, notes that follow you from account to account and links that open in the right account.',
         tags: ['Gmail', 'Outlook', 'Meet', 'Teams'],
         platforms: ['macOS'],
