@@ -14,7 +14,7 @@ import clsx from 'clsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, CardPicture, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, CardPicture, DeviceIcons, appPage as app } from '/src/components/AppPage.jsx';
 
 {/* The app-page layout of the Diagramforce and SQL Studio pages (src/components/AppPage.jsx),
     taken over on 30 November 2026: the picture and the App Store button on the first screen,
@@ -93,7 +93,11 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   </a>
 </p>
 
-<p className={app.heroNote}>One purchase. No subscription, ever. For Mac, with macOS 26 or later.</p>
+<p className={app.heroNote}>One purchase. No subscription, ever.</p>
+
+{/* The device as an icon since 5 December 2026, as on the Shelf page: the note is about the
+    price alone. The sentence inside is not shown. Screen readers and the Markdown copy read it. */}
+<DeviceIcons devices={['Mac']} note="macOS 26 or later">For Mac, with macOS 26 or later.</DeviceIcons>
 
 </Hero>
 
