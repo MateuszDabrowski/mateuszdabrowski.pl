@@ -1,6 +1,6 @@
 # Soar - Bodyweight Workout Plan for iPhone and Apple Watch
 
-> Bodyweight workouts planned for you on iPhone and Apple Watch. Pick your exercises and do the sets Soar shows. A test every two weeks plans the next two from where you are.
+> Soar is a bodyweight workout app for iPhone and Apple Watch. It plans every workout for you, and a one-set test every two weeks sets the next two.
 
 Source: https://mateuszdabrowski.pl/soar/  
 Author: Mateusz Dąbrowski  
@@ -8,91 +8,125 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ![Soar app icon](https://mateuszdabrowski.pl/img/apple/soar/Soar_light.webp)
 
-Just start
+Easy bodyweight workouts, planned for you
 
-Soar is a bodyweight workout app for iPhone and Apple Watch, made for everyone who keeps meaning to start training and never does. Pick the bodyweight exercises you want, and Soar plans every workout for you: which exercises today, how many sets and how many reps. Open the app, do the sets it shows and log them. Every two weeks a test of each exercise shows how far you have come, and Soar plans the next two weeks from your result, so the plan grows with you. I built it to be the easiest plan to keep following.
+Soar is a bodyweight workout app for iPhone and Apple Watch, made for everyone who keeps meaning to start training and never does. Pick the exercises you want, and Soar plans every workout for you: which exercises today, how many sets and how many reps.
+
+[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6766879237)
 
 One purchase. No subscription, ever.
 
 For iPhone and Apple Watch, on iOS and watchOS 26 or later.
 
-![Soar's Today screen - a push-up re-test, four exercises with their sets and squats already done](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Today.webp)
+![Soar on iPhone and Apple Watch: Today with the push-up re-test, pull-ups, dips and lunges to do, plank on its last set and squats done, beside the watch on that last plank set at 127 seconds in green, with a minimum of 36 seconds and Expert at 131](https://mateuszdabrowski.pl/img/apple/soar/page/hero.webp)
 
-![A dips workout in Soar - two sets logged and the rest timer counting down to the third](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Workout.webp)
+Just start
+Soar decides what you train each day and how much. Open the app, do the sets it shows and log them.
 
-![Soar's Progress screen - the level and medals of each exercise](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Progress.webp)
+A plan that grows with you
+Every two weeks a one-set test shows how far you have come, and Soar plans the next two weeks from your result.
+
+Rest first
+Injured or sick? Pause the day or a single exercise, and the plan waits for you.
 
 ## Why Soar
 
-You work out. Soar works out the plan.
+**You do the reps. Soar does the rest.** It decides what you train each day and how much, so all you do is open the app and follow it. Each workout asks a little more than the last, and a test every two weeks keeps the numbers right for where you are. I built it to be the easiest plan to keep following, and I use it myself, on Daily Micro-Workouts. It is one purchase, with no subscription, no account and no ads.
 
-› Six exercises to pick from: push-ups, pull-ups, dips, squats, lunges and plank\
-› The 3-Day Push trains everything in three sessions a week, and Daily Micro-Workouts in six shorter ones\
-› Each workout asks a little more than the last, and one with a missed set comes back unchanged\
-› The last set is an AMRAP, as many reps as possible, and reaching the next level on it moves you up on the spot\
-› Every two weeks a workout becomes a one-set test, and your result plans the next two weeks\
-› Can't do a push-up, pull-up or dip yet? Start on knee push-ups, inverted rows or bench dips
+A good fit if you
 
-› Nine levels for every exercise, from Starter to Hero, and four medals on the way\
-› A chart of your tests and AMRAP sets, and a calendar of every training day with your streak\
-› Injured or sick? Pause the day or a single exercise, and the plan waits for you\
-› A daily reminder at the time you train, quiet on rest days\
-› Apple Watch: today's workout on your wrist, with a rep counter, a rest timer and a plank timer\
-› Workouts saved to Apple Health, if you want them there\
-› Synced through your own iCloud - no account to create, no server of mine
+- keep meaning to start training and never do
+- want every workout planned for you, with nothing to decide before you start
+- can't do a push-up, pull-up or dip yet, and want a plan that starts where you are
+- want to train at home with your own body weight, with your iPhone or on your wrist
+- want to pay once, with no subscription and no account
+
+Look elsewhere if you
+
+- already follow a program you like
+- want the fastest possible progress
+- want to train with weights, or exercises beyond Soar's six: push-ups, pull-ups, dips, squats, lunges and plank
+- don't have an iPhone (the Apple Watch app is set up from it)
 
 ## What's inside
 
-![Soar's Today screen - tests first, then pending exercises, then completed ones](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Today.webp)
+### Every workout planned for you, from the exercises you pick
 
-### Every Workout, Planned for You
+Pick the bodyweight exercises you want during setup, and Soar plans every day from them: which exercises, how many sets and how many reps. Open the app, and Today has it ready. On a rest day, Today says so and tells you when the next training day is.
 
-Soar opens on Today, with the exercises for the day and the sets and reps of each. Tap one and do what it shows, because the planning is already done. You choose your exercises and your schedule once, during setup, where Soar suggests the schedule that fits your picks, and you can change both later. On a rest day, Today says so and tells you when the next training day is.
+- Plans the ones you pick from six exercises: push-ups, pull-ups, dips, squats, lunges and plank
+- Shows what each exercise needs, and whether your picks balance your upper body against your legs and core
+- Offers two schedules and suggests the one that fits your picks: the 3-Day Push trains everything in three sessions a week, and Daily Micro-Workouts in six shorter ones
+- Reminds you at the time you train, and stays quiet on rest days
+- Lets you change your exercises and your schedule whenever you like
 
-![A dips workout in Soar - two sets logged, the rest timer running and three sets to go](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Workout.webp)
+![Soar's setup, choosing exercises: Push-ups and Pull-ups picked and Dips not, each tile with the equipment it needs and an easier start, and a balance bar that reads Upper 2, Lower and Core 2, Perfect](https://mateuszdabrowski.pl/img/apple/soar/page/pick.webp)
 
-### Just Follow the Numbers
+### Sets, reps and a rest timer, so you just follow the numbers
 
-Each set shows how many reps to do, or how many seconds to hold the plank. Do them, tap Log, and a 90-second rest timer counts down to the next set. Miss a set, and Soar repeats that workout next time, so you move on only once you have hit every set.
-The last set is different. It is an AMRAP, short for as many reps as possible, so its number is your minimum and you keep going for as long as your form holds. Why? Because your plan comes from your last test, while the AMRAP shows what you can do today. On a good day it gets you more training out of the same workout, and Progress charts it beside your tests. Reach the next level on it with every other set done, and Soar moves you up on the spot, without waiting for the next test. The set shows you the number that gets you there.
+Each set shows how many reps to do, or how many seconds to hold the plank, and each workout asks a little more than the last. Miss a set, and Soar repeats that workout next time, so you move on once you have hit every set.
 
-![A push-up re-test result in Soar - 30 reps, up to the Advanced level](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Result.webp)
+- Makes the last set an AMRAP, as many reps as possible, on every level below Hero, so a good day gets you more training out of the same workout
+- Moves you up a level on the spot when your AMRAP reaches it and you hit every other set
+- Counts down 90 seconds of rest between sets, and vibrates the phone when it is over, so you feel it with the phone on the floor
+- Times your plank, with 5 seconds to get into position and a vibration when your hold starts, when you beat your number and when you reach the next level
 
-### A Plan That Grows With You
+![A Dips workout in Soar at Advanced - sets 1 and 2 logged at 7 and 6 reps, the rest timer at 71 of 90 seconds, and three sets to go, the last an AMRAP where 19 reps moves Dips up to Expert](https://mateuszdabrowski.pl/img/apple/soar/page/workout.webp)
 
-Your first workout of each exercise is a test: one set of as many good reps as you can do, or the longest plank you can hold. Soar plans the next two weeks from that number, and each workout in them asks for a bit more than the one before. Then the exercise comes up as a test again, and the next two weeks start from your new result. So the plan keeps up with you whether you improve fast, slowly or not at all, and any starting point works. If you can't do a single push-up, pull-up or dip yet, Soar offers knee push-ups, inverted rows or bench dips instead. Once you can do 15 of them, Soar tests you on the full exercise, and a single good rep there moves you over to it.
+### A test every two weeks plans your next two
 
-![Soar's Today screen with the day paused](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Pause.webp)
+Your first workout of each exercise is a test: one set of as many good reps as you can do, or the longest plank you can hold. Soar plans the next two weeks from that number. Then the exercise comes up as a test again, and the next two weeks start from your new result.
 
-### Injured? Sick? Rest First
+- Keeps up with you whether you improve fast, slowly or not at all
+- Offers knee push-ups, inverted rows or bench dips when you can't do a single push-up, pull-up or dip yet
+- Tests you on the full exercise once you can do 15 of the easier one, and one good rep there moves you over
+- Shows the level your result puts you on, and what the next one takes
 
-When you are ill or something hurts, you should rest, and Soar lets you do it without losing your place. Tap "Injured? Sick? Pause today" at the top of Today and choose what to pause: everything when you have the flu, or only the push-ups when your wrist hurts. A paused exercise counts as neither a hit nor a miss, a day you pause completely does not break your streak, and when you come back the plan carries on from your last real session. Miss a few days without pausing and Soar adjusts too: four days after your last session it repeats that workout, and eight days after it steps back three workouts.
+![A push-up re-test in Soar saved at 30 reps: New max, up to Advanced, and Expert starts at 37 reps](https://mateuszdabrowski.pl/img/apple/soar/page/result.webp)
 
-### See Where You Are
+### Injured or sick? Pause, and the plan waits for you
 
-Each exercise has nine levels, from Starter to Hero, and four medals on the way: Bronze, Silver, Gold and Platinum. They show where you stand and how many reps or seconds the next level takes. Progress lists every exercise with its level. Open one to see its ladder, with the date you reached each level, and a chart of your tests and AMRAP sets. The calendar marks every training day and keeps your streak for the month.
+When you are ill or something hurts, you should rest, and Soar lets you do it without losing your place. Pause everything when you have the flu, or only the push-ups when your wrist hurts.
 
-![The push-up ladder in Soar - nine levels, the current one highlighted, with medals and dates](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Detail.webp)
+- Counts a paused exercise as neither a hit nor a miss
+- Keeps your streak through a day you pause completely
+- Carries on from your last real workout when you are back
+- Adjusts on its own when you miss days without pausing: it repeats your last workout from four days after it, steps back three workouts from eight, and tests you again after two weeks
 
-![A squat chart in Soar - every test over the last quarter](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Chart.webp)
+![Soar's Today screen with the Pause today sheet open over it, a switch for each of five exercises and a Pause 5 exercises button](https://mateuszdabrowski.pl/img/apple/soar/page/pause.webp)
 
-![Soar's calendar - training days for the month and the streak](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Calendar.webp)
+### Levels, medals and charts that show how far you have come
 
-![Soar on Apple Watch - today's tests and exercises](https://mateuszdabrowski.pl/img/apple/soar/Soar-Watch-Today.webp)
+Levels keep you going. Each exercise has nine, from Starter to Hero, with four medals on the way - Bronze, Silver, Gold and Platinum - so you always see where you stand and how many reps or seconds the next level takes.
 
-![Soar on Apple Watch - logging a set of 17 lunges](https://mateuszdabrowski.pl/img/apple/soar/Soar-Watch-Set.webp)
+- Lists every exercise with its level on Progress
+- Shows each exercise's ladder, with the date you reached each level
+- Charts your tests and AMRAP sets over the month, the quarter or the year
+- Marks every training day on a calendar, and keeps your streak for the month
 
-![Soar on Apple Watch - the rest timer after the first set](https://mateuszdabrowski.pl/img/apple/soar/Soar-Watch-Rest.webp)
+![The push-up ladder in Soar - Advanced current since 5 December, Expert next from 37 reps, and the levels below it ticked with the dates they were reached](https://mateuszdabrowski.pl/img/apple/soar/page/detail.webp)
 
-![Soar on Apple Watch - a plank hold at 28 of 37 seconds](https://mateuszdabrowski.pl/img/apple/soar/Soar-Watch-Plank.webp)
+![Soar's calendar for November 2026 - training days marked with dots, rest days with a moon, a longest streak of 13 days and 13 of 13 exercise days](https://mateuszdabrowski.pl/img/apple/soar/page/calendar.webp)
 
-### On Apple Watch
+### Bodyweight workouts on Apple Watch, with a rep counter and rest timer
 
-Leave the phone in your pocket. The Watch app shows the same day as your iPhone, and you log each set with the rep counter or the Digital Crown. The rest timer taps your wrist when it is time for the next set, and a complication shows how much of today is done. With Apple Health on, every exercise runs as a workout with your heart rate, counts toward your Activity rings, and keeps the plank timer running with your wrist down.
+Leave the phone in your pocket. The Watch app shows the same day as your iPhone, and you log each set on your wrist.
+
+- Logs each set with the rep counter or the Digital Crown, and times your plank
+- Counts down the rest between sets and between exercises, and taps your wrist when it is over
+- Shows on your last set what the next level takes, once you hit every other set, and turns green when you reach it
+- Shows how much of today is done on a complication
+- With Apple Health on, runs each exercise as a workout with your heart rate, which counts toward your Activity rings
+
+You set Soar up on your iPhone, and the Watch picks up your plan through iCloud. You don't need a Watch: the iPhone app runs the full workout on its own.
+
+![Soar on Apple Watch - Lunges at Intermediate, set 1 logged at 17 reps with Hit target, the rest timer at 60 seconds and Log Set 2 with a target of 17 reps](https://mateuszdabrowski.pl/img/apple/soar/page/watch-set-rest.webp)
+
+![Soar on Apple Watch - the last Dips set, the AMRAP, at 14 reps on its way up, with a minimum of 6 and Expert at 19 reps](https://mateuszdabrowski.pl/img/apple/soar/page/watch-amrap.webp)
 
 ### Your Training Stays Yours
 
-Your workouts are stored on your iPhone and Apple Watch and synced through your private iCloud database, which only you can read. There is no Soar server, no analytics, no telemetry, no crash reporting and no third-party code, so nothing about your training reaches me. No account to create, and without iCloud the iPhone app keeps working with everything on the device.
+Your workouts are stored on your iPhone and Apple Watch and synced through your private iCloud database, which only you can read. There is no Soar server, no analytics, no telemetry, no crash reporting and no third-party code, so nothing about your training reaches me. No account to create, and without iCloud the iPhone app keeps working with everything on the device. The [privacy policy](https://mateuszdabrowski.pl/soar/#privacy-policy) below has the details.
 
 ### Apple Health, If You Want It
 
@@ -146,7 +180,7 @@ On your iPhone and Apple Watch, and - if you are signed in to iCloud - in your p
 
 **Is Soar medical advice?**
 
-No. Soar is a training plan. Stop if something hurts, warm up before a test, and if you are not sure hard exercise is right for you, check with a doctor first. The app tells you the same during setup and before each test.
+No. Soar is a training plan. Stop if something hurts, warm up before a test, and if you are not sure hard exercise is right for you, check with a doctor first. The app tells you the same during setup and, on iPhone, before each test.
 
 > **Note: Reporting a bug**
 >
@@ -158,9 +192,15 @@ No. Soar is a training plan. Stop if something hurts, warm up before a test, and
 > - Your iPhone and Apple Watch models and their OS versions.
 > - A screenshot, if relevant.
 
+## Get Soar
+
+[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6766879237)
+
+One purchase. No subscription, ever.
+
 ## Privacy Policy
 
-Last updated: 2 November 2026
+Last updated: 5 December 2026
 
 Soar is built by Mateusz Dąbrowski. This policy explains what the Soar app for iPhone and Apple Watch does with your data. It is short because Soar sends nothing to me.
 
@@ -187,7 +227,7 @@ Health data stays in Health. Soar does not copy it into its own storage or iClou
 
 ### Notifications
 
-Reminders are scheduled on your device and never pass through a server. The daily reminder says how many exercises and tests are waiting. The optional late-evening reminder names the exercises still open and your streak. On Apple Watch, a notification tells you when a rest between sets is over. Notification text can appear on your lock screen, depending on your device settings.
+Reminders are scheduled on your device and never pass through a server. The daily reminder says how many exercises and tests are waiting. The optional late-evening reminder names the exercises still open and your streak. On Apple Watch, a tap on your wrist tells you when a rest is over, between sets and between exercises, even with your wrist down. Notification text can appear on your lock screen, depending on your device settings.
 
 ### Apple Watch
 
