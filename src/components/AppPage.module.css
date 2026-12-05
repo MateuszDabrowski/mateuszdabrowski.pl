@@ -79,6 +79,46 @@ html[data-theme='dark'] .closing {
   opacity: 0.75;
 }
 
+/* The devices an App Store app runs on, as icons under the note (DeviceIcons in AppPage.jsx).
+   The sentence that names them is in the page for screen readers and the Markdown copy. */
+.devices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* Each icon is as wide as its own drawing (set in AppPage.jsx), so the gap above is the
+   distance from one drawing's edge to the next one's. */
+.devices svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.deviceIcon {
+  display: inline-flex;
+}
+
+.deviceNote {
+  margin-left: 0.15rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---- A picture per theme (themed in AppPage.jsx) ---- */
 
 .onlyDark,
@@ -443,6 +483,19 @@ html[data-theme='dark'] .tile {
   margin: 0 auto;
 }
 
+/* Two pictures beside each other in one row (src2 in AppPage.jsx): two watch screens. */
+.featurePair {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.featurePair > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 /* A diagram figure (Diagram.jsx) ends with its caption row, so it needs no margin
    of its own inside a row. */
 .featureDiagram figure {
@@ -553,7 +606,8 @@ html[data-theme='light'] .closing h2 {
     font-size: 2.5rem;
   }
 
-  .heroActions {
+  .heroActions,
+  .devices {
     justify-content: center;
   }
 
