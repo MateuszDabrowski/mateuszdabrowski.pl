@@ -14,6 +14,7 @@ import SharedZoomImage from '/src/components/ZoomImage.jsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
+import { DeviceIcons } from '/src/components/AppPage.jsx';
 
 {/* The release these screenshots belong to, appended to every screenshot URL
     below. Docusaurus copies `static/` verbatim, so a re-export under the same
@@ -103,14 +104,10 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
       )}
       <p style={{margin: '0 0 1.5rem', fontSize: '0.95rem', color: '#ffffff', opacity: 0.75}}>One purchase. No subscription, ever.</p>
 
-      <p
-        style={{
-          color: 'rgba(255, 255, 255, 0.7)',
-          fontSize: '0.9rem',
-          lineHeight: 1.5,
-          margin: 0,
-        }}
-      >iPhone · Apple Watch<br/> Requires iOS / watchOS 26 or later</p>
+      {/* The devices as icons since 5 December 2026, as on the Shelf and Slot pages. The sentence
+          inside is not shown. Screen readers and the Markdown copy read it. This page is still on
+          the earlier layout, whose first screen centres its text and sets white line by line. */}
+      <DeviceIcons devices={['iPhone', 'Apple Watch']} note="OS 26 or later" style={{justifyContent: 'center', color: '#ffffff', margin: 0}}>For iPhone and Apple Watch, on iOS and watchOS 26 or later.</DeviceIcons>
     </div>
   </div>
 </header>
