@@ -14,8 +14,7 @@ Soar is a bodyweight workout app for iPhone and Apple Watch, made for everyone w
 
 One purchase. No subscription, ever.
 
-iPhone · Apple Watch\
-Requires iOS / watchOS 26 or later
+For iPhone and Apple Watch, on iOS and watchOS 26 or later.
 
 ![Soar's Today screen - a push-up re-test, four exercises with their sets and squats already done](https://mateuszdabrowski.pl/img/apple/soar/Soar-iPhone-Today.webp)
 

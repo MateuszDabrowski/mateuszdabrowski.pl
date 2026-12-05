@@ -14,7 +14,9 @@ Slot is a desktop app for everyone who works with one or more Google and Microso
 
 [![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6796483262)
 
-One purchase. No subscription, ever. For Mac, with macOS 26 or later.
+One purchase. No subscription, ever.
+
+For Mac, with macOS 26 or later.
 
 ![Slot's main window on a Gmail inbox with the agenda open beside the account rail: today's meetings of three accounts in their colours and the countdown to the next one. The rail shows unread counts, a New marker and a signed-out account](https://mateuszdabrowski.pl/img/apple/slot/page/hero.webp)
 
