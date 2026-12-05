@@ -80,43 +80,11 @@ html[data-theme='dark'] .closing {
 }
 
 /* The devices an App Store app runs on, as icons under the note (DeviceIcons in AppPage.jsx).
-   The sentence that names them is in the page for screen readers and the Markdown copy. */
+   DeviceIcons.module.css draws them. This places them on the first screen. */
 .devices {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
   margin: 0.75rem 0 0;
   font-size: 0.85rem;
   opacity: 0.75;
-}
-
-/* Each icon is as wide as its own drawing (set in AppPage.jsx), so the gap above is the
-   distance from one drawing's edge to the next one's. */
-.devices svg {
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.deviceIcon {
-  display: inline-flex;
-}
-
-.deviceNote {
-  margin-left: 0.15rem;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 /* ---- A picture per theme (themed in AppPage.jsx) ---- */
