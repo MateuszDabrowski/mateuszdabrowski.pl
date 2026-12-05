@@ -4,8 +4,8 @@
  * The app-page layout piloted on the Diagramforce page (src/pages/diagramforce.mdx)
  * and used by the SQL Studio page since 30 November 2026: a first screen with the
  * product picture beside the name and the button, and feature rows with their
- * picture beside a short text. The Apple app pages still use the older stacked
- * layout of src/pages/styles.module.css.
+ * picture beside a short text. Since 5 December 2026 the Strum page is the one
+ * app page left on the older stacked layout of src/pages/styles.module.css.
  *
  * Both components take their text as children, written in the page as plain
  * tags and markdown, and their picture as src and alt. plugins/llms-txt reads
@@ -36,6 +36,10 @@ const PICTURE = { width: '100%', height: 'auto', borderRadius: '8px', boxShadow:
 // A picture inside a card: the card already has the shadow, so the picture has none.
 const CARD_PICTURE = { width: '100%', height: 'auto', borderRadius: '6px' };
 
+// A picture on a transparent ground that brings its own outline: no corner and no shadow, as the
+// shadow of a box drew a rectangle around the empty ground (the Soar page's two screens).
+const BARE_PICTURE = { width: '100%', height: 'auto' };
+
 /** hero.webp -> hero-light.webp */
 const lightOf = (src) => src.replace(/(\.[a-z0-9]+)$/i, '-light$1');
 
@@ -62,15 +66,16 @@ function Picture({ src, alt, version, themed, priority, imgStyle = PICTURE }) {
  * @param {string} alt - What the picture shows.
  * @param {string} [version] - Appended to the picture's URL (see ZoomImage).
  * @param {boolean} [themed] - A -light file exists for the light theme.
+ * @param {boolean} [bare] - No corner and no shadow, for a picture on a transparent ground.
  * @param {React.ReactNode} children - Icon, h1, tagline, lead, buttons.
  * @return {JSX.Element} The hero.
  */
-export function AppHero({ src, alt, version, themed = false, children }) {
+export function AppHero({ src, alt, version, themed = false, bare = false, children }) {
     return (
         <header className={styles.hero}>
             <div className={styles.heroText}>{children}</div>
             <div className={styles.heroMedia}>
-                <Picture priority src={src} alt={alt} version={version} themed={themed} />
+                <Picture priority src={src} alt={alt} version={version} themed={themed} imgStyle={bare ? BARE_PICTURE : PICTURE} />
             </div>
         </header>
     );
