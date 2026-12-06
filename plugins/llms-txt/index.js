@@ -108,6 +108,23 @@ async function loadLibraries() {
     return { parser, stringifier, toString };
 }
 
+/**
+ * The "Open in Diagramforce" links of src/data/diagramforceLinks.js (article diagrams, keyed
+ * by picture name) and src/data/diagramforcePageLinks.js (the Diagramforce page), in one map.
+ * Both are ES modules holding one object of quoted keys and quoted links, which a pattern
+ * reads, and their keys do not overlap.
+ */
+async function loadDiagramLinks(siteDir) {
+    const links = new Map();
+    for (const file of ['diagramforceLinks.js', 'diagramforcePageLinks.js']) {
+        const source = await fs.readFile(path.join(siteDir, 'src', 'data', file), 'utf8').catch(() => '');
+        for (const [, , key, , url] of source.matchAll(/^\s*(['"])([^'"]+)\1\s*:\s*(['"])(https:\/\/diagramforce\.com\/[^'"]+)\3/gm)) {
+            links.set(key, url);
+        }
+    }
+    return links;
+}
+
 /** Value of a JSX attribute: a string, true, { expression } or undefined. */
 function attribute(node, name) {
     const found = (node.attributes || []).find((a) => a.type === 'mdxJsxAttribute' && a.name === name);
@@ -290,11 +307,27 @@ async function convertDoc(doc, ctx) {
         const inline = () => tidyBreaks(children().flatMap((child) => (child.type === 'paragraph' ? child.children : [child])));
 
         if (DROP.has(node.name)) return [];
-        /** A Diagramforce diagram figure: its light picture with the alt text, then its caption. */
-        const diagramBlocks = (base, element) => {
+        /**
+         * A Diagramforce diagram figure: its light picture with the alt text, then its caption
+         * and its "Open in Diagramforce" link, as Diagram.jsx shows them. The link is the link
+         * prop (a URL, or pageLinks['key'] on the Diagramforce page), else the one listed under
+         * the picture's name. linkDark is left out, as the server HTML carries the light link.
+         * A DiagramWithMap adds the link to its whole flow, which its map opens.
+         */
+        const diagramBlocks = (base, element, name) => {
             const caption = stringAttribute(element, 'caption');
             const picture = paragraph([{ type: 'image', url: resolveUrl(`${base}-light.webp`), alt: stringAttribute(element, 'alt') || '' }]);
-            return caption ? [picture, paragraph([text(caption)])] : [picture];
+            const own = attribute(element, 'link');
+            const key = typeof own === 'object' && /\[\s*(['"`])([^'"`]+)\1\s*\]/.exec(own.expression)?.[2];
+            const link = typeof own === 'string' ? own : ctx.diagramLinks.get(key || name);
+            const wholeFlow = ctx.diagramLinks.get(stringAttribute(element, 'mapLinkName'));
+            const footer = [
+                ...(caption ? [text(caption)] : []),
+                ...(caption && link ? [text(' ')] : []),
+                ...(link ? [{ type: 'link', url: link, children: [text('Open in Diagramforce')] }] : []),
+                ...(wholeFlow ? [text(' | '), { type: 'link', url: wholeFlow, children: [text('Open the whole flow in Diagramforce')] }] : []),
+            ];
+            return footer.length ? [picture, paragraph(footer)] : [picture];
         };
         switch (node.name) {
             case 'Tabs':
@@ -455,7 +488,7 @@ async function convertDoc(doc, ctx) {
                 // src/components/Diagram.jsx: the picture is named by src, or by name in static/img/article/.
                 const name = stringAttribute(node, 'name');
                 const base = stringAttribute(node, 'src') || (name && `/img/article/${name}`);
-                return base && flow ? diagramBlocks(base, node) : [];
+                return base && flow ? diagramBlocks(base, node, name) : [];
             }
             case 'DownloadFile': {
                 // The file in SQL Studio's repository, as src/components/DownloadFile.jsx links it.
@@ -604,7 +637,8 @@ module.exports = function llmsTxtPlugin(context, options) {
                 path.join(context.siteDir, doc.source.replace(/^@site\//, '')),
                 doc.permalink,
             ]));
-            const ctx = { siteDir: context.siteDir, siteUrl, sourceToPermalink, ...libraries };
+            const diagramLinks = await loadDiagramLinks(context.siteDir);
+            const ctx = { siteDir: context.siteDir, siteUrl, sourceToPermalink, diagramLinks, ...libraries };
 
             const htmlOnlyPaths = htmlOnly.map(pagePath);
             const withCopy = docs.filter((doc) => !htmlOnlyPaths.includes(pagePath(doc.permalink)));

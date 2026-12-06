@@ -10,8 +10,7 @@ toc_max_heading_level: 4
 
 import { LeadText } from '/src/components/LeadText.js';
 import { Button } from '/src/components/Buttons.js';
-import Image from '@theme/IdealImage';
-import landscape from '/static/img/article/article-image-salesforce-marketing-landscape.png';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -27,7 +26,13 @@ This article covers mid-2026 state of :product[Salesforce Marketing Cloud]{of=sa
 
 :::
 
-<Image img={landscape} alt='Salesforce Marketing Product Landscape' />
+<Diagram
+    name="article-image-salesforce-marketing-landscape"
+    alt="Salesforce marketing products in orange and licences in blue, in three nested solution areas: Salesforce Marketing holds everything, Agentforce Marketing sits inside it, and Marketing Cloud Next (on Data 360) sits inside Agentforce Marketing. Data 360 spans all three areas and Agentforce 360 the inner two. Four blue licence bands each lead from an older product to a product in Marketing Cloud Next: Marketing Cloud Account Engagement through Marketing Cloud Account Engagement+ and Marketing Cloud Engagement through Marketing Cloud Engagement+ both to Marketing Cloud, which is licensed as Marketing Cloud Growth or Marketing Cloud Advanced; Marketing Cloud Personalization through Marketing Cloud Personalization+ to Salesforce Personalization; and Marketing Cloud Intelligence through Marketing Cloud Intelligence+ to Salesforce Marketing Intelligence."
+    width={1044}
+    height={938}
+    caption="Diagram: Salesforce marketing products and their licences, grouped by the solution areas they belong to."
+/>
 
 The first thing to cover is the difference between solutions, products and licences in the Salesforce ecosystem. Solutions are areas that cover multiple products fulfilling a similar purpose. Each of those products have multiple licences with different feature sets and pricing levels.
 
