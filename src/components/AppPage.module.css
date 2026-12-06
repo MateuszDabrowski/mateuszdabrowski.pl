@@ -79,6 +79,14 @@ html[data-theme='dark'] .closing {
   opacity: 0.75;
 }
 
+/* The devices an App Store app runs on, as icons under the note (DeviceIcons in AppPage.jsx).
+   DeviceIcons.module.css draws them. This places them on the first screen. */
+.devices {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
 /* ---- A picture per theme (themed in AppPage.jsx) ---- */
 
 .onlyDark,
@@ -443,6 +451,19 @@ html[data-theme='dark'] .tile {
   margin: 0 auto;
 }
 
+/* Two pictures beside each other in one row (src2 in AppPage.jsx): two watch screens. */
+.featurePair {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.featurePair > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 /* A diagram figure (Diagram.jsx) ends with its caption row, so it needs no margin
    of its own inside a row. */
 .featureDiagram figure {
@@ -553,7 +574,8 @@ html[data-theme='light'] .closing h2 {
     font-size: 2.5rem;
   }
 
-  .heroActions {
+  .heroActions,
+  .devices {
     justify-content: center;
   }
 
@@ -602,6 +624,14 @@ html[data-theme='light'] .closing h2 {
   color: var(--ifm-color-primary);
   font-size: 1.75rem;
   line-height: 1.2;
+}
+
+/* A You Should Know note in the guide, after the What you need box or after the steps. The
+   site's notes set only a margin below, so these sat flush against the box or the last step
+   (the author, 5 December 2026: "this part doesn't look good"). Above and below, the same
+   1.5rem as the guide's other parts (.options, .steps). */
+.guide > :global(.theme-admonition) {
+  margin: 1.5rem 0;
 }
 
 /* Two tiles that lead to the install and the update. */

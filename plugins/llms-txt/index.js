@@ -438,7 +438,12 @@ async function convertDoc(doc, ctx) {
                 const diagram = stringAttribute(node, 'diagram');
                 if (diagram) return [...blocks, ...diagramBlocks(diagram, node)];
                 const url = imageSource(node);
-                return url ? [...blocks, paragraph([{ type: 'image', url, alt: stringAttribute(node, 'alt') || '' }])] : blocks;
+                // src2 and alt2: a second picture beside the first (two watch screens on the Shelf page).
+                const second = stringAttribute(node, 'src2');
+                const pictures = [];
+                if (url) pictures.push(paragraph([{ type: 'image', url, alt: stringAttribute(node, 'alt') || '' }]));
+                if (second) pictures.push(paragraph([{ type: 'image', url: resolveUrl(second), alt: stringAttribute(node, 'alt2') || '' }]));
+                return [...blocks, ...pictures];
             }
             case 'CardPicture': {
                 // src/components/AppPage.jsx: a picture at the top of a card, with no text of its own.
