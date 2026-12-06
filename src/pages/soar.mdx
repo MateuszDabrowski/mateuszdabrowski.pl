@@ -1,35 +1,52 @@
 ---
 title: Soar - Bodyweight Workout Plan for iPhone and Apple Watch
-description: Bodyweight workouts planned for you on iPhone and Apple Watch. Pick your exercises and do the sets Soar shows. A test every two weeks plans the next two from where you are.
-keywords: [soar, bodyweight workouts, home workout app, workout plan, calisthenics, push-ups, pull-ups, apple watch workout, ios app, mateusz dąbrowski]
+description: Soar is a bodyweight workout app for iPhone and Apple Watch. It plans every workout for you, and a one-set test every two weeks sets the next two.
+keywords: [soar, bodyweight workout app, bodyweight workouts, home workout app, workout plan, workout planner, beginner workout plan, calisthenics, push-ups, pull-ups, dips, squats, lunges, plank, apple watch workout app, ios app, mateusz dąbrowski]
 slug: /soar
-hide_table_of_contents: false
+hide_table_of_contents: true
+wrapperClassName: app-page
 ---
 
 import Head from '@docusaurus/Head';
-import Link from '@docusaurus/Link';
 import React from 'react';
 import clsx from 'clsx';
-import SharedZoomImage from '/src/components/ZoomImage.jsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
+import { AppHero, FeatureRow, DeviceIcons, appPage as app } from '/src/components/AppPage.jsx';
 
-{/* The release these screenshots belong to, appended to every screenshot URL
-    below. Docusaurus copies `static/` verbatim, so a re-export under the same
-    file name would keep serving the old picture from CDNs; bumping this with
-    the app's version makes every screenshot a new URL. The images come from
-    Resources/AppStore/web.py in the Soar repo (codename Sweat). */}
-export const ASSETS = '1.0.0';
+{/* The app-page layout of the Shelf page (src/components/AppPage.jsx), taken over on 5 December
+    2026: the picture and the App Store button on the first screen, three points, who it is for,
+    feature rows with the picture beside a short text, Support with the FAQ, and the privacy
+    policy. The page as it was before is commit 635b4d902's.
+    The App Store listing links to #support and #privacy-policy, and so does the app: Settings
+    opens #support as "Help & FAQ" and #privacy-policy as "Privacy Policy"
+    (SettingsView+Sections.swift in the Soar project). Keep both anchors. The FAQ stays under
+    Support for that reason, where the Shelf page has it above. The Support text, the FAQ and
+    the privacy policy are the earlier page's own words, moved by a script and compared.
+    Every product fact is the earlier page's, the App Store description's of Soar 1.0
+    (Resources/AppStore/listing.md in the Soar project) or the 1.0.1 release notes in the same
+    file (live on 17 November 2026). The copy follows the Soar project's
+    Documentation/functions/claims-and-copy.md: it leads with ease, never promises a short
+    workout and makes no health claims. */}
 
-{/* The hero's App Store badge links here, without a storefront so every
-    visitor lands in their own country's store. Empty, the hero shows "Coming
-    soon" instead, as it did until the launch on 2026-11-11. */}
-export const APP_STORE_URL = 'https://apps.apple.com/app/id6766879237';
+{/* The release these screenshots belong to, appended to every screenshot URL below. Docusaurus
+    copies `static/` verbatim, so each release ships new bytes under a URL that has not changed,
+    and CDNs go on serving the old picture. Bump this with the app's version. The row pictures
+    are the Soar project's site set of 5 December 2026 (Resources/AppStore/site/ there, made by
+    `web.py --page`, with a pictures.md that gave the alt texts), captured on 1.0.1 in the dark
+    and the light appearance: static/img/apple/soar/page/. The first picture and the watch
+    screens are the 1.0 set's. */}
+export const ASSETS = '1.0.1';
 
-{/* The shared screenshot viewer (src/components/ZoomImage.jsx), with this
-    page's ASSETS version for screenshots that have no responsive copies. */}
-export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props} />;
+export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
+export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
+
+{/* A whole iPhone screen in a row: no wider than 300px, with the screen's own corner. Two side by
+    side get 260px each. A watch screen gets 208px and the watch's corner, as on the Shelf page. */}
+export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
+export const PHONE_PAIR = { maxWidth: 260, radius: '14% / 6.5%' };
+export const WATCH = { maxWidth: 208, radius: '28px' };
 
 <Head>
   {/* The tab title without the site name: with it, the title ran past the length search engines show. */}
@@ -42,7 +59,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
   <meta property="og:url" content="https://mateuszdabrowski.pl/soar/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Soar - Easy Bodyweight Workouts" />
-  <meta property="og:description" content="Bodyweight workouts planned for you on iPhone and Apple Watch. Pick your exercises and do the sets Soar shows." />
+  <meta property="og:description" content="Soar is a bodyweight workout app for iPhone and Apple Watch. It plans every workout for you, and a one-set test every two weeks sets the next two." />
   <meta property="og:image" content="https://mateuszdabrowski.pl/img/og/og-image-soar.png" />
   <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-soar.png" />
 </Head>
@@ -50,330 +67,289 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 {/* schema.org SoftwareApplication, from src/data/apps.js. */}
 <AppJsonLd title="Soar" />
 
-{/* Hero section */}
-<header className={styles.hero} style={{ borderRadius: '44px', marginTop: '1rem', marginBottom: '2rem' }}>
-  <div className={styles.heroInner}>
-    <div style={{textAlign: 'center', paddingBottom: '2rem'}}>
-      <img
-        src="/img/apple/soar/Soar_light.webp"
-        alt="Soar app icon"
-        width={128}
-        height={128}
-        style={{
-          width: 128,
-          height: 128,
-          borderRadius: '22.37%',
-          boxShadow: 'var(--md-card-shadow)',
-          marginBottom: '1rem'
-        }}
-      />
-
-      <h1 className={styles.heroProjectTagline} style={{marginBottom: '0.5rem'}}>Soar</h1>
-
-      <p style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--ifm-color-primary)', margin: '0 0 1.5rem' }}>Just start</p>
-
-      <p
-        style={{
-          fontSize: '1.15rem',
-          maxWidth: '640px',
-          margin: '0 auto 2rem',
-          lineHeight: 1.55,
-          color: '#ffffff',
-          opacity: 0.9
-        }}
-      >Soar is a bodyweight workout app for iPhone and Apple Watch, made for everyone who keeps meaning to start training and never does. Pick the bodyweight exercises you want, and Soar plans every workout for you: which exercises today, how many sets and how many reps. Open the app, do the sets it shows and log them. Every two weeks a test of each exercise shows how far you have come, and Soar plans the next two weeks from your result, so the plan grows with you. I built it to be the easiest plan to keep following.</p>
-
-      {APP_STORE_URL ? (
-        <p style={{margin: '0 0 0.5rem'}}>
-          <a
-            href={APP_STORE_URL}
-            aria-label="Download Soar on the App Store"
-            style={{display: 'inline-block', lineHeight: 0}}
-          >
-            <img
-              src="/img/apple/appstore.svg"
-              alt="Download on the App Store"
-              height={48}
-              style={{height: 48, width: 'auto'}}
-            />
-          </a>
-        </p>
-      ) : (
-        <p style={{margin: '0 0 0.5rem', fontSize: '1.15rem', fontWeight: 'bold', color: '#ffffff'}}>Coming soon to the App Store</p>
-      )}
-      <p style={{margin: '0 0 1.5rem', fontSize: '0.95rem', color: '#ffffff', opacity: 0.75}}>One purchase. No subscription, ever.</p>
-
-      <p
-        style={{
-          color: 'rgba(255, 255, 255, 0.7)',
-          fontSize: '0.9rem',
-          lineHeight: 1.5,
-          margin: 0,
-        }}
-      >iPhone · Apple Watch<br/> Requires iOS / watchOS 26 or later</p>
-    </div>
-  </div>
-</header>
-
-{/* Main Device Showcase */}
-{/* The day, a set and the levels: the app as itself, no caption. */}
-<section className={styles.section}>
-  <div className="container">
-    <div style={{display: 'flex', gap: '1.5rem', alignItems: 'center', justifyContent: 'center'}}>
-      <ZoomImage
-        priority
-        src="/img/apple/soar/Soar-iPhone-Today.webp"
-        alt="Soar's Today screen - a push-up re-test, four exercises with their sets and squats already done"
-        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-      />
-      <ZoomImage
-        src="/img/apple/soar/Soar-iPhone-Workout.webp"
-        alt="A dips workout in Soar - two sets logged and the rest timer counting down to the third"
-        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-      />
-      <ZoomImage
-        src="/img/apple/soar/Soar-iPhone-Progress.webp"
-        alt="Soar's Progress screen - the level and medals of each exercise"
-        imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-      />
-    </div>
-  </div>
-</section>
-
-{/* Why Soar */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '4rem 2rem' }}>
-
-    <div className="text--center" style={{marginBottom: '1rem'}}>
-
-## <span style={{fontSize: '2.5rem'}}>Why Soar</span>
-
-    </div>
-    <p className="text--center" style={{fontSize: '1.2rem', marginBottom: '2rem'}}>You work out. Soar works out the plan.</p>
-    <div className="row">
-      <div className="col col--6" style={{padding: '0 2rem'}}>
-        <p style={{fontSize: '1.05rem', lineHeight: 2, margin: 0}}>› Six exercises to pick from: push-ups, pull-ups, dips, squats, lunges and plank<br/> › The 3-Day Push trains everything in three sessions a week, and Daily Micro-Workouts in six shorter ones<br/> › Each workout asks a little more than the last, and one with a missed set comes back unchanged<br/> › The last set is an AMRAP, as many reps as possible, and reaching the next level on it moves you up on the spot<br/> › Every two weeks a workout becomes a one-set test, and your result plans the next two weeks<br/> › Can't do a push-up, pull-up or dip yet? Start on knee push-ups, inverted rows or bench dips</p>
-      </div>
-      <div className="col col--6" style={{padding: '0 2rem'}}>
-        <p style={{fontSize: '1.05rem', lineHeight: 2, margin: 0}}>› Nine levels for every exercise, from Starter to Hero, and four medals on the way<br/> › A chart of your tests and AMRAP sets, and a calendar of every training day with your streak<br/> › Injured or sick? Pause the day or a single exercise, and the plan waits for you<br/> › A daily reminder at the time you train, quiet on rest days<br/> › Apple Watch: today's workout on your wrist, with a rep counter, a rest timer and a plank timer<br/> › Workouts saved to Apple Health, if you want them there<br/> › Synced through your own iCloud - no account to create, no server of mine</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* What's inside Header */}
 <div className="container">
-  <div className="text--center" style={{marginTop: '4rem', marginBottom: '1rem'}}>
 
-## <span style={{fontSize: '2.5rem'}}>What's inside</span>
+{/* First screen. The picture is the app as itself, as on the Slot and Shelf pages: the iPhone's
+    Today in the dark appearance beside the Apple Watch on the last plank set, on a transparent
+    ground, each screen cut to Apple's own outline. The Soar project made it on 5 December 2026
+    (Resources/AppStore/site/hero.webp, `web.py --page`), from soar-watch-hand-over-2026-12-05.md,
+    framed to the two screens (1069 x 1000), so the site crops nothing. The watch's AMRAP digits
+    are green (past the 36-second minimum) and the screen is not: 127 seconds, 4 short of Expert at
+    131, so it reads as "keep going" and the level-up stays in the row. The phone shows the same
+    four plank sets logged. Both clocks read 17:11. bare drops the card's corner and shadow, which
+    drew a rectangle around the transparent ground.
+    It is not themed: the first screen is a dark band in both themes. Neither screen is in a
+    row. The blue card (Soar-HomeCard.webp) stays on the homepage and the Apps page. */}
+<Hero bare src="/img/apple/soar/page/hero.webp" alt="Soar on iPhone and Apple Watch: Today with the push-up re-test, pull-ups, dips and lunges to do, plank on its last set and squats done, beside the watch on that last plank set at 127 seconds in green, with a minimum of 36 seconds and Expert at 131">
+
+<img className={app.heroIcon} src="/img/apple/soar/Soar_light.webp" alt="Soar app icon" width={72} height={72} style={{borderRadius: '22.37%'}} />
+
+<h1>Soar</h1>
+
+{/* The store's name and subtitle in one line ("Soar: Easy Bodyweight Workouts", "Every workout,
+    planned for you"), as the Slot page has a descriptive line for search under its name. The
+    earlier "Just start", the app's own first onboarding screen, is the first point below. */}
+<p className={app.heroTagline}>Easy bodyweight workouts, planned for you</p>
+
+{/* The first sentence is the definition of 27 November 2026. The second is the earlier page's,
+    which is also the App Store description's opening. */}
+<p className={app.heroLead}>Soar is a bodyweight workout app for iPhone and Apple Watch, made for everyone who keeps meaning to start training and never does. Pick the exercises you want, and Soar plans every workout for you: which exercises today, how many sets and how many reps.</p>
+
+<p className={app.heroActions}>
+  <a href="https://apps.apple.com/app/id6766879237" aria-label="Download Soar on the App Store" style={{display: 'inline-block', lineHeight: 0}}>
+    <img src="/img/apple/appstore.svg" alt="Download on the App Store" height={48} style={{height: 48, width: 'auto'}} />
+  </a>
+</p>
+
+<p className={app.heroNote}>One purchase. No subscription, ever.</p>
+
+{/* The sentence inside is not shown. Screen readers and the Markdown copy read it. */}
+<DeviceIcons devices={['iPhone', 'Apple Watch']} note="OS 26 or later">For iPhone and Apple Watch, on iOS and watchOS 26 or later.</DeviceIcons>
+
+</Hero>
+
+{/* The three points follow the store's first three screenshots: the plan, the test, the pause. */}
+<div className={app.points}>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Just start</p>
+    <p>Soar decides what you train each day and how much. Open the app, do the sets it shows and log them.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>A plan that grows with you</p>
+    <p>Every two weeks a one-set test shows how far you have come, and Soar plans the next two weeks from your result.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Rest first</p>
+    <p>Injured or sick? Pause the day or a single exercise, and the plan waits for you.</p>
+  </div>
+</div>
+
+{/* The page's contents, in its own order. The table of contents column is off on this layout. */}
+<nav className={app.jump} aria-label="On this page">
+  <p className={app.jumpTitle}>On this page</p>
+  <a href="#why-soar">Who it is for</a>
+  <a href="#plan">Planned workouts</a>
+  <a href="#workout">Sets, reps and rest</a>
+  <a href="#tests">Tests every two weeks</a>
+  <a href="#pause">Pause when injured or sick</a>
+  <a href="#progress">Levels and progress</a>
+  <a href="#watch">Apple Watch</a>
+  <a href="#your-training-stays-yours">Privacy and Apple Health</a>
+  <a href="#support">Support</a>
+  <a href="#faq">FAQ</a>
+  <a href="#privacy-policy">Privacy policy</a>
+</nav>
+
+<div className={app.sectionTitle}>
+
+## Why Soar
+
+</div>
+
+{/* The bold line is the App Store promotional text's and the product page header's. "I built it
+    to be the easiest plan to keep following" is the earlier page's, and the Daily
+    Micro-Workouts line is the author's own in the FAQ. */}
+<div className={app.narrow}>
+
+<p>**You do the reps. Soar does the rest.** It decides what you train each day and how much, so all you do is open the app and follow it. Each workout asks a little more than the last, and a test every two weeks keeps the numbers right for where you are. I built it to be the easiest plan to keep following, and I use it myself, on Daily Micro-Workouts. It is one purchase, with no subscription, no account and no ads.</p>
+
+</div>
+
+{/* The fit boxes. This page has no comparison table, as no fact about another app is confirmed
+    by the author, so the boxes follow from the page's own facts. A good fit: what the rows below
+    offer, in the order of the store's pitch (ease first). Look elsewhere: where Soar stops. The
+    first two points are the FAQ's own answer to "Is Soar for me?", one point each at the
+    author's word (5 December 2026). Soar plans six bodyweight
+    exercises and nothing else. It runs on iPhone and Apple Watch only (TARGETED_DEVICE_FAMILY 1
+    and 4, Mac off since 3 October 2026), and the Watch app is set up from the iPhone. No other
+    app is named. */}
+<div className={app.pair}>
+  <div className={app.box}>
+    <p className={app.boxTitle}>A good fit if you</p>
+    <ul>
+      <li>keep meaning to start training and never do</li>
+      <li>want every workout planned for you, with nothing to decide before you start</li>
+      <li>can't do a push-up, pull-up or dip yet, and want a plan that starts where you are</li>
+      <li>want to train at home with your own body weight, with your iPhone or on your wrist</li>
+      <li>want to pay once, with no subscription and no account</li>
+    </ul>
+  </div>
+  <div className={app.box}>
+    <p className={app.boxTitle}>Look elsewhere if you</p>
+    <ul>
+      <li>already follow a program you like</li>
+      <li>want the fastest possible progress</li>
+      <li>want to train with weights, or exercises beyond Soar's six: push-ups, pull-ups, dips, squats, lunges and plank</li>
+      <li>don't have an iPhone (the Apple Watch app is set up from it)</li>
+    </ul>
+  </div>
+</div>
+
+<div className={app.sectionTitle}>
+
+## What's inside
+
+</div>
+
+{/* The rows follow the store's order, which leads with ease: the plan (1), the workout (2), the
+    test (3) and the pause (4), then levels (5), which keep people going and are not the pitch,
+    and Apple Watch (6). Each heading names its feature in the words people search for, and each
+    row opens with what the reader gets, as on the Shelf page.
+    The iPhone pictures are themed: the Soar project's site set of 5 December 2026, asked for in
+    soar-picture-brief-2026-12-05.md, so they follow the site's theme and no row repeats the
+    first picture. The watch has one appearance, so its row keeps the 1.0 captures. The chart
+    is left out, as the ladder in row 5 has one under it. */}
+
+{/* Row 1: The plan. The picture is setup's exercise picker, scrolled so the push and pull
+    tiles show all three easier starts. Two of the four picks (squats and plank) sit under the
+    balance bar, out of sight. The schedule suggestion is the FAQ's (up to four exercises: the
+    3-Day Push, five or six: Daily Micro-Workouts). The equipment and the balance bar are in the
+    picture and its pictures.md line. */}
+<Feature themed {...PHONE} src="/img/apple/soar/page/pick.webp" alt="Soar's setup, choosing exercises: Push-ups and Pull-ups picked and Dips not, each tile with the equipment it needs and an easier start, and a balance bar that reads Upper 2, Lower and Core 2, Perfect">
+
+### Every workout planned for you, from the exercises you pick {#plan}
+
+<p>Pick the bodyweight exercises you want during setup, and Soar plans every day from them: which exercises, how many sets and how many reps. Open the app, and Today has it ready. On a rest day, Today says so and tells you when the next training day is.</p>
+
+<ul>
+  <li>Plans the ones you pick from six exercises: push-ups, pull-ups, dips, squats, lunges and plank</li>
+  <li>Shows what each exercise needs, and whether your picks balance your upper body against your legs and core</li>
+  <li>Offers two schedules and suggests the one that fits your picks: the 3-Day Push trains everything in three sessions a week, and Daily Micro-Workouts in six shorter ones</li>
+  <li>Reminds you at the time you train, and stays quiet on rest days</li>
+  <li>Lets you change your exercises and your schedule whenever you like</li>
+</ul>
+
+</Feature>
+
+{/* Row 2: The workout. The rest is 90 seconds (Documentation/functions/workout-session.md). The
+    phone's vibrations and the plank's 5 seconds to get into position are 1.0.1's. Hero is the
+    top level (Tier.apex), whose sessions have no AMRAP set, and an AMRAP moves a level only when
+    every working set hit its target (functions/conventions-and-scope.md), hence the two
+    qualifiers, from the grounding pass of 5 December 2026. */}
+<Feature reverse themed {...PHONE} src="/img/apple/soar/page/workout.webp" alt="A Dips workout in Soar at Advanced - sets 1 and 2 logged at 7 and 6 reps, the rest timer at 71 of 90 seconds, and three sets to go, the last an AMRAP where 19 reps moves Dips up to Expert">
+
+### Sets, reps and a rest timer, so you just follow the numbers {#workout}
+
+<p>Each set shows how many reps to do, or how many seconds to hold the plank, and each workout asks a little more than the last. Miss a set, and Soar repeats that workout next time, so you move on once you have hit every set.</p>
+
+<ul>
+  <li>Makes the last set an AMRAP, as many reps as possible, on every level below Hero, so a good day gets you more training out of the same workout</li>
+  <li>Moves you up a level on the spot when your AMRAP reaches it and you hit every other set</li>
+  <li>Counts down 90 seconds of rest between sets, and vibrates the phone when it is over, so you feel it with the phone on the floor</li>
+  <li>Times your plank, with 5 seconds to get into position and a vibration when your hold starts, when you beat your number and when you reach the next level</li>
+</ul>
+
+</Feature>
+
+{/* Row 3: Tests and the easier start. The 15 reps that earn the full exercise's test are the
+    same for all three easier versions (Documentation/functions/progression-engine.md). */}
+<Feature themed {...PHONE} src="/img/apple/soar/page/result.webp" alt="A push-up re-test in Soar saved at 30 reps: New max, up to Advanced, and Expert starts at 37 reps">
+
+### A test every two weeks plans your next two {#tests}
+
+<p>Your first workout of each exercise is a test: one set of as many good reps as you can do, or the longest plank you can hold. Soar plans the next two weeks from that number. Then the exercise comes up as a test again, and the next two weeks start from your new result.</p>
+
+<ul>
+  <li>Keeps up with you whether you improve fast, slowly or not at all</li>
+  <li>Offers knee push-ups, inverted rows or bench dips when you can't do a single push-up, pull-up or dip yet</li>
+  <li>Tests you on the full exercise once you can do 15 of the easier one, and one good rep there moves you over</li>
+  <li>Shows the level your result puts you on, and what the next one takes</li>
+</ul>
+
+</Feature>
+
+{/* Row 4: The pause and missed days. The day counts are SkippedDayHandler's
+    (Documentation/functions/progression-engine.md) and the FAQ's. */}
+<Feature reverse themed {...PHONE} src="/img/apple/soar/page/pause.webp" alt="Soar's Today screen with the Pause today sheet open over it, a switch for each of five exercises and a Pause 5 exercises button">
+
+### Injured or sick? Pause, and the plan waits for you {#pause}
+
+<p>When you are ill or something hurts, you should rest, and Soar lets you do it without losing your place. Pause everything when you have the flu, or only the push-ups when your wrist hurts.</p>
+
+<ul>
+  <li>Counts a paused exercise as neither a hit nor a miss</li>
+  <li>Keeps your streak through a day you pause completely</li>
+  <li>Carries on from your last real workout when you are back</li>
+  <li>Adjusts on its own when you miss days without pausing: it repeats your last workout from four days after it, steps back three workouts from eight, and tests you again after two weeks</li>
+</ul>
+
+</Feature>
+
+{/* Row 5: Levels, the chart and the calendar. Two screens side by side: the ladder (with the
+    chart under it) and the calendar, which look nothing alike at row size. */}
+<Feature themed {...PHONE_PAIR} src="/img/apple/soar/page/detail.webp" alt="The push-up ladder in Soar - Advanced current since 5 December, Expert next from 37 reps, and the levels below it ticked with the dates they were reached" src2="/img/apple/soar/page/calendar.webp" alt2="Soar's calendar for November 2026 - training days marked with dots, rest days with a moon, a longest streak of 13 days and 13 of 13 exercise days">
+
+### Levels, medals and charts that show how far you have come {#progress}
+
+<p>Levels keep you going. Each exercise has nine, from Starter to Hero, with four medals on the way - Bronze, Silver, Gold and Platinum - so you always see where you stand and how many reps or seconds the next level takes.</p>
+
+<ul>
+  <li>Lists every exercise with its level on Progress</li>
+  <li>Shows each exercise's ladder, with the date you reached each level</li>
+  <li>Charts your tests and AMRAP sets over the month, the quarter or the year</li>
+  <li>Marks every training day on a calendar, and keeps your streak for the month</li>
+</ul>
+
+</Feature>
+
+{/* Row 6: Apple Watch, two screens side by side, at the author's pick of 5 December 2026: the
+    rest between two Lunges sets from the 1.0 captures (raw/watch/3-rest.png in the Soar project,
+    once Soar-Watch-Rest.webp here, its clock 22:53) and the last Dips set on its way to Expert at
+    19, the target row 2's iPhone picture names (the Soar project's site set, its clock 17:35).
+    He is fine with the two clocks and the two exercises. The Soar project's rest between
+    exercises (watch-rest.webp) and the green screen at the band (watch-amrap-band.webp) are not
+    used. */}
+<Feature reverse {...WATCH} src="/img/apple/soar/page/watch-set-rest.webp" alt="Soar on Apple Watch - Lunges at Intermediate, set 1 logged at 17 reps with Hit target, the rest timer at 60 seconds and Log Set 2 with a target of 17 reps" src2="/img/apple/soar/page/watch-amrap.webp" alt2="Soar on Apple Watch - the last Dips set, the AMRAP, at 14 reps on its way up, with a minimum of 6 and Expert at 19 reps">
+
+### Bodyweight workouts on Apple Watch, with a rep counter and rest timer {#watch}
+
+<p>Leave the phone in your pocket. The Watch app shows the same day as your iPhone, and you log each set on your wrist.</p>
+
+<ul>
+  <li>Logs each set with the rep counter or the Digital Crown, and times your plank</li>
+  <li>Counts down the rest between sets and between exercises, and taps your wrist when it is over</li>
+  <li>Shows on your last set what the next level takes, once you hit every other set, and turns green when you reach it</li>
+  <li>Shows how much of today is done on a complication</li>
+  <li>With Apple Health on, runs each exercise as a workout with your heart rate, which counts toward your Activity rings</li>
+</ul>
+
+<p className={app.small}>You set Soar up on your iPhone, and the Watch picks up your plan through iCloud. You don't need a Watch: the iPhone app runs the full workout on its own.</p>
+
+</Feature>
+
+{/* Privacy and Apple Health, as two panels. Both texts are the earlier page's own, plus the last
+    sentence of the first, which links the policy as the Shelf page does. */}
+<div className={app.pair} style={{marginTop: '3rem'}}>
+  <div className={app.box}>
+
+### Your Training Stays Yours
+
+<p>Your workouts are stored on your iPhone and Apple Watch and synced through your private iCloud database, which only you can read. There is no Soar server, no analytics, no telemetry, no crash reporting and no third-party code, so nothing about your training reaches me. No account to create, and without iCloud the iPhone app keeps working with everything on the device. The <a href="#privacy-policy">privacy policy</a> below has the details.</p>
+
+  </div>
+  <div className={app.box}>
+
+### Apple Health, If You Want It
+
+<p>Saving to Apple Health is a choice during setup and a switch in Settings. With it on, every exercise you finish becomes a workout in Health with its sets and an estimated calorie count. Soar reads your body weight only to make that estimate, and reads your workouts so it never saves one your Apple Watch already saved. Nothing from Health is copied anywhere else.</p>
 
   </div>
 </div>
 
-{/* Feature 1: Today */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div className="row" style={{alignItems: 'center'}}>
-      <div className={`col col--6 ${styles.featureMedia} ${styles.featureMediaStart}`} style={{textAlign: 'center'}}>
-        <ZoomImage
-          src="/img/apple/soar/Soar-iPhone-Today.webp"
-          alt="Soar's Today screen - tests first, then pending exercises, then completed ones"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-        />
-      </div>
-      <div className="col col--6" style={{padding: '2rem'}}>
-
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Every Workout, Planned for You</span>
-
-      <p style={{fontSize: '1.1rem'}}>Soar opens on Today, with the exercises for the day and the sets and reps of each. Tap one and do what it shows, because the planning is already done. You choose your exercises and your schedule once, during setup, where Soar suggests the schedule that fits your picks, and you can change both later. On a rest day, Today says so and tells you when the next training day is.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Feature 2: The workout */}
-<section className={styles.section}>
-  <div className="container">
-    <div className="row" style={{alignItems: 'center'}}>
-      <div className={`col col--6 ${styles.featureMedia}`} style={{textAlign: 'center'}}>
-        <ZoomImage
-          src="/img/apple/soar/Soar-iPhone-Workout.webp"
-          alt="A dips workout in Soar - two sets logged, the rest timer running and three sets to go"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-        />
-      </div>
-      <div className="col col--6" style={{padding: '2rem'}}>
-
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Just Follow the Numbers</span>
-
-      <p style={{fontSize: '1.1rem'}}>Each set shows how many reps to do, or how many seconds to hold the plank. Do them, tap Log, and a 90-second rest timer counts down to the next set. Miss a set, and Soar repeats that workout next time, so you move on only once you have hit every set.</p>
-      <p style={{fontSize: '1.1rem'}}>The last set is different. It is an AMRAP, short for as many reps as possible, so its number is your minimum and you keep going for as long as your form holds. Why? Because your plan comes from your last test, while the AMRAP shows what you can do today. On a good day it gets you more training out of the same workout, and Progress charts it beside your tests. Reach the next level on it with every other set done, and Soar moves you up on the spot, without waiting for the next test. The set shows you the number that gets you there.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Feature 3: Tests */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div className="row" style={{alignItems: 'center'}}>
-      <div className={`col col--6 ${styles.featureMedia} ${styles.featureMediaStart}`} style={{textAlign: 'center'}}>
-        <ZoomImage
-          src="/img/apple/soar/Soar-iPhone-Result.webp"
-          alt="A push-up re-test result in Soar - 30 reps, up to the Advanced level"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-        />
-      </div>
-      <div className="col col--6" style={{padding: '2rem'}}>
-
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>A Plan That Grows With You</span>
-
-      <p style={{fontSize: '1.1rem'}}>Your first workout of each exercise is a test: one set of as many good reps as you can do, or the longest plank you can hold. Soar plans the next two weeks from that number, and each workout in them asks for a bit more than the one before. Then the exercise comes up as a test again, and the next two weeks start from your new result. So the plan keeps up with you whether you improve fast, slowly or not at all, and any starting point works. If you can't do a single push-up, pull-up or dip yet, Soar offers knee push-ups, inverted rows or bench dips instead. Once you can do 15 of them, Soar tests you on the full exercise, and a single good rep there moves you over to it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Feature 4: Pause */}
-<section className={styles.section}>
-  <div className="container">
-    <div className="row" style={{alignItems: 'center'}}>
-      <div className={`col col--6 ${styles.featureMedia}`} style={{textAlign: 'center'}}>
-        <ZoomImage
-          src="/img/apple/soar/Soar-iPhone-Pause.webp"
-          alt="Soar's Today screen with the day paused"
-          imgStyle={{maxWidth: '100%', maxHeight: '480px', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-        />
-      </div>
-      <div className="col col--6" style={{padding: '2rem'}}>
-
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>Injured? Sick? Rest First</span>
-
-      <p style={{fontSize: '1.1rem'}}>When you are ill or something hurts, you should rest, and Soar lets you do it without losing your place. Tap "Injured? Sick? Pause today" at the top of Today and choose what to pause: everything when you have the flu, or only the push-ups when your wrist hurts. A paused exercise counts as neither a hit nor a miss, a day you pause completely does not break your streak, and when you come back the plan carries on from your last real session. Miss a few days without pausing and Soar adjusts too: four days after your last session it repeats that workout, and eight days after it steps back three workouts.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Feature 5: Levels and history */}
-<section className={styles.section}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '3rem 2rem' }}>
-    <div style={{maxWidth: '800px', margin: '0 auto'}}>
-      <div className="text--center">
-
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>See Where You Are</span>
-
-      </div>
-      <p style={{fontSize: '1.1rem'}}>Each exercise has nine levels, from Starter to Hero, and four medals on the way: Bronze, Silver, Gold and Platinum. They show where you stand and how many reps or seconds the next level takes. Progress lists every exercise with its level. Open one to see its ladder, with the date you reached each level, and a chart of your tests and AMRAP sets. The calendar marks every training day and keeps your streak for the month.</p>
-    </div>
-    <div style={{textAlign: 'center', marginTop: '2.5rem'}}>
-      <div style={{display: 'flex', gap: '1.5rem', alignItems: 'center', justifyContent: 'center'}}>
-        <ZoomImage
-          src="/img/apple/soar/Soar-iPhone-Detail.webp"
-          alt="The push-up ladder in Soar - nine levels, the current one highlighted, with medals and dates"
-          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-        />
-        <ZoomImage
-          src="/img/apple/soar/Soar-iPhone-Chart.webp"
-          alt="A squat chart in Soar - every test over the last quarter"
-          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-        />
-        <ZoomImage
-          src="/img/apple/soar/Soar-iPhone-Calendar.webp"
-          alt="Soar's calendar - training days for the month and the streak"
-          imgStyle={{maxWidth: '30%', borderRadius: '14% / 6.5%', boxShadow: 'var(--md-card-shadow)'}}
-        />
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Feature 6: Apple Watch */}
-<section className={styles.section}>
-  <div className="container">
-    <div className="row" style={{alignItems: 'center'}}>
-      <div className={`col col--6 ${styles.featureMedia} ${styles.featureMediaStart}`} style={{textAlign: 'center'}}>
-        <div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 180px))', gap: '1.5rem', justifyContent: 'center'}}>
-          <div>
-            <ZoomImage
-              src="/img/apple/soar/Soar-Watch-Today.webp"
-              alt="Soar on Apple Watch - today's tests and exercises"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
-            />
-          </div>
-          <div>
-            <ZoomImage
-              src="/img/apple/soar/Soar-Watch-Set.webp"
-              alt="Soar on Apple Watch - logging a set of 17 lunges"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
-            />
-          </div>
-          <div>
-            <ZoomImage
-              src="/img/apple/soar/Soar-Watch-Rest.webp"
-              alt="Soar on Apple Watch - the rest timer after the first set"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
-            />
-          </div>
-          <div>
-            <ZoomImage
-              src="/img/apple/soar/Soar-Watch-Plank.webp"
-              alt="Soar on Apple Watch - a plank hold at 28 of 37 seconds"
-              imgStyle={{maxWidth: '100%', borderRadius: '28px', boxShadow: 'var(--md-card-shadow)'}}
-            />
-          </div>
-        </div>
-      </div>
-      <div className="col col--6" style={{padding: '2rem'}}>
-
-### <span style={{color: 'var(--ifm-color-primary)', fontSize: '2rem'}}>On Apple Watch</span>
-
-      <p style={{fontSize: '1.1rem'}}>Leave the phone in your pocket. The Watch app shows the same day as your iPhone, and you log each set with the rep counter or the Digital Crown. The rest timer taps your wrist when it is time for the next set, and a complication shows how much of today is done. With Apple Health on, every exercise runs as a workout with your heart rate, counts toward your Activity rings, and keeps the plank timer running with your wrist down.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* Feature 7: Privacy posture */}
-<section className={styles.section} style={{ margin: '4rem 0' }}>
-  <div className="container app-dark-band" style={{ borderRadius: '16px', padding: '4rem 3rem' }}>
-    <div className="row">
-      <div className="col col--6" style={{padding: '1rem 2rem'}}>
-
-        <div style={{marginBottom: '1rem'}}>
-
-### <span style={{color: 'var(--ifm-color-white)', fontSize: '1.75rem'}}>Your Training Stays Yours</span>
-
-        </div>
-
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>Your workouts are stored on your iPhone and Apple Watch and synced through your private iCloud database, which only you can read. There is no Soar server, no analytics, no telemetry, no crash reporting and no third-party code, so nothing about your training reaches me. No account to create, and without iCloud the iPhone app keeps working with everything on the device.</p>
-      </div>
-      <div className="col col--6" style={{padding: '1rem 2rem'}}>
-
-        <div style={{marginBottom: '1rem'}}>
-
-### <span style={{color: 'var(--ifm-color-white)', fontSize: '1.75rem'}}>Apple Health, If You Want It</span>
-
-        </div>
-
-        <p style={{color: 'var(--ifm-color-white)', fontSize: '1.1rem'}}>Saving to Apple Health is a choice during setup and a switch in Settings. With it on, every exercise you finish becomes a workout in Health with its sets and an estimated calorie count. Soar reads your body weight only to make that estimate, and reads your workouts so it never saves one your Apple Watch already saved. Nothing from Health is copied anywhere else.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section className={styles.section}>
-  <div className="container">
+{/* The App Store listing and the app's Settings link here: keep the #support anchor. The text,
+    the FAQ and the bug note are the earlier page's, unchanged. The FAQ stays under Support, as
+    the app's "Help & FAQ" opens #support. */}
+<div className={app.sectionTitle}>
 
 ## Support {#support}
 
+</div>
+
+<div className={app.narrow}>
+
 <p>Need help, found a bug, or want to suggest a feature? Email **<Email user="soar_support" />**. Include your iPhone and Apple Watch models and their OS versions - it makes most issues quicker to diagnose. I read every email.</p>
 
-    <div style={{marginTop: '2rem'}}>
-
-### Frequently asked questions
-
-    </div>
+### Frequently asked questions {#faq}
 
 <details className={styles.faqDetails}>
   <summary>Which exercises does Soar plan?</summary>
@@ -448,11 +424,9 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 <details className={styles.faqDetails}>
   <summary>Is Soar medical advice?</summary>
 
-  No. Soar is a training plan. Stop if something hurts, warm up before a test, and if you are not sure hard exercise is right for you, check with a doctor first. The app tells you the same during setup and before each test.
+  No. Soar is a training plan. Stop if something hurts, warm up before a test, and if you are not sure hard exercise is right for you, check with a doctor first. The app tells you the same during setup and, on iPhone, before each test.
 
 </details>
-
-<br/>
 
 :::note Reporting a bug
 **Useful details to include:**
@@ -463,32 +437,47 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 * A screenshot, if relevant.
 :::
 
-  </div>
-</section>
+</div>
 
-{/* Visual separator for Privacy Policy */}
-<section className={styles.section} style={{ marginBottom: '4rem' }}>
-  <div className="container" style={{ backgroundColor: 'var(--ifm-color-emphasis-100)', borderRadius: '16px', padding: '4rem 3rem' }}>
+{/* The closing band: the App Store button again, under the FAQ and above the privacy policy,
+    which is the page's appendix. */}
+<div className={clsx(app.closing, app.inPage)}>
+
+## Get Soar {#get-soar}
+
+<p className={app.heroActions}>
+  <a href="https://apps.apple.com/app/id6766879237" aria-label="Download Soar on the App Store" style={{display: 'inline-block', lineHeight: 0}}>
+    <img src="/img/apple/appstore.svg" alt="Download on the App Store" height={48} style={{height: 48, width: 'auto'}} />
+  </a>
+</p>
+
+<p>One purchase. No subscription, ever.</p>
+
+</div>
+
+{/* The App Store listing and the app's Settings link here: keep the #privacy-policy anchor. The
+    policy text is the earlier page's, with one sentence changed on 5 December 2026 at the
+    author's word, and its date with it: the Watch's rest cue, a tap between sets and between
+    exercises (the author's line). Without a live workout it comes as a "Rest is over"
+    notification that names what is next (WatchRestNotifier, limits/security.md in the Soar
+    project). */}
+<div className={app.sectionTitle}>
 
 ## Privacy Policy {#privacy-policy}
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 2 November 2026</p>
+</div>
+
+<div className={app.narrow}>
+
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 5 December 2026</p>
 
 <p>Soar is built by Mateusz Dąbrowski. This policy explains what the Soar app for iPhone and Apple Watch does with your data. It is short because Soar sends nothing to me.</p>
 
-    <div style={{marginTop: '2rem'}}>
-
 ### Nothing reaches me
-
-    </div>
 
 <p>I operate no servers for Soar. There is no account to create, no sign-in, and no way for your data to reach me. Soar contains <strong>no analytics, no telemetry, no crash reporting, no advertising identifiers and no third-party SDKs of any kind</strong> - it is built entirely against Apple's own frameworks. Its only network traffic is Apple's iCloud sync, described below.</p>
 
-    <div style={{marginTop: '2rem'}}>
-
 ### What Soar stores, and how
-
-    </div>
 
 <p>Your training history and settings are saved on your iPhone and Apple Watch and, if you are signed in to iCloud, in <strong>your private iCloud database</strong> through Apple's CloudKit. It is visible only to you, on devices signed in to your Apple Account. I cannot see it.</p>
 
@@ -498,11 +487,7 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
   <li><strong>Device-local settings</strong>, such as the app's appearance and the late-evening reminder, stay on the device that set them.</li>
 </ul>
 
-    <div style={{marginTop: '2rem'}}>
-
 ### Apple Health
-
-    </div>
 
 <p>Saving to Apple Health is optional. Soar asks during setup, and you can turn it off in Settings or in the Health app at any time. With it on, Soar:</p>
 
@@ -513,69 +498,38 @@ export const ZoomImage = (props) => <SharedZoomImage version={ASSETS} {...props}
 
 <p>Health data stays in Health. Soar does not copy it into its own storage or iCloud database, never sends it anywhere, and never uses it for advertising or anything other than the workouts described above.</p>
 
-    <div style={{marginTop: '2rem'}}>
-
 ### Notifications
 
-    </div>
-
-<p>Reminders are scheduled on your device and never pass through a server. The daily reminder says how many exercises and tests are waiting. The optional late-evening reminder names the exercises still open and your streak. On Apple Watch, a notification tells you when a rest between sets is over. Notification text can appear on your lock screen, depending on your device settings.</p>
-
-    <div style={{marginTop: '2rem'}}>
+<p>Reminders are scheduled on your device and never pass through a server. The daily reminder says how many exercises and tests are waiting. The optional late-evening reminder names the exercises still open and your streak. On Apple Watch, a tap on your wrist tells you when a rest is over, between sets and between exercises, even with your wrist down. Notification text can appear on your lock screen, depending on your device settings.</p>
 
 ### Apple Watch
 
-    </div>
-
 <p>The Watch app keeps its own copy of your training and syncs it through the same private iCloud database. It also sends short timing logs to your iPhone over Apple's Watch connection, so you can copy them from Settings when you report a bug. They contain timestamps and timer lengths, no health data, and stay on your devices unless you send them to me yourself.</p>
-
-    <div style={{marginTop: '2rem'}}>
 
 ### Data Soar does not collect
 
-    </div>
-
 <p>Soar does <strong>not</strong> collect, transmit or store any of the following: personal information, account credentials, analytics or usage data, crash reports, advertising identifiers, location, contacts or photos. The App Privacy label on the App Store is "Data Not Collected", and this policy is why.</p>
-
-    <div style={{marginTop: '2rem'}}>
 
 ### iCloud
 
-    </div>
-
 <p>Sync uses your own iCloud account and Apple's infrastructure, and Apple's privacy policy governs it: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Without an iCloud account the iPhone app keeps working with the data on the device and does not sync. You can turn iCloud off for Soar alone in your iPhone's iCloud settings.</p>
-
-    <div style={{marginTop: '2rem'}}>
 
 ### Deleting your data
 
-    </div>
-
 <p>Deleting the app removes its data from that device. What is in iCloud can be removed under Settings › Apple Account › iCloud › Manage Storage › Soar. Workouts Soar saved to Apple Health stay in Health until you delete them there: open the Health app, then your profile › Apps › Soar.</p>
-
-    <div style={{marginTop: '2rem'}}>
 
 ### Children's privacy
 
-    </div>
-
 <p>Soar is not directed at children and collects no information from anyone, of any age.</p>
-
-    <div style={{marginTop: '2rem'}}>
 
 ### Changes to this policy
 
-    </div>
-
 <p>If the policy changes, I'll update the "Last updated" date above and post the new version at the same URL. Material changes will be called out in the app's release notes.</p>
-
-    <div style={{marginTop: '2rem'}}>
 
 ### Contact
 
-    </div>
-
 <p>Questions about this policy or about Soar's data handling: **<Email user="soar_support" />**.</p>
 
-  </div>
-</section>
+</div>
+
+</div>

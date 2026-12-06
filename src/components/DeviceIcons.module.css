@@ -1,0 +1,37 @@
+/* The devices an App Store app runs on, as icons (DeviceIcons.jsx). The place that shows them
+   sets their margin, colour and alignment: the first screen of an app page (.devices in
+   AppPage.module.css) or an app card (.cardDevices in src/pages/styles.module.css). */
+.devices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Each icon is as wide as its own drawing (set in DeviceIcons.jsx), so the gap above is the
+   distance from one drawing's edge to the next one's. */
+.devices svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.deviceIcon {
+  display: inline-flex;
+}
+
+.deviceNote {
+  margin-left: 0.15rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -4,8 +4,8 @@
  * The app-page layout piloted on the Diagramforce page (src/pages/diagramforce.mdx)
  * and used by the SQL Studio page since 30 November 2026: a first screen with the
  * product picture beside the name and the button, and feature rows with their
- * picture beside a short text. The Apple app pages still use the older stacked
- * layout of src/pages/styles.module.css.
+ * picture beside a short text. Since 5 December 2026 the Strum page is the one
+ * app page left on the older stacked layout of src/pages/styles.module.css.
  *
  * Both components take their text as children, written in the page as plain
  * tags and markdown, and their picture as src and alt. plugins/llms-txt reads
@@ -26,6 +26,7 @@ import React from 'react';
 import clsx from 'clsx';
 import ZoomImage from './ZoomImage';
 import Diagram from './Diagram';
+import BaseDeviceIcons from './DeviceIcons';
 import styles from './AppPage.module.css';
 import { typeIcons, VIEW_BOX } from '@site/src/data/diagramforceTypeIcons';
 
@@ -34,6 +35,10 @@ const PICTURE = { width: '100%', height: 'auto', borderRadius: '8px', boxShadow:
 
 // A picture inside a card: the card already has the shadow, so the picture has none.
 const CARD_PICTURE = { width: '100%', height: 'auto', borderRadius: '6px' };
+
+// A picture on a transparent ground that brings its own outline: no corner and no shadow, as the
+// shadow of a box drew a rectangle around the empty ground (the Soar page's two screens).
+const BARE_PICTURE = { width: '100%', height: 'auto' };
 
 /** hero.webp -> hero-light.webp */
 const lightOf = (src) => src.replace(/(\.[a-z0-9]+)$/i, '-light$1');
@@ -61,15 +66,16 @@ function Picture({ src, alt, version, themed, priority, imgStyle = PICTURE }) {
  * @param {string} alt - What the picture shows.
  * @param {string} [version] - Appended to the picture's URL (see ZoomImage).
  * @param {boolean} [themed] - A -light file exists for the light theme.
+ * @param {boolean} [bare] - No corner and no shadow, for a picture on a transparent ground.
  * @param {React.ReactNode} children - Icon, h1, tagline, lead, buttons.
  * @return {JSX.Element} The hero.
  */
-export function AppHero({ src, alt, version, themed = false, children }) {
+export function AppHero({ src, alt, version, themed = false, bare = false, children }) {
     return (
         <header className={styles.hero}>
             <div className={styles.heroText}>{children}</div>
             <div className={styles.heroMedia}>
-                <Picture priority src={src} alt={alt} version={version} themed={themed} />
+                <Picture priority src={src} alt={alt} version={version} themed={themed} imgStyle={bare ? BARE_PICTURE : PICTURE} />
             </div>
         </header>
     );
@@ -94,11 +100,19 @@ export function AppHero({ src, alt, version, themed = false, children }) {
  * @param {number} [height] - The diagram's height in px, as drawn at 1x.
  * @param {string} [caption] - The caption under the diagram.
  * @param {string} [link] - The link that opens the diagram in Diagramforce.
+ * @param {number} [maxWidth] - The widest the picture may get, in px, centred in its column: for
+ *     a phone or watch capture, which at the column's full width would be over a screen tall.
+ * @param {string} [radius] - The picture's corner in place of the cards' 8px, for a capture
+ *     that is a device's whole screen ('14% / 6.5%' for an iPhone, as the earlier app pages had it).
+ * @param {string} [src2] - A second picture, set beside the first: two watch screens that tell
+ *     one story (the Shelf page). maxWidth and radius then apply to each of the two.
+ * @param {string} [alt2] - What the second picture shows.
  * @param {React.ReactNode} children - Heading, text, bullets.
  * @return {JSX.Element} The row.
  */
-export function FeatureRow({ src, alt, version, themed = false, reverse = false, diagram, width, height, caption, link, children }) {
+export function FeatureRow({ src, alt, version, themed = false, reverse = false, diagram, width, height, caption, link, maxWidth, radius, src2, alt2, children }) {
     const hasMedia = Boolean(diagram || src);
+    const imgStyle = radius ? { ...PICTURE, borderRadius: radius } : PICTURE;
     return (
         <section className={clsx(styles.feature, reverse && styles.featureReverse, !hasMedia && styles.featureTextOnly)}>
             <div className={styles.featureText}>{children}</div>
@@ -107,9 +121,15 @@ export function FeatureRow({ src, alt, version, themed = false, reverse = false,
                     <Diagram src={diagram} alt={alt} width={width} height={height} caption={caption} link={link} />
                 </div>
             )}
-            {!diagram && src && (
-                <div className={styles.featureMedia}>
-                    <Picture src={src} alt={alt} version={version} themed={themed} />
+            {!diagram && src && !src2 && (
+                <div className={styles.featureMedia} style={maxWidth ? { width: '100%', maxWidth, marginInline: 'auto' } : undefined}>
+                    <Picture src={src} alt={alt} version={version} themed={themed} imgStyle={imgStyle} />
+                </div>
+            )}
+            {!diagram && src && src2 && (
+                <div className={clsx(styles.featureMedia, styles.featurePair)}>
+                    <div style={{ maxWidth }}><Picture src={src} alt={alt} version={version} themed={themed} imgStyle={imgStyle} /></div>
+                    <div style={{ maxWidth }}><Picture src={src2} alt={alt2} version={version} themed={themed} imgStyle={imgStyle} /></div>
                 </div>
             )}
         </section>
@@ -133,6 +153,21 @@ export function CardPicture({ src, alt, version, themed = false }) {
             <Picture src={src} alt={alt} version={version} themed={themed} imgStyle={CARD_PICTURE} />
         </div>
     );
+}
+
+/**
+ * The devices an App Store app runs on, as a row of icons under the first screen's note, so the
+ * note stays one short line about the price (the author, 5 December 2026: a sentence that
+ * listed five devices and four systems was "extremely wordy for a line that should be about
+ * no subscriptions"). The drawings and the hidden sentence are DeviceIcons.jsx's, shared with
+ * the app cards since the same day. This adds the first screen's placing: the gap under the
+ * note, the smaller faded text, and the centring below 997px.
+ *
+ * @param {object} props - As DeviceIcons.jsx takes them: devices, note, children.
+ * @return {JSX.Element} The row.
+ */
+export function DeviceIcons({ className, ...props }) {
+    return <BaseDeviceIcons className={clsx(styles.devices, className)} {...props} />;
 }
 
 /**

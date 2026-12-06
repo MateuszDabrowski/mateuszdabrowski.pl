@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ResponsiveImage from '@site/src/components/ResponsiveImage';
+import DeviceIcons from '@site/src/components/DeviceIcons';
 
 import styles from '@site/src/pages/styles.module.css';
 
@@ -17,9 +18,49 @@ const HEADING_RESET = { margin: 0, font: 'inherit', display: 'contents' };
 // its aria-label in the site's own tooltip (no title, or the browser adds a second).
 const GITHUB_MARK = 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12';
 
+// The App Store apps' systems (platforms in src/data/apps.js) as the devices DeviceIcons draws,
+// in the order the app pages show them. Since 5 December 2026 a store app shows these icons in
+// place of the chips that named its systems: tried at the author's word ("it might work better
+// then pills with OS names") and kept the same day. The web tools (Web, MCE) keep their chips,
+// as no device stands for them. The iPhone Duo is not in platforms, so no card shows it.
+const DEVICE_OF = { iOS: 'iPhone', iPadOS: 'iPad', macOS: 'Mac', watchOS: 'Apple Watch' };
+const SYSTEM_ORDER = ['iOS', 'iPadOS', 'macOS', 'watchOS'];
+
+/** ['a', 'b', 'c'] -> 'a, b and c' */
+const inWords = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0]);
+
+/**
+ * Where an app runs: device icons for a store app, with the devices and systems in a sentence
+ * for screen readers, or the chips for a web tool and wherever iconClass is not given (over a
+ * screenshot, where an outline icon cannot be read).
+ *
+ * @param {string[]} platforms - The app's platforms from src/data/apps.js.
+ * @param {string} chipClass - The chips' wrapper class.
+ * @param {string} [iconClass] - The icons' placing. Without it, chips.
+ * @return {JSX.Element} The icons or the chips.
+ */
+function Platforms({ platforms, chipClass, iconClass }) {
+    if (iconClass && platforms.every((platform) => DEVICE_OF[platform])) {
+        const systems = SYSTEM_ORDER.filter((system) => platforms.includes(system));
+        const devices = systems.map((system) => DEVICE_OF[system]);
+        return (
+            <DeviceIcons devices={devices} className={iconClass}>
+                {`For ${inWords(devices)}, on ${inWords(systems)}.`}
+            </DeviceIcons>
+        );
+    }
+    return (
+        <span className={chipClass}>
+            {platforms.map((platform) => (
+                <span key={platform} className={styles.platformChip}>{platform}</span>
+            ))}
+        </span>
+    );
+}
+
 /**
  * Renders one app as a full-width row: image beside the story, platform
- * chips under the title, and the store badge where store apps earn one.
+ * chips or device icons (Platforms above), and the store badge where store apps earn one.
  * reverse puts the image on the right, so a page of rows can alternate,
  * subtitle adds a one-sentence summary under the name, highlights a bullet
  * list under the description, fit="contain" shows the whole screenshot
@@ -40,18 +81,11 @@ export function AppRow({ title, url, appUrl, ctaUrl, description, tags, platform
     const inlineMeta = fit === 'contain';
     // A store app before its launch day (src/data/apps.js).
     const comingSoon = layout === 'card' && !appStoreUrl;
-    const chips = (className) => (
-        <span className={className}>
-            {platforms.map((platform, idx) => (
-                <span key={idx} className={styles.platformChip}>{platform}</span>
-            ))}
-        </span>
-    );
     return (
         <div className="col col--12" id={id}>
             <div className={clsx(styles.appRow, reverse && styles.appRowReverse)}>
                 <div className={clsx(styles.appRowImage, fit === 'contain' && styles.appRowImageContain)}>
-                    {!inlineMeta && chips(styles.platformChips)}
+                    {!inlineMeta && <Platforms platforms={platforms} chipClass={styles.platformChips} />}
                     <Link to={url}>
                         {/* Half the container from 997 px up, full width below. */}
                         <ResponsiveImage src={imageUrl} alt={title} sizes="(max-width: 996px) 100vw, 600px" />
@@ -97,7 +131,7 @@ export function AppRow({ title, url, appUrl, ctaUrl, description, tags, platform
                             )}
                         </div>
                         <div className={styles.appRowActions}>
-                            {inlineMeta && chips(styles.platformChipsInline)}
+                            {inlineMeta && <Platforms platforms={platforms} chipClass={styles.platformChipsInline} iconClass={styles.cardDevices} />}
                             {/* The source on GitHub is the mark alone, beside the button.
                                 As a second text link it ran straight into "Learn more",
                                 and the two read as one underlined line. The mark and the
@@ -163,11 +197,7 @@ export function AppCard({ title, url, description, tags, platforms, imageUrl, ca
                     ))}
                 </p>
                 <p>{description}</p>
-                <span className={clsx(styles.platformChipsInline, styles.appCardPlatforms)}>
-                    {platforms.map((platform, idx) => (
-                        <span key={idx} className={styles.platformChip}>{platform}</span>
-                    ))}
-                </span>
+                <Platforms platforms={platforms} chipClass={clsx(styles.platformChipsInline, styles.appCardPlatforms)} iconClass={clsx(styles.appCardPlatforms, styles.cardDevices)} />
                 <div className={clsx(styles.appRowFooter, styles.appCardFooter)}>
                     <Link className={styles.toolGithubLink} to={url}>
                         <span>Learn more »</span>
