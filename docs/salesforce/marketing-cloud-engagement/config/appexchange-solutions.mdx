@@ -11,8 +11,7 @@ tags: [Marketing Cloud Engagement, App, AgentExchange, Segmentation]
 import { LeadText } from '/src/components/LeadText.js';
 import { Button, ButtonRow } from '/src/components/Buttons.js';
 import Image from '@theme/IdealImage';
-import flowchart from '/static/img/article/article-image-appexchange-flowchart.png';
-import segmentation from '/static/img/article/article-image-appexchange-segmentation.png';
+import Diagram from '/src/components/Diagram.jsx';
 import queryStudio2 from '/static/img/article/article-image-appexchange-query-studio-2.png';
 import deselectSegment from '/static/img/article/article-image-appexchange-deselect-segment.png';
 import activationStudio from '/static/img/article/article-image-appexchange-activation-studio.png';
@@ -79,16 +78,35 @@ No luck? Before checking the paid filter in :product[AgentExchange], there is on
 
 ### 4. Custom Solution
 
-A decade ago, building a custom solution for every requirement was all the rage. Since then, the platforms and their 3rd party ecosystems have grown significantly, making this approach much less tempting. Why?
+A decade ago, building a custom solution for every requirement was all the rage. Since then, the platforms and their 3rd party ecosystems have grown significantly, making this approach much less tempting. Now AI coding tools make it tempting again, as they write most of the code for you.
+
+I know it first hand. When Query Studio left :product[AgentExchange], I built [SQL Studio](/sql-studio/) with Claude Code, and it took ten days from the first version to a public release with four query tabs, lint with one-click fixes and a formatter. So is custom back in fashion? Not quite, because the code was never the whole cost of a custom solution.
+
+{/* Grounding, 6 December 2026. SQL Studio facts come from the sqlstudio-dev repo. CHANGELOG.md dates
+    0.1.0 on 19 September 2026 and 1.0.0 on 29 September 2026, and 1.0.0's highlights name the four query
+    tabs, the lint with one-click fixes and the formatter. Ten releases followed in two months, 1.1.0 on
+    5 October to 1.5.1 on 30 November. "Built on 400 tests of MCE's SQL engine" is a highlight of 1.4.2,
+    whose release candidates went through org test rounds 5 to 7 (docs/org-tests has the 1.3.0 rounds too).
+    The run failures "with no reason" are 1.4.2's own words. The commits carry a Claude Co-Authored-By
+    trailer, and the author confirmed naming Claude Code on 6 December 2026. Updates pasted by an admin: the
+    comparison table on the SQL Studio page. */}
 
 There are four things to consider:
 
-1. __Can you build a Custom solution?__ This can be done using in-house developers or outsourced to external specialists, but you need either skills or a budget.
-2. __Will it be good enough?__ If you have the means, building a custom is easy. But do you have _enough_ skills or budget to make a good solution that will be user-friendly, optimized, polished and matching all your requirements?
-3. __Will it be cheaper than :product[AgentExchange]?__ Sure, with enough time and money, you can build something good enough. But will it be more affordable than a similar solution available in the paid section of :product[AgentExchange]?
-4. __Will you maintain it?__ Even if you answered yes to the previous three points, you must consider maintenance. In most cases, building a custom is just the beginning. Requirements change, new needs happen, platforms get updated and require refactor. With :product[AgentExchange] solutions, it _should_ be much less of a worry in the long term.
+1. __Can you build a Custom solution?__ This can be done using in-house developers or outsourced to external specialists, but you need either skills or a budget. AI coding tools cut how much of both you need. They don't cut it to zero - someone still has to know :product[MCE] (its APIs, Installed Packages and the quirks of SSJS) to tell the AI what to build and to notice when its code is wrong.
+2. __Will it be good enough?__ If you have the means, building a custom is easy. But do you have _enough_ skills or budget to make a good solution that will be user-friendly, optimized, polished and matching all your requirements? AI coding tools make the user-friendly and polished parts much cheaper, but the testing against the real platform is still on you. With SQL Studio, the code came fast. Its lint, however, needed 400 tests of the :product[MCE] SQL engine to learn what it refuses and what fails at run time with no reason given, and each release candidate goes through another round of tests in an :product[MCE] account before it ships.
+3. __Will it be cheaper than :product[AgentExchange]?__ Sure, with enough time and money, you can build something good enough. But will it be more affordable than a similar solution available in the paid section of :product[AgentExchange]? Here AI coding tools changed the comparison the most. The build takes a fraction of the time it used to. That gives the subscription a much smaller number to beat. Just count the hours you spend steering the AI and reviewing its code as part of that number.
+4. __Will you maintain it?__ Even if you answered yes to the previous three points, you must consider maintenance. In most cases, building a custom is just the beginning. Requirements change, new needs happen, platforms get updated and require refactor. AI makes each fix faster, but someone still has to own the tool. SQL Studio had ten releases in the two months after its first public one, and every update an account wants is a manual deployment by its admin. Nobody runs a [Salesforce Security Review](https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/security_review_guidelines.htm) on your custom solution either. Its code needs a review from your own security team, whether a person or an AI wrote it. And when the person who built it leaves, someone else has to learn it before they can fix anything. With :product[AgentExchange] solutions, it _should_ be much less of a worry in the long term.
 
-While the list might look like a hard pass for custom solutions, there is a place for them. Especially on the ends of the spectrum. Simple, but lifesaving micro solutions ([Cloud Page Apps](/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps.mdx), [Code Resources](docs/salesforce/marketing-cloud-engagement/config/code-resource.mdx)) or custom behemoths aligned to all non-negotiable quirks and features of your internal processes.
+While the list might look like a hard pass for custom solutions, there is a place for them. It used to be on the ends of the spectrum: simple, but lifesaving micro solutions ([Cloud Page Apps](/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps.mdx), [Code Resources](docs/salesforce/marketing-cloud-engagement/config/code-resource.mdx)) or custom behemoths aligned to all non-negotiable quirks and features of your internal processes. With AI coding tools, the middle of the spectrum is an option too. A tool for a whole team, like SQL Studio, no longer needs a development team behind it, as long as its builder knows :product[MCE] well and plans for its maintenance.
+
+__The best candidates for a custom solution built with AI stay entirely inside :product[MCE].__ SQL Studio is one Cloud Page, two Code Resources and an Installed Package. There is no server to host, patch and secure, and no query result leaves the account. Anything that relies on external resources (your own server, a database or a third-party service) adds a much bigger maintenance cost and security risk. That might make it not worth it against a battle-tested :product[AgentExchange] solution.
+
+Scalability is another consideration. A tool built for one team has to keep working when more users, Business Units and data arrive. Inside :product[MCE], it also has to stay within the platform's [guardrails](/docs/salesforce/marketing-cloud-engagement/config/licence-limits.mdx#limits-and-guardrails), like the 2 minute auto-kill in Web Studio.
+
+{/* The inside-MCE rule, the external-resources risk and scalability are the author's own points (6 December
+    2026). SQL Studio's parts and "no external hosting" follow its page's deployment section, and "no result
+    leaves" its page description. The 2 minute auto-kill is from licence-limits.mdx. */}
 
 However, if you hit a hard "no" to any of the above questions, it's time to visit the :product[AgentExchange] again.
 
@@ -106,7 +124,13 @@ If not, it's time to update your requirements - the list of needed features or t
 
 Sounds complex? Would you rather have a visual guide? Got you covered:
 
-<Image img={flowchart} alt='Flowchart with visual representation of the When is AgentExchange Worth It? analysis process'/>
+<Diagram
+    name="article-image-appexchange-flowchart"
+    alt="Flowchart of the When is AgentExchange worth it? process. From the feature requirement, four rows of questions: available in MCE, good enough and easy enough lead to an out-of-the-box MCE solution; free in AgentExchange and good enough lead to an AgentExchange app; can you build a custom, good enough, cheaper than AgentExchange and well maintained lead to a custom solution; paid in AgentExchange, good enough and within budget lead to an AgentExchange app. Each yes moves to the next question, any no moves down to the next row, and a no in the last row leads to updating the requirements and starting again."
+    width={1178}
+    height={996}
+    caption="Diagram: the When is AgentExchange worth it? process, one question at a time."
+/>
 
 Looks complex? Would you rather have an example-based walkthrough? Got you covered as well in the next chapter:
 
@@ -150,7 +174,9 @@ There are two base options for the drag and drop custom solution approach.
 
 First - generator that modifies predefined segments. It's relatively simple to build, but it allows you to make only minor adaptations of the templated query, mostly on filtering ([SQL WHERE](/docs/salesforce/marketing-cloud-engagement/sql/sql-where.mdx)). Very limited and requires hard coding for each new segment template. Not good enough and hard to maintain.
 
-Second - fully-fledged visual wrapper over SQL queries. Full power with a drag and drop interface. Sounds like a dream? Correct. Such solution requires a lot of work and testing. The cost would skyrocket well above (spoiler alert) what is available in the paid section of :product[AgentExchange]. Not worth it.
+Second - fully-fledged visual wrapper over SQL queries. Full power with a drag and drop interface. Sounds like a dream? Correct. Before AI coding tools, such a solution required a lot of work and testing, and the cost would skyrocket well above (spoiler alert) what is available in the paid section of :product[AgentExchange]. Not worth it.
+
+And now? An AI coding agent builds the drag and drop interface in a fraction of the time. The hard part is the testing, as every join, filter and aggregate it generates has to give SQL that :product[MCE] accepts and runs on your data model. With no internal resources, it's still not an option for this company. But if you have someone who knows both :product[MCE] and SQL well, it's an interesting project to have a bit of fun with.
 
 __5. Paid :product[AgentExchange]__
 
@@ -158,7 +184,13 @@ Finally, we get to the last stop. After a quick search, we can find two solution
 
 Therefore we get to the update requirements step, where the company needs to prioritize between powerful, simple and free.
 
-<Image img={segmentation} alt='Triangle with three corners - FREE, POWERFUL and SIMPLE - and three solutions: FREE and POWERFUL SQL Query Activity, FREE and SIMPLE Filtered Data Extensions, POWERFUL and SIMPLE DESelect Segment. '/>
+<Diagram
+    name="article-image-appexchange-segmentation"
+    alt="Three overlapping ellipses for SQL Query Activity, DESelect Segment and Filtered Data Extensions. SQL Query Activity and DESelect Segment overlap at POWERFUL, SQL Query Activity and Filtered Data Extensions at FREE, and DESelect Segment and Filtered Data Extensions at SIMPLE. No area is shared by all three."
+    width={664}
+    height={516}
+    caption="Diagram: each MCE segmentation option gives you two of free, powerful and simple, never all three."
+/>
 
 I hope it is now easier to find when :product[AgentExchange] can solve :product[MCE] requirements. With that, let's jump to the solutions available there.
 
@@ -262,7 +294,7 @@ DESelect | [Paid](https://deselect.com/pricing/)
 
 DESelect Segment is the golden standard for the middle ground between the very limited Filtered Data Extensions and yes-code SQL Queries. Actually, "middle ground" is not fair.
 
-Over time, DESelect team polished it to cover nearly all use cases that were possible only with SQL in the past. It makes the app more of a no-code alternative to Query Activities then an enhanced Filtered Data Extensions.
+Over time, DESelect team polished it to cover nearly all use cases that were possible only with SQL in the past. It makes the app more of a no-code alternative to Query Activities than an enhanced Filtered Data Extensions.
 
 In a fully drag and drop experience, DESelect Segment can:
 
@@ -296,9 +328,9 @@ While I'm a big fan of [SQL](/docs/salesforce/marketing-cloud-engagement/sql/sql
 
 DESelect Segment builds the segments with SQL for you as standard Query Activities. You can see the SQL behind the scenes.
 
-But it doesn't use Automations. Instead, it runs the Query Activities directly from their server using API calls. The data still stays in your :product[MCE] instance, but you are not burning the [yearly Automation execution limit](TODO LINK TO LICENCE LIMITS ARTICLE).
+But it doesn't use Automations. Instead, it runs the Query Activities directly from their server using API calls. The data still stays in your :product[MCE] instance, but you are not burning the [yearly Automation execution limit](/docs/salesforce/marketing-cloud-engagement/config/licence-limits.mdx#yearly-automation-executions).
 
-If you are running a lot of segments, it can singificantly offset the subscription cost of DESelect Segment.
+If you are running a lot of segments, it can significantly offset the subscription cost of DESelect Segment.
 
 :::
 
@@ -321,7 +353,7 @@ DESelect | [Paid](https://deselect.com/pricing/engage-pricing/)
 
 DESelect Engage is a different DESelect product from Segment - it doesn't touch *who* you send to, it caps *how often* you send to them, applying frequency capping and saturation control across campaigns and Business Units.
 
-:product[MCE] has nothing native for this and while you can implement it with complex SQL queries it will be massive amount of work, maintenance, and [yearly Automation execution limit](TODO LINK TO LICENCE LIMITS ARTICLE) burn. Without it, avoiding over-messaging the same contact comes down to campaign owners informally coordinating with each other. Engage replaces that with rule-based prioritisation (transactional beats newsletter, newsletter beats ad hoc, etc) and visibility into saturation, even for contacts sitting in multiple Business Units.
+:product[MCE] has nothing native for this and while you can implement it with complex SQL queries, it will be a lot of work to design, a lot of maintenance and [yearly Automation execution limit](/docs/salesforce/marketing-cloud-engagement/config/licence-limits.mdx#yearly-automation-executions) burn, even if an AI writes the queries for you. Without it, avoiding over-messaging the same contact comes down to campaign owners informally coordinating with each other. Engage replaces that with rule-based prioritisation (transactional beats newsletter, newsletter beats ad hoc, etc) and visibility into saturation, even for contacts sitting in multiple Business Units.
 
 If you struggle with oversaturation, Engage is worth taking a look at. Managing your marketing pressure is key to keeping your contacts engaged and your deliverability healthy.
 
@@ -346,7 +378,7 @@ DESelect Search does one thing: it searches every object in :product[MCE] - Data
 
 :product[MCE]'s folder-based navigation has no cross-object search at all, so "where did I put that Data Extension" usually means digging through nested folders by hand. Search replaces that with a single search box, installed once for the whole team.
 
-It's free and it solves a genuine daily annoyance. You can easily build it yourself as a [Cloud Page App](TODO LINK TO CLOUD PAGE APP ARTICLE), but if you have more interesting tasks at hand, DESelect Search is a polished, ready-to-go solution.
+It's free and it solves a genuine daily annoyance. You can easily build it yourself as a [Cloud Page App](/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps.mdx), but if you have more interesting tasks at hand, DESelect Search is a polished, ready-to-go solution.
 
 <ButtonRow
  linkLeft='https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000Fz2a4UAB'
@@ -361,7 +393,7 @@ It's free and it solves a genuine daily annoyance. You can easily build it yours
 
 ### Activation Studio
 
-<Image img={activationStudio} alt='Screenshot of the Activiation Studio User Interface'/>
+<Image img={activationStudio} alt='Screenshot of the Activation Studio User Interface'/>
 
 Creator | Pricing
 -- | --
@@ -371,7 +403,7 @@ Activation Studio bolts drag-and-drop segmentation, lead scoring, and lightweigh
 
 Its Segment Designer trades DESelect Segment's flexibility and power for something narrower but faster and less technical: it builds on Attribute Groups you've already defined in Contact Builder Data Designer, so relationships come pre-wired instead of hand-built. Score Designer is much more unique feature, as it adds simple lead scoring model that was always a gap for :product[MCE].
 
-I'd reach for it over DESelect Segment specifically for smaller and less technicalMCE teams that just want to drag & drop segments on their static data model and enhance it with a built-in lead scoring.
+I'd reach for it over DESelect Segment specifically for smaller and less technical :product[MCE] teams that just want to drag & drop segments on their static data model and enhance it with a built-in lead scoring.
 
 <ButtonRow
  linkLeft='https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3u00000PurpQEAR'
@@ -396,7 +428,7 @@ That's a genuinely different approach to no-code segmentation than the drag-and-
 
 The key limitation is related to your metadata quality. AI works best when your data extensions, descriptions and fields are well-named and separated. If you have dozens of similar DEs with cryptic or duplicated columns, the AI will struggle to understand what you mean.
 
-There is a free tier, but it only covers Data Views reporting. Good for testing, or simplyfying quick reporting, but not segmentation. It also won't let you check how problematic your data model is before you pay.
+There is a free tier, but it only covers Data Views reporting. Good for testing, or simplifying quick reporting, but not segmentation. It also won't let you check how problematic your data model is before you pay.
 
 <ButtonRow
  linkLeft='https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000IknOOUAZ'
