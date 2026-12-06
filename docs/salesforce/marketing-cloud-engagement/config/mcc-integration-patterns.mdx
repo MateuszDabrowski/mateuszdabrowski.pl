@@ -9,6 +9,7 @@ toc_max_heading_level: 4
 ---
 
 import { LeadText } from '/src/components/LeadText.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -75,25 +76,13 @@ The default Salesforce :product[MCE] configuration allows you to connect all Bus
 
 #### Single Business Unit Single-Org Setup
 
-```mermaid
-graph LR
- crm1[(Salesforce CRM)]:::sfdc
- crmIU((CRM<br/>Integration User)):::mcc
- sfmcIU((SFMC<br/>Integration User)):::mcc
- sfmc1[(Marketing Cloud)]:::sfmc
-
- crm1 --> crmIU
- crmIU -. Marketing Cloud<br/>Connect .-> sfmcIU
- subgraph sfmc [Salesforce Marketing Cloud]
- sfmcIU --> sfmc1
- end
-
- classDef sfdc fill:#1d73c9,color:#ffffff
- classDef sfmc fill:#f6b355,color:#ffffff
- classDef mcc fill:#333333,color:#ffffff
-```
-
-*Diagram: one Salesforce CRM Org connects through Marketing Cloud Connect to a single :product[MCE] Business Unit.*
+<Diagram
+    name="article-image-mcc-single-bu-single-org"
+    alt="Left to right: Salesforce CRM is linked to its CRM Integration User, which syncs both ways through Marketing Cloud Connect (labelled MCC), drawn dashed with arrows at both ends, with the MCE Integration User inside Marketing Cloud Engagement. The MCE Integration User is linked to the only Business Unit."
+    width={946}
+    height={240}
+    caption="Diagram: one Salesforce CRM Org connects through Marketing Cloud Connect to a single MCE Business Unit."
+/>
 
 It is your choice if you have:
 
@@ -104,31 +93,13 @@ Keep it simple and rejoice in straightforward architecture with no limitations.
 
 #### Multiple Business Units Single-Org Setup
 
-```mermaid
-graph LR
- crm1[(Salesforce CRM)]:::sfdc
- crmIU((CRM<br/>Integration User)):::mcc
- sfmcIU((SFMC<br/>Integration User)):::mcc
- sfmc1[(Parent Business Unit)]:::sfmc
- sfmcBU1[(Child Business Unit 1)]:::sfmc
- sfmcBU2[(Child Business Unit 2)]:::sfmc
- sfmcBUn[("Child Business Unit (n)")]:::sfmc
-
- crm1 --> crmIU
- crmIU -. Marketing Cloud<br/>Connect .-> sfmcIU
- subgraph sfmc [Salesforce Marketing Cloud]
- sfmcIU --> sfmc1
- sfmc1 -.-> sfmcBU1
- sfmc1 -.-> sfmcBU2
- sfmc1 -.-> sfmcBUn
- end
-
- classDef sfdc fill:#1d73c9,color:#ffffff
- classDef sfmc fill:#f6b355,color:#ffffff
- classDef mcc fill:#333333,color:#ffffff
-```
-
-*Diagram: one Salesforce CRM Org connects through Marketing Cloud Connect to the Parent Business Unit, which shares the integration with every Child Business Unit.*
+<Diagram
+    name="article-image-mcc-multiple-bu-single-org"
+    alt="Left to right: Salesforce CRM is linked to its CRM Integration User, which syncs both ways through Marketing Cloud Connect (labelled MCC), drawn dashed, with the MCE Integration User inside Marketing Cloud Engagement. The MCE Integration User is linked to the Parent Business Unit, and dotted arrows lead from it to Child Business Units 1, 2 and (n), which share its integration."
+    width={1162}
+    height={424}
+    caption="Diagram: one Salesforce CRM Org connects through Marketing Cloud Connect to the Parent Business Unit, which shares the integration with every Child Business Unit."
+/>
 
 It might be your choice if you have:
 
@@ -149,35 +120,13 @@ And as going Multi-Org is non-reversible, you should be 110% certain that custom
 
 #### API Extended Single-Org Setup
 
-```mermaid
-graph LR
- crm1[(Salesforce CRM)]:::sfdc
- crm2[(Salesforce CRM<br/>Dev Org)]:::sfdc
- crmIU((CRM<br/>Integration User)):::mcc
- sfmcIU((SFMC<br/>Integration User)):::mcc
- sfmc1[(Parent Business Unit)]:::sfmc
- sfmcBU1[(Child Business Unit 1)]:::sfmc
- sfmcBU2[(Child Business Unit 2)]:::sfmc
- sfmcBUn[("Child Business Unit (n)")]:::sfmc
- sfmcBUDev[("Child Dev Business Unit")]:::sfmc
-
- crm1 --> crmIU
- crmIU -. Marketing Cloud<br/>Connect .-> sfmcIU
- crm2 -. API Integration ....-> sfmcBUDev
- subgraph sfmc [Salesforce Marketing Cloud]
- sfmcIU --> sfmc1
- sfmc1 -.-> sfmcBU1
- sfmc1 -.-> sfmcBU2
- sfmc1 -.-> sfmcBUn
- sfmc1 -.-> sfmcBUDev
- end
-
- classDef sfdc fill:#1d73c9,color:#ffffff
- classDef sfmc fill:#f6b355,color:#ffffff
- classDef mcc fill:#333333,color:#ffffff
-```
-
-*Diagram: the production CRM Org uses Marketing Cloud Connect for the Parent Business Unit, and a CRM Dev Org reaches the Child Dev Business Unit through a custom API.*
+<Diagram
+    name="article-image-mcc-api-extended-single-org"
+    alt="Left to right: Salesforce CRM is linked to its CRM Integration User, which syncs both ways through Marketing Cloud Connect (labelled MCC), drawn dashed, with the MCE Integration User inside Marketing Cloud Engagement. The MCE Integration User is linked to the Parent Business Unit, and dotted arrows lead from it to Child Business Units 1, 2 and (n) and to the Child Dev Business Unit. Below, a separate Salesforce CRM Dev Org exchanges data with the Child Dev Business Unit directly through an API Integration, drawn dashed with arrows at both ends, without Marketing Cloud Connect."
+    width={1162}
+    height={590}
+    caption="Diagram: the production CRM Org uses Marketing Cloud Connect for the Parent Business Unit, and a CRM Dev Org reaches the Child Dev Business Unit through a custom API."
+/>
 
 It might (but shouldn't) be your choice if you have:
 
@@ -199,37 +148,13 @@ Additionally, this approach pushes both test and production data to your Dev & T
 
 #### Merge-Org Setup
 
-```mermaid
-graph LR
- crm1[(Salesforce CRM<br/>Org 1)]:::sfdc
- crm2[(Salesforce CRM<br/>Org 2)]:::sfdc
- crm3[(Salesforce CRM<br/>Org 3)]:::sfdc
- crm4[(Salesforce CRM<br/>Merge Org)]:::sfdc
- crmIU((CRM Merge Org<br/>Integration User)):::mcc
- sfmcIU((SFMC<br/>Integration User)):::mcc
- sfmc1[(Parent Business Unit)]:::sfmc
- sfmcBU1[(Child Business Unit 1)]:::sfmc
- sfmcBU2[(Child Business Unit 2)]:::sfmc
- sfmcBUn[("Child Business Unit (n)")]:::sfmc
-
- crm1 --> crm4
- crm2 --> crm4
- crm3 --> crm4
- crm4 --> crmIU
- crmIU -. Marketing Cloud<br/>Connect .-> sfmcIU
- subgraph sfmc [Salesforce Marketing Cloud]
- sfmcIU --> sfmc1
- sfmc1 -.-> sfmcBU1
- sfmc1 -.-> sfmcBU2
- sfmc1 -.-> sfmcBUn
- end
-
- classDef sfdc fill:#1d73c9,color:#ffffff
- classDef sfmc fill:#f6b355,color:#ffffff
- classDef mcc fill:#333333,color:#ffffff
-```
-
-*Diagram: three Salesforce CRM Orgs feed one Merge Org, and only the Merge Org connects through Marketing Cloud Connect to the Parent Business Unit and its children.*
+<Diagram
+    name="article-image-mcc-merge-org"
+    alt="Left to right: Salesforce CRM Orgs 1, 2 and 3 each feed the Salesforce CRM Merge Org, which is linked to the CRM Merge Org Integration User. That user syncs both ways through Marketing Cloud Connect (labelled MCC), drawn dashed, with the MCE Integration User inside Marketing Cloud Engagement, which is linked to the Parent Business Unit. Dotted arrows lead from the Parent Business Unit to Child Business Units 1, 2 and (n), which share its integration."
+    width={1378}
+    height={472}
+    caption="Diagram: three Salesforce CRM Orgs feed one Merge Org, and only the Merge Org connects through Marketing Cloud Connect to the Parent Business Unit and its children."
+/>
 
 It might be your choice if you have:
 
@@ -250,38 +175,13 @@ The optional Salesforce :product[MCE] configuration allows you to connect multip
 
 #### Basic Multi-Org Setup
 
-```mermaid
-graph LR
- crm1[(Salesforce CRM<br/>Org 1)]:::sfdc
- crm2[(Salesforce CRM<br/>Dev Org)]:::sfdc
- crm1IU((CRM Org 1<br/>Integration User)):::mcc
- crm2IU((CRM Dev Org<br/>Integration User)):::mcc
- sfmc1IU((SFMC<br/>Integration User)):::mcc
- sfmc2IU((SFMC<br/>Integration User)):::mcc
- sfmc1[(Parent Business Unit)]:::sfmc
- sfmcBU1[(Child Business Unit 1)]:::sfmc
- sfmcBU2[(Child Business Unit 2)]:::sfmc
- sfmcBU3[(Child Business Unit 3)]:::sfmc
- sfmcBU4[("Child Dev Business Unit")]:::sfmc
-
- crm1 --> crm1IU
- crm1IU -. Marketing Cloud<br/>Connect .-> sfmc1IU
- crm2 --> crm2IU
- crm2IU -. Marketing Cloud<br/>Connect .-> sfmc2IU
- subgraph sfmc [Salesforce Marketing Cloud]
- sfmc1IU --> sfmc1
- sfmc1IU --> sfmcBU1
- sfmc1IU --> sfmcBU2
- sfmc1IU --> sfmcBU3
- sfmc2IU --> sfmcBU4
- end
-
- classDef sfdc fill:#1d73c9,color:#ffffff
- classDef sfmc fill:#f6b355,color:#ffffff
- classDef mcc fill:#333333,color:#ffffff
-```
-
-*Diagram: CRM Org 1 connects to the Parent and Child Business Units 1 to 3, and the CRM Dev Org has its own connection to the Child Dev Business Unit.*
+<Diagram
+    name="article-image-mcc-basic-multi-org"
+    alt="Two connections into one Marketing Cloud Engagement account, left to right. Salesforce CRM Org 1 is linked to the CRM Org 1 Integration User, which syncs both ways through Marketing Cloud Connect (labelled MCC), drawn dashed, with an MCE Integration User linked to the Parent Business Unit and to Child Business Units 1, 2 and 3. Below, the Salesforce CRM Dev Org is linked to the CRM Dev Org Integration User, which has its own Marketing Cloud Connect to a second MCE Integration User, linked to the Child Dev Business Unit."
+    width={962}
+    height={688}
+    caption="Diagram: CRM Org 1 connects to the Parent and Child Business Units 1 to 3, and the CRM Dev Org has its own connection to the Child Dev Business Unit."
+/>
 
 It might be your choice if you have:
 
@@ -297,43 +197,13 @@ If you have more than five production Business Units or need different data filt
 
 #### Complex Multi-Org Setup
 
-```mermaid
-graph LR
- crm1[(Salesforce CRM<br/>Org 1)]:::sfdc
- crm2[(Salesforce CRM<br/>Org 2)]:::sfdc
- crm3[(Salesforce CRM<br/>Dev Org)]:::sfdc
- crm1IU((CRM Org 1<br/>Integration User)):::mcc
- crm2IU((CRM Org 2<br/>Integration User)):::mcc
- crm3IU((CRM Dev Org<br/>Integration User)):::mcc
- sfmc1IU((SFMC<br/>Integration User)):::mcc
- sfmc2IU((SFMC<br/>Integration User)):::mcc
- sfmc3IU((SFMC<br/>Integration User)):::mcc
- sfmc1[(Parent Business Unit)]:::sfmc
- sfmcBU1[(Child Business Unit 1)]:::sfmc
- sfmcBU2[(Child Business Unit 2)]:::sfmc
- sfmcBU3[(Child Business Unit 3)]:::sfmc
- sfmcBU4[(Child Business Unit 4)]:::sfmc
-
- crm1 --> crm1IU
- crm1IU -. Marketing Cloud<br/>Connect .-> sfmc1IU
- crm2 --> crm2IU
- crm2IU -. Marketing Cloud<br/>Connect .-> sfmc2IU
- crm3 --> crm3IU
- crm3IU -. Marketing Cloud<br/>Connect .-> sfmc3IU
- subgraph sfmc [Salesforce Marketing Cloud]
- sfmc1IU --> sfmc1
- sfmc2IU --> sfmcBU1
- sfmc2IU --> sfmcBU2
- sfmc3IU --> sfmcBU3
- sfmcBU4
- end
-
- classDef sfdc fill:#1d73c9,color:#ffffff
- classDef sfmc fill:#f6b355,color:#ffffff
- classDef mcc fill:#333333,color:#ffffff
-```
-
-*Diagram: CRM Org 1 connects to the Parent Business Unit, CRM Org 2 to Child Business Units 1 and 2, and the CRM Dev Org to Child Business Unit 3.*
+<Diagram
+    name="article-image-mcc-complex-multi-org"
+    alt="Three connections into one Marketing Cloud Engagement account, left to right. Salesforce CRM Org 1 is linked to the CRM Org 1 Integration User, which syncs both ways through Marketing Cloud Connect (labelled MCC), drawn dashed, with an MCE Integration User linked to the Parent Business Unit. Salesforce CRM Org 2 connects the same way, through the CRM Org 2 Integration User and a second MCE Integration User, to Child Business Units 1 and 2. The Salesforce CRM Dev Org connects through the CRM Dev Org Integration User and a third MCE Integration User to Child Business Unit 3. Child Business Unit 4 has no connection."
+    width={962}
+    height={688}
+    caption="Diagram: CRM Org 1 connects to the Parent Business Unit, CRM Org 2 to Child Business Units 1 and 2, and the CRM Dev Org to Child Business Unit 3."
+/>
 
 It might be your choice if you have:
 
@@ -348,44 +218,13 @@ If you want to connect more than five production Business Units to a single CRM 
 
 #### Filtered Multi-Org Setup
 
-```mermaid
-graph LR
- crm1[(Salesforce CRM<br/>Org 1)]:::sfdc
- crm2[(Salesforce CRM<br/>Dev Org)]:::sfdc
- crm1IU((CRM Org 1<br/>Integration User A)):::mcc
- crm2IU((CRM Org 1<br/>Integration User B)):::mcc
- crm3IU((CRM Org 1<br/>Integration User C)):::mcc
- crm4IU((CRM Dev Org<br/>Integration User)):::mcc
- sfmc1IU((SFMC<br/>Integration User)):::mcc
- sfmc2IU((SFMC<br/>Integration User)):::mcc
- sfmc3IU((SFMC<br/>Integration User)):::mcc
- sfmc4IU((SFMC<br/>Integration User)):::mcc
- sfmc1[(Parent Business Unit)]:::sfmc
- sfmcBU1[(Child Business Unit 1)]:::sfmc
- sfmcBU2[(Child Business Unit 2)]:::sfmc
- sfmcBU3[(Child Business Unit 3)]:::sfmc
-
- crm1 --> crm1IU
- crm1IU -. Marketing Cloud<br/>Connect Filter A .-> sfmc1IU
- crm1 --> crm2IU
- crm2IU -. Marketing Cloud<br/>Connect Filter B .-> sfmc2IU
- crm1 --> crm3IU
- crm3IU -. Marketing Cloud<br/>Connect Filter C .-> sfmc3IU
- crm2 --> crm4IU
- crm4IU -. Marketing Cloud<br/>Connect .-> sfmc4IU
- subgraph sfmc [Salesforce Marketing Cloud]
- sfmc1IU --> sfmc1
- sfmc2IU --> sfmcBU1
- sfmc3IU --> sfmcBU2
- sfmc4IU --> sfmcBU3
- end
-
- classDef sfdc fill:#1d73c9,color:#ffffff
- classDef sfmc fill:#f6b355,color:#ffffff
- classDef mcc fill:#333333,color:#ffffff
-```
-
-*Diagram: CRM Org 1 uses three filtered connections for the Parent and Child Business Units 1 and 2, and the CRM Dev Org connects to Child Business Unit 3.*
+<Diagram
+    name="article-image-mcc-filtered-multi-org"
+    alt="Salesforce CRM Org 1 is linked to three integration users, CRM Org 1 Integration Users A, B and C. Each syncs both ways through its own Marketing Cloud Connect, drawn dashed and labelled MCC Filter A, MCC Filter B and MCC Filter C, with its own MCE Integration User inside Marketing Cloud Engagement, and those are linked to the Parent Business Unit, Child Business Unit 1 and Child Business Unit 2 in that order. Below, the Salesforce CRM Dev Org is linked to the CRM Dev Org Integration User, which syncs through an unfiltered Marketing Cloud Connect with a fourth MCE Integration User and Child Business Unit 3."
+    width={970}
+    height={580}
+    caption="Diagram: CRM Org 1 uses three filtered connections for the Parent and Child Business Units 1 and 2, and the CRM Dev Org connects to Child Business Unit 3."
+/>
 
 It might be your choice if you have:
 

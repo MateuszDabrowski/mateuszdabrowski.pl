@@ -9,8 +9,7 @@ tags: [Marketing Cloud Engagement, SQL, Snippet, Email, Debugging, Analytics]
 ---
 
 import { LeadText } from '/src/components/LeadText.js';
-import Image from '@theme/IdealImage';
-import flowchart from '/static/img/article/article-image-sfmc-debugging-email-sends.png'
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText content='Make finding problems with email delivery in MCE great again. SQL Studio to the rescue.' />
 
@@ -181,4 +180,10 @@ If, after all those checks, there is still no answer to the root cause - create 
 
 Prefer complex processes visualised? Got you covered:
 
-<Image img={flowchart} alt='Flowchart with visual representation of the debugging email sends process'/>
+<Diagram
+    name="article-image-sfmc-debugging-email-sends"
+    alt="Flowchart titled Marketing Cloud Engagement: Debugging Email Sends, starting from a subscriber who did not get an email. Step 1, Query System Data Views: when data is available and BounceDate is filled, check the bounce details, which point to an invalid address or a block by the recipient's admin (B2B). When OpenDate or ClickDate is filled, compare the Delivery, Open and Click dates: within one second means a bot antispam blocked the email (B2B), otherwise it was delivered correctly. When only DeliveryDate is filled, the email is in the Spam or Promotion folder. With no data, or no DeliveryDate, step 2, Check Send Log: with data, an empty ErrorCode column means a deliverability or antispam issue and a filled one means checking the Error Code meaning. With no data, step 3, Check All Subscribers List: a missing subscriber means List Detective validation failed, and a status that is not Active means a non-sendable subscriber status. Otherwise step 4, Check Personalised Email Preview: a preview that errors out for all subscribers means an email asset issue, and for that subscriber only a personalisation data issue. A working preview leads to step 5, Check Suppressions and Exclusions, and then step 6, Create Support Ticket."
+    width={980}
+    height={2080}
+    caption="Diagram: the six debugging steps as one flowchart, with the check at each step and the root cause each answer points to."
+/>
