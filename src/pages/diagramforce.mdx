@@ -39,7 +39,7 @@ import Diagram from '/src/components/Diagram.jsx';
 
 {/* The day these screenshots were taken, appended to every screenshot URL below, the
     same cache-busting trick the other app pages use. Change it when a screenshot changes. */}
-export const ASSETS = '2026-12-04';
+export const ASSETS = '2026-12-06';
 
 export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
 export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
@@ -278,8 +278,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
     are changed by hand: the app's question about join colours is answered "Keep grey", and the
     four cards are 300 wide (260 on import), so the longest object name fits its header. The
     pointer is on Days to First Order, the one column that reads two objects. Taken headless
-    with a drawn pointer, as a headless capture has none. */}
-<Feature reverse themed src="/img/apps/diagramforce/lineage.webp" alt="A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed">
+    with a drawn pointer, as a headless capture has none. Retaken on 6 December 2026 on app 1.29.2,
+    whose Venn prints the query's FROM and joins under it, with the same script and framing
+    (.claude/reviews/clip-test-2026-12-04/ci.mjs load: WIDEN=40, ZOOM=95, FIELD="Days to First Order"). */}
+<Feature reverse themed src="/img/apps/diagramforce/lineage.webp" alt="A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right, with the two LEFT JOINs and their conditions printed under it. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed">
 
 ### Field-level lineage, also for SQL queries and calculated insights {#lineage}
 
