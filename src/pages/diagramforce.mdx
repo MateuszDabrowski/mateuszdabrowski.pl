@@ -157,7 +157,9 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
     the app's own (src/data/diagramforceTypeIcons.js), and the texts are the dialog's own (the
     app writes Data 360 since 1.28). The Flow tile carries the line the dialog gets in the
     release after 1.28.2 (given by the author on 30 November 2026): batch transforms load as
-    Flow diagrams since 1.28.2, and the 1.28.2 dialog does not name them yet. Each tile opens a blank diagram of its type through the
+    Flow diagrams since 1.28.2, and the 1.28.2 dialog does not name them yet. Architecture,
+    Data Model, Data Mapping and Gantt Chart carry the 1.30.0 dialog's lines (author, 7 December
+    2026), naming what each type takes from an org: agents, Data 360 models, SQL, latency. Each tile opens a blank diagram of its type through the
     app's #new= address. The tiles are written out, never mapped from a list, so the
     Markdown copy keeps them. */}
 <div className={app.block}>
@@ -170,17 +172,17 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <div className={app.tile}>
     <TypeIcon type="architecture" />
     <p className={app.tileTitle}><a href="https://diagramforce.com/#new=architecture">Architecture</a></p>
-    <p>Map system architecture, integrations, and infrastructure landscape.</p>
+    <p>Map system architecture, integrations, :product[Agentforce]{of=agentforce-360 as-written} agents, and infrastructure landscape.</p>
   </div>
   <div className={app.tile}>
     <TypeIcon type="datamodel" />
     <p className={app.tileTitle}><a href="https://diagramforce.com/#new=datamodel">Data Model</a></p>
-    <p>Define objects, fields, and relationships like Schema Builder.</p>
+    <p>Define objects, fields, and relationships like Schema Builder, :product[Data 360] models included.</p>
   </div>
   <div className={app.tile}>
     <TypeIcon type="datamapping" />
     <p className={app.tileTitle}><a href="https://diagramforce.com/#new=datamapping">Data Mapping</a></p>
-    <p>Map how fields flow from source to target, in :product[Data 360] or any other pipeline.</p>
+    <p>Map how fields flow from source to target, in :product[Data 360], SQL or any other pipeline.</p>
   </div>
   <div className={app.tile}>
     <TypeIcon type="flow" />
@@ -200,7 +202,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <div className={app.tile}>
     <TypeIcon type="gantt" />
     <p className={app.tileTitle}><a href="https://diagramforce.com/#new=gantt">Gantt Chart</a></p>
-    <p>Plan project timelines, tasks, milestones, and dependencies.</p>
+    <p>Plan project timelines, tasks, milestones, and dependencies, or chart :product[Data 360] latency.</p>
   </div>
   <div className={app.tile}>
     <TypeIcon type="org" />
