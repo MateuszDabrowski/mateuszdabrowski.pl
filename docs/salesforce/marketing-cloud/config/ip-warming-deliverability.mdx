@@ -12,6 +12,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { LeadText } from '/src/components/LeadText.js';
 import { Button } from '/src/components/Buttons.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -36,6 +37,16 @@ What this doesn't remove is the rest of deliverability. Domain reputation, list 
 ## How Automated IP Warming Actually Works
 
 Let's look at the mechanics you're no longer configuring yourself. :product[MCN]'s IP management runs on volume-based thresholds, a gradual routing-based ramp, and a "downgrade" path that automatically removes dedicated IPs as volume decreases.
+
+Here is the whole cycle at once. The sections below go through each step and its numbers.
+
+<Diagram
+    name="article-image-mcn-ip-warming-lifecycle"
+    alt="Flowchart titled Marketing Cloud Next: Automated IP Warming, in two zones, Shared IPs and Dedicated IPs, with the ways back drawn dashed. All accounts start at one question: were dedicated IPs requested early? If not, the account starts on the Transactional and Promotional shared pools. A bounce rate around 5% or higher moves it to the Gray Pool, also in the shared zone, and it comes back when the bounce rate recovers. More than 5M emails in the last 30 days, counted across the account, starts a 30-day transition, drawn between the zones, when sends go out through shared and dedicated IPs at once. An early request leads either to the same 30-day transition or, when immediate or customer-managed, straight to dedicated IPs. After about 30 days each lane has one dedicated IP. Per lane, more than 2M sends per IP in 1 day adds more dedicated IPs, up to 32 per account, and a 45-day average below the threshold takes them away again. With one dedicated IP left, volume below about 5M a month for 90 days returns that lane to the shared pools."
+    width={776}
+    height={1022}
+    caption="Diagram: how Marketing Cloud Next moves each lane from the shared pools to dedicated IPs and back, with the volume and bounce thresholds behind each move."
+/>
 
 ### Shared IP Pool
 
@@ -208,6 +219,14 @@ Warm each segment independently, doubling volume daily - **500 → 1000 → 2000
 
 Watch bounce and complaint rate per segment, not just in aggregate - a spike on Yahoo shouldn't automatically throttle your Google-bound volume, and vice versa. If a segment spikes, hold or step back that segment specifically before doubling again; don't restart the whole plan over one provider's bad day.
 
+<Diagram
+    name="article-image-mcn-domain-warmup"
+    alt="Flowchart titled Marketing Cloud Next: New Domain Warm-Up. Your audience is split by receiving domain into four segments: Microsoft (outlook.com, hotmail.com, live.com, msn.com), Yahoo (yahoo.com, aol.com and Yahoo-owned domains), Google (gmail.com, googlemail.com) and everyone else, with a big single ISP split out; in B2B, many company domains in that last segment run on Microsoft 365 or Google Workspace. Each segment doubles its daily volume: 500, 1,000, 2,000 and 4,000 on days 1 to 4. Microsoft reacts slower, as SNDS data lags 24 to 72 hours. In the example, Yahoo's bounces spike on day 3, so it steps back to 1,000 on day 4, while Google keeps doubling. Every day, for each segment on its own: bounces at 2% or more step it back to the last good volume; complaints at 0.1% or more pause the warm-up to check the list and the content; under both, double tomorrow's volume."
+    width={860}
+    height={944}
+    caption="Diagram: my plan for a brand new domain, with each mailbox provider warmed on its own doubling curve and held back on its own when it spikes."
+/>
+
 </TabItem>
 </Tabs>
 
@@ -217,7 +236,7 @@ Microsoft is slower than Google and Yahoo to react to warming, in both direction
 
 :::
 
-Two numbers to hold yourself to throughout, on either plan: keep bounce rate under **2%** and complaint rate under **0.1%**. If either creeps up, or engagement dips, scale back to the last volume level that performed well before continuing the ramp - don't push through a bad signal hoping it self-corrects.
+Two numbers to hold yourself to throughout, on either plan: keep bounce rate under **2%** and complaint rate under **0.1%**. If bounces creep up, or engagement dips, scale back to the last volume level that performed well before continuing the ramp - don't push through a bad signal hoping it self-corrects. If complaints creep up, pause the warm-up instead: they point at your list or your content.
 
 Postmaster tools for each provider give you the clearest insight into how your domain is being evaluated, and are worth checking daily during the ramp. If you see a problem, investigate it before continuing - don't just keep sending and hope it fixes itself.
 
