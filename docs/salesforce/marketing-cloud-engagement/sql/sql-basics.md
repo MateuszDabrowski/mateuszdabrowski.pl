@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 SELECT your data FROM Salesforce Marketing Cloud Engagement WHERE drag-and-drop Filters are not enough.
 
 ## How to segment data in MCE
 
-MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) offers a few ways of segmenting data for your marketing needs. Out of the box, you can use Filters and SQL Query Activities.
+Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) offers a few ways of segmenting data for your marketing needs. Out of the box, you can use Filters and SQL Query Activities.
 
 Filters are a straightforward drag-and-drop solution for one-time (Filtered Data Extensions) or refreshed on-schedule (Data Filters with Automation) segmentation. Unfortunately, they are constrained, as they allow you to copy a single Data Extension with all its columns and filtered-down rows. That filtering can leverage source Data Extension values, another Data Extension values (through Data Relationship) or Measures. That's it. For real Marketing Automation, it's not enough.
 
@@ -19,7 +19,7 @@ This is why you are looking to learn about Marketing Cloud Engagement SQL. Along
 
 There is also a third way - paid AppExchange solutions that offer you a way to eat a cookie and have a cookie: the full power of SQL with a drag-and-drop interface. For a price.
 
-You can check my comparison of all the above options in my [here](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/#mce-segmentation-solutions). This article will focus only on the most powerful and free option - MCE SQL.
+You can check my comparison of all the above options in my [here](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/#mce-segmentation-solutions). This article will focus only on the most powerful and free option - MCE (Marketing Cloud Engagement) SQL.
 
 ## SQL in MCE
 
@@ -40,7 +40,7 @@ Before we start with the real deal, let's cover where to learn to write SQL. I r
 If you cannot deploy SQL Studio, there are still two other ways to learn:
 
 1. Query Activities in Automation Studio. It will be much less user-friendly because for each change in the query, you will have to update the target Data Extension manually and go through multiple steps across the platform to see the results. But it will let you train using the data you have in your platform.
-2. [MC Snippets SQL Playground](https://mcsnippets.herokuapp.com/sql) created by Salesforce MVP Pato Sapir. It allows you to learn MCE SQL even if you don’t have access to the platform. It’s limited to the Data Views (on Pato’s instance) and a Data Extension that you can create within the Playground itself. But you can spin it quickly and have everything on one screen. It’s a perfect tool for quick experimentation or sharing tested data transformations on sample data with colleagues.
+2. [MC Snippets SQL Playground](https://mcsnippets.herokuapp.com/sql) created by Salesforce MVP Pato Sapir. It allows you to learn MCE SQL even if you don’t have [access to the platform](https://mateuszdabrowski.pl/sites/faq/salesforce/how-to-get-sfmc-hands-on-experience/). It’s limited to the Data Views (on Pato’s instance) and a Data Extension that you can create within the Playground itself. But you can spin it quickly and have everything on one screen. It’s a perfect tool for quick experimentation or sharing tested data transformations on sample data with colleagues.
 
 I always start in [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), and only once my SQL Query is complete and validated do I move it to Automation Studio.
 
@@ -429,8 +429,12 @@ Sooner or later, MCE will refuse one of your queries, sometimes with a message t
 
 One of the key things to remember when building more complex queries is the order of operations, as it will decide what is in the output:
 
-[`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) > [`WHERE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-where/) > [`GROUP BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#group-by) > [`HAVING`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#having) > [window functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/) > [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct) > [`ORDER BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#top-with-order-by)
+[`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) > [`WHERE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-where/) > [`GROUP BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#group-by) > [`HAVING`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#having) > [`SELECT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/) with [window functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/) > [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct) > [`ORDER BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#top-with-order-by) > [`TOP`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#top)
 
 It means that rows filtered with `WHERE` will not be considered for `GROUP BY` and that `DISTINCT` deduplication will be applied to results grouped and filtered by `HAVING` - not the source data. Window functions see only the rows left after `HAVING`, which is why filtering on them needs a [subquery](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number).
+
+![Flowchart titled Marketing Cloud Engagement: SQL Order of Operations. FROM and SELECT are always in a query, the rest are optional. As you write it: SELECT runs 5th, DISTINCT 6th and TOP 8th, then FROM runs 1st, WHERE 2nd, GROUP BY 3rd, HAVING 4th and ORDER BY 7th. As it runs: 1. FROM reads the tables and joins them. 2. WHERE keeps the rows that match, and the rows it removes never reach GROUP BY. 3. GROUP BY groups the rows. 4. HAVING keeps the groups that match. 5. SELECT computes the columns and window functions; window functions see only the rows HAVING kept, so filter on them in a subquery. 6. DISTINCT removes duplicate rows, from the grouped and filtered result, not the source data. 7. ORDER BY sorts the rows, and in MCE it fails without TOP. 8. TOP keeps the first rows in that order.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-sql-order-light.webp)
+
+Diagram: the clauses in the order you write them and in the order they run, with what each step does to the rows. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.zVpdc6M2FP0rGtrOtB1g-Ab7YWcSx85mGq9TJ23a6fSB2HJMF0sMiHjdjv97r8BfNMSI1IbNAwRZgnvOPVf3SvCP9CJ1dVny4STpqqmpmiRLH-AiEzMDVlAvpOkU9ckzPIarrovuf75Fo3iKY0RnaBThOMObwEgOYqsTecvrkJO_BXXNH9-Tun_kRrCAhVjbjCz4V5Yi3vWL1DUsWVrxExic8Lal1LUMTZbm0OhB499w1jRo8PmvIT88HIUAN59Bh2_0K9fsdeBqwO8gSz9Co6txc77j5qwShhdKGshIASQhVvIWGSU-SZQEx8EMuoKFMPQ3PoBBOEnr9Vo-AKcLgbONEnCm8za4t32QIRs4l6Ztb5B5J0e2jAPGMBGCpuvOATbDqnbcRYJWNEX8IRgFW2-9-PH3isLgQUoUg-jj1Q85Pt05Ob4QP2MyVfwQJrdkj3IQ0uXdTt5bnKanlQDVbectoJf8UBTguHD1CMNVW5ZUqQs3keEI99jTk1mFAoJ8BNN4vNo5PfvbkGLlpDj1SHlFAY24rvywigTb8kpI6AhwsJPquHB1nIPR3qycyJ7eN_QTQV8q9_3bfu-hCvNW4IXg7bhncrutop1Zb7p7HwNpoCwooUnkT7CM7gdDuFDG-BlyWSyjISYhlRHky4SGfiKjXd8CD1c39w83n6qZ0I1OCRW6bp_J_Y6KDkx7UwEnZuNhdFcpCdsoIcI1zsSDp6LcqKYoGIxHQ9Gw8LwDCjztTGGhq2hjVFNB8fixP-5XRoRulLHQOZMQDBVtzWpKCtfj0S93l79XqkHrlBBxvqnBVFFmGcpMa4qMjxe_3ny6rqwUzDJRiGSMd1FhqWhnV1NEjMZX_XG1KizTbVQVrooyy5pURZySRGxlY76jQg4Y2jyg6eIYOkeaYBIw3EJB4Ob1YJYc358FvMy_nmgWcE_mWzmf0MppmVKcVK1kt6x4dtla9shyb4z9aYLYHCPmP4U4QT6Zor9oQLLGhagKnNOqQBdUgWl5dVVQHeUlKjiaBRuUgS4mA7N01X9MBj9hHOUyiOmS_-MztPDZZN6CAJbzlShO1yvBqR-Z38YcHZ_h8IK-gNoJfsExXPmT-avs7lpux_1_q97XMAEXAHqM_ejQ6oX_5TYguEdTwrJ9MxyGQZQEAI3FKV4Xo8MQjA6rsLN1vuioqowaDBBDTDhQJdQMkGxneR8hLc2LpqDnbU1rxPPHC8EG_W6K-d3WzXdPjM9bBbQ4NXINWKIacJ1GKqTj20cNasAS1ICr19RAjy6ilOFcBhMapguS10nLgEzpEs1SMjncJG84WYri7rg1XwU8_gceSjBGlISrfaGQRz_6jCMGJlM0C0LGXx2QrHrMt5KT9Kmwm9xaXjUq8qotGFmObTQyu1ZtRjYYW7aYxhzbqb3-yAuxaRqFwcRnraVXCCRRkJ5Rs-ocxHSxzyF4mk0eeajARYyTNITwIZRlnfJXwdm71q--FHUEQ8Y1mlmoVW3HNBgyjpiaXLPuWu2exqzVShRCRRScXXeBdkPQsNeX-Rpt5gdhAjmWzWnKDl9HfLXR4ApGg6c1szA78hanwUBwxbTi6e67a_NZECcsr0gCkpfolH_D0EJwEHjKbvti88WPChr6LGU4TE0DFe0-nNlueUYQ0_wTFzgpT5Qxuih8UrPdEzvsxmjE-2SUEH4YF2IDlGGAUdK3_KcPGf1DnwAzYBMfN9m2Q0oiUzyFIRe8KfanQZpwIRUgGbUg6WKQjFYhmbUgGWKQzFYhWbUgmWKQrFYh2bUgWWKQ7FYhObUg2WKQnFYhubUgOWKQ3OYh_ble_ws)
 
 ## All SQL Guides

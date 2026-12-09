@@ -4,16 +4,16 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-json-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Read, change and use JSON stored in Data Extensions with Salesforce Marketing Cloud Engagement SQL.
 
-JSON ends up in Data Extensions more often than you would think: API payloads, CloudPages form submissions, product feeds or recommendations pushed from other systems. Most of us reach for SSJS or AMPscript to read it. However, the SQL behind MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) Query Activities understands JSON as well, so you can pull a single value, grab a whole object, change the JSON or even build it without leaving your query.
+JSON ends up in Data Extensions more often than you would think: API payloads, CloudPages form submissions, product feeds or recommendations pushed from other systems. Most of us reach for SSJS or AMPscript to read it. However, the SQL behind Query Activities in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) understands JSON as well, so you can pull a single value, grab a whole object, change the JSON or even build it without leaving your query.
 
 > **Note: You Should Know**
 >
-> SQL Server usually expects Unicode text with an `N` prefix (`N'Łódź'`). Not in MCE, which adds the `N` to every text value itself. Add your own, and the doubled `NN'Łódź'` fails the syntax check with an ["Incorrect syntax"](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near) error. Worry not - as [Salesforce's SQL Reference](https://help.salesforce.com/s/articleView?id=mktg.mc_as_sql_reference.htm\&type=5) says, you do not need the prefix. Plain strings keep Unicode characters, and `JSON_VALUE('{"city":"Łódź"}', '$.city')` returns `Łódź` intact. The same `N` is also why [apostrophes in comments](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-style-guide/#apostrophes-in-comments) can break your query.
+> SQL Server usually expects Unicode text with an `N` prefix (`N'Łódź'`). Not in MCE (Marketing Cloud Engagement), which adds the `N` to every text value itself. Add your own, and the doubled `NN'Łódź'` fails the syntax check with an ["Incorrect syntax"](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near) error. Worry not - as [Salesforce's SQL Reference](https://help.salesforce.com/s/articleView?id=mktg.mc_as_sql_reference.htm\&type=5) says, you do not need the prefix. Plain strings keep Unicode characters, and `JSON_VALUE('{"city":"Łódź"}', '$.city')` returns `Łódź` intact. The same `N` is also why [apostrophes in comments](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-style-guide/#apostrophes-in-comments) can break your query.
 
 ## ISJSON
 

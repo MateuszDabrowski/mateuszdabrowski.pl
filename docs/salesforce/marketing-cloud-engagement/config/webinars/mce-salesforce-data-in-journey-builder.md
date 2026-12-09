@@ -24,7 +24,7 @@ Video: [Salesforce Data in Journey Builder with MCC Webinar Recording](https://w
 >
 > During the webinar I mentioned the surprising behaviour of Salesforce Data Entry in terms of injection to a Journey based on [this Knowledge Article](https://help.salesforce.com/s/articleView?id=000381146\&type=1).
 >
-> The actual logic for records that are not yet in the Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) is a bit more complex:
+> The actual logic for records that are not yet in the Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) is a bit more complex:
 >
 > | Email Opt Out | Email IS NULL | Email fails List Detective | Result                                                                               |
 > | ------------- | ------------- | -------------------------- | ------------------------------------------------------------------------------------ |
@@ -32,7 +32,7 @@ Video: [Salesforce Data in Journey Builder with MCC Webinar Recording](https://w
 > | False         | True          | False                      | Added to Journey and All Contacts (source = unspecified), but not to All Subscribers |
 > | False         | False         | True                       | Added to Journey and All Contacts (source = unspecified), but not to All Subscribers |
 > | True          | False         | False                      | Added to Journey, All Contacts and All Subscriber with Unsubscribed Status           |
-> | True          | True          | False                      | **Not added to MCE**                                                                 |
+> | True          | True          | False                      | **Not added to MCE (Marketing Cloud Engagement)**                                    |
 > | True          | False         | True                       | **Not added to MCE**                                                                 |
 
 ## Materials

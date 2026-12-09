@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Group rows and apply aggregate functions to see the big picture in your data.
 
 ## GROUP BY
 
-`GROUP BY` allows you to create aggregation by grouping the input data on selected column(s).
+In Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), `GROUP BY` allows you to create aggregation by grouping the input data on selected column(s).
 
 It limits the data you can [`SELECT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/) to either `GROUP BY` column(s) or aggregate functions. Select any other column, and SQL Server stops the query with ["Column 'X' is invalid in the select list"](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#column-is-invalid-in-the-select-list).
 

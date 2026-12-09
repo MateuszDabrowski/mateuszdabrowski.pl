@@ -4,10 +4,12 @@
 
 Source: https://mateuszdabrowski.pl/docs/js/js-loops/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 JavaScript offers four for loops and two while loops. What's the difference?
+
+Server-Side JavaScript in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) has only some of these loops, as `for...of` and `forEach` are missing there. [SSJS Loops](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-loops/) shows what works on the server. To decide what happens in each pass of a loop, see [JS If & Switch](https://mateuszdabrowski.pl/docs/js/js-if-and-switch/).
 
 ## For Loops
 

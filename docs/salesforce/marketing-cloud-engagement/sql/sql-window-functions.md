@@ -4,10 +4,10 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Queries in MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) have no variables, no loops and no temporary tables. So whenever a row needs to know something about its neighbours - is this the latest order of the subscriber, how many days passed since the previous one, how much did they spend in total - the classic answer is a chain of Query Activities with a staging Data Extension or two in between. Window functions answer it in a single query. They look at a group of related rows, called the window, calculate a value for each row and, unlike [`GROUP BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#group-by), keep every row in the output.
+Queries in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) have no variables, no loops and no temporary tables. So whenever a row needs to know something about its neighbours - is this the latest order of the subscriber, how many days passed since the previous one, how much did they spend in total - the classic answer is a chain of Query Activities with a staging Data Extension or two in between. Window functions answer it in a single query. They look at a group of related rows, called the window, calculate a value for each row and, unlike [`GROUP BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#group-by), keep every row in the output.
 
 All examples below use one small `Orders` Data Extension with one row per order:
 
@@ -102,7 +102,7 @@ Chloe's single order brings in over a third of all sales. Rounded to two decimal
 
 When does SQL Server calculate all that? In the [order of operations](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/#order-of-operations), after `WHERE`, `GROUP BY` and `HAVING`, but before [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct). Window functions see only the rows your filters left, and they can work on the results of `GROUP BY`, which you will use to [rank your customers](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#rank-grouped-results).
 
-It would be handy to write a window shared by several columns only once. SQL Server 2022 added the `WINDOW` clause for that: you name the window at the end of the query, and each `OVER` refers to the name. Unfortunately, MCE stops it during the syntax check:
+It would be handy to write a window shared by several columns only once. SQL Server 2022 added the `WINDOW` clause for that: you name the window at the end of the query, and each `OVER` refers to the name. Unfortunately, MCE (Marketing Cloud Engagement) stops it during the syntax check:
 
 ```sql {5} title="❌ The WINDOW clause fails the syntax check"
 SELECT

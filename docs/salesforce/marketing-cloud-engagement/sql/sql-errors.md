@@ -4,16 +4,16 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Write SQL in MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) long enough, and you will get an error that points somewhere else entirely. "Error while processing square brackets" for a query without a single bracket. "Old style JOIN (ANSI JOINs) syntax is not allowed" for a query without a join. Or no message at all, just "Automation failed due to system error." in Automation Studio.
+Write SQL in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) long enough, and you will get an error that points somewhere else entirely. "Error while processing square brackets" for a query without a single bracket. "Old style JOIN (ANSI JOINs) syntax is not allowed" for a query without a join. Or no message at all, just "Automation failed due to system error." in Automation Studio.
 
 Below, you will find every error I hit while testing the queries on this site, with what it means and how to fix the query behind it. Each heading names the error, so search this page for the first words of your message.
 
 ## How MCE Checks Your Query
 
-**MCE checks your query three times, and passing one check tells you little about the next.**
+**MCE (Marketing Cloud Engagement) checks your query three times, and passing one check tells you little about the next.**
 
 Why does it matter? Because each check stops different mistakes, so knowing which one failed tells you where to look:
 
@@ -26,6 +26,10 @@ So a syntax error points at the text of your query, a save error at its comments
 > **Note: You Should Know**
 >
 > The syntax check passes some queries that the save or the run then refuse. A `--` comment is the most common case. For the check, the comment ends with its line. For the save, it never closes, so everything below it becomes part of the comment, as in [Errors from Line Comments](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#errors-from-line-comments). So a green check in Automation Studio does not mean your Query Activity will work. My [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) runs all three checks on every run. Its lint flags every syntax check error of my tests before anything runs, along with line comments and most of the run errors.
+
+![Flowchart titled Marketing Cloud Engagement: How MCE Checks Your Query. Your query goes through three checks in order. First, the syntax check: MCE's text check lists every problem, then SQL Server stops at the first; Validate Syntax in Automation Studio and Validate in SQL Studio show it, and its errors point at the text of your query. Second, the save check: it checks the query again with its target Data Extension and data action when you finish the Query Activity, and its errors point at comments, the target or the data action. Third, the run check: your query meets the data; the Action Log shows the reason for some failures and only a system error for others, and its errors point at the values in your data. Passing one check tells you little about the next: a line comment passes the syntax check and breaks the save.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-sql-checks-light.webp)
+
+Diagram: the three checks your query goes through, where each one shows its errors, and what those errors point at. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.zVhbjxo3FP4rR26rXjSguXFZHiJtWLZ92JWS3ahp1fTBgAErw5jYnmVpxX_vOZ4LTCAsVJsNPMxoPLY53_edm-df9sB6gcc43ljQjPymzzz2Ch-cM1tkBfqJysYwSKf4N-R1PfhNLeG2P4D-TIw-GvgTOYG3mdArXEswSk_xSmZvif4S1q9kQJ_1_srNsNImwi9W1hT22IKmPrJeGHtsRTc02dDYkvXi0PfYDAe7OPgP3n0fBzi9Tejy7iAI3HyCE74LrjpR_wKfrmkHj_2Cgx2fzPmBzFkZK-aNTHrQQCSJaOQjHhiemoYRWk5wKlqIS_-gBRYDiq3Xa28LXHAUuFa4B1zU_jK4Qyo4bNft11GrVWDrPju2T1uKI7TrRC3fCT2XKadMs4MvCP0tgGEB0KGuA3xNl7o4d7Wn97hZs4XrKioc9k817O6XYw9aOfb2qdgtqvVe80VhMxvxZPTTEhoQdn92zv14g7mmrzL0p17kMZEkcmEkYrQ6E-sNVSOSyK9z9aYKks-9fD9R7QNERe5XEtWJOxed64oojzVZD-X38LpNWtCE-xWmy0dw5u1lrvPszMWnMbeccXtkcuh299AW-IfSQ3_wowGyNacAEmmsAfGAjgSYxIYJAbMzkcL92xu4FxrfAFbphQFu6QVMpDYWiZypZQrDFfzOE4nZV5TUyhQuM6vmriLAvc3GUgHWl81EWWzuXjVLFSoNSYX4eVRwnNSpbx-gfqFkas2xXhv7--hv-we8tspPd7Wnw177xllV0u-0UxNY7SSAoB8MwuCrJYD4fySA4EkqL8IXzQAhOi5_EOce_0_Vz5K10xNAUTrJk5zzAJ9i9whLaWcg0cuw4k2FBWoYYfBoRWooiil8qcMC6vVUWkb_kvIEOiLmhFSamdvV1WNwbbm0q_OL7qNd8uXDe6Tm1KgZLw_0XAml3dMW-2cc7-FT5Lba_ovGe9SEuyw993APD4d7Rdrp4b5pE2EuhDWVL5UhjLFPQ5fOs-BGTWGCHmfUHAs9l0mmBbojN_ChIAaE1kp_YG6awqXanF-MH-2G36aEP_AkE4aod0Wc5DjPmLa0yXHNUMvfDuhOq_1kQOPmqVlwnR9NHZtXl_GgxqaxWn0UV9zMuNZ8RWRAzL7IMjeGTr4qLQo8NktJYlyFSqTFcynwocpyEVIkqQccGo0y78IC14s8RMzWMcFVv6EWvKibBhuIyucrk7-KYFG4K1h4QLD8wFooVnzUaeJayn0oQ-T7gbf5NlJ2jwul3TcMvDWGymLvXvtqUh3ltufhiYAmOUlTuuxk5RCtYt_Tq1fOf255iqkOjaJ1o3JcI6ixGOOSSxrSfCwzQ7puQhpVCY7GtNdYLaczu4sp-GxaIib2BUGFp4EKjgMVfgNQf6_X_wE)
 
 ---
 

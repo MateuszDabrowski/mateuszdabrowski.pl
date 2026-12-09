@@ -9,14 +9,14 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## What are the Code Resources?
 
-Code Resources in Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) are a solution for hosting JavaScript, CSS, JSON, RSS, Text and XML files within your account.
+Code Resources in Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) are a solution for hosting JavaScript, CSS, JSON, RSS, Text and XML files within your account.
 
 They were part of the legacy Classic CloudPages. However, their features and usefulness allowed them to survive sunsetting and thrive in the Web Studio.
 
 Why use Code Resources when we have new CloudPages in Web Studio and Code Content Blocks in Content Builder? Unique set of features makes Code Resources irreplaceable:
 
 - Unlike Content Blocks, Code Resources have their **own URL**. It means that they are not just a building block but can work alone as a web asset. It also means that they can be linked and API called as any other website.
-- Unlike Cloud Pages, Code Resources have **no HTML structures appended automatically** by MCE. It allows you to have complete control over what is returned by the Code Resource.
+- Unlike Cloud Pages, Code Resources have **no HTML structures appended automatically** by MCE (Marketing Cloud Engagement). It allows you to have complete control over what is returned by the Code Resource.
 - Unlike externally hosted files, you can leverage MCE programmatic solutions - **SSJS and AMPScript** - to provide a backend logic to your Code Resources.
 - Finally, unlike Cloud Pages, there is **no cost** associated with loading a Code Resource.
 

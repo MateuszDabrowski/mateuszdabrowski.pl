@@ -9,7 +9,7 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Limits and Guardrails
 
-Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) is an extremely flexible platform. You can fulfill nearly any marketing dream using the available tools. But it also makes MCE a complex solution with power that can be easily abused. Especially when best practices are not followed.
+Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) is an extremely flexible platform. You can fulfill nearly any marketing dream using the available tools. But it also makes MCE (Marketing Cloud Engagement) a complex solution with power that can be easily abused. Especially when best practices are not followed.
 
 That abuse can lead to outstanding solutions (like [Cloud Page Apps](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/) or [custom processing backends](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/code-resource/)) but it can also lead to huge performance issues that impact both your Marketing Cloud Engagement and the whole stack (like, for example, triggering hundreds of Filter Activities at the same time - please don’t do it (again)).
 
@@ -140,7 +140,7 @@ Want to send your transactional messages really quickly? You don’t have to pay
 
 Interactive Emails sound awesome on paper, but when you consider how [extremely limited](https://help.salesforce.com/s/articleView?id=mktg.mc_ceb_interactive_email_form_client_support.htm\&type=5) the support for them is, you might want to instead use either a direct link to a Cloud Page form (with a query string trick for initial form prefill) or go full AMP for Email. A great thing to A/B test and check the ROI.
 
-Einstein Web and Email Recommendations are fine for small volumes, but for bigger ones, it might actually be better to consider Marketing Cloud Personalization (MCP, formerly Interaction Studio) with all its additional features.
+Einstein Web and Email Recommendations are fine for small volumes, but for bigger ones, it might actually be better to consider Marketing Cloud Personalization (formerly Interaction Studio) with all its additional features.
 
 ### Contacts
 

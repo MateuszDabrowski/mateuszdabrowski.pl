@@ -7,7 +7,7 @@ Author: Mateusz Dąbrowski
 Last updated: 2026-11-25  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-There is much knowledge shared on blogs, social networks, and Stack Exchange in the Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) world. Frequently you will see some strong opinions on which scripting approach is best.
+There is much knowledge shared on blogs, social networks, and Stack Exchange in the Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) world. Frequently you will see some strong opinions on which scripting approach is best.
 
 I decided to check some of those assumptions empirically. Some test results are obvious, and some might surprise you (just as they surprised me).
 
@@ -42,7 +42,7 @@ However, if you find an out-of-the-box AMPScript function that does something re
 
 The testing toolset is minimal by the nature of SSJS and AMPScript. I'm using a Cloud Page and `new Date().getTime();` to capture the execution's beginning and end. Within this scope, I run a [loop](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-loops/) with the code I want to test. Finally, I divide the total time by the number of loop iterations to get an average run time.
 
-This approach means that the millisecond values I provide are in no way the exact times you can use to calculate the speed at scale. But they should be standardised enough to allow for meaningful comparison between various scenarios. The actual times also change a bit when we run the test multiple times, as the strain on MCE servers at the very moment of execution also has an impact. Focus less on exact milliseconds count and more on relations between the values.
+This approach means that the millisecond values I provide are in no way the exact times you can use to calculate the speed at scale. But they should be standardised enough to allow for meaningful comparison between various scenarios. The actual times also change a bit when we run the test multiple times, as the strain on MCE (Marketing Cloud Engagement) servers at the very moment of execution also has an impact. Focus less on exact milliseconds count and more on relations between the values.
 
 In the test case descriptions, you can find additional details on the methodology: input used for the test, expected output, number of loop iterations or exact code tested.
 

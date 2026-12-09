@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Selected information on the SELECT statement in Marketing Cloud Engagement SQL
 
 The `SELECT` statement opens each query. It picks the columns from the source data extensions and system data views and allows you to create entirely new data points.
 
-The simplest version of this statement is `SELECT *`, which targets all available columns from the source. I do not recommend this approach, as it is terrible for your query's readability and performance. As MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) caches the source Data Extension column names when you save SQL Query Activity, you won't have added value of flexible selection. You will still have to edit and save the activity. Also, [Query Studio 2](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/#query-studio-2) refuses this shortcut, as the original Query Studio did. Don't use `*`. And if you start a query with it anyway, my [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) expands it for you: one click on its lint hint writes out the columns of the table.
+The simplest version of this statement is `SELECT *`, which targets all available columns from the source. I do not recommend this approach, as it is terrible for your query's readability and performance. As Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) caches the source Data Extension column names when you save SQL Query Activity, you won't have added value of flexible selection. You will still have to edit and save the activity. Also, [Query Studio 2](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/#query-studio-2) refuses this shortcut, as the original Query Studio did. Don't use `*`. And if you start a query with it anyway, my [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) expands it for you: one click on its lint hint writes out the columns of the table.
 
 The prefered method is targeting columns explicitly by their names:
 
@@ -30,7 +30,7 @@ SELECT
     , [External Contact Id]
 ```
 
-There are also some exceptional cases related to selected [System Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/) in MCE, where you need to use an underscore prefix before a name (for example, when taking Subscriber ID from Enterprise Attributes):
+There are also some exceptional cases related to selected [System Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/) in MCE (Marketing Cloud Engagement), where you need to use an underscore prefix before a name (for example, when taking Subscriber ID from Enterprise Attributes):
 
 ```sql title="There are some special column names with an underscore prefix"
 SELECT _SubscriberId AS SubscriberId

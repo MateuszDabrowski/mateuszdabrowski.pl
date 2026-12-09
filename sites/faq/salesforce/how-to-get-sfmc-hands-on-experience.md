@@ -4,18 +4,18 @@
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/how-to-get-sfmc-hands-on-experience/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-With more and more people looking to learn about Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), there are recurring questions about how to get a real-life experience with the platform. For Salesforce CRM, it is incredibly user-friendly through Trailhead Playgrounds and full Dev Orgs. Now it is also available for Marketing Cloud Next (MCN). But Salesforce Marketing Cloud Engagement and Account Engagement, unfortunately, doesn't have such options. About a decade ago, there was a brief moment when Developer Edition accounts for Salesforce Marketing Cloud Engagement were available, but now it is much more complicated. Let's talk options.
+With more and more people looking to learn about Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), there are recurring questions about how to get a real-life experience with the platform. For Salesforce CRM, it is incredibly user-friendly through Trailhead Playgrounds and full Dev Orgs. Now it is also available for Marketing Cloud Next (MCN). But Salesforce Marketing Cloud Engagement and Account Engagement, unfortunately, doesn't have such options. About a decade ago, there was a brief moment when Developer Edition accounts for Salesforce Marketing Cloud Engagement were available, but now it is much more complicated. Let's talk options.
 
 > **Note: You Should Know**
 >
-> There is an [idea to bring MCE Dev Orgs back](https://ideas.salesforce.com/s/idea/a0B8W00000GdgUZUAZ/dev-org-for-salesforce-marketing-cloud), and while I encourage voting on it, don't have high hopes.
+> There is an [idea to bring MCE (Marketing Cloud Engagement) Dev Orgs back](https://ideas.salesforce.com/s/idea/a0B8W00000GdgUZUAZ/dev-org-for-salesforce-marketing-cloud), and while I encourage voting on it, don't have high hopes.
 
 ## Access through Dev Org
 
-Salesforce Marketing Cloud Engagement and the new Marketing Cloud are not available through Salesforce Developer Edition orgs. However, you can get Marketing Cloud Account Engagement (MCAE, formerly Pardot) dev org for free by signing up [here](https://trailhead.salesforce.com/promo/orgs/pardot-de).
+Salesforce Marketing Cloud Engagement and the new Marketing Cloud are not available through Salesforce Developer Edition orgs. However, you can get Marketing Cloud Account Engagement (formerly Pardot) dev org for free by signing up [here](https://trailhead.salesforce.com/promo/orgs/pardot-de).
 
 ## Access through Trailhead Playground
 
@@ -35,7 +35,7 @@ This one is straightforward. If the company has a licence, you can try to get ac
 
 #### MCE & MCAE Demo Account
 
-Registered Salesforce Consulting Partners can request a [special non-production Marketing Cloud Engagement account](https://help.salesforce.com/s/articleView?id=000390865\&type=1) for learning, development, testing and demoing. If you work for an SF Partner, they should have that account already. If not - they can request it through Partner Program Support Case. It's a nice account with many SuperMessages, Business Units, User and features like Marketing Cloud Personalization (MCP, formerly Interaction Studio) available.
+Registered Salesforce Consulting Partners can request a [special non-production Marketing Cloud Engagement account](https://help.salesforce.com/s/articleView?id=000390865\&type=1) for learning, development, testing and demoing. If you work for an SF Partner, they should have that account already. If not - they can request it through Partner Program Support Case. It's a nice account with many SuperMessages, Business Units, User and features like Marketing Cloud Personalization (formerly Interaction Studio) available.
 
 #### MC Next Demo Account
 
@@ -63,7 +63,7 @@ Last (but definitely not least) full-access option I'm aware of is delivered by 
 
 ## Limited access through MCSnippets
 
-Yet another free option is offered by the Salesforce MVP [Pato Sapir](https://www.linkedin.com/in/patosapir). This one, however, is not full-blown access to the Marketing Cloud Engagement, but rather a set of web apps ([MC Snippets for AMPScript and SSJS](https://mcsnippets.herokuapp.com) and [MC Snippets for SQL](https://mcsnippets.herokuapp.com/sql)) that provides option to write proprietary code on the MCE Platform. Perfect for polishing your dev skills and preparing for Salesforce Marketing Cloud Engagement Developer certification.
+Yet another free option is offered by the Salesforce MVP [Pato Sapir](https://www.linkedin.com/in/patosapir). This one, however, is not full-blown access to the Marketing Cloud Engagement, but rather a set of web apps ([MC Snippets for AMPScript and SSJS](https://mcsnippets.herokuapp.com) and [MC Snippets for SQL](https://mcsnippets.herokuapp.com/sql)) that provides option to write proprietary code on the MCE Platform. Perfect for polishing your dev skills and preparing for Salesforce Marketing Cloud Engagement Developer [certification](https://mateuszdabrowski.pl/sites/faq/salesforce/how-to-get-sf-certification-vouchers/).
 
 ## Access through Mentor
 

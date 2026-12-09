@@ -9,7 +9,7 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Problem with recommended Data Extension total field length
 
-Working with Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) (or any other Marketing Automation Platform) is always the dance between optimisation and flexibility. It is easily visible when working with MCE Data Extensions.
+Working with Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) (or any other Marketing Automation Platform) is always the dance between optimisation and flexibility. It is easily visible when working with MCE (Marketing Cloud Engagement) Data Extensions.
 
 On the one hand, limiting the maximum field length is a must-have best practice. Salesforce recommends keeping the total sum of all fields length under 4000 characters. For many use cases, a tiny number. But if you want to have lean Data Extensions to query them quickly, it is the way. And in MCE, nearly everything is a query - even if you don't write a line of SQL.
 

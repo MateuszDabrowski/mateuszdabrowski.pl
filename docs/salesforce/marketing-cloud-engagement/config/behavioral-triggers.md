@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/behavioral-triggers/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Win-back your e-commerce customers with MCE Behavioral Triggers.
 
 ## MCE Behavioral Triggers
 
-Behavioral Triggers are a solution for smoothly moving abandoned engagement data from your e-commerce to Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud). They enable powerful win-back communication you can create with minimal technical knowledge in express time.
+Behavioral Triggers are a solution for smoothly moving abandoned engagement data from your e-commerce to Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud). They enable powerful win-back communication you can create with minimal technical knowledge in express time.
 
 Currently, there are three scenarios available:
 
@@ -19,7 +19,7 @@ Currently, there are three scenarios available:
 2. Abandoned Browse
 3. Abandoned Wishlist
 
-In each case, what Behavioral Triggers does is push relevant data (items left in the cart, browsed without conversion or added to wishlist) to the Einstein Backend and - after configured time - to MCE Data Extension.
+In each case, what Behavioral Triggers does is push relevant data (items left in the cart, browsed without conversion or added to wishlist) to the Einstein Backend and - after configured time - to MCE (Marketing Cloud Engagement) Data Extension.
 
 You can then leverage this data extension as both Journey Entry and a source of personalisation using built-in Behavioral Trigger Content Block. The latter allows you to use clean UI to configure dynamic content using the obtained engagement data.
 
@@ -50,6 +50,10 @@ Behavioral Triggers seems to be easy to implement, but a lot is going in the bac
 9. Once there is an event ripe for reengagement, Behavioral Trigger will put it into a system created Data Extension (one per scenario) with three data points: subscriber key, timestamp and encrypted data.
 10. Now you can use this to add the customer to a Customer Journey.
 11. In the Journey, you can use an Email with a built-in Behavioral Trigger Content Block. At the moment of sending, this block makes a call to Einstein Backend (IgoDigital) and gets the real-time state of your customer interaction. It validates that he or she did not convert to purchase in the meantime and provides all the details required for creating personalised content in the email presenting the abandoned products.
+
+![Sequence diagram titled Marketing Cloud Engagement: Behavioral Triggers, with five lanes: the customer, the e-commerce site with Collect.js, the Einstein backend (IgoDigital), Behavioral Triggers, and the Journey with its email. The customer views products, adds them to the wishlist or cart, and buys. For each, Collect.js sends an event to the Einstein backend, which stores every event: a page view for Abandoned Browse, a wishlist event for Abandoned Wishlist, a cart event for Abandoned Cart, and a purchase that blocks Abandoned Cart. In a loop, Behavioral Triggers ask the Einstein backend for events older than the configured delay of 15 minutes to 3 hours, get them back unless a later event overrides them, as a cart overrides a page view, and put each into its scenario's Data Extension, which is the Journey entry. At send, the email's content block asks the Einstein backend for the customer's live state, and it confirms no purchase since and sends the product details. The customer gets an email with the abandoned products.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-behavioral-triggers-light.webp)
+
+Diagram: the steps above as messages between the customer, your site with Collect.js, the Einstein backend, Behavioral Triggers and the Journey. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.7Vptb9s2EP4rhLoB6SAHlChRkjFsSNx0L8iAIg2WAXU-KBZtqZFFQ6TjukP---70YkuNk0iJPwyFE8CMaIrkPc_DuyOZf407Y2iZRgiFYR0zekwN0_gFHgoxa0CFjFK5jMhZNoNhUHVD8rtckVMRh3eJzMOUXObJbAackSuZ38LrBcyVwOCxQvcvpKA27TecxMgYfiqnMlmC9OcAjrlbtqaxwBe-GEPHMY01TNniMHuFlSt4otQ0YmPoUwq1X42hTbFmsRX3BYBcklP0pmK5Ok-m5coc6nwJU0qr5w8y1yO5BMXCKO3qC-QVBv0EMHnMcU16bDncD6C0bcocLAPm4TPjns2gdK3A86DkluvbUHqW5XMsA84tKH2PUnwObBpcAw9oUYoflzDdUQ3L_f29WSKlEi0eotRcxlusLK8Ci9MmWE4Jlufyp8EC4Yo8C1OjPzZ-gYHleq6PmDDO0EZmuRZixgIWIFZu9T3ntMDCg2ZY77uOi-0CBj9Y-p7vAzg_b-TThulsMJFzgGkiCMJDVomOyUimKazw48-qgZ5IMqXhoyuCzH4VguEi-f-DV0FCbsLJrcgicvTHTL5LZokO07cN6HS1yLtC53jfPXQ7XGADsM8QKTKx7ooX__6l9meJCIHwShKtiJiHSdpAbE5rsKoIfHyeZBhQwG5W2L0JZI2AsQCjyoAzwD8HwESsB7QV6iqv-W3TVEyrlj9gSwx7GUR7cHlQNXlYVZiT4ccF1L9xz_ipdwL9XgEvZpUaVEkgtMGhFqGOoUGEAZVQ-D0nA07QzmnRc4bTanemdC5vxWCVRPDq0IZhdZjPhH6yY-gUeracYgRKeJ8BAH_jvAjFhRajBOGHyD0E5k1DTqdKwIgD26kRuKwJ_TsRK2WCv1VxCm8pc5yFUaSIlmQCCjXJzXKNDuM9yJCZxk_wCqe18W_YyOEuRf6vNwqwOivgEUpL9q0W-w2vv1MB1kEBL1XAR4gYwHcsyAKyQ3IHghhnRyc3wB4MHJHTXK6UeNtLA_Z-NGD30oB90MDrNVA7gpYErqrKfiJg-xEB6yUCdhDB60WAnr8lgBFU9CPf2Q_5Ti_ynQP5e4gCYHocKgECuEnl5FaR1-jA7ayDxu5kJ7luVymUynG_Ry2QrzXWVb8dGWf2A8JPFDA7lTkReLSniEwjkY8zHYdZ6QNkNk1myxxYj0QarkEOlkvmsMuE1JCRuJ8MeGcZPEssb-ngOdXwgwwaC3-HDi6Ehi1dsfTnZJmlQinYApA01CInYAGRdyLPk0hA9REGhqJimyt20oFp_IrfEXTQlSK8fTiGUhFeSxHbTftOQXiHGPFSqXxY4o4_nMQEvADu_vEUfpydfdEiU4nMTBTROKvPCMCt5OteXsLvrIlnSPb7xQr_4CS2zO9IDk40UZAfmHVgAL41KZIDcBV1HMHv0uROEOi1yOi68x7sLzoEfXxBcOD96axwhElAPlckk5u8kKgEXjbHmdqmjLmMlhMNiYIOk1S9MCJYdF_L32ofHT570mgdDhA7SaS4sXts31AcBZcXN_gYbjYNlTp6nSICYbloXFRs74wb1xPUL47bmeM0j9ttuzhud-p7xOJmsX2K_bHoHTPfHPLaIgH-Zi47pvojzmQN3mc-WCYmGYSLRSoGZY1JVJipgRJ5MoWmMDkY859SyiC4B1cwF8sd91ebfwnYmmjz8kbBCeyGiY5b3ijYrLLRRROn1euX64VoLCJj-00J4NBIpVxslp1OdCro00hX9xp2E2dWXWvYfvNWo43z4xfQNdzWO4-NghJum5Zwe3uEG42zOhnn2juMY_xx43ZdHVVWveenzHUrq_z9WXV9f_8f)
 
 As you can see, a lot is happening, and it's time to dive deeper into each step to understand it better.
 

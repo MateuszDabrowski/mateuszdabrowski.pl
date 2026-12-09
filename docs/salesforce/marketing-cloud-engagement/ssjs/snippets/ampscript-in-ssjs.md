@@ -39,7 +39,7 @@ function ampScript(code) {
 
 > **Note: You Should Know**
 >
-> As we are using `Variable.GetValue` here, you will need to import Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) SSJS Core library at the top of your script.
+> As we are using `Variable.GetValue` here, you will need to import Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) SSJS Core library at the top of your script.
 >
 > Just add `Platform.Load('core', '1')` right after `<script runat="server">` and you are good to go!
 
@@ -58,7 +58,7 @@ var properCaseFullName = ampScript("SET @response = ProperCase(AttributeValue('f
 
 > **Note: You Should Know**
 >
-> Be sure only to use this approach if there is no equivalent SSJS solution, as mixing languages will [impact performance](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-vs-ampscript-performance/). It is crucial for code in the messages that MCE will execute on send time.
+> Be sure only to use this approach if there is no equivalent SSJS solution, as mixing languages will [impact performance](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-vs-ampscript-performance/). It is crucial for code in the messages that MCE (Marketing Cloud Engagement) will execute on send time.
 >
 > For example, if you are only planning to use ProperCase, it might be better to go the RegEx path for significant volume messaging.
 

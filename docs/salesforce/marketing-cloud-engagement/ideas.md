@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ideas/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Mobile Studio
 
 ### Locale-based SMS Blackout
 
-SMS Blackout allows blocking SMS sends in the chosen timeframe. Currently, SMS Blackout can be configured based on Account Timezone.
+In Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), SMS Blackout allows blocking SMS sends in the chosen timeframe. Currently, SMS Blackout can be configured based on Account Timezone.
 
 However, it would be much better for multi-country clients to configure the Blackout period based on the recipient's local timezone. MobilePhone locale is perfect for implementing this.
 
@@ -69,7 +69,7 @@ It works when the email is sent via Email Studio -> Email -> Content -> Send flo
 
 ### Journey Builder Script Activity
 
-Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) Journey Builder offers many out-of-the-box Activities and the possibility to create or download custom ones from AppExchange. However, there is a space between those solutions that Salesforce can cover to empower MCE users. An out-of-the-box Script Activity, similar to the one available in Automation Studio.
+Salesforce Marketing Cloud Engagement Journey Builder offers many out-of-the-box Activities and the possibility to create or download custom ones from AppExchange. However, there is a space between those solutions that Salesforce can cover to empower MCE (Marketing Cloud Engagement) users. An out-of-the-box Script Activity, similar to the one available in Automation Studio.
 
 Flexible enough to offer countless possibilities to MCE power users without the complexity of creating a custom solution with the whole hosting, scalability and security considerations.
 

@@ -4,12 +4,12 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/serverside-code-context/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Context is king. Also when coding MCP Campaign Templates. Read about all its undocumented tricks.
 
-Marketing Cloud Personalization (MCP, formerly Interaction Studio) offers flexible campaign template creation tooling with multiple [properties](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/serverside-code-properties/) and imports that help you fulfil business needs while providing a pleasant user experience for the marketer. There is also one more—undocumented—feature that can change your template from good to outstanding: the CampaignComponentContext object.
+Marketing Cloud Personalization (formerly Interaction Studio) offers flexible campaign template creation tooling with multiple [properties](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/serverside-code-properties/) and imports that help you fulfil business needs while providing a pleasant user experience for the marketer. There is also one more—undocumented—feature that can change your template from good to outstanding: the CampaignComponentContext object.
 
 > **Note: You Should Know**
 >
@@ -63,7 +63,7 @@ However, for Web Campaigns, you can do it easily within the handlebars tab, and 
 
 ## userGroup
 
-The `userGroup` string property should tell you the group assigned to the user. Well, it should. In practice, you will see there one of the two values: `Test` for users that got an A/B Test or Rule-Based experience and `testUserGroup` for those that are in the Control group (or in the Template preview pane within MCP UI).
+The `userGroup` string property should tell you the group assigned to the user. Well, it should. In practice, you will see there one of the two values: `Test` for users that got an A/B Test or Rule-Based experience and `testUserGroup` for those that are in the Control group (or in the Template preview pane within MCP (Marketing Cloud Personalization) UI).
 
 However, you will see better values in the out-of-the-box serverside payload `userGroup` property that correctly shows values like `Test`, `Default`, and `Control` and only displays `testUserGroup` during preview.
 
@@ -167,7 +167,7 @@ Returns the URL where the event originated. The cool part is that it contains th
 
 #### context.event.fields.customAttribute
 
-Apart from those always-there properties, you will also see custom attributes you passed along with the event. For example, if in the Sitemap you are passing MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) Contact Key along with the event: `actionEvent.user.attributes.sfmcContactKey = queryParameters.get('sk');` you will have `context.event.fields.sfmcContactKey` property available with that value. This is huge - it enables us to build campaigns leveraging real-time data. Use cases? Sure! Create an `hasAddedInsurance` attribute filled out by the Add to Cart event to determine whether you want to promote a cross-sell. Add the `hasMetFreeDeliveryThershold` boolean field to conditionally trigger recommendations of products that will help the customer get over the line of free delivery. The sky is the limit with those.
+Apart from those always-there properties, you will also see custom attributes you passed along with the event. For example, if in the Sitemap you are passing the Contact Key of Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) along with the event: `actionEvent.user.attributes.sfmcContactKey = queryParameters.get('sk');` you will have `context.event.fields.sfmcContactKey` property available with that value. This is huge - it enables us to build campaigns leveraging real-time data. Use cases? Sure! Create an `hasAddedInsurance` attribute filled out by the Add to Cart event to determine whether you want to promote a cross-sell. Add the `hasMetFreeDeliveryThershold` boolean field to conditionally trigger recommendations of products that will help the customer get over the line of free delivery. The sky is the limit with those.
 
 > **Note: You Should Know**
 >

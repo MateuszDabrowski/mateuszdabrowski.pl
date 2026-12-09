@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-06  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 AgentExchange (formerly AppExchange) is an app store for various Clouds within Salesforce Customer 360 platform. You will find in-house solutions from Salesforce Labs and 3rd party. Free and paid. Good and bad. But all - validated by [Salesforce Security Review](https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/security_review_guidelines.htm).
 
 The new name arrived in 2026, when Salesforce merged Slack Marketplace and Agentforce components into the same store, so agents, actions and prompt templates now sit next to the classic apps. The listings, reviews and links of the solutions below carried over unchanged.
 
-From over 4500 solutions available there, only around 100 are for [Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud)](https://appexchange.salesforce.com/category/marketing). Here, I will focus only on those I had some experience with.
+From over 4500 solutions available there, only around 100 are for [Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud)](https://appexchange.salesforce.com/category/marketing). Here, I will focus only on those I had some experience with.
 
 > **Note: You Should Know**
 >
@@ -19,7 +19,7 @@ From over 4500 solutions available there, only around 100 are for [Salesforce Ma
 
 ## When is AgentExchange worth it?
 
-Before we jump into specific solutions available in the store, let's talk about whether you should consider going through AgentExchange offerings. This question is especially relevant with how feature-packed and customizable MCE is. And not that easy to answer when you assess all decision drivers.
+Before we jump into specific solutions available in the store, let's talk about whether you should consider going through AgentExchange offerings. This question is especially relevant with how feature-packed and customizable MCE (Marketing Cloud Engagement) is. And not that easy to answer when you assess all decision drivers.
 
 ### 1. Define feature requirements
 
@@ -64,16 +64,22 @@ No luck? Before checking the paid filter in AgentExchange, there is one more app
 
 ### 4. Custom Solution
 
-A decade ago, building a custom solution for every requirement was all the rage. Since then, the platforms and their 3rd party ecosystems have grown significantly, making this approach much less tempting. Why?
+A decade ago, building a custom solution for every requirement was all the rage. Since then, the platforms and their 3rd party ecosystems have grown significantly, making this approach much less tempting. Now AI coding tools make it tempting again, as they write most of the code for you.
+
+I know it first hand. When Query Studio left AgentExchange, I built [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) with Claude Code, and it took ten days from the first version to a public release with four query tabs, lint with one-click fixes and a formatter. So is custom back in fashion? Not quite, because the code was never the whole cost of a custom solution.
 
 There are four things to consider:
 
-1. **Can you build a Custom solution?** This can be done using in-house developers or outsourced to external specialists, but you need either skills or a budget.
-2. **Will it be good enough?** If you have the means, building a custom is easy. But do you have *enough* skills or budget to make a good solution that will be user-friendly, optimized, polished and matching all your requirements?
-3. **Will it be cheaper than AgentExchange?** Sure, with enough time and money, you can build something good enough. But will it be more affordable than a similar solution available in the paid section of AgentExchange?
-4. **Will you maintain it?** Even if you answered yes to the previous three points, you must consider maintenance. In most cases, building a custom is just the beginning. Requirements change, new needs happen, platforms get updated and require refactor. With AgentExchange solutions, it *should* be much less of a worry in the long term.
+1. **Can you build a Custom solution?** This can be done using in-house developers or outsourced to external specialists, but you need either skills or a budget. AI coding tools cut how much of both you need. They don't cut it to zero - someone still has to know MCE (its APIs, Installed Packages and the quirks of SSJS) to tell the AI what to build and to notice when its code is wrong.
+2. **Will it be good enough?** If you have the means, building a custom is easy. But do you have *enough* skills or budget to make a good solution that will be user-friendly, optimized, polished and matching all your requirements? AI coding tools make the user-friendly and polished parts much cheaper, but the testing against the real platform is still on you. With SQL Studio, the code came fast. Its lint, however, needed 400 tests of the MCE SQL engine to learn what it refuses and what fails at run time with no reason given, and each release candidate goes through another round of tests in an MCE account before it ships.
+3. **Will it be cheaper than AgentExchange?** Sure, with enough time and money, you can build something good enough. But will it be more affordable than a similar solution available in the paid section of AgentExchange? Here AI coding tools changed the comparison the most. The build takes a fraction of the time it used to. That gives the subscription a much smaller number to beat. Just count the hours you spend steering the AI and reviewing its code as part of that number.
+4. **Will you maintain it?** Even if you answered yes to the previous three points, you must consider maintenance. In most cases, building a custom is just the beginning. Requirements change, new needs happen, platforms get updated and require refactor. AI makes each fix faster, but someone still has to own the tool. SQL Studio had ten releases in the two months after its first public one, and every update an account wants is a manual deployment by its admin. Nobody runs a [Salesforce Security Review](https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/security_review_guidelines.htm) on your custom solution either. Its code needs a review from your own security team, whether a person or an AI wrote it. And when the person who built it leaves, someone else has to learn it before they can fix anything. With AgentExchange solutions, it *should* be much less of a worry in the long term.
 
-While the list might look like a hard pass for custom solutions, there is a place for them. Especially on the ends of the spectrum. Simple, but lifesaving micro solutions ([Cloud Page Apps](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/), [Code Resources](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/code-resource/)) or custom behemoths aligned to all non-negotiable quirks and features of your internal processes.
+While the list might look like a hard pass for custom solutions, there is a place for them. It used to be on the ends of the spectrum: simple, but lifesaving micro solutions ([Cloud Page Apps](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/), [Code Resources](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/code-resource/)) or custom behemoths aligned to all non-negotiable quirks and features of your internal processes. With AI coding tools, the middle of the spectrum is an option too. A tool for a whole team, like SQL Studio, no longer needs a development team behind it, as long as its builder knows MCE well and plans for its maintenance.
+
+**The best candidates for a custom solution built with AI stay entirely inside MCE.** SQL Studio is one Cloud Page, two Code Resources and an Installed Package. There is no server to host, patch and secure, and no query result leaves the account. Anything that relies on external resources (your own server, a database or a third-party service) adds a much bigger maintenance cost and security risk. That might make it not worth it against a battle-tested AgentExchange solution.
+
+Scalability is another consideration. A tool built for one team has to keep working when more users, Business Units and data arrive. Inside MCE, it also has to stay within the platform's [guardrails](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/#limits-and-guardrails), like the 2 minute auto-kill in Web Studio.
 
 However, if you hit a hard "no" to any of the above questions, it's time to visit the AgentExchange again.
 
@@ -91,7 +97,9 @@ If not, it's time to update your requirements - the list of needed features or t
 
 Sounds complex? Would you rather have a visual guide? Got you covered:
 
-![Flowchart with visual representation of the When is AgentExchange Worth It? analysis process](https://mateuszdabrowski.pl/img/article/article-image-appexchange-flowchart.png)
+![Flowchart of the When is AgentExchange worth it? process. From the feature requirement, four rows of questions: available in MCE, good enough and easy enough lead to an out-of-the-box MCE solution; free in AgentExchange and good enough lead to an AgentExchange app; can you build a custom, good enough, cheaper than AgentExchange and well maintained lead to a custom solution; paid in AgentExchange, good enough and within budget lead to an AgentExchange app. Each yes moves to the next question, any no moves down to the next row, and a no in the last row leads to updating the requirements and starting again.](https://mateuszdabrowski.pl/img/article/article-image-appexchange-flowchart-light.webp)
+
+Diagram: the When is AgentExchange worth it? process, one question at a time. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.5Zpbj9pGFMe_ymjaSm1kkGcM5vKQiGUhL9kmSrZCVVWhAQ_YqteDfAlLo_3uOeNbuXiXMYkjm_JgZDP2nPObc_7HPuYL_oyHRMMMvjBp00GbYg2_hp2ZzT3kBGi0hsWbPC5t5q052go_tJETvoFR0uAsJrSM4Z0EnTnwVk41xsO_kgmDEKItPRGWYeqK7T33HxyPydDU8EYOf8TDvq7hHR4aFAwM5LEt2NgzNWzjodmHg__iIdV1GMXkrzdys4Jr_kRue8Z4AFf6eLA3g9PhLFeOu5crylkY-Rz5kASOz-NM0vAURsEcr2DAQrgWHPlF2rkLQv7QihwNtcBDl7eSIxoKmBe0Au47KxgaTz-NP9JBWPOZzzap7XjJ3OWvW9RCtP9bjOrxHcToWEQw8ZBqmLuuswkc8DX0I_4EHy0hJkS4mOuHyG750glkeJ0AI2angBgh9AVkU_PG6HYzZPneMbLRZ-a4bOFy5Hjobjx5812AkTGZUPIcML3dp-gV2p4iM84hI2eRGXqnamZvhbAQ90S0tmuOi57F1aX9qnFNWLBrBi4RqahYr0sTZH2zrI7djjqT_4jle8fE3kchEisU2hzdiEeZluiTcKMwWbo66tnK51xdz4yOXlWwTcEQKWUH1a2-YRdzUxe1CsE1QtRiXGpZmgmbYdKKsvQgxGqal8sIHj0e1DOzS8yqAmzMPLQTEVpEjmshhsaxafWNtRSdenJWyK4RyZkCU7_nqDLYbM423IcSyhpTC1J-xll-2Q1IhfxmYCV6gAfu-KHbqj00tZowkIgkOKNfUU1IRK3ud2sb5ljqNcEc0KrC7AMY0qC7tZibekGoEFwjCkKMS70cVIhr5oQ2hNkistY8rDmwcg-hPdL5H9_eRhtL9lsPcH3IO5dHOtY3i1S_Z76Ayhh19M4oQ9Xr9Aa9aYpKw208hDzXYLuP7Y_YpP0WZFBTeHHXdi4bHxnAtD_ehgv8g2Mqhq6Dp3mbOWv0boQfN4nhq7UQIZS8gwZ03t3cHxeKjRwUE_bk5pRpuwvG4Z_lj6_jBb1jns1CMEueucyO--CbxSXEkTzkM8uJwD3zuL063_FA2bVCm31nbYenrpGjYS5fhZX7puF3ccMdFl5vd9PJ7rOw-xNcBf__PuyWlidA1AjQhhCg5QlQNQKJTDeBgT73xLelQUGK5w2_H53iewC-YMuRHi25bMY-HcP4XRRlRFkW5GpZ0NIs6DWySCwupROFTp7qRN7crblKJHaWJ0DUCDRCKdMoKJERhUFQkBF7Ldhm5QQpTYNcJ43M5lIZ8oyjpzmy12eueY5kll7CgahyoI3hQC_hQFU5GI3hYFzCwVDl0IjqkStECcV8RiAKNDNv1zZNMckFPMgV86AX8KBXzMO4gIdxjTwSi0vpaKGTpyqav7KouYImdpYnQNQI0IYQoOUJUDUCjaijaR6UUIXCNCjQhPxNQbM0gZRmQa6WBS3Ngl4ji8Ti-cF_7s_iKHQzE4Dbl17v_BCVAO-evgI)
 
 Looks complex? Would you rather have an example-based walkthrough? Got you covered as well in the next chapter:
 
@@ -136,7 +144,9 @@ There are two base options for the drag and drop custom solution approach.
 
 First - generator that modifies predefined segments. It's relatively simple to build, but it allows you to make only minor adaptations of the templated query, mostly on filtering ([SQL WHERE](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-where/)). Very limited and requires hard coding for each new segment template. Not good enough and hard to maintain.
 
-Second - fully-fledged visual wrapper over SQL queries. Full power with a drag and drop interface. Sounds like a dream? Correct. Such solution requires a lot of work and testing. The cost would skyrocket well above (spoiler alert) what is available in the paid section of AgentExchange. Not worth it.
+Second - fully-fledged visual wrapper over SQL queries. Full power with a drag and drop interface. Sounds like a dream? Correct. Before AI coding tools, such a solution required a lot of work and testing, and the cost would skyrocket well above (spoiler alert) what is available in the paid section of AgentExchange. Not worth it.
+
+And now? An AI coding agent builds the drag and drop interface in a fraction of the time. The hard part is the testing, as every join, filter and aggregate it generates has to give SQL that MCE accepts and runs on your data model. With no internal resources, it's still not an option for this company. But if you have someone who knows both MCE and SQL well, it's an interesting project to have a bit of fun with.
 
 **5. Paid AgentExchange**
 
@@ -144,7 +154,9 @@ Finally, we get to the last stop. After a quick search, we can find two solution
 
 Therefore we get to the update requirements step, where the company needs to prioritize between powerful, simple and free.
 
-![Triangle with three corners - FREE, POWERFUL and SIMPLE - and three solutions: FREE and POWERFUL SQL Query Activity, FREE and SIMPLE Filtered Data Extensions, POWERFUL and SIMPLE DESelect Segment. ](https://mateuszdabrowski.pl/img/article/article-image-appexchange-segmentation.png)
+![Three overlapping ellipses for SQL Query Activity, DESelect Segment and Filtered Data Extensions. SQL Query Activity and DESelect Segment overlap at POWERFUL, SQL Query Activity and Filtered Data Extensions at FREE, and DESelect Segment and Filtered Data Extensions at SIMPLE. No area is shared by all three.](https://mateuszdabrowski.pl/img/article/article-image-appexchange-segmentation-light.webp)
+
+Diagram: each MCE segmentation option gives you two of free, powerful and simple, never all three. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.TVPLboMwEPwVa3tDFiLkUYVDJUJMVSkoD5T20OSAEqdBQg6ynWfFv3cXQpMLlmeH2dlh-YUTBB0OGR7Qcf2h6wOHN7wkkWBG1mtWTxOwnZaSs_Jwlnp3LNhBM1Nniy-Q90xv9rnFUI-aoHumCQXfDvROrSMIvhsDz_J3ke3O_ZSKbiVxLxD0PA5XOtCtIewMwcBDcE8goTcIfI8QXDPV9IPDSeoiKw0KmX2m5TbCRvrhJMapB7ylxbg1aX7Dso-gzZWdltkmt9jXc3soIa2pXRe0HvMJmx-lvq5U_bsRjUOClZdx2BP9PubaMMcilQUGslJpM2nLC71B7HX_eXFeWIkeGS3mSomLlcpgJqbld8av3WgI1ZqDlj91BYMIR_QkAceZTb_EIl5OHIe-ahg9KvFCiAYdPaHpRzKb1HhVravqDw)
 
 I hope it is now easier to find when AgentExchange can solve MCE requirements. With that, let's jump to the solutions available there.
 
@@ -223,7 +235,7 @@ It's free, made available by Salesforce Labs, and actively developed. Definitely
 
 DESelect Segment is the golden standard for the middle ground between the very limited Filtered Data Extensions and yes-code SQL Queries. Actually, "middle ground" is not fair.
 
-Over time, DESelect team polished it to cover nearly all use cases that were possible only with SQL in the past. It makes the app more of a no-code alternative to Query Activities then an enhanced Filtered Data Extensions.
+Over time, DESelect team polished it to cover nearly all use cases that were possible only with SQL in the past. It makes the app more of a no-code alternative to Query Activities than an enhanced Filtered Data Extensions.
 
 In a fully drag and drop experience, DESelect Segment can:
 
@@ -257,9 +269,9 @@ While I'm a big fan of [SQL](https://mateuszdabrowski.pl/docs/salesforce/marketi
 >
 > DESelect Segment builds the segments with SQL for you as standard Query Activities. You can see the SQL behind the scenes.
 >
-> But it doesn't use Automations. Instead, it runs the Query Activities directly from their server using API calls. The data still stays in your MCE instance, but you are not burning the \[yearly Automation execution limit]\(TODO LINK TO LICENCE LIMITS ARTICLE).
+> But it doesn't use Automations. Instead, it runs the Query Activities directly from their server using API calls. The data still stays in your MCE instance, but you are not burning the [yearly Automation execution limit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/#yearly-automation-executions).
 >
-> If you are running a lot of segments, it can singificantly offset the subscription cost of DESelect Segment.
+> If you are running a lot of segments, it can significantly offset the subscription cost of DESelect Segment.
 
 [AgentExchange](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000G0yE1UAJ) | [Website](https://deselect.com/segment/)
 
@@ -273,7 +285,7 @@ While I'm a big fan of [SQL](https://mateuszdabrowski.pl/docs/salesforce/marketi
 
 DESelect Engage is a different DESelect product from Segment - it doesn't touch *who* you send to, it caps *how often* you send to them, applying frequency capping and saturation control across campaigns and Business Units.
 
-MCE has nothing native for this and while you can implement it with complex SQL queries it will be massive amount of work, maintenance, and \[yearly Automation execution limit]\(TODO LINK TO LICENCE LIMITS ARTICLE) burn. Without it, avoiding over-messaging the same contact comes down to campaign owners informally coordinating with each other. Engage replaces that with rule-based prioritisation (transactional beats newsletter, newsletter beats ad hoc, etc) and visibility into saturation, even for contacts sitting in multiple Business Units.
+MCE has nothing native for this and while you can implement it with complex SQL queries, it will be a lot of work to design, a lot of maintenance and [yearly Automation execution limit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/#yearly-automation-executions) burn, even if an AI writes the queries for you. Without it, avoiding over-messaging the same contact comes down to campaign owners informally coordinating with each other. Engage replaces that with rule-based prioritisation (transactional beats newsletter, newsletter beats ad hoc, etc) and visibility into saturation, even for contacts sitting in multiple Business Units.
 
 If you struggle with oversaturation, Engage is worth taking a look at. Managing your marketing pressure is key to keeping your contacts engaged and your deliverability healthy.
 
@@ -291,7 +303,7 @@ DESelect Search does one thing: it searches every object in MCE - Data Extension
 
 MCE's folder-based navigation has no cross-object search at all, so "where did I put that Data Extension" usually means digging through nested folders by hand. Search replaces that with a single search box, installed once for the whole team.
 
-It's free and it solves a genuine daily annoyance. You can easily build it yourself as a \[Cloud Page App]\(TODO LINK TO CLOUD PAGE APP ARTICLE), but if you have more interesting tasks at hand, DESelect Search is a polished, ready-to-go solution.
+It's free and it solves a genuine daily annoyance. You can easily build it yourself as a [Cloud Page App](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/), but if you have more interesting tasks at hand, DESelect Search is a polished, ready-to-go solution.
 
 [AgentExchange](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000Fz2a4UAB) | [Website](https://deselect.com/search/)
 
@@ -299,7 +311,7 @@ It's free and it solves a genuine daily annoyance. You can easily build it yours
 
 ### Activation Studio
 
-![Screenshot of the Activiation Studio User Interface](https://mateuszdabrowski.pl/img/article/article-image-appexchange-activation-studio.png)
+![Screenshot of the Activation Studio User Interface](https://mateuszdabrowski.pl/img/article/article-image-appexchange-activation-studio.png)
 
 | Creator           | Pricing                                                           |
 | ----------------- | ----------------------------------------------------------------- |
@@ -309,7 +321,7 @@ Activation Studio bolts drag-and-drop segmentation, lead scoring, and lightweigh
 
 Its Segment Designer trades DESelect Segment's flexibility and power for something narrower but faster and less technical: it builds on Attribute Groups you've already defined in Contact Builder Data Designer, so relationships come pre-wired instead of hand-built. Score Designer is much more unique feature, as it adds simple lead scoring model that was always a gap for MCE.
 
-I'd reach for it over DESelect Segment specifically for smaller and less technicalMCE teams that just want to drag & drop segments on their static data model and enhance it with a built-in lead scoring.
+I'd reach for it over DESelect Segment specifically for smaller and less technical MCE teams that just want to drag & drop segments on their static data model and enhance it with a built-in lead scoring.
 
 [AgentExchange](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3u00000PurpQEAR) | [Website](https://activation-studio.com/drag-and-drop-segmentation-salesforce-marketing-cloud/)
 
@@ -327,7 +339,7 @@ That's a genuinely different approach to no-code segmentation than the drag-and-
 
 The key limitation is related to your metadata quality. AI works best when your data extensions, descriptions and fields are well-named and separated. If you have dozens of similar DEs with cryptic or duplicated columns, the AI will struggle to understand what you mean.
 
-There is a free tier, but it only covers Data Views reporting. Good for testing, or simplyfying quick reporting, but not segmentation. It also won't let you check how problematic your data model is before you pay.
+There is a free tier, but it only covers Data Views reporting. Good for testing, or simplifying quick reporting, but not segmentation. It also won't let you check how problematic your data model is before you pay.
 
 [AgentExchange](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000IknOOUAZ) | [Website](https://www.qairy.com)
 

@@ -11,7 +11,7 @@ Discover the Salesforce Marketing Cloud Engagement's Features On Demand and unlo
 
 ## What are MCE's Features On Demand?
 
-Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) is full of features straight out of the box. You can spend hours going through various panels and menus, discovering more options to make the instance your own and align it to the business needs.
+Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) is full of features straight out of the box. You can spend hours going through various panels and menus, discovering more options to make the instance your own and align it to the business needs.
 
 There is, however, a group of features that you won't be able to find. Salesforce hid them until you ask the Support (Free) or Account Executive (Paid) to unlock them. Marketing Cloud Engagement Features On Demand.
 
@@ -28,7 +28,7 @@ I always wanted to have a full list of those features but could never find it. S
 
 > **Note: You Should Know**
 >
-> This document is a living thing. Salesforce adds, deletes and updates the Features On Demand with MCE releases. I try to keep it up-to-date, but your help with this task will be appreciated.
+> This document is a living thing. Salesforce adds, deletes and updates the Features On Demand with MCE (Marketing Cloud Engagement) releases. I try to keep it up-to-date, but your help with this task will be appreciated.
 >
 > If you found anything below no longer correct or know yet another hidden MCE feature - please let me know.
 

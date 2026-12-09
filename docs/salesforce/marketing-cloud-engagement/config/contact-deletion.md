@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/contact-deletion/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-15  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Marketing Automation is as powerful as the database quality behind it. To make it good you must first remove the bad. Let's do it.
@@ -17,7 +17,7 @@ Marketing Automation is as powerful as the database quality behind it. To make i
 
 ## Contact Deletion in MCE
 
-Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) makes Contact Deletion not only easy but also powerful. The out-of-the-box solution does most of the heavy lifting, leaving us the decision of who and when should be deleted from our platform.
+Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) makes Contact Deletion not only easy but also powerful. The out-of-the-box solution does most of the heavy lifting, leaving us the decision of who and when should be deleted from our platform.
 
 But before we start the cleanup, let's see why we should do it in the first place. It's not easy to get new opted-in Contacts, so we shouldn't take removal lightly. However, there are multiple good reasons to do that:
 
@@ -28,7 +28,7 @@ But before we start the cleanup, let's see why we should do it in the first plac
 - **Deliverability**: Sending to dead or bad quality Contacts hurts your email deliverability and inbox placement.
 - **Analytics**: Bad quality data negatively impacts the quality of your analytics, making it harder to make the right decisions.
 
-Once we know why we should delete, it's time to see what exactly is the built-in MCE Contact Deletion process doing behind the scenes:
+Once we know why we should delete, it's time to see what exactly is the built-in MCE (Marketing Cloud Engagement) Contact Deletion process doing behind the scenes:
 
 1. It manages **supression period for contacts** requested for deletion:
    - Suppression in **Contact Builder** hides the contacts and blocks the possibility to create a new one with the same Contact Key.
@@ -60,6 +60,10 @@ There is also a second reason for the suppression period. Depending on the paral
 > - Triggered Send Lists » *Can be removed using [API method](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/contact-deletion/#mce-api-contact-deletion)*
 >
 > It also ignores any data that is not connected to the deleted contact by Contact Key / Subscriber Key / Contact ID, so be sure to have a proper deduplication process in place for compliance.
+
+![Flowchart titled Marketing Cloud Engagement: Contact Deletion. Three ways lead to one deletion request: manually in Contact Builder, from All Contacts, a List or a Data Extension; by API, with a Contact ID, Contact Key or Data Extension; and by Automation, a Script Activity on a pending Data Extension. Deleting in Email Studio skips this process and removes the contact from Email Studio only. The request starts a suppression period, two days by default and zero to start at once, during which the contact is hidden and blocked in Contact Builder, Email Studio, Journey Builder, Mobile Studio and Einstein. After it, the contact is deleted for good from Sendable Data Extensions, Populations, Lists, Groups, Journeys, Automations and Einstein. Left for you: Non-sendable Data Extensions (retention or scripts), Synchronized Data Extensions (in the source system), Triggered Send Lists (the API), and data not linked by Contact Key, Subscriber Key or Contact ID.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-contact-deletion-light.webp)
+
+Diagram: the three ways to request a Contact Deletion, the suppression period, and what the process deletes for good or leaves for you. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1Vhbb9s2FP4rhLYB6SAbutqKHgoksbOlS4egDtABwx5ki46JyKRAUk3Uwf99h9TFUizLCeamjR8siRf5fN93eC7-1_hihLZpRHAx7KFrDS3DNN7Dg3ZmCaygi4RlMZrSO_gZ5XUh0iwvJJrgBGukpra-chCzIvSjYr1C85v63Qsj_Lv4dUlkgq1yZ0tY00jV0kcjdDzTyNUFLBVq7MEIXc8yjRUMBjD4Fa6WBQORmk3U122v7fDyJSz4yZ6M3YtTeLpUbzCNX2FwbClzflHm5ELi9SAjJhoAkgQPihETiYiKgcCcLGEpWAhb_1IbJJwjY7PZmA1w9rPA-U4HOHe0H1wH-RrS5ejc9f0SUnB0SHBiZVOvy4Q93GK-JjRSgWUHl60xVMAc19HAAmsH2Ln6aovyqfX0GV429GFfQ1-aRUmSI0JrXzzPSBJjHqIlZ2t0liTVjDBRhK6JkIhxuFOHH00fJaaiSZ7-FOTZXkHe6KXkSVD5M4_SErOxiJLFyQMaICd4pw_F4zWEpguWgR-GrmngJCGpIMCR5BnePOHafg7XQfDNyT7P0dnNVYgeiFwBfxXfVxOzvv8D54rcN0Ot8wxqfd95FWozydY6XYRA7mzBSSqRTuNEAqkUBlNMYxXL3gS9qq4Qss3vTZ0Xar8dl5H9tEXuqIh-_qiHXFd_KnLH3vh0fFmTaxpD0MaE5zBoEl3FSrS1b5c8_-jkeS8jD68jksxkFhN2iEA_KAnUjlgTaBUEBsF-AiUH29OIF8lQkzg586Y6c1QkCsnZPZ5EYhVxDtUdkII8o59ccFCIxlMFARUYkLgHnEiuiEBlaYCgsgIN1uwLVhMYLcoIooN2azOjSV7JVBv4bXy8QyavRyaRpSkHMNvC56Cfe5bV4edj59h-PtuaBmGDExaHyIFqMBdonqMYL6MskSaykM7uIAckRegCfszjUPGM42cVUu5ps5JynNG-o1Cz9TuJY0y1T84TtrjHcUdBYbbc0kQfoAGgkO_q6Y9sDq1b5bbqZVNCgRdSh-havCO6r8bX5nLUw2WszmiTyD3-WtakrZznlu5qW16Pv9ZntDuk9IQOoH0J1cMdY3ERB2aQ8KI5cNrOeFDI3bAUWjFZPKiaDi66lxS1MHC3zamiU4_Xd3O_R5oELyXEQ35IG-9_iFP3Bp9aT_3iXINhWpmcZSH6E5pJsUcYdMJBRqozLKwXuooR70w0y-lixRklX0Fk6NNhJZwwFfiLPhqW3HJyd4c5zCvZC1HRCVScMKfaWESZRAmh6nRCDHtScl5N6o7uwp469mvmiL7zRmjdKpX_Jgxh572hJXItC1ruuimvO6uUcd1Gw2UwZxKcuNWvb2uX5kLJUrVKC07V106-cMAq42c19V77F3RPq0iCWWrfohoHK2isI8SZGuJRTDKhPKKByX4ZJvstYHJehsn58TFJNtutUA6j67S6A167_PleECfthHYQ3n6rOyBus-X3gnf9JCkcF18j5bwywH82m_8A)
 
 ### Enable Contact Deletion
 

@@ -11,9 +11,9 @@ Create, customise and enhance Marketing Cloud Engagement Send Log for debugging 
 
 ## What is Send Log
 
-Send Log is a table that captures relevant data about sends happening in the platform. In the case of Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), it is a unique Data Extension that automatically captures the data (no need for AMPScript or SSJS to populate it).
+Send Log is a table that captures relevant data about sends happening in the platform. In the case of Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), it is a unique Data Extension that automatically captures the data (no need for AMPScript or SSJS to populate it).
 
-MCE doesn't have Send Log out of the box, but you can make one yourself. On the first screen of Data Extension creation, select `Create From Template` in the `Creation Method` field. You will see a picklist with multiple templates, including `SendLog` (for Emails), [`SMSSendLog`](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#sms-send-log) and [`PushSendLog`](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/#push-send-log). If you do not see any of those templates - you might need to request this as a free [feature on demand](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/features-on-demand/).
+MCE (Marketing Cloud Engagement) doesn't have Send Log out of the box, but you can make one yourself. On the first screen of Data Extension creation, select `Create From Template` in the `Creation Method` field. You will see a picklist with multiple templates, including `SendLog` (for Emails), [`SMSSendLog`](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#sms-send-log) and [`PushSendLog`](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/#push-send-log). If you do not see any of those templates - you might need to request this as a free [feature on demand](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/features-on-demand/).
 
 Once you create it, it will automatically populate with each attempted send originating from its Business Unit.
 

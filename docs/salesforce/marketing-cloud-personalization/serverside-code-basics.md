@@ -4,12 +4,12 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/serverside-code-basics/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## MCP Serverside Code Purpose
 
-Whether you are creating a Web, Serverside or Triggered Campaign Template in the Marketing Cloud Personalization (MCP, formerly Interaction Studio), you start with the Serverside Code tab. It is the true heart of the MCP platform responsible for delivering data-driven personalisations.
+Whether you are creating a Web, Serverside or Triggered Campaign Template in the Marketing Cloud Personalization (formerly Interaction Studio), you start with the Serverside Code tab. It is the true heart of the MCP (Marketing Cloud Personalization) platform responsible for delivering data-driven personalisations.
 
 The developer can use the Serverside Code to:
 
@@ -20,7 +20,9 @@ The developer can use the Serverside Code to:
 
 to output a transformed payload containing everything needed for a unique experience for each customer.
 
-![Graph displaying the purpose of Serverside code as a centre collecting data, configuration and recommendations to output personalisation payload](https://mateuszdabrowski.pl/img/article/article-image-is-serverside-purpose.png)
+![Architecture diagram titled Marketing Cloud Personalization: Serverside Code Purpose. Profile Data, Behavioral Data and Catalog Data flow into the Serverside Code. The code works both ways with the Campaign Configuration and with Einstein Recipes. It outputs the Campaign Payload, which a Serverside Campaign delivers as is, a Triggered Campaign puts into a Data Extension, and a Web Campaign uses in its Clientside Code and Handlebars.](https://mateuszdabrowski.pl/img/article/article-image-mcp-serverside-purpose-light.webp)
+
+Diagram: the data, configuration and Einstein recommendations the Serverside Code turns into the Campaign Payload, and where each campaign type takes it. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1Vhbb9owFP4rlre9TAnLjUB5qNTSdntoNdR16qR1Qg4xYC0kUezQ0on_vuNcIBAoWYHCkJrU9rF9vu9ccuw_eIxbuoIJvLBeM7WahhV8Co3EmQWwgtpeELsoNQrx2HMCroW-0WgMfcylqA3sok4chQGnMF0iIVFvyARQHEeyK2P4Rpohh_dZKtLGrZ-pOoIJj2rZ9AVLKziUok-4ZVgKnsgXqM5l3yNuWYam4CF0NqHzGd6aBh1EjnrycbcZDOzQB6l3-kXDbJ9A60ouo-CP0NnQpE4fpE4TLuhIjZmCVIDjUTXtURAnPlc5jVgfREFNmPpDThAQXXg6nSoFhHolhHVjBULTXo9wvTUSZFf2uVmvZ8iaO0cGqaEP-WsOrRB1JWx6YqkcnGE1E3C2VQJ3Lh813AIBJXkuGul2oXUPC9fqsMZXOWsYUSlcKT4ecAwIH_CnUxkRM0Y7KSYks8WMxuSX0qg3XkXjnDSHDsmYQVJ-mTVT2usoaXMp_y2CsAvpshsOIQ2XODzPIBJvfzT2YGEvGGxg0TaNI2URYseNe6IL2XJUIrCdgtsje4HfZ4NqgQtsbcPdLAfdLrS24a5HRiFhA38Fb-kAJEOJL44W83xbvzT0nTHo0oohvCWBZvLLCWxYjZPG1ZYEkpA-lchb-pbsxe8o82GU-RXD9vhcLwdQYu8yG0C3FApryvfidCGZeAFxK_qdaa9ir26vZc9I6TNy_i7OrMs5f7PWNvxFtBdE7vrA7cwQ7t75-MzBqyU-q6mt4K_ZPFzcymaXi4iSEX8xfjM6d0mjgp18pws428JW1EWEI8ZX7mL9U405Zpw5zGMCaE8bUFYWSuiIDQZyw4qef5yWcwgv10p3ObR9G60TC8R8ESCSlBXo8klQnxc-j_sz3yN1Kib84zNcCAIlo91TZ9_m-s7BJZwJnFwZ9cXsq_zgQ9mNvsDDow6J3iD2mK8unfOyi5LaNfN_48Qwpqbpyvy-YS4fBpGcIl-qEwgRjBbuIrIiqigFJwspkhjZl4-SKQ1QDb-XQ6eJR90Qf0gEKCXn9fL-KIh9N0kYZ7IrIi6Lwa-aC8CWz2IbkRUmHDm0pfPRRmRz-WMGlp5b1GLxvRlZftYpqgxZdyg24fJoX2wCpmR3g9ktMMgk04kYgoArL6GQhlQbXSNVt-Dfa_iz0XMSYLthxKXqclldgZMS2DIjhVX_S1aWquXXkLLC_-erHiYEglio5Up2c05eqfYKfAtrHw5iqeTbHcLi0ocDWCiKdgctXfSNQf2aTv8C)
 
 ---
 

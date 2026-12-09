@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 All things Salesforce Marketing. Code and Config across Engagement, Personalization, Next and Data 360.
@@ -35,13 +35,13 @@ Salesforce Data 360 is the data platform under Marketing Cloud Next and Agentfor
 
 ### Zen of Marketing Cloud
 
-Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) is a complex and flexible tool. This combination is a dream-come-true set for enterprise Marketing Automation tools, but on the other hand, it enables mistakes and messy solutions. Find the right path to success through a best-practice fuelled checklist full of tool-based explanations and examples.
+Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) is a complex and flexible tool. This combination is a dream-come-true set for enterprise Marketing Automation tools, but on the other hand, it enables mistakes and messy solutions. Find the right path to success through a best-practice fuelled checklist full of tool-based explanations and examples.
 
 [Read about Zen of Marketing Cloud](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/zen-of-marketing-cloud/)
 
 ### MCE Config
 
-Many things in Salesforce Marketing Cloud Engagement aren't code-based but have a massive impact on the code. Permissions. System Data Views. Configuration options. Here I focus on the most important ones that are crucial for MCE developers.
+Many things in Salesforce Marketing Cloud Engagement aren't code-based but have a massive impact on the code. Permissions. System Data Views. Configuration options. Here I focus on the most important ones that are crucial for MCE (Marketing Cloud Engagement) developers.
 
 - [Licence Limits](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/)
 - [System Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/)
@@ -139,7 +139,7 @@ My sessions on various aspects of Salesforce Marketing Cloud Engagement with sum
 
 ## Marketing Cloud Personalization
 
-Salesforce Marketing Cloud Personalization (MCP, formerly Interaction Studio) is a cross-channel real-time hyper-personalisation engine in Salesforce Marketing Cloud Engagement. Behind that cool-looking description is a powerful tool that lets your company adapt every point of contact to each person. Neat!
+Salesforce Marketing Cloud Personalization (formerly Interaction Studio) is a cross-channel real-time hyper-personalisation engine in Salesforce Marketing Cloud Engagement. Behind that cool-looking description is a powerful tool that lets your company adapt every point of contact to each person. Neat!
 
 ### MC Personalization Documentation
 
@@ -179,6 +179,10 @@ Here you can find all my Salesforce IdeaExchange contributions by solution. Let'
 - [Marketing Cloud Next](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/ideas/)
 - [Marketing Cloud Engagement](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ideas/)
 - [Marketing Cloud Personalization](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/ideas/)
+
+## FAQ
+
+Answers to the questions I hear most, from the difference between the Marketing Clouds to certification vouchers, are in the [FAQ](https://mateuszdabrowski.pl/sites/category/faq/).
 
 ## Changes
 

@@ -11,7 +11,7 @@ Empower your Marketing Cloud Engagement queries with conditional SQL CASE logic.
 
 ## Conditional values with CASE
 
-`CASE` statement evaluates a list of conditions and returns one of the multiple possible result expressions. In Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) SQL CASE statements, it is especially useful when you want to select a column and modify the values within it. Perfect for translating numeric codes to descriptive ones for personalisation purposes. Excellent for standardising data (change those `1`, `true` and `on` values of opt-in to a single format).
+`CASE` statement evaluates a list of conditions and returns one of the multiple possible result expressions. In Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) SQL CASE statements, it is especially useful when you want to select a column and modify the values within it. Perfect for translating numeric codes to descriptive ones for personalisation purposes. Excellent for standardising data (change those `1`, `true` and `on` values of opt-in to a single format).
 
 ```sql {8-14}
 SELECT

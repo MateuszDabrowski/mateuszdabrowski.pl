@@ -37,7 +37,7 @@ Time to create a script that will solve the problems mentioned above. Firstly, y
 
 **Salesforce Marketing Cloud**
 
-For Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), the easiest way is to use the personalisation string. The code is straightforward:
+For Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), the easiest way is to use the personalisation string. The code is straightforward:
 
 ```html
 <ctrl:field name=ProfileAttributeName />

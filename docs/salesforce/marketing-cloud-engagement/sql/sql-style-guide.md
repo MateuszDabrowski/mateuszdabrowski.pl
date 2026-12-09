@@ -9,7 +9,7 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Query with style. Readable, bug-free code is a few shifts & spaces away.
 
-First things first: this Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) SQL style guide is highly subjective. You may use it as it is, implement only some parts of it, or ignore it altogether. There are only two rules that I believe are a must-have:
+First things first: this Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) SQL style guide is highly subjective. You may use it as it is, implement only some parts of it, or ignore it altogether. There are only two rules that I believe are a must-have:
 
 1. Be consistent across your codebase.
 2. Strive for good readability.
@@ -18,7 +18,7 @@ Everything else is preference. And you are just about to learn about mine.
 
 ## Letter Case
 
-SQL gives you much freedom regarding the type of letter case you will be using for parts of your query. Let's use this freedom to create queries that are readable and aligned in convention to other MCE programmatic languages operating on the same data.
+SQL gives you much freedom regarding the type of letter case you will be using for parts of your query. Let's use this freedom to create queries that are readable and aligned in convention to other MCE (Marketing Cloud Engagement) programmatic languages operating on the same data.
 
 ### SQL Syntax Case
 

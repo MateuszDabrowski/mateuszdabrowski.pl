@@ -9,7 +9,7 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Take control over strings with built-in SQL functions. Let the query do the job.
 
-Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) SQL implementation does not support user-defined functions. There are, however, multiple built-in functions that are useful on a day-to-day basis when working with queries.
+Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) SQL implementation does not support user-defined functions. There are, however, multiple built-in functions that are useful on a day-to-day basis when working with queries.
 
 Here, I will cover only selected string functions that I find most useful for Marketing Automation purposes. They will help you change the values, split and concatenate them, or find elements within.
 
@@ -60,7 +60,7 @@ The function returns one of the three possible values:
 2. 0 - if the value to find is not within the searched value
 3. any other digit - the index where the value to find starts within the searched value - if there are multiple occurrences, the result will show the starting index of just the first one.
 
-By default, `CHARINDEX` in MCE is case-insensitive in its searches. You can, however, enforce case sensitivity by adding `COLLATE`:
+By default, `CHARINDEX` in MCE (Marketing Cloud Engagement) is case-insensitive in its searches. You can, however, enforce case sensitivity by adding `COLLATE`:
 
 ```sql title="Case sensitive CHARINDEX search - note lack of a comma between the value and COLLATE"
 CHARINDEX('Manager', JobTitle COLLATE Latin1_General_CS_AS)

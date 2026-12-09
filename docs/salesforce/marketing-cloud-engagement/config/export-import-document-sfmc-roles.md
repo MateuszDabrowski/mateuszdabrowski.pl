@@ -9,7 +9,7 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Backup, clone, and move cross-account the Marketing Cloud Engagement roles. In seconds.
 
-While you get a set of standard user Roles in Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), those are rarely enough. Instead, they are the base on which you can create custom-tailored solutions that align with your business architecture.
+While you get a set of standard user Roles in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), those are rarely enough. Instead, they are the base on which you can create custom-tailored solutions that align with your business architecture.
 
 > **Note: You Should Know**
 >
@@ -17,7 +17,7 @@ While you get a set of standard user Roles in Marketing Cloud Engagement (MCE, f
 
 On top of that, standard Roles are silently changing from release to release as permissions come and go, so keeping track of them is crucial to have a clear picture of what your users can do.
 
-Marketing Cloud Engagement doesn't make it easy. There is no option to clone existing Roles to serve as a starting point for a new custom one. There is no option to export and import them between MCE accounts. There is no option to create good documentation on them (unless you have a kink for super long print screens).
+Marketing Cloud Engagement doesn't make it easy. There is no option to clone existing Roles to serve as a starting point for a new custom one. There is no option to export and import them between MCE (Marketing Cloud Engagement) accounts. There is no option to create good documentation on them (unless you have a kink for super long print screens).
 
 Here comes JavaScript and [Document Object Model (DOM)](https://mateuszdabrowski.pl/docs/js/js-dom/) to unlock all those scenarios.
 
