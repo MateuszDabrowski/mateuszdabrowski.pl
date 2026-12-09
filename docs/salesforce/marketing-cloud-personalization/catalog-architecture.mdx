@@ -9,6 +9,7 @@ toc_max_heading_level: 4
 ---
 
 import { LeadText } from '/src/components/LeadText.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -79,6 +80,14 @@ Cons:
 - Require you to export data in a particularly formatted .csv to :product[MCP] SFTP.
 - Not real-time (but every 15 minutes is pretty damn close, come on!).
 - Doesn't support [drill-down Category hierarchy](/docs/salesforce/marketing-cloud-personalization/ideas#full-mcp-category-hierarchy-support-for-etl) in the UI<sup>[*](#category-catalog-unique-attributes)</sup>.
+
+<Diagram
+    name="article-image-mcp-catalog-sources"
+    alt="Architecture diagram titled Marketing Cloud Personalization: Catalog: Sitemap vs ETL. In the first lane, a user views an Item on your website, the Sitemap's Web SDK reads its dataLayer, JSON-LD or HTML, and the MCP Catalog updates in real time on each view. It works only for the Items users view, and it appends only, so it cannot overwrite multistring attributes and relationships, like Category. In the second lane, your systems export a .csv in the feed format, the ETL Feed imports it from MCP SFTP, and the Catalog updates every 15 minutes at most. It upserts the whole Catalog, whatever users view, and delta files are recommended. A warning: don't mix them, because on the same Items the ETL cannot overwrite a promotable value the Sitemap set, despite its higher priority."
+    width={888}
+    height={586}
+    caption="Diagram: the two ways Items get into the Catalog, how often each one updates it, and why not to mix them."
+/>
 
 ### Recommended MCP Catalog Data Source
 
