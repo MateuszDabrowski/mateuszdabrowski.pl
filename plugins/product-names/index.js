@@ -12,14 +12,19 @@
  * each product is in the keyboard tab order: later ones take focus on tap or
  * click, so a page that says MCE thirty times does not add thirty tab stops.
  *
- * The first marker of each product on a page also gets a bracket naming the
- * other form and the name readers still search for:
- * "Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud)" or
- * "MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud)".
- * That puts the old name in the visible text for search engines, on-site
- * search and agents. Write the marker without your own "(MCE)" after it.
- * Where a bracket would read badly (before "'s", inside a compound noun),
- * write :product[Data 360]{bare} and the next marker carries it instead.
+ * The first marker of each product on a page also gets a bracket with the name
+ * readers still search for, and the first abbreviation after it gets a bracket
+ * with the full name, so no bracket carries both:
+ * "Marketing Cloud Engagement (formerly Salesforce Marketing Cloud)", later
+ * "MCE (Marketing Cloud Engagement)". A product with no old name to show gets
+ * its abbreviation at the first marker instead: "Marketing Cloud Next (MCN)".
+ * A page that opens with the abbreviation still gets both at once,
+ * "MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud)",
+ * so open with the full name. That puts the old name in the visible text for
+ * search engines, on-site search and agents. Write the marker without your
+ * own "(MCE)" after it. Where a bracket would read badly (before "'s", inside
+ * a compound noun), write :product[Data 360]{bare} and the next marker
+ * carries it instead.
  *
  * A name several products share ("Salesforce Marketing Cloud": MCE's old name,
  * the product family's old name) needs the product spelled out:
@@ -109,7 +114,8 @@ const labelOf = (node) => (node.children || []).map((child) => child.value ?? la
  *   (plain words for the markdown copies), and onUnknown(label, node).
  */
 function transformProductNames(tree, { mode = 'html', onUnknown = () => {} } = {}) {
-    const introduced = new Set();
+    const introduced = new Set(); // the first marker had its bracket
+    const explained = new Set(); // the abbreviation stood next to the full name
     const tabbable = new Set();
     const render = (node, inHeading, inLink) => {
         const label = labelOf(node);
@@ -154,16 +160,26 @@ function transformProductNames(tree, { mode = 'html', onUnknown = () => {} } = {
         if (inHeading) return [{ type: 'text', value: name }];
 
         const bare = Boolean(node.attributes && 'bare' in node.attributes);
-        const needsIntro = !bare && !introduced.has(product.id);
         const firstOnPage = !tabbable.has(product.id);
         tabbable.add(product.id);
         let intro = '';
-        if (needsIntro) {
+        if (!bare && !introduced.has(product.id)) {
             introduced.add(product.id);
-            const otherForm = short ? product.display.name : product.display.short;
             const formerly = product.popular && product.popular !== product.display.name ? `formerly ${product.popular}` : null;
-            const parts = [otherForm, formerly].filter(Boolean);
-            if (parts.length) intro = ` (${parts.join(', ')})`;
+            if (short) {
+                // Opened with the abbreviation: both brackets at once.
+                explained.add(product.id);
+                intro = ` (${[product.display.name, formerly].filter(Boolean).join(', ')})`;
+            } else if (formerly) {
+                intro = ` (${formerly})`;
+            } else if (product.display.short) {
+                explained.add(product.id);
+                intro = ` (${product.display.short})`;
+            }
+        } else if (!bare && short && !explained.has(product.id)) {
+            // The first abbreviation after the full name says what it stands for.
+            explained.add(product.id);
+            intro = ` (${product.display.name})`;
         }
         if (mode === 'text') return [{ type: 'text', value: name + intro }];
         const span = tooltip(name, firstOnPage ? '0' : '-1');
