@@ -8,6 +8,7 @@ tags: [Marketing Cloud Engagement, SQL]
 ---
 
 import { LeadText } from '/src/components/LeadText.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -32,6 +33,14 @@ So a syntax error points at the text of your query, a save error at its comments
 The syntax check passes some queries that the save or the run then refuse. A `--` comment is the most common case. For the check, the comment ends with its line. For the save, it never closes, so everything below it becomes part of the comment, as in [Errors from Line Comments](#errors-from-line-comments). So a green check in Automation Studio does not mean your Query Activity will work. My [SQL Studio](/sql-studio/) runs all three checks on every run. Its lint flags every syntax check error of my tests before anything runs, along with line comments and most of the run errors.
 
 :::
+
+<Diagram
+    name="article-image-sfmc-sql-checks"
+    alt="Flowchart titled Marketing Cloud Engagement: How MCE Checks Your Query. Your query goes through three checks in order. First, the syntax check: MCE's text check lists every problem, then SQL Server stops at the first; Validate Syntax in Automation Studio and Validate in SQL Studio show it, and its errors point at the text of your query. Second, the save check: it checks the query again with its target Data Extension and data action when you finish the Query Activity, and its errors point at comments, the target or the data action. Third, the run check: your query meets the data; the Action Log shows the reason for some failures and only a system error for others, and its errors point at the values in your data. Passing one check tells you little about the next: a line comment passes the syntax check and breaks the save."
+    width={840}
+    height={614}
+    caption="Diagram: the three checks your query goes through, where each one shows its errors, and what those errors point at."
+/>
 
 ---
 
