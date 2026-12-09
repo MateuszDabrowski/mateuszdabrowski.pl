@@ -24,7 +24,7 @@ Below you can find the MobileConnect SMS Data Views. The push channel ones are i
 
 They hold two kinds of data, though. [`_SMSMessageTracking`](#_smsmessagetracking) and [`_SMSSubscriptionLog`](#_smssubscriptionlog) log events (messages sent and received, and subscription changes), while [`_MobileAddress`](#_mobileaddress) and [`_UndeliverableSMS`](#_undeliverablesms) show only the current state of each Mobile Number.
 
-`_SMSSubscriptionLog` keeps more than 6 months of data, but Salesforce gives no retention for `_SMSMessageTracking`, so copy the messages you want to keep with a scheduled Automation. In high-volume accounts, a better idea is exporting them to an external Data Warehouse, as big copies can slow down :product[MCE].
+`_SMSSubscriptionLog` keeps more than 6 months of data, but Salesforce gives no retention for `_SMSMessageTracking`, so copy the messages you want to keep with a scheduled Automation. In high-volume accounts, a better idea is exporting them to an external Data Warehouse, as big copies can slow down :product[Marketing Cloud Engagement].
 
 The data covers all numbers on your private short and long codes, but only opted-in numbers on shared short codes.
 
