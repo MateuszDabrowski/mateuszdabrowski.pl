@@ -10,6 +10,7 @@ tags: [Marketing Cloud Engagement, SSJS, AMPScript, Snippet, Cloud Page, App, AP
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { LeadText } from '/src/components/LeadText.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -90,6 +91,14 @@ For example, for `https://abcdefghi-jklmnoprst-123456.auth.marketingcloudapis.co
 With the above pre-work completed, you can use SSJS or AMPScript on your Cloud Page to redirect to the `v2/authorize` endpoint of your Authentication Base URI before loading. It will require any visitor to log into your :product[MCE] to load your micro application. What's even better, it will automatically load it for users already logged in (micro Single Sign-On).
 
 You will need to pass `Client Id` and `Cloud Page URL` (for redirect after successful login) as query parameters to your authorisation redirect. Another necessary thing is Response Type equal to code. Finally, you can pass a State. The value of this parameter will be available after the redirect. It is excellent for recognising whether someone opened your micro application before (no state) or after (available state) logging in.
+
+<Diagram
+    name="article-image-sfmc-cloud-page-app-signin"
+    alt="Sequence diagram titled Marketing Cloud Engagement: Cloud Page App Sign-in, with three lanes: the MCE user, the Cloud Page App and MCE Authentication. The user opens the app, which redirects to v2/authorize with the Client Id, its URL and a new state. The user signs in, or passes straight through if already signed in, and MCE Authentication redirects back to the app with a code and the state. The browser reloads the app with the code. The app posts the code to v2/token with the Client Secret, and MCE Authentication returns an access token, which shows the user may use the app. Then the app loads."
+    width={624}
+    height={676}
+    caption="Diagram: how the Cloud Page App signs its user in, from the redirect to v2/authorize to the access token."
+/>
 
 <Tabs
     groupId='cloudAppCode'
