@@ -19,7 +19,7 @@ So you have Salesforce CRM & :product[Marketing Cloud Engagement] and want to in
 
 Unfortunately, :product[MCE] is not (yet?) on the same Lightning Platform as the Salesforce CRM (be it Sales Cloud, Service Cloud, Health Cloud or what-have-you). It means that the data from one tool is not available out-of-the-box in the other for instant use.
 
-Fortunately, an out-of-the-box integration suite made by Salesforce called Marketing Cloud Connect (MCC) lets you use those tools in tandem. It offers many features ranging from simple data sync between the platforms, through dedicated Journey Builder activities and AMPScript functions, to reporting feedback loop and extended marketing features for the CRM. Using it also means no need for custom API calls eating up the licence limits.
+Fortunately, an out-of-the-box integration suite made by Salesforce called Marketing Cloud Connect (MCC) lets you use those tools in tandem. It offers many features ranging from simple data sync between the platforms, through [dedicated Journey Builder activities](/docs/salesforce/marketing-cloud-engagement/config/webinars/mce-salesforce-data-in-journey-builder.mdx) and AMPScript functions, to reporting feedback loop and extended marketing features for the CRM. Using it also means no need for custom API calls eating up the [licence limits](/docs/salesforce/marketing-cloud-engagement/config/licence-limits.mdx#yearly-api-calls).
 
 The connector is flexible and provides a wide range of configuration options to meet your organisation's needs. That's perfect, but it also means you must architect how you want the connection to work. It is especially true for the very initial step of deciding on the integration approach between the CRM(s) and :product[MCE](s), as configuration won't be (easily or even at all) reversible after the initial choice is made.
 
@@ -59,7 +59,7 @@ Disconnecting MCC Integration | On Parent for whole :product[MCE] | On per Busin
 On top of the differences showcased above, there are a few other things that you should keep in mind:
 
 1. You can change Single-Org to Multi-Org anytime (existing integration will stay at Parent BU). You cannot change Multi-Org to Single-Org.
-2. All Contact, Lead and User Synchronized Data Extensions records will be automatically added to the All Contacts list and counted against your licence limit.
+2. All Contact, Lead and User Synchronized Data Extensions records will be automatically added to the All Contacts list and counted against your [licence limit](/docs/salesforce/marketing-cloud-engagement/config/licence-limits.mdx#contacts).
 3. With Multi-Org, you need to manage the duplicate Subscribers risk. If the same Contact, Lead or User exists in multiple integrated SF Orgs, it will have a different Contact ID in each of them and thus will be created as a separate Contact in :product[MCE].
 4. You can only partially limit access to data between Business Units. There are some options to make data belonging to other BUs harder to see (like All Subscribers List filters or denied Shared Data Extensions permissions). Still, in the end, someone determined will be able to access the data, for example, through AMPScript/SSJS/SQL. The only currently available approach to fully silo the data is to have separate Salesforce :product[MCE] Accounts.
 5. You cannot connect multiple Salesforce CRM Orgs to a single :product[MCE] Business Unit (unless you do it partially via the [API](#api-extended-single-org-setup) or using [merge org pattern](#merge-org-setup)).
@@ -285,7 +285,7 @@ Synchronised Data Extensions are fantastic - they get updated every 15 minutes w
 
 Moreover, if you use a Multi-Org setup, Synchronised Data Extensions from subsequent integrations get a numeric suffix in their name. When the integration breaks, their name might change to a different suffix, breaking all your SQL queries.
 
-I recommend creating Master Data Extensions that will capture all the needed data points from Synchronized Data Extensions and keep them updated with Automation Studio Query Activities. Then, use those Master Data Extensions for all your Journey, segmentation and decisioning needs instead of directly pulling from Synchronized DEs.
+I recommend creating Master Data Extensions that will capture all the needed data points from Synchronized Data Extensions and keep them updated with Automation Studio [Query Activities](/docs/salesforce/marketing-cloud-engagement/sql/sql-basics.mdx). Then, use those Master Data Extensions for all your Journey, segmentation and decisioning needs instead of directly pulling from Synchronized DEs.
 
 This approach will provide two security layers:
 
