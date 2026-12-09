@@ -883,7 +883,7 @@ module.exports = {
                         to: '/docs/category/salesforce/marketing-cloud-engagement/',
                     },
                     {
-                        from: ['/docs/tags/interaction-studio/'],
+                        from: ['/docs/tags/interaction-studio/', '/sites/tags/interaction-studio/'],
                         to: '/docs/tags/marketing-cloud-personalization/',
                     },
                     {
