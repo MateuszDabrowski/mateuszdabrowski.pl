@@ -12,6 +12,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { LeadText } from '/src/components/LeadText.js';
 import { ButtonRow } from '/src/components/Buttons.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText content="Dive deep into System Data Views - the backend Marketing Cloud Engagement data. Actionable pearls await." />
 
@@ -24,6 +25,16 @@ Data Views have **data retention settings set to 6 months**. If you want to stor
 Be careful, however, as some of the System Data Views can get absurdly big quick, and making copies within your :product[MCE] Instance may lead to performance issues. In such cases, a much better idea might be to export that data on a scheduled basis to an external Data Warehouse.
 
 Another important point related to Data Views is always knowing which Data View you genuinely want to use. For example, in most cases, you will be interested in parent-level [`_Subscribers`](#_subscribers) Data View, which means you will need to use the [`Ent.`](/docs/salesforce/marketing-cloud-engagement/sql/sql-from.mdx#enterprise-data-extension) prefix in your query.
+
+Most reports you build will join a few Data Views, and the keys for those joins are spread over the notes for each view below, so the diagram puts them in one place. **You will use `JobID` and `SubscriberID` in most of your joins.** The email tracking Data Views meet [`_Job`](#_job) on the first and [`_Subscribers`](#_subscribers) on the second, while the Journey and Automation Data Views reach the email data through `_Job`.
+
+<Diagram
+    name="article-image-sfmc-system-data-views"
+    alt="Data model of Marketing Cloud Engagement System Data Views in three columns. Left, the views that send an email: _AutomationInstance joins _AutomationActivityInstance on AutomationInstanceID, _AutomationActivityInstance joins _Job on JobID, _Job joins _JourneyActivity on TriggererSendDefinitionObjectID to JourneyActivityObjectID, and _JourneyActivity joins _Journey on VersionID. Middle, the tracking views _Sent, _Open, _Click, _Bounce, _Complaint and _Unsubscribe, each with JobID, ListID, BatchID and SubscriberID, join _Job on JobID. Right, those six views, _ListSubscribers and _BusinessUnitUnsubscribes join _Subscribers on SubscriberID, and _EnterpriseAttribute joins it on _SubscriberID."
+    width={1038}
+    height={1012}
+    caption="Diagram: the keys that join the System Data Views below, from the Automations and Journeys that send an email, through its tracking events, to the subscriber."
+/>
 
 :::note You Should Know
 
@@ -232,7 +243,7 @@ SendClassification | The custom name of send classification for the job | Text |
 ResolveLinksWithCurrentData | If the job resolved links with current data | Boolean |
 EmailSendDefinition | The email send definition used in the job | Text | X
 DeduplicateByEmail | Whether the email addresses in the job are used to deduplicate subscribers | Boolean |
-TriggererSendDefinitionObjectID | The object ID for the triggered send definition | Number | X
+TriggererSendDefinitionObjectID | The object ID for the triggered send definition | Text | X
 TriggeredSendCustomerKey | The customer key for the triggered send | Text | X
 
 </TabItem>
