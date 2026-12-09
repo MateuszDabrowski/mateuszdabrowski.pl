@@ -10,6 +10,7 @@ toc_max_heading_level: 4
 
 import { LeadText } from '/src/components/LeadText.js';
 import { Button } from '/src/components/Buttons.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText content="Marketing Automation is as powerful as the database quality behind it. To make it good you must first remove the bad. Let's do it." />
 
@@ -66,6 +67,14 @@ Few places are not targeted by the out-of-the-box :product[MCE] Contact Deletion
 It also ignores any data that is not connected to the deleted contact by Contact Key / Subscriber Key / Contact ID, so be sure to have a proper deduplication process in place for compliance.
 
 :::
+
+<Diagram
+    name="article-image-sfmc-contact-deletion"
+    alt="Flowchart titled Marketing Cloud Engagement: Contact Deletion. Three ways lead to one deletion request: manually in Contact Builder, from All Contacts, a List or a Data Extension; by API, with a Contact ID, Contact Key or Data Extension; and by Automation, a Script Activity on a pending Data Extension. Deleting in Email Studio skips this process and removes the contact from Email Studio only. The request starts a suppression period, two days by default and zero to start at once, during which the contact is hidden and blocked in Contact Builder, Email Studio, Journey Builder, Mobile Studio and Einstein. After it, the contact is deleted for good from Sendable Data Extensions, Populations, Lists, Groups, Journeys, Automations and Einstein. Left for you: Non-sendable Data Extensions (retention or scripts), Synchronized Data Extensions (in the source system), Triggered Send Lists (the API), and data not linked by Contact Key, Subscriber Key or Contact ID."
+    width={844}
+    height={698}
+    caption="Diagram: the three ways to request a Contact Deletion, the suppression period, and what the process deletes for good or leaves for you."
+/>
 
 ### Enable Contact Deletion
 
