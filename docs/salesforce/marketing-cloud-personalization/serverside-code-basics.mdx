@@ -12,7 +12,7 @@ import { LeadText } from '/src/components/LeadText.js';
 import { Button } from '/src/components/Buttons.js';
 import DocCardList from '@theme/DocCardList';
 import Image from '@theme/IdealImage';
-import purpose from '/static/img/article/article-image-is-serverside-purpose.png';
+import Diagram from '/src/components/Diagram.jsx';
 import templateUi from '/static/img/article/article-image-is-serverside-template-ui.png';
 
 <LeadText />
@@ -30,7 +30,13 @@ The developer can use the Serverside Code to:
 
 to output a transformed payload containing everything needed for a unique experience for each customer.
 
-<Image img={purpose} alt='Graph displaying the purpose of Serverside code as a centre collecting data, configuration and recommendations to output personalisation payload'/>
+<Diagram
+    name="article-image-mcp-serverside-purpose"
+    alt="Architecture diagram titled Marketing Cloud Personalization: Serverside Code Purpose. Profile Data, Behavioral Data and Catalog Data flow into the Serverside Code. The code works both ways with the Campaign Configuration and with Einstein Recipes. It outputs the Campaign Payload, which a Serverside Campaign delivers as is, a Triggered Campaign puts into a Data Extension, and a Web Campaign uses in its Clientside Code and Handlebars."
+    width={940}
+    height={626}
+    caption="Diagram: the data, configuration and Einstein recommendations the Serverside Code turns into the Campaign Payload, and where each campaign type takes it."
+/>
 
 ---
 
