@@ -21,7 +21,8 @@
  *   alt       - what the diagram shows
  *   width     - the diagram's width in px, as drawn at 1x
  *   height    - the diagram's height in px, as drawn at 1x
- *   caption   - the caption under the diagram, such as "Diagram: ..."
+ *   caption   - the caption under the diagram, such as "Diagram: ...". Its leading "Diagram"
+ *               links to the Diagramforce page on this site, except on that page itself.
  *   aside     - something to show on the panel, right of the diagram, such as a map
  *               of the whole flow (see DiagramWithMap.jsx)
  *   link      - the diagram's link, in place of the one in diagramforceLinks.js.
@@ -33,8 +34,10 @@
  */
 import React from 'react';
 import ThemedImage from '@theme/ThemedImage';
+import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useIsBrowser from '@docusaurus/useIsBrowser';
+import { useLocation } from '@docusaurus/router';
 import { useColorMode } from '@docusaurus/theme-common';
 import diagramforceLinks from '../data/diagramforceLinks';
 import styles from './Diagram.module.css';
@@ -46,6 +49,22 @@ export const themed = (base) => ({ light: `${base}-light.webp`, dark: `${base}-d
 // (463 KB on the Diagramforce page, 665 KB on Credit Consumption Alerts, measured 29 November
 // 2026). Lazy, a browser skips the hidden theme and fetches a diagram as the reader nears it.
 export const LAZY = { loading: 'lazy', decoding: 'async' };
+
+// Every Diagram is drawn in Diagramforce, so the caption's leading "Diagram" points readers, and
+// search engines, at the app's page. The "Open in Diagramforce" button keeps opening the diagram.
+const APP_PAGE = '/diagramforce/';
+const PREFIX = 'Diagram:';
+
+function Caption({ text }) {
+  const { pathname } = useLocation();
+  const onAppPage = pathname.replace(/\/*$/, '/') === APP_PAGE;
+  if (onAppPage || typeof text !== 'string' || !text.startsWith(PREFIX)) return text;
+  return (
+    <>
+      <Link to={APP_PAGE}>Diagram</Link>:{text.slice(PREFIX.length)}
+    </>
+  );
+}
 
 export default function Diagram({ name, src, alt, width, height, caption, aside, link: ownLink, linkDark }) {
   const base = useBaseUrl(src ?? `/img/article/${name}`);
@@ -65,7 +84,11 @@ export default function Diagram({ name, src, alt, width, height, caption, aside,
       </div>
       {(caption || link) && (
         <figcaption className={styles.footer}>
-          {caption && <span className={styles.caption}>{caption}</span>}
+          {caption && (
+            <span className={styles.caption}>
+              <Caption text={caption} />
+            </span>
+          )}
           {link && (
             <a
               className={styles.open}
