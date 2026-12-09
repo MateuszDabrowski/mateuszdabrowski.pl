@@ -14,6 +14,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import DocCardList from '@theme/DocCardList';
 import { DownloadFile } from '/src/components/DownloadFile.jsx';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText content="SELECT your data FROM Salesforce Marketing Cloud Engagement WHERE drag-and-drop Filters are not enough." />
 
@@ -542,9 +543,17 @@ Sooner or later, :product[MCE] will refuse one of your queries, sometimes with a
 
 One of the key things to remember when building more complex queries is the order of operations, as it will decide what is in the output:
 
-[`FROM`](/docs/salesforce/marketing-cloud-engagement/sql/sql-from.mdx) > [`WHERE`](/docs/salesforce/marketing-cloud-engagement/sql/sql-where.mdx) > [`GROUP BY`](/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions.mdx#group-by) > [`HAVING`](/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions.mdx#having) > [window functions](/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions.mdx) > [`DISTINCT`](/docs/salesforce/marketing-cloud-engagement/sql/sql-select.mdx#distinct) > [`ORDER BY`](/docs/salesforce/marketing-cloud-engagement/sql/sql-select.mdx#top-with-order-by)
+[`FROM`](/docs/salesforce/marketing-cloud-engagement/sql/sql-from.mdx) > [`WHERE`](/docs/salesforce/marketing-cloud-engagement/sql/sql-where.mdx) > [`GROUP BY`](/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions.mdx#group-by) > [`HAVING`](/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions.mdx#having) > [`SELECT`](/docs/salesforce/marketing-cloud-engagement/sql/sql-select.mdx) with [window functions](/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions.mdx) > [`DISTINCT`](/docs/salesforce/marketing-cloud-engagement/sql/sql-select.mdx#distinct) > [`ORDER BY`](/docs/salesforce/marketing-cloud-engagement/sql/sql-select.mdx#top-with-order-by) > [`TOP`](/docs/salesforce/marketing-cloud-engagement/sql/sql-select.mdx#top)
 
 It means that rows filtered with `WHERE` will not be considered for `GROUP BY` and that `DISTINCT` deduplication will be applied to results grouped and filtered by `HAVING` - not the source data. Window functions see only the rows left after `HAVING`, which is why filtering on them needs a [subquery](/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions.mdx#row_number).
+
+<Diagram
+    name="article-image-sfmc-sql-order"
+    alt="Flowchart titled Marketing Cloud Engagement: SQL Order of Operations. FROM and SELECT are always in a query, the rest are optional. As you write it: SELECT runs 5th, DISTINCT 6th and TOP 8th, then FROM runs 1st, WHERE 2nd, GROUP BY 3rd, HAVING 4th and ORDER BY 7th. As it runs: 1. FROM reads the tables and joins them. 2. WHERE keeps the rows that match, and the rows it removes never reach GROUP BY. 3. GROUP BY groups the rows. 4. HAVING keeps the groups that match. 5. SELECT computes the columns and window functions; window functions see only the rows HAVING kept, so filter on them in a subquery. 6. DISTINCT removes duplicate rows, from the grouped and filtered result, not the source data. 7. ORDER BY sorts the rows, and in MCE it fails without TOP. 8. TOP keeps the first rows in that order."
+    width={704}
+    height={914}
+    caption="Diagram: the clauses in the order you write them and in the order they run, with what each step does to the rows."
+/>
 
 ## All SQL Guides
 
