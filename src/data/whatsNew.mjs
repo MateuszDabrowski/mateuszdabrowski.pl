@@ -33,6 +33,13 @@
  */
 export const whatsNew = [
     {
+        date: '2026-12-09',
+        kind: 'App',
+        title: 'Diagramforce 1.30',
+        url: '/diagramforce/',
+        description: 'Free Salesforce diagramming in your browser, plus a Claude plugin that turns your org\'s metadata into editable diagrams. New: Data 360 semantic models and their metrics as diagrams, Gantt plans in days instead of dates, Venns for UNION, INTERSECT and EXCEPT, and over a dozen smaller improvements and fixes.',
+    },
+    {
         date: '2026-12-04',
         kind: 'App',
         title: 'Diagramforce 1.29',
