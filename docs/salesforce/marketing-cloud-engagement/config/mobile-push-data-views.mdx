@@ -11,6 +11,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { LeadText } from '/src/components/LeadText.js';
 import { ButtonRow } from '/src/components/Buttons.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -19,6 +20,16 @@ import { ButtonRow } from '/src/components/Buttons.js';
 MobilePush Data Views work the same way as the [System Data Views](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx#data-views-basics) you know from emails, journeys and automations. They are built-in backend tables that you **cannot change**, but can freely use in SQL queries for quick reports or to feed your own Data Extensions.
 
 Below you can find the MobilePush Data Views. The SMS channel ones are in the [Mobile Connect Data Views article](docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views.mdx), and the [Email Studio](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx#subscriber-data-views), [Journey Builder](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx#journey-data-views) and [Automation Studio](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx#automation-data-views) ones in the [System Data Views article](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx).
+
+MobilePush has only two Data Views and none for engagement, so the diagram also shows the data you will join them with: the [Push Send Log](#push-send-log), the [MobilePush Detail Extract](#mobilepush-detail-extract) and the Journey Data Views. **The Device ID connects push data to [`_PushAddress`](#_pushaddress)**, because MobilePush assigns its data to the device, not the Contact. The Journey Data Views hold no push IDs, so you can reach them only by the [message name](#journey-builder).
+
+<Diagram
+    name="article-image-sfmc-mobilepush-data-views"
+    alt="Data model of the Marketing Cloud Engagement MobilePush Data Views and the data around them, with the MobilePush Detail Extract Data Extension in the middle. On the left, its PushJobId, RequestId and DeviceId match the Push Send Log's PushJobID, PushTriggeredSendRequestID and DeviceId one to one, and its MessageName matches the ActivityName of _JourneyActivity by name only, shown dashed. _JourneyActivity joins _Journey on VersionID. On the right, its DeviceId joins _PushAddress on _DeviceID, and _PushTag joins _PushAddress on both _DeviceID and _APID. _PushAddress also holds _ContactID."
+    width={1014}
+    height={622}
+    caption="Diagram: how the two MobilePush Data Views join the MobilePush Detail Extract, the Push Send Log and, by message name only, the Journey Data Views."
+/>
 
 :::note You Should Know
 
