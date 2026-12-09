@@ -228,7 +228,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
     agents (one query result, or an agent's planner file, drawn as an Architecture diagram), a SQL
     query (a Data Mapping with the join Venn), a Data 360 calculated insight (its SQL as the same
     mapping, the insight's columns marked dimension or measure) and five Data 360 lists for the
-    latency timeline (a Gantt chart in hours, also a template: Data 360 Latency Timeline). The New
+    latency timeline (a Gantt chart in hours, also a template: Data 360 Latency Timeline). Since 1.30
+    Load also takes a Data 360 semantic model (one REST response, drawn as a data model of its objects,
+    logical views and joins, or as lineage from each metric through its calculated fields to the object
+    fields it reads). The New
     Diagram tiles below keep the app's own texts, which 1.29 did not change. "Agentforce" is
     :product[Agentforce]{of=agentforce-360 as-written}: of= because the name is shared, as-written so it
     reads "Agentforce agents" as the app writes it, with the name history on hover (the author, 4 December 2026). The app's own words are in its Help >
@@ -244,6 +247,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <li>Takes the Flow's <code>.flow-meta.xml</code> source file or its Tooling API response, and detects the format itself</li>
   <li>Draws your objects as a data model from one pasted query result, and your :product[Data 360] data model objects from one REST response</li>
   <li>Draws a :product[Data 360] batch data transform as on the transform canvas - inputs, filters, joins, aggregates and outputs, each card holding its settings</li>
+  <li>Draws a :product[Data 360] semantic model as a data model of its objects, logical views and joins, or traces each of its metrics to the object fields it reads</li>
   <li>Does the same for :product[Data 360] mappings, a data graph, a context definition and the role hierarchy</li>
   <li>Maps your :product[Agentforce]{of=agentforce-360 as-written} agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call</li>
   <li>Draws a timeline in hours of when a new :product[Data 360] record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through</li>
