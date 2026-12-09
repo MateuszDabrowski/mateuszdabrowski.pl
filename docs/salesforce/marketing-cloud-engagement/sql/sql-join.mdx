@@ -17,7 +17,7 @@ import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText content="Data Extensions. System Data Views. With the JOIN statement, use one query to rule them all." />
 
-There are cases where all you need is to pull (and maybe transform) data [`FROM`](/docs/salesforce/marketing-cloud-engagement/sql/sql-from.mdx) a single Data Extension. But the real magic of SQL is visible when you need to combine information from multiple data points. Here comes the `JOIN` statement.
+There are cases where all you need is to pull (and maybe transform) data [`FROM`](/docs/salesforce/marketing-cloud-engagement/sql/sql-from.mdx) a single Data Extension. But the real magic of SQL in :product[Marketing Cloud Engagement] is visible when you need to combine information from multiple data points. Here comes the `JOIN` statement.
 
 ```sql {6-7} title="Check who opened the email and when by querying the _Open System Data View"
 SELECT
@@ -229,7 +229,7 @@ SELECT
     , pc.CategoryName   AS ParentCategory
 FROM WristwatchesDE             AS c
     INNER JOIN WristwatchesDE   AS pc
-        ON pc.ParentCategoryID = c.CategoryID
+        ON c.ParentCategoryID = pc.CategoryID
 ```
 
 Output Data Extension:
@@ -272,7 +272,7 @@ Thinking about how much easier it would be with a neat visual cheat sheet? Perfe
 
 I was writing a lot about the various `JOIN` statements, but there is also the `ON` element. We use it to define the relationship between the joined data sources. It tells the query which value it should consider to decide whether the record is available in both columns.
 
-In our example, we used `ON de.SubscriberKey = o.SubscriberKey` that takes the SubscriberKey from the Data Extension and the System Data View and matches the rows based on it. You can use any other but always think about edge cases. Is the email address always unique? It is a very similar experience to what you do in the :product[MCE] Data Designer.
+In our example, we used `ON wel.SubscriberKey = o.SubscriberKey` that takes the SubscriberKey from the Data Extension and the System Data View and matches the rows based on it. You can use any other but always think about edge cases. Is the email address always unique? It is a very similar experience to what you do in the :product[MCE] Data Designer.
 
 This column does not have to be the Primary Key of the Data Extension or System Data View. You can select any as long as its values have a match in the second source.
 
@@ -485,7 +485,7 @@ By default, the `UNION` will ignore duplicates. If you want to keep them, use `U
 SELECT
       jan.SubscriberKey
     , jan.EmailAddress
-FROM JanuaryEventParticipantsSegment AS jan
+FROM JanuaryEventParticipants AS jan
 
 UNION ALL
 
