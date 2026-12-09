@@ -9,13 +9,13 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 To catch, or not to catch, that is debugging.
 
-When you start working with programmatic languages in Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), you will quickly become close friends with the Error 500 page. And if you beat it and go forward with the code and official documentation, you will fall in love with unexpected errors in functions and API responses. How to survive those?
+When you start working with programmatic languages in Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), you will quickly become close friends with the Error 500 page. And if you beat it and go forward with the code and official documentation, you will fall in love with unexpected errors in functions and API responses. How to survive those?
 
 ---
 
 ## SSJS Testing Ground
 
-Before diving deep into errors, let's talk about where to write the SSJS. The language is useful in many places within the MCE ecosystem. Among else in:
+Before diving deep into errors, let's talk about where to write the SSJS. The language is useful in many places within the MCE (Marketing Cloud Engagement) ecosystem. Among else in:
 
 - Cloud Pages (Web Studio)
 - [Code Resources](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/code-resource/) (Web Studio -> Content Builder)

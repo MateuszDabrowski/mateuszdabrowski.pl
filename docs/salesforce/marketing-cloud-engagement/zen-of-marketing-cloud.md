@@ -11,7 +11,7 @@ Salesforce Marketing Cloud implementation, development and operations Best Pract
 
 I'm a massive fan of Tim Peters' [PEP20 - Zen of Python](https://www.python.org/dev/peps/pep-0020/). In 19 short lines, he described his recommendations for writing good Python code. The outcome transcended the specific language, and I see it as a universal guide on software engineering.
 
-In this article, I share my Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) adaptation and interpretation of this pearl. Expect some modifications to the original text (minimal, as most of the recommendations are perfectly valid for our Marketing Automation world), followed by my comments on how particular lines can benefit MCE practice.
+In this article, I share my Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) adaptation and interpretation of this pearl. Expect some modifications to the original text (minimal, as most of the recommendations are perfectly valid for our Marketing Automation world), followed by my comments on how particular lines can benefit MCE (Marketing Cloud Engagement) practice.
 
 ## Zen of Marketing Cloud
 

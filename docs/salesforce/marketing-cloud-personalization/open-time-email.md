@@ -4,16 +4,16 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/open-time-email/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## What is Open Time Email Campaign
 
-In short, Open Time Email Campaign in Marketing Cloud Personalization (MCP, formerly Interaction Studio) is a solution for providing **always up-to-date**, personalised recommendations to your customers.
+In short, Open Time Email Campaign in Marketing Cloud Personalization (formerly Interaction Studio) is a solution for providing **always up-to-date**, personalised recommendations to your customers.
 
 The general rule of email communication is that the moment you send the email, you lose control and cannot make any changes (just like with paper mail). There are, however, two exceptions:
 
-1. **Links** - you cannot change the URL used in the email, but (if you use wrapper/tracking links), you can change the final target URL. In Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud), it is done via [updating Job Links](https://help.salesforce.com/s/articleView?id=sf.mc_es_update_joblinks_overview.htm).
+1. **Links** - you cannot change the URL used in the email, but (if you use wrapper/tracking links), you can change the final target URL. In Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), it is done via [updating Job Links](https://help.salesforce.com/s/articleView?id=sf.mc_es_update_joblinks_overview.htm).
 2. **Images** - you cannot change the URL of the image used in the email, but you can change the image that is hosted behind that URL. It is precisely what the Open Time Email feature in MC Personalization is all about.
 
 It consists of two parts. In **Open Time Email Template**, you define the format of the recommendation (dimensions, content, personalisations). Then in **Open Time Email Campaign**, you use that template with selected recommendations logic (Einstein Recipe) to automatically generate HTML that will render the ever-updating Next Best Action in your emails. But...
@@ -24,11 +24,17 @@ There are three caveats:
 2. Some inboxes cache images. In this case, the customer might not see the updates to the recommendation, or they might be delayed.
 3. Apple Mail Privacy blocks the magic behind the Open Time Email and falls back to a static recommendation generated on send time.
 
+How does it work? MCP (Marketing Cloud Personalization) doesn't render anything at open time. It prepares an image of every Item when you publish the template and stores them on its CDN. The open only picks which of those images to show. It means that an Item update can take a while to reach your emails. MCP [refreshes the images](https://help.salesforce.com/s/articleView?id=mktg.mc_pers_email_campaign_about.htm\&type=5) of up to 10,000 changed Items of each type every 10 minutes, leaving the rest for later runs, and inboxes may cache an image for 5 or more minutes.
+
+![Process diagram titled Marketing Cloud Personalization: Open Time Email, in two columns. Before the open: you publish the template and MCP generates an image of every Item of its type, which it keeps as Item images on the Personalization CDN; when an Item changes, MCP refreshes its image, up to 10,000 Items of a type every 10 minutes. At the open: the customer opens the email, the inbox asks for the image, MCP picks the Items with the Einstein Recipe, and MCP serves the stored images of the picked Items from the CDN. Inboxes may cache an image for 5 or more minutes.](https://mateuszdabrowski.pl/img/article/article-image-mcp-open-time-email-light.webp)
+
+Diagram: MCP prepares the Item images before the open, and the open only picks which ones to show. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1ZhbT9swFMe_iuVtEpuSKtem9GESdDAhjW1CSNs07cGkLrWUJpHjAGXqd985zqW3QAOitOtDorhxcv4_n5vzl97Qvm1QBidqd1yrY1GDfoQL7cwKqJBBlORDUiwKi8S9Ftcn31IeE3RvcjJhIoJpqKByEqOCeo7kK0Wf8d0D2v9dWKCEirhVzlxaXIOmeOsd7TueQad4AmszHLulfc-xDDqGwR4M3sPZsmCA4b8RHi432w9vGMFdb-xPgTs4hKtTfIxBP8BgYKFN79Cmaab4xMyFQUyQE3GzGDFIxuLMzLgUI7gVzISpP3GCgoCis9nMWFBot1LoOw0K3e7DCtcXQCs67R67vl8q6r24ojFnw3ZLZuvlqRS51uY1O-ajRHKixpwkIK5UdMPkgWkqeJGZSnB2OX1fqLODF1IHauDpPyRLF42dsLsvkEoGSQ7Zq-8alEeRSDMBipTM-WyZyYZF1gv6LChH6v8DkuZXkcjGcySnUXJ7yeVExAzL0LqvBN0GLN46lmM8LEfuxdLVD3hYx4d5NcBfSU5KgzRJkJ9GmH-rgNG_kqBfEOw-leAKLxqyKDy4JSZxeu_pKjrnEXTXHKpXYd0Cu-91Wl3Ni90mf-p6j4Bz9a8CF3jBYXBagzNoh_YhaxhwXIR4PvhOKtMywmKiqw5JRoTfcDklZ4AEr4TKiJqmewo3HMYtubqB81SudeK9WLp6nKvmpllmJIm1f65UKjL49LWuVgP7xLH3habkI8lXo_xBol4jUT344p5aWgZM0R81XoPkKVEJsS0DXqX9NUOHZdpdSy-2LQIpKgcX353_PpZXwzGLr3n7tOr3rK2l1aO4CPrCpmw_A76smptw1dV5i2XoEkI7zGGLN-FSV_NMRztf6t32Ch5uyzbEdgXutcoQQhTxVXJHwLiMQLuoIeoI30-IqQhbU3xG0Xl2ikS7Cg8sUuGtUEV7dCJi4CFicsFDsa-FHB54w9ti9RqjejtYtWEFVwh1yYd1cR_pQcQOg5r5nvZILBzzdpsZv-c1pUvr4c3MGcYu0JiwKdEvmreSGMs-gcME94BlGe5UjOolQEbeMxm99DYnqjd95SejDkzEaL_Xj7KN-ZeX-Y4oTaT-UAIn8ypRUA-Wvsos9P-Ld6okxds0zRgPa47pgFn0Lf71Ua_cOYvHTIFhOC-sxiWoGvIhTDnCIcmGIs_Qj-einNaiHrC1QVXReO9IkNtaUN1fNVhaa5m3vc2iX0OS11pSs7WrmtbX53X1-K31lB3dBn8rWpcd-Vu3tZh1Mxu0lB3EjsQE7VPcup0NaqrKvSM5vfa5YC0kpLgeq41iIj5S21bzZzb7Bw)
+
 With that out of the way, let's dive into what is officially possible and what is possible with MCP Open Time Email.
 
 ## Open Time Email Template
 
-To create an Open Time Email Campaign, first, you need to code the structure of the recommendation with HTML, CSS and personalisations. MC Personalization will use it to generate the image on the fly.
+To create an Open Time Email Campaign, first, you need to code the structure of the recommendation with HTML, CSS and personalisations. MC Personalization will use it to generate an image of every Item when you publish the template.
 
 **Good thing**: because this HTML will be used for image generation and will not be available in the final Campaign, you are not limited to markup supported by Email clients.
 

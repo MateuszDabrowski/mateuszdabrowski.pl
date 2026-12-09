@@ -4,18 +4,18 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/sfmc-cloud-page-apps/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Cloud Page Apps: what and why
 
 ### When out-of-the-box features are not enough
 
-Salesforce MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) offers a multitude of options. With all the Studios, Builders, and other Salesforce-ecosystem cross-sells, you can deliver nearly anything. Nearly.
+Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) offers a multitude of options. With all the Studios, Builders, and other Salesforce-ecosystem cross-sells, you can deliver nearly anything. Nearly.
 
 There will always be some business processes or requirements that are too niche or too unique to be covered out-of-the-box. Sometimes they can be delivered with what is available after some compromises. Sometimes only custom development can help.
 
-Depending on the use case and company resources, you can overcome such challenges in two ways. By shopping at AppExchange - Salesforce App Store with 3rd Party solutions - or by building a custom application connected to MCE with APIs (for example, leveraging yet another Salesforce product - Heroku).
+Depending on the use case and company resources, you can overcome such challenges in two ways. By shopping at AppExchange - Salesforce App Store with 3rd Party solutions - or by building a custom application connected to MCE (Marketing Cloud Engagement) with APIs (for example, leveraging yet another Salesforce product - Heroku).
 
 AppExchange might be a great idea if you can find a product solving your problem, but it will add a recurring cost to your budget. On the other hand, a fully-fledged custom application might deliver precisely what you need but create considerable up-front cost (in either money for external developers or time for an in-house team) and require maintenance.
 
@@ -82,6 +82,10 @@ Once you save the Component, you will see that your Installed Package API Compon
 With the above pre-work completed, you can use SSJS or AMPScript on your Cloud Page to redirect to the `v2/authorize` endpoint of your Authentication Base URI before loading. It will require any visitor to log into your MCE to load your micro application. What's even better, it will automatically load it for users already logged in (micro Single Sign-On).
 
 You will need to pass `Client Id` and `Cloud Page URL` (for redirect after successful login) as query parameters to your authorisation redirect. Another necessary thing is Response Type equal to code. Finally, you can pass a State. The value of this parameter will be available after the redirect. It is excellent for recognising whether someone opened your micro application before (no state) or after (available state) logging in.
+
+![Sequence diagram titled Marketing Cloud Engagement: Cloud Page App Sign-in, with three lanes: the MCE user, the Cloud Page App and MCE Authentication. The user opens the app, which redirects to v2/authorize with the Client Id, its URL and a new state. The user signs in, or passes straight through if already signed in, and MCE Authentication redirects back to the app with a code and the state. The browser reloads the app with the code. The app posts the code to v2/token with the Client Secret, and MCE Authentication returns an access token, which shows the user may use the app. Then the app loads.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-cloud-page-app-signin-light.webp)
+
+Diagram: how the Cloud Page App signs its user in, from the redirect to v2/authorize to the access token. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.7VhNb-M2EP0rBLe9FFIqURQlC0WLrJstCrjYwGnRApscWIu2iSiSINHrJoX_-86Q8tfGcRXEhx5sA6ZEUeTMezOP9PxLP9Ms9KiEhoYXUXARUI_-CDc2mA2gQoZFtcjJVTmDZTDqsq7nGu7JZV2TGz2DhUp40QLchRbcdrj-huCvnfoFlx_S7JMzYtECJN7hYPVojYP_oRnnHn0EQ0MBNrfYuYS7IPDonGZxyKD3iWYswJ56G9JjgNZRYmdr59VypKcuHzPTLMCcoru_rhozrBYQp1m63ztGMmHNT4BNGiehF1ywYBAzaCP8QMuhm0Mbc5YKaAV8EmiTQcBTaNNEhIM7QBktL_Dnd0R4eEWs-6vVynNoAF7PwdjN0S0kLOowEcEuJtxhwkV6HBOIStWUsqCvhWAgEnSNRSJGV6NERNb1UIQIhQjZAD2PmcA2HTCOwwdwEQMCP2ziYB-L_YjaRWRh5n0h4fxNkMha_0_QwMi4BMch2fTEackWkYdgjUenUxcjXd5T61pkXduke5dcNRjtEtPHS7_Rs7nxgz0xcJH39chCTbuB3-BA1IUS5BDCBromz7usGyX-jKH_XXwl3ieXMO-fgLrXaWe3S8IYXKqWlt8cvSYBfEfEFwRdnNqZS9SR_cla01T3yl_qHF7NMPeNbGbKHJ0YJoWZQ25XCIggT90S63kRYDqyumTjKdeIL8hYBnR6tJpOWwXz-laCZMeUo-tjrcqWAF3EofgBgi7y6HfwSARrV95FQy7iANe521AZ9qbyCD_hHpFHOQ_PVG6pZPwZk2OV6wbOBcBmRT6z71F9qkY_KbLUZo4U35bDQkNekl9zj2gY-Md4RIA8IkmplgQWMqpPCHj0J3xGON0EAztNXrP9vHb6eTBw2DkadhL7QDjgwaYluvRI1ZBatq1qgeFGIs63pZnDKXY2J3pKZNEomT-SFl5QObFnof4qEPVXgSNsRv1lIDoT31MG_paTe9SCTtxvS6sDkkzgSGvTHh-8Jen5aZKe993M-Zn645v5WBWVzDfb-Ub4LeWvSuv4jZu7YzbuLefxmdrjcn5dtabdcNlt8QZsLLu8xkfd9n6jJo0yr-JbnETGRY9MdpEhznz_h4qbRQP7tyyJnGDliliuM9y5lf3nTR7kI1685ux-QMOTU5zik_7bd3Imfkv8AQm_mVfL9m2cGm0KFWwLD9uy404FxlUbbOStiw1R6ooNbK_W8NW_-xcra2vTwp-TaDhwlrPAWZ5Yy79Fcx5box78hfaIDw4Wync9Hmll2foQOXoKQ8FCePUvF5cQRtsKgnUu7OVczA44F4mXnXuxNGgd-yDeR3HcOZaezrG71eoL)
 
 **SSJS**
 

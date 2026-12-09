@@ -4,12 +4,12 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Data Extensions. System Data Views. With the JOIN statement, use one query to rule them all.
 
-There are cases where all you need is to pull (and maybe transform) data [`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) a single Data Extension. But the real magic of SQL is visible when you need to combine information from multiple data points. Here comes the `JOIN` statement.
+There are cases where all you need is to pull (and maybe transform) data [`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) a single Data Extension. But the real magic of SQL in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) is visible when you need to combine information from multiple data points. Here comes the `JOIN` statement.
 
 ```sql {6-7} title="Check who opened the email and when by querying the _Open System Data View"
 SELECT
@@ -45,6 +45,10 @@ FROM WelcomeCampaignSegment AS wel
         ON o.SubscriberKey = wel.SubscriberKey
 ```
 
+![A Venn diagram of two overlapping circles, the WelcomeCampaignSegment Data Extension on the left and the \_Open System Data View on the right. Only the overlap is highlighted, as INNER JOIN keeps only the contacts with a match in both.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-inner-light.webp)
+
+Diagram: INNER JOIN returns only the contacts from WelcomeCampaignSegment that have an open in \_Open. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.NVJdi8IwEPwrZX1NS6snah4OtOeJghUU9OEsUjR39qixWj-R_ndnk_Yp7GR3MjPZF91IBoISHBR4Ld_zSdAnS4mi4dyZzMaRdFYq2x4PKkwOeZL-6YUy2-cgJmczy5XGCKtPztt9ekGs17MCVKU65ehrSyN-PCT5YyWY7cuUayy4xSlz_4-pdrEvUK75Gy3z7tdbAkOVM8GD5Icv6MkHTBSM3VEwuCfZNOg3jHUFMZeVQMwNikJdCqMgA1ZZW-va3Lq2h84pGhrBV6cV9hCWHagNm7vBsB02-1TGwpAzLVndcRmX5Rs)
+
 When using `INNER JOIN`, you can write just the word `JOIN`, as in the first example, to have the same result. However, it is best practice to state this type explicitly by writing the full name. It makes it easier to differentiate from the following types of `JOIN`.
 
 ### Left and Right Joins
@@ -53,7 +57,15 @@ The following joins are `LEFT JOIN` (also known as LEFT OUTER JOIN) and `RIGHT J
 
 `LEFT JOIN` will take complete data of the first table (in our example, Data Extension selected by `FROM`) and extend it with information from the second one (`_Open` System Data View joined with `LEFT JOIN`).
 
+![A Venn diagram of two overlapping circles, the WelcomeCampaignSegment Data Extension on the left and the \_Open System Data View on the right. The whole left circle is highlighted, overlap included, as LEFT JOIN keeps every contact from the Data Extension.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-left-light.webp)
+
+Diagram: LEFT JOIN returns every contact from WelcomeCampaignSegment, with the open data where \_Open has a match. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.NVLLbsIwEPyVaHu1owSooD4g0fBQqwKHVuUAURWBgSBjUhJeqvLvnXWS02rHu-OZ0f7RlVQoKEGh0G8HfkCC-mg-RuMv733-NlPeQpv16aij5Jgl6c5-and8HlLyfuaZtthg8cl5vU8LpHo5a0B1qFNOvnE04b8jUstKgTs-o6VzIPNfIw-n1Eqci5VGb4uaeLP1vwGhy3j_TqoTCHpwgYWcsRsaBvekWg4dw1ZPEFNVCoipQZHrIncCDLDa2co23laNO0xOMfAUDrvt6AVRVQuNX_f2OnqOWgMqY-HImZac7LiMy_If)
+
 You can go the other way around with `RIGHT JOIN` (in our example, it would output everything in `_Open` System Data View and append to it the data from the Data Extension - not that useful).
+
+![A Venn diagram of two overlapping circles, the WelcomeCampaignSegment Data Extension on the left and the \_Open System Data View on the right. The whole right circle is highlighted, overlap included, as RIGHT JOIN keeps every open from the System Data View.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-right-light.webp)
+
+Diagram: RIGHT JOIN returns every open from \_Open, with the contact data where WelcomeCampaignSegment has a match. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.NVJdb4JAEPwrZPt6R8CP2N6DSYvVaqIm1ehDJQ3Rq9DgiYC2TcN_d_aAp83O7c7NTPafbqR8QREK-W7Xcz0SNETzPp28rZ3ZcrpQzlan-_NJB9Epi5KjWWl7fQ5icj6XmTZYYfVRvo-TErFecw2oSXXO0beWJvx5QOqjlmCvL9XSWpDFJZXf58RI3IuReXKMy4b58OVugKHLmOCXVM8T9McFJgrGftAwGJPqWHQMY4-CmKuWQMwNikKXhVWQAmus7Uxrbtfaw-QcAw_-aNANnhBWvdAatm8vr_2g80xVKCw501KtO6zCqroD)
 
 ```sql {6-7} title="The same query, but this time joined with LEFT JOIN"
 SELECT
@@ -68,23 +80,6 @@ FROM WelcomeCampaignSegment AS wel
 As you can see, the only thing we changed in the above query is the type of `JOIN`. This simple change will alter our outcomes to show a complete list of all Subscriber Keys and Email Addresses from `Welcome-Campaign-Segment` Data Extension with the email open date for those contacts who engaged with the communication. Unengaged ones would have `null` values in the `OpenDate` column. Again, it is not a proper way of building such a report. There will be the ready-to-use snippet at the bottom.
 
 Due to the similarity of `LEFT JOIN` and `RIGHT JOIN`, I highly recommend choosing one type and use it consistently to lower the risk of an error.
-
-> **Note: You Should Know**
->
-> If you would want to see all contacts from our Data Extension that did not open the email, you could use `LEFT JOIN` with exclusion (called LEFT EXCLUDING JOIN):
->
-> ```sql {6-8} title="Example of exclusion applied to LEFT JOIN"
-> SELECT
->       wel.SubscriberKey
->     , wel.EmailAddress
->     , o.EventDate AS OpenDate
-> FROM WelcomeCampaignSegment AS wel
->     LEFT JOIN _Open         AS o
->         ON o.SubscriberKey = wel.SubscriberKey
-> WHERE o.SubscriberKey IS NULL
-> ```
->
-> Find more about it in the [WHERE statement guide](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-where/).
 
 ### Full Join
 
@@ -102,13 +97,87 @@ FROM WelcomeCampaignSegment AS wel
         ON o.SubscriberKey = wel.SubscriberKey
 ```
 
+![A Venn diagram of two overlapping circles, the WelcomeCampaignSegment Data Extension on the left and the \_Open System Data View on the right. Both circles are highlighted in full, as FULL JOIN keeps the rows of both sources.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-full-light.webp)
+
+Diagram: FULL JOIN returns all rows of WelcomeCampaignSegment and \_Open, with null values where a row has no match. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.NZJJD4IwEIX_ChmvLQGXqD2YKC7RuByMelBiCBbF1IriGsN_d6bAqemj83jfy_zgBcJlEOABrl1zbAcYdAh7NZ1ak8V4LqyNVOH1Ir3gkgTxUS-lWT4LW7L2i0RqnKDwwT08xQ9s9XmXKBWlzqj5kmhE__ZAbPMEZvmU5IaApzfFz9dYc1wXzaOnUoXxIbLXKOEtofkPiLrD4EsHIqSkvfFC4glE1ahDxGoxIKs8AZA1WqTykZoACrWCbKdLtl1Jhy9n-KDi9ps1r41V5QMlr_nWGzS8ahcynxlzsgUT28_8LPsD)
+
 `FULL JOIN` is an excellent tool when you, for example, want to create a master segment from multiple smaller ones. Another use case - checking multiple tracking data points with a clear view which are missing (for example, which users have a tracked email click without open and vice versa).
+
+### Excluding Joins
+
+**Excluding joins are not a separate type of `JOIN`. Each of them is a `LEFT`, `RIGHT` or `FULL JOIN` with a `WHERE` clause that keeps only the records without a match.**
+
+Why do you need them? Because many segments are defined by who you leave out (contacts who did not open the email, subscribers without a purchase, records missing from your master Data Extension). The outer join keeps the records of one source and fills the columns of the other with `null` wherever it finds no match. The `WHERE` clause then keeps only those records by checking the key of the joined source with `IS NULL`.
+
+**LEFT EXCLUDING JOIN** is the one you will write most often. It returns the records of the first source without a match in the second one. For example, all contacts from `Welcome-Campaign-Segment` Data Extension that did not open the email:
+
+```sql {5-7} title="Contacts from the Data Extension without a single open"
+SELECT
+      wel.SubscriberKey
+    , wel.EmailAddress
+FROM WelcomeCampaignSegment AS wel
+    LEFT JOIN _Open         AS o
+        ON o.SubscriberKey = wel.SubscriberKey
+WHERE o.SubscriberKey IS NULL
+```
+
+![A Venn diagram of two overlapping circles, the WelcomeCampaignSegment Data Extension on the left and the \_Open System Data View on the right. Only the part of the left circle outside the overlap is highlighted, as the WHERE clause drops every contact with a match in \_Open.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-left-excluding-light.webp)
+
+Diagram: LEFT EXCLUDING JOIN returns only the contacts from WelcomeCampaignSegment with no open in \_Open. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.NVNdT8JAEPwrl_W117SgQftgoqWQaikPgJqIMU05bM3R1n4IxPDfne1H7uGyc3uzO3tzf_RLjm1QhI1sc2yZFhl0jyDwZmvhvbnBZuqHc_G09ENHvCod5wflRociSr-ylWptKI5pneRNLT6Xhcpwn6VEZZykNWbclApQP-IFv8Ogb86duOS8d_20VtRKtnpk9aPld55mEubJpFb7WqpTrJsdP1RXYrc3X3CIqGCmEznXlkFn3iCtYuyIgMGEnNGE0Rnk3hrEpF0vxEVAUam6alvRwHqd22xQuh20InOBhCt7Ohm7dxhhd2FQ3p49ejfu6IEuH0ZLzrTEAgjAMVGYB9dZIzU38a-quExhjGd1Fv5KhJsgAFE_UjYIiLAu_w)
+
+Notice that the query no longer selects `o.EventDate`. It would be `null` in every record - those contacts have no open to take the date from.
+
+Which column should the `WHERE` clause check? The one you join on (`o.SubscriberKey` here), as it has a value in every matched record. If you check an optional column instead, like a `MobilePhone` field of a joined Data Extension, the query also returns the contacts whose match left that field empty.
+
+> **Note: You Should Know**
+>
+> As written, the query leaves out every contact who opened any email. To get the contacts who did not open one particular send, filter `_Open` in the `ON` clause:
+>
+> ```sql {7} title="Contacts who did not open one particular send"
+> SELECT
+>       wel.SubscriberKey
+>     , wel.EmailAddress
+> FROM WelcomeCampaignSegment AS wel
+>     LEFT JOIN _Open         AS o
+>         ON o.SubscriberKey = wel.SubscriberKey
+>         AND o.JobID = 123456
+> WHERE o.SubscriberKey IS NULL
+> ```
+>
+> If you move the `JobID` condition to the `WHERE` clause, the query returns nothing. A contact who did not open the email has `null` in every `_Open` column, `o.JobID` included, and fails `o.JobID = 123456`. A contact who opened it has a value in `o.SubscriberKey` and fails the `IS NULL` check. Nobody passes both.
+
+**RIGHT EXCLUDING JOIN** works the same way from the other side. It returns the records of the second source without a match in the first one, with the `IS NULL` check on the key of the first source. As with `RIGHT JOIN`, I recommend swapping the sources and writing a `LEFT EXCLUDING JOIN` instead - every exclusion in your queries then reads in the same direction.
+
+**FULL EXCLUDING JOIN** returns the records of both sources that have no match in the other one. Perfect for checking what changed between two versions of the same list. For example, compare your November and December newsletter segments to see how Black Friday and Christmas changed your audience. Contacts found only in December joined the segment, and contacts found only in November left it:
+
+```sql {8-12} title="Who joined and who left the newsletter segment between November and December"
+SELECT
+      COALESCE(nov.SubscriberKey, dcm.SubscriberKey)    AS SubscriberKey
+    , CASE
+        WHEN nov.SubscriberKey IS NULL THEN 'Joined'
+        ELSE 'Left'
+      END                                               AS SegmentChange
+FROM NovemberNewsletterSegment          AS nov
+    FULL JOIN DecemberNewsletterSegment AS dcm
+        ON dcm.SubscriberKey = nov.SubscriberKey
+WHERE
+    nov.SubscriberKey IS NULL
+    OR dcm.SubscriberKey IS NULL
+```
+
+![A Venn diagram of two overlapping circles, the NovemberNewsletterSegment Data Extension on the left and DecemberNewsletterSegment on the right. Both circles are highlighted except for their overlap, as the WHERE clause drops every contact found in both.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-full-excluding-light.webp)
+
+Diagram: FULL EXCLUDING JOIN returns the contacts who are in only one of NovemberNewsletterSegment and DecemberNewsletterSegment. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.fVNNT4NAEP0rm_EKpLSaKgeTFmqDUkisNSbWA4ElYNZFWT5KTP-7M0sbLo3hsJmZ3TfvvRl-oQXHNiDGA2xrNrEmYMA9yd4FAVu9ucHO88M1e4z80GFh2XISEfJOCV7XvNpyvYkMLWMeTy5XEZLUxVWSFzXa3lQcUyfXNzSas-Q1kXPBeR8o6u0U3NQSTfUjzM-ykCbukzSzRgiTHxLRpDS7oUWaWa9YxOibkA7gXE8M6OlAtYpyHQaUzMGZzin7gA7cGkCgAxegJgiheK00FUHTO0nfy1HeXo4CN3jnyvbmM_cOjR3enA35981ydeNOF3D8MHRf6gikDTDR5RytIgoveFWWrYX_oUqqAkGfeM_8LQtpTtEzS5Ovy0XsE8s-yjRMV9R52ZBTC81yjJfIQH_HPw)
+
+The [`COALESCE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#coalesce) matters here. Each record comes back with `null` in the columns of the source it is missing from. The Subscriber Key has to come from whichever side has it. Select just `nov.SubscriberKey`, and every contact who joined in December gets an empty key. If the target Data Extension uses it as the Primary Key, that fails the whole run (see [Cannot Insert a NULL Value](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#cannot-insert-a-null-value)).
+
+You can get the same Subscriber Keys as with a `LEFT EXCLUDING JOIN` from [`EXCEPT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/#except). But the join gives you more control. It matches on the `ON` clause alone and lets you select any column of the first source. `EXCEPT` compares every column you select - both queries need the same ones.
 
 ### Self-join
 
 Then there is Self-join. It is not a separate type of `JOIN` statement but rather a specific use case for the above types. It joins the table to itself. Useful when you have columns in your data extension that point to other columns in the same extension.
 
-A use case I can think of in the world of Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) could be, for example, a Data Extension that stores product categories and subcategories.
+A use case I can think of in the world of Salesforce Marketing Cloud Engagement could be, for example, a Data Extension that stores product categories and subcategories.
 
 Input Data Extension:
 
@@ -126,7 +195,7 @@ SELECT
     , pc.CategoryName   AS ParentCategory
 FROM WristwatchesDE             AS c
     INNER JOIN WristwatchesDE   AS pc
-        ON pc.ParentCategoryID = c.CategoryID
+        ON c.ParentCategoryID = pc.CategoryID
 ```
 
 Output Data Extension:
@@ -167,7 +236,7 @@ Thinking about how much easier it would be with a neat visual cheat sheet? Perfe
 
 I was writing a lot about the various `JOIN` statements, but there is also the `ON` element. We use it to define the relationship between the joined data sources. It tells the query which value it should consider to decide whether the record is available in both columns.
 
-In our example, we used `ON de.SubscriberKey = o.SubscriberKey` that takes the SubscriberKey from the Data Extension and the System Data View and matches the rows based on it. You can use any other but always think about edge cases. Is the email address always unique? It is a very similar experience to what you do in the MCE Data Designer.
+In our example, we used `ON wel.SubscriberKey = o.SubscriberKey` that takes the SubscriberKey from the Data Extension and the System Data View and matches the rows based on it. You can use any other but always think about edge cases. Is the email address always unique? It is a very similar experience to what you do in the MCE (Marketing Cloud Engagement) Data Designer.
 
 This column does not have to be the Primary Key of the Data Extension or System Data View. You can select any as long as its values have a match in the second source.
 
@@ -255,6 +324,10 @@ FROM WelcomeCampaignSegment                     AS wel
         ON ebo.SubscriberKey = wel.SubscriberKey
 ```
 
+![A Venn diagram of three overlapping circles for WelcomeCampaignSegment, NewsletterPromoCampaignSegment and EbookDownloadCampaignSegment. Only the centre, where all three overlap, is highlighted, as both INNER JOINs keep only the contacts with a match.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-multiple-inner-light.webp)
+
+Diagram: two INNER JOINs return only the contacts that are in all three Data Extensions. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.fVJNT4NAEP0rZLwCAWqtcjBBikaTUqOJHkoPSEdBl11kV9GY_ndn2FZvDYfHvtk3H2_nBz4hDl0oCSD0J4EfgAvn3EqeZ3fOzfI6d53__9gxdY_oVGXblc2LdDSOm6hJxQOUfVU3hpz96JGonbELdn8_1RXXTyFe2S7GBRTojVN4-l14r6qRHq2M9Mh303QclPyktsTm2X-gIJ06zvQF8XHgwjcDDaSZG-jAZE0YMXtJQ566wEltL8BFKAUDSVawr2BxbSNLyaGE6IQpjUaPfQtK8IiiUi0WMt1ZUch76wVdX9CFo3A-m6Rn5LIV5DhogcZgX8jbXrXqgPQim6ZR8ifNnpR6K-RcDVKocnNIeDKNkhls1_RtfwE)
+
 This SQL will only give you those contacts that were in all three Data Extensions.
 
 ### Multiple Left Joins
@@ -275,6 +348,10 @@ FROM UpSellCampaignSegment          AS up
         ON promo.PromotionId = up.OfferedPromotion
 ```
 
+![A Venn diagram of three overlapping circles for UpSellCampaignSegment, ProductDetailsList and CustomOfferList. The whole UpSellCampaignSegment circle is highlighted, as both LEFT JOINs keep every contact and add product and offer data where they find a match. The overlap of the two lists outside that circle stays plain, as they are joined only through the contacts.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-multiple-left-light.webp)
+
+Diagram: two LEFT JOINs return every contact from UpSellCampaignSegment, with product details and offers where they match. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.XVRNT8JAEP0rm_HaJW0R0R5MagGjAUuCeqEcGthKzbJUthWN4b_7pos9mD3MzpvZ-Xgz2R_6pCjwKIegoNf3ez55dAtlOp48i8f04ckT3TUSTSWt0lpY1S6gOJb1VmAxNs26FhsF7rUVoE_siwJTRCxuKz-st2UNvpuDAnSme8Yz-ev1nqtKKFq62tq11Eq2vUn7oeX7vjQSi2QkplGXmKnUqqjPGTZF7xU2aBUH-qLo0vfomwW6tIwdoTC4hQwZnaDza484piuFOAdCsMCTJZ0TtGLl8NSwIQYaM2RVbduiNZ6_VAtwk5kk31V5-WYys3A0wXsG-0UwGvaTG_Du_OeOt8yMHHGZmZa2c74bD5Iw7pyTBr_DLjMpE_vP82oQxkM6rXBOvw)
+
 Notice that we joined additional Data Extensions on different columns in this case. What is more, we don't need to `SELECT` those columns to filter on them. Thanks to using `LEFT JOIN` instead of `INNER JOIN`, this query will return to us also contacts that do not have any custom offer applied (we can hide appropriate content block with personalisation for them).
 
 ### Multiple Various Joins
@@ -294,6 +371,10 @@ FROM UpSellCampaignSegment          AS up
     LEFT JOIN CustomOfferList       AS promo
         ON promo.PromotionId = up.OfferedPromotion
 ```
+
+![A Venn diagram of three overlapping circles for UpSellCampaignSegment, ProductDetailsList and CustomOfferList. Only the overlap of UpSellCampaignSegment and ProductDetailsList is highlighted, its part inside CustomOfferList included, as the INNER JOIN keeps the contacts with a matching product and the LEFT JOIN then adds an offer where it finds one.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-multiple-various-light.webp)
+
+Diagram: INNER JOIN, then LEFT JOIN, returns the contacts with a matching product, with an offer where one matches. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.XVRNT8MwDP0rkbk20z4Ygx6QStch0D4QAy7rDtWasqAsK0u7gdD-O88N2wHl4OTZceznp_zQnsJOQBkMdVq9dqtNAd1yKdNp8iweZw_TQIyT0UuzDUVdSqeMEU41ChQHXa0FlJHXq0rkCuQbJ8Cf2BYFxohk3Fe2W611BcLrnQL0x_eEh3Jq9p7Liilc-OIaXRolm-ak-zTyY6uthJKsxDgqjaHKfbbT2_r0SF603uDGqeRcXxRetgP6ZoNOHWMHHBhcw3YZHaH764A4ra-G-BmkYIMrC9KW1RSQUUVFS--YWfZEQCOGnKpcU7jB_ddyDn5SG2ebMtPvNrVzTxWiJ_BfdIaDXnwD8n38k-cutUNPXmrH2p2D75J-3I3OwXGNL2KT2hmT-y_yqt-NBnRcYh1_AQ)
 
 In the example above, we took the same query as for the Multiple Left Joins, but we changed the first `JOIN` type to `INNER`. What is the impact? This time, we will get only those contacts from `Up-Sell-Campaign-Segment` that have a matching product in `Product-Details-List` and only then we would extend them with optional information about the custom offer.
 
@@ -321,6 +402,10 @@ SELECT
 FROM FebruaryEventParticipantsSegment AS feb
 ```
 
+![A Venn diagram of two overlapping ellipses, the JanuaryEventParticipants Data Extension on the left and FebruaryEventParticipantsSegment on the right. Both ellipses are highlighted in full, overlap included, as UNION returns the rows of both queries.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-union-light.webp)
+
+Diagram: UNION returns the subscribers of both JanuaryEventParticipants and FebruaryEventParticipantsSegment, with duplicate rows removed. [Open in Diagramforce](https://diagramforce.com/#diagram=v3.bVLBTgIxEP2VzXBtN13QKD2QLKsYTIADgYvLoWgRzKZAy6KE9N-daTXuJp6683bm9b03vcIZZMZA4QFZ2hOpAAYDLBbT8Wwqk2dlamUvYYWNx-ISzCgZ6bX99-9cx_fJgitlX7e7E8ZdW43QT9oTWsmv1ScSVYB8idICVaV5sMbdseIf-53heI3htaFsI_PbJl0ihtWBCL5A3ggGFzrQnCPsEwsCtyC7AR2h4XsGxBUlwP6sbaUODmmcPrmgokK86b00TX_YOcGGTvZw1yv6GGQcaOXRnijNXyZhdPh4W3Rz8CsGVr-jpaC2rIUQWU6fG1JmaEn5sF3Hphbo_cr7bw)
+
 As you can see in the above example, the `UNION` doesn't require any relationship between the two queries. There is no [`ON` element](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/#joining-on). On the other hand, the `UNION` cannot add any new columns.
 
 `UNION` works only if:
@@ -345,7 +430,7 @@ To simplify the difference between `JOIN` and `UNION`:
 > SELECT
 >       jan.SubscriberKey
 >     , jan.EmailAddress
-> FROM JanuaryEventParticipantsSegment AS jan
+> FROM JanuaryEventParticipants AS jan
 >
 > UNION ALL
 >
@@ -431,6 +516,10 @@ SELECT p.SubscriberKey
 FROM PurchasesDataPoint AS p
 ```
 
+![A Venn diagram of two overlapping ellipses, the BlackFridayPromoSegment Data Extension on the left and PurchasesDataPoint on the right. Only the overlap is highlighted, as INTERSECT returns only the rows that both queries return.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-intersect-light.webp)
+
+Diagram: INTERSECT returns only the subscribers that are in both BlackFridayPromoSegment and PurchasesDataPoint. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.TVLLTsMwEPyVaLk6UdKCgBwqNSHlVBTRigvpwWpdGjBOsUOhQv53Zp3yuNjyaD2amZ0vOlCeCZK4KEvGaZKSoAlLuVtW94uqXOZRoeX6ZWbbjTzWtnvtFiq0L0JMUY04dtIpx6HWXYtFi2BFAm97ZPxuFaBTxHPew4-_W1ZSUv446AlV1CoOfmL3puNn8MUoD2yYHqXgjQ3sm23yAByvPZN8Un6eCjryBVeOsQ88GNxRPgroDE6vBDHfIIO6g7Ja7h1onOpdUKJ5J3-GGxMsN-ZkGqNzTJxlN5fj8hoRDj9-Y2jM_yDCaFFdlKMp-ZUgq55QjCBvWvC5ZRWGvPcr778B)
+
 As with [`UNION`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/#union), `INTERSECT` works only if:
 
 1. Both queries have the same number of columns.
@@ -455,6 +544,10 @@ SELECT p.SubscriberKey
 FROM PurchasesDataPoint AS p
 ```
 
+![A Venn diagram of two overlapping ellipses, the BlackFridayPromoSegment Data Extension on the left and PurchasesDataPoint on the right. Only the part of the left ellipse outside the overlap is highlighted, as EXCEPT drops every row that the second query also returns.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-venn-except-light.webp)
+
+Diagram: EXCEPT returns the subscribers of BlackFridayPromoSegment that are not in PurchasesDataPoint. [Open in Diagramforce](https://diagramforce.com/#diagram=v3.TVLRTsJAEPyVZn29a66gUftgArX4RNJEY0wsDxc4pFCvtQcIMffvzl4Bfdrbyd5kZnZ_aE9pIkijUBIPVaxI0AOa_C3Li5c0Gtd6vpl01UIfi675bJ5NOL0IGUUFslhpZxwnWjQVtiyCDw282iLgXWcAnfKd8hLO5p5YRkbpey8m3GFtZDAj3Vct1-CTuBwrzWFu2jP1Yhm_AkTXMsOB0msl6MgFfhxj32gYXFE6COgEHu8EMVmvgZq96WrdOtA4s3VBRs3b-HNb2uC3tCfHGJ1i4ip5vB1m9wiv_3HJoLT_Uwij4_wmG4zIzwR15gMnEeSVO6VUMuLnkqVY8t7PvP8F)
+
 As with [`UNION`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/#union), `EXCEPT` works only if:
 
 1. Both queries have the same number of columns.
@@ -469,6 +562,8 @@ You can have the same outcome with more control over comparison logic with a mix
 
 All standard SQL JOINs in a single image with name, example Marketing Cloud Engagement-focused use case, key part of the SQL query and diagrams visualising the output. Ready to bookmark or download. Full size version linked below the preview.
 
-![Salesforce Marketing Cloud SQL JOIN cheat sheet. Each join has a Venn diagram, a use case and the key SQL. Two tables: INNER, LEFT, RIGHT, LEFT EXCLUDING, RIGHT EXCLUDING, FULL and FULL EXCLUDING. Three tables: INNER INNER, INNER LEFT, LEFT INNER, LEFT LEFT, INNER FULL and FULL FULL.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-cheat-sheet.png)
+![Marketing Cloud Engagement SQL JOIN cheat sheet. Each join has its name, a use case, a Venn diagram and the key SQL, on \_Subscribers as sub, a Data Extension as de and WebinarParticipants as web. Two tables: INNER, LEFT, RIGHT, LEFT EXCLUDING, RIGHT EXCLUDING, FULL and FULL EXCLUDING. Three tables: INNER INNER, INNER LEFT, LEFT INNER, LEFT LEFT, INNER FULL and FULL FULL, which matches the third table on COALESCE of the first two keys.](https://mateuszdabrowski.pl/img/article/article-image-sql-join-cheat-sheet-light.webp)
 
-[View full size](https://raw.githubusercontent.com/MateuszDabrowski/mateuszdabrowski.pl/master/static/img/article/article-image-sql-join-cheat-sheet.png)
+Diagram: the MCE SQL JOIN cheat sheet, with seven two-table and six three-table joins. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.7Vn7b-JGEP5XVq4q3VUm8gPziNRKHHFyaQmocNc76YgqA5vDrWMj2-TRiv-9s2v8ANvNGBviq8oPCbaX3ZnZ75tvPPu38CCcy6JgwD9BPlOlM0kQhZ_ggoPZh6iQvuWsF0S3v8IyDHXnZPLrgPw8uh6S_pIaPpksKfXhZ8wDw50vTR9Cu3Yp3NpG9oaFP3TrihnQF86_BGb4pm9RafvznR0WhRUb-iScNyVReAZDNQ1s9tjNR7jZ7IjCUjjXJLhpsJsW-_MhbTzMdAnjFVH4AR62JbbaHXz7Tr5oq_0uXMEasMRnZoEPlBA2m42YME9GmadISPPiWJa2TMFZhg1cuLO5dl223qma9rJdKsouFRuxXaAdbBowzbUb9w7HJsK8dpZ5Sidl3oDNS9i8BMy8B3Kvvb8Wxsx1Hr0_zbOVFRgtdw7ZZ9OGfNawjfsXjNbUFre6KWUY3UzH9Ho41MeJ3VallHUXvaaeGVJR-B6-r02Ipe14K2NORTK5vIGLxph-hXTpiuSG2pYjEkjJnmMZnkiisSnn1h7St04rwzdVTvl2RQEt65k3d03IuR7xl7Av9Mn0fGLahAkA0Z98anssT3PvlS2gmpH3D4b7ptHwwZrGyoUk6z6_RewTaJ299WVxd_ZbcLXvhtxVs_yQlE2EEzZPkDaFPxyTTcL-wU--BAsJt6IwN1ZcaECkxqMb8nvS491Pb0K89Wxqs-_xvvNARHHYjlvQYBj7jIZweRZP-wt9Jj-ymXbvgXEe9T2e0i0WmfUMbt0k8M1ixJ4saPjgna71lZ6wuY25eecjUL6lpqaqOJQP9MsPrw1y7tqLGA89a3czPGspmRg3LGsH51C5EGq75nwJkKf35NH0l1OblQPkznXuj4R87t-_An_rWyubv0jcs2XwsE9CPgLBHuJfEe6u-XXpF8jqaMCPr6_evzriA-_Qab0Q5l06d9yFlwXoBP6ndkQAEuO_t8uXqggQuItK_eUowBc6PPXH2Khf6qdPc2u9gJodLwKypLQKqID-uT_4eHE9vKqFHsT-YpVBltoKniaObT2DCDgeTVdCC4fYzrYgmtpQEQFXjqkNsa8YlZDlzHSgKniZ0MMF66AXU_vTe32sp8deT8jw42BQoZ4UIVFUjKJZFKSP2tBo32W03BxMpD21CZWIcQqqrIBUS-MB3gLZS-B8yToQ8ZZXqzZITkU-lyMVX_MAVh1fgUJ2pR5USq-7tWUVECZN7eIodQkGvjaPuG9oEdI6Wrn3E3Zvp4YD8Znax1Ef7hpKc1pdpURdxtY5TGoiANTn1YQH7SAlKQb72gjJnsN4HTkJF4KSzXAplxco1mYOvNP4xsyiXqU8KaooOZRp4SlTskyrljtbIQl-l6smwePR-LjVXNBLxHZ-o_OHzA3Jbf3WqAGMbAOHjspqB8-7_D4we-uZUH6USi5g4xkjV-GJqE8X4ZhPdGbahlttoxjRLg7dVZpZaabZLtIuFg9pGxdpHZep4Pbm3sY7cTjt8bkf6Wxncrg-riRuH8A60ZOWpvTawNQgwCObRbgHT3vCHnmR_ewwmxYlbx362glH0ZqZw11-IFKWu_ud7yR5p3bMbIZY1hOsltAvd8GjGFRD6GL98FPzOe6hZNL5G-Iz39iiWtzOPHLPa03WQooTfqKVuCPJJdicIbZQhQVwIbmMTtK-Shon_EfJclfqlGAxZ28lqpzXrfxflVMsLirKxVhcm7PmgpJ8MIkzKcpeT_npW4KowREcG34iSY7DgFPkSrhcXpCPSeX_jiAHObpYS1Ztyp0i9XUdGrMJP7GCrDZbzWO9GrNmVSjOxy6m0Y1bVWvLFdTSxRq4p66l40bXt05dvq9I5obJGU9dHqfaHKngiBt7WYS5-81kxkAxuLtXHZPTUTf2GiW6edTtFjhzqYK5eW3kGjG3P-oN9ElffxOPzOxSiynT3p6I40Dx283mHw)
+
+[View full size](https://mateuszdabrowski.pl/img/article/article-image-sql-join-cheat-sheet-light.webp)

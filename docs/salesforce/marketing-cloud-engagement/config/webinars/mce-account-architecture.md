@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/webinars/mce-account-architecture/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Table of Contents
@@ -24,11 +24,11 @@ Video: [Marketing Cloud Engagement Account Architecture Webinar Recording](https
 >
 > ### Important errata related to the Multi-Org limitations
 >
-> While one SF Org can have only one integration to a single MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) Account, you can leverage [more than one Integration User on the Salesforce side](https://help.salesforce.com/s/articleView?id=000381081\&type=1) for that connection. Doing so provides a few significant benefits:
+> While one SF Org can have only one integration to a single account of Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), you can leverage [more than one Integration User on the Salesforce side](https://help.salesforce.com/s/articleView?id=000381081\&type=1) for that connection. Doing so provides a few significant benefits:
 >
 > 1. The [recommended limit of up to 5 Business Units per integration in Multi-Org](https://youtu.be/dRxcbwIA1K0?t=2639) is applied to the SF Integration User, not Marketing Cloud Connect itself. It enables you to use multiple SF Integration Users in a single SF Org to connect dozens of Business Units (up to 5 per User).
 > 2. The [shared Synchronized Objects configuration per SF Org](https://youtu.be/dRxcbwIA1K0?t=2037) is applied to SF Integration User. It enables you to set distinct configurations per each SF Integration User (shared across Business Units connected using the same User).
-> 3. While you still cannot control the [Synchronized DEs visibility](https://youtu.be/dRxcbwIA1K0?t=2173) of MCE Users, you can control which Objects and Records are being synchronized to each Business Unit by applying appropriate Permissions to each SF Integration User. It enables use cases like syncing different Contact Record Types to each Business Unit.
+> 3. While you still cannot control the [Synchronized DEs visibility](https://youtu.be/dRxcbwIA1K0?t=2173) of MCE (Marketing Cloud Engagement) Users, you can control which Objects and Records are being synchronized to each Business Unit by applying appropriate Permissions to each SF Integration User. It enables use cases like syncing different Contact Record Types to each Business Unit.
 >
 > Using the above approach requires additional User licences on the SF CRM side and adds complexity to your implementation. However, it can significantly expand possible use cases in Multi-Org configurations. Full details in the [Marketing Cloud Connect Integration Patterns deep dive](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mcc-integration-patterns/).
 

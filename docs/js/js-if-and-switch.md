@@ -4,10 +4,12 @@
 
 Source: https://mateuszdabrowski.pl/docs/js/js-if-and-switch/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-24  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Deep dive into the two pillars of JavaScript flow control
+
+Everything on this page runs in the browser. If you write JavaScript on the server in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), [SSJS If & Switch](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-if-and-switch/) covers the same statements in SSJS. And once your conditions work, [JS Loops](https://mateuszdabrowski.pl/docs/js/js-loops/) shows how to run them over every item of your data.
 
 ## If Statements
 

@@ -11,7 +11,7 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ### Full MCP Category hierarchy support for ETL
 
-Marketing Cloud Personalization (MCP, formerly Interaction Studio) can create a working hierarchy tree of categories with a clean subcategory drill-down view in catalog UI and automatic summing of the views and revenue from the lowest level category up in the hierarchy.
+Marketing Cloud Personalization (formerly Interaction Studio) can create a working hierarchy tree of categories with a clean subcategory drill-down view in catalog UI and automatic summing of the views and revenue from the lowest level category up in the hierarchy.
 
 However, this is now possible only under multiple conditions: just one Category per product (for the attribution to work), a specific format of the category ID, and only through Sitemap.
 
@@ -19,7 +19,7 @@ Especially problematic is that last limitation because, in many cases, ETL is th
 
 Category ETL already has a solution that provides the same level of detail to Marketing Cloud Personalization using two out-of-the-box attributes: department and parentCategoryId.
 
-MCP displays the hierarchy built with those fields on the specific Category page under the ID. Unfortunately, it is not replicating the drill-down hierarchy tree UI in the Category list view and does not pass the data from the bottom Category up the hierarchy.
+MCP (Marketing Cloud Personalization) displays the hierarchy built with those fields on the specific Category page under the ID. Unfortunately, it is not replicating the drill-down hierarchy tree UI in the Category list view and does not pass the data from the bottom Category up the hierarchy.
 
 It should change - there should be a feature parity between Sitemap and ETL for such an important feature. Especially considering that all information required for it is already available.
 

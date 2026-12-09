@@ -4,12 +4,12 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Catalog Basics & Limitations
 
-The purpose of the Marketing Cloud Personalization (MCP, formerly Interaction Studio) Catalog is to store your asset data along with interconnecting relationships for personalisation and machine learning purposes.
+The purpose of the Marketing Cloud Personalization (formerly Interaction Studio) Catalog is to store your asset data along with interconnecting relationships for personalisation and machine learning purposes.
 
 There are five out-of-the-box objects: Products, Articles, Blog Posts, Categories and Promotions. You can also create **up to 25 custom** Catalog Objects.
 
@@ -19,7 +19,7 @@ All of the above can be stitched together using prebuilt and custom relationship
 
 With **up to 2 000 000 Items per Catalog** and **up to 10 000 000 Items in total** across all Catalogs, MC Personalization provides a lot of flexibility to architect a Catalog of your dreams.
 
-However, some quirks and features require more consideration to make the most out of MCP capabilities. Especially as some wrong moves can be tough to reverse. Let's dive in.
+However, some quirks and features require more consideration to make the most out of MCP (Marketing Cloud Personalization) capabilities. Especially as some wrong moves can be tough to reverse. Let's dive in.
 
 ## Catalog Data Sources
 
@@ -79,6 +79,10 @@ Cons:
 - Require you to export data in a particularly formatted .csv to MCP SFTP.
 - Not real-time (but every 15 minutes is pretty damn close, come on!).
 - Doesn't support [drill-down Category hierarchy](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/ideas#full-mcp-category-hierarchy-support-for-etl) in the UI[\*](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/#category-catalog-unique-attributes).
+
+![Architecture diagram titled Marketing Cloud Personalization: Catalog: Sitemap vs ETL. In the first lane, a user views an Item on your website, the Sitemap's Web SDK reads its dataLayer, JSON-LD or HTML, and the MCP Catalog updates in real time on each view. It works only for the Items users view, and it appends only, so it cannot overwrite multistring attributes and relationships, like Category. In the second lane, your systems export a .csv in the feed format, the ETL Feed imports it from MCP SFTP, and the Catalog updates every 15 minutes at most. It upserts the whole Catalog, whatever users view, and delta files are recommended. A warning: don't mix them, because on the same Items the ETL cannot overwrite a promotable value the Sitemap set, despite its higher priority.](https://mateuszdabrowski.pl/img/article/article-image-mcp-catalog-sources-light.webp)
+
+Diagram: the two ways Items get into the Catalog, how often each one updates it, and why not to mix them. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.zVhpb-M2EP0rhNqiB2RXsuVj_SFA1k622ybNIkmRFk0R0DYdE9EFkr524f--bygfcpTD3sTb9QcJpHnMezPzONQnZ-y0fNfheDl-ueqVPcd1DtCwwWzACmuHyajPMqfwUH604FqsjT3C5LbFLqQRYJCNNTu6PMF0QsJVb4j-nhkpga4Fw6fkhiW8d2RI22n9m5ljpAmFt5i-4WnXSWno1GlVAteZ0Quma-qbOK2g4rnOEJ1NdH7E2_PQwenfkB6Xz4PBDgOM-s7vNKrtN2gd0zKu8ws6Gx7Z9APZNNMAWhpJl5UAJxSlrMdlmse6pIWSAwyFmZj6N00wyC5nPp-7OYT-VghrlQcQVuuPI3zcGxbZcf1ttVZbIGu-OrKJ6Grsu4aWy7oCNt96agmusgDXLLrvLT3K-MvFIvTchHK-0brCwuUa1jijWUMlaPBW-XHt9IW-M0l6g7y_SYfQk2vn1wNKjxW9VyuAWaC0_aOKn9HpN76ITqzeXa5-yEboZGMpJprxmL3H4Ae3Cnby11hq2ZWhNCA9a4Qi5zSdRcozTqv69dfwWtX-ll5rBI03jeMXeo2nYlpw1MUKVBYs9vdqjkIYsIvOH0wJ3tfWnhM-E8q9jn-_OPuzdNJhiWK_XZ6ePLj_PrxXipN83j0lmhuqWfMr1oGB97imnMXhjA2AyAyFjUlt41TbQC2zwzQVMWhIMKzFejyGKSwZCzVRsI3h0DRSG0Wqyw3e3ZERFN590Bda3dVDmWqXhfJO0HEibhM1Ky-pW8XIgjpyXf2lkgWiwNCV4mmeh4hPT1A0tJMR6pQWOkQYwjIJsowaiXmRdSMjKhie5L0WLDInqOczp5ERX3mC-HPBQ4YthAtymeC9oaV8r8zkMNrhejsxr_qVb0zMe0mEcnZWUIZ_ULmxNbZ96PjRNE2UYZyVe3p8HcvYZs5AiD6lUcTN_kVdmHBLQX-h5_Yg6NTscl08fVHIsGOwuCdVfx-R2zSThg1UErHT9gd2cXz5Yf8iDm9tL-CB19xRwP9KYQeAURROhrhnLIt2F03oLbR6Q9E7IjScDegmCo1GIuGS2Rf9b1uSicNd5Lhar-wox7i_qhnzawybZGeYYVGizVfS417ms2fSuu41F8e895K0Xl2BzjdaL0nrVCX9Uc_c0NFZSG3KtfYK4Ktl94q8SE43IuOpsyxo5COj6QWWulr9YerIVqOwZ8oVfd9YUNY5DI5yZxjWMyq5Ex2uh1wpTjpQZwH-X1N_j9YNfjpJ_COiTU4piaMW1QOUzZpHi5LMtW1SyEIFxhmojxKIKjJ_zMORsGOXN0QtjMtw9UlprIRMDOXtEIqQKplg_roSW0Eih9S-ML7vJTmiOuz9NGElVq387OyS74u7Zune9WXx0aaMVe4c67Cq5_nu-tvH-o5Kak8fVPAqKWA2G59F1uvmx4ViYIdZ_8f0KJx7FZjofE9_HdhYO-UxRBZ20bzesl8BYd8eZYfUpXhfjjQFQaHGvJf3zwJ82PAiwPW6-XG4_34tfFkNVsqVKs9jW9VtT2PL1vyfHEcn0a5OKxq8rcO6iTFJtG9o_83nnwE)
 
 ### Recommended MCP Catalog Data Source
 

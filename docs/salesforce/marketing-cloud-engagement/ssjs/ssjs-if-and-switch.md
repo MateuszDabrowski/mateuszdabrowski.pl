@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-if-and-switch/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-24  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Deep dive into the two pillars of SSJS flow control
 
 ## If Statements
 
-The most popular way of handling conditional logic is with the `if` statement. It is universal, flexible, and easy to understand. By evaluating a condition, it allows your script to either execute or omit part of the code.
+The most popular way of handling conditional logic in SSJS, the server-side JavaScript of Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), is with the `if` statement. It is universal, flexible, and easy to understand. By evaluating a condition, it allows your script to either execute or omit part of the code.
 
 ```js {2} title="Create a segment of customers that made more than two purchases"
 for (var customer in customers) {

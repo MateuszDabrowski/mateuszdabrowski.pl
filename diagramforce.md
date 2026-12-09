@@ -50,13 +50,13 @@ Look elsewhere if you
 Each diagram type has its own shapes and Auto Layout. They all follow the Salesforce Lightning Design System, with 1,700+ SLDS icons for clouds, products and integrations. Pick a tile to start a blank diagram of that type.
 
 [Architecture](https://diagramforce.com/#new=architecture)
-Map system architecture, integrations, and infrastructure landscape.
+Map system architecture, integrations, Agentforce agents, and infrastructure landscape.
 
 [Data Model](https://diagramforce.com/#new=datamodel)
-Define objects, fields, and relationships like Schema Builder.
+Define objects, fields, and relationships like Schema Builder, Data 360 models included.
 
 [Data Mapping](https://diagramforce.com/#new=datamapping)
-Map how fields flow from source to target, in Data 360 or any other pipeline.
+Map how fields flow from source to target, in Data 360, SQL or any other pipeline.
 
 [Flow](https://diagramforce.com/#new=flow)
 Document Salesforce Flows, Data 360 batch transforms and marketing journeys.
@@ -68,7 +68,7 @@ Design generic business processes and BPMN workflows.
 Document request/response interactions between systems.
 
 [Gantt Chart](https://diagramforce.com/#new=gantt)
-Plan project timelines, tasks, milestones, and dependencies.
+Plan project timelines, tasks, milestones, and dependencies, or chart Data 360 latency.
 
 [Org Chart](https://diagramforce.com/#new=org)
 Document team hierarchy, roles, and responsibilities.
@@ -80,6 +80,7 @@ Load the Flow, by file or by paste, and Diagramforce draws it from the org's own
 - Takes the Flow's `.flow-meta.xml` source file or its Tooling API response, and detects the format itself
 - Draws your objects as a data model from one pasted query result, and your Data 360 data model objects from one REST response
 - Draws a Data 360 batch data transform as on the transform canvas - inputs, filters, joins, aggregates and outputs, each card holding its settings
+- Draws a Data 360 semantic model as a data model of its objects, logical views and joins, or traces each of its metrics to the object fields it reads
 - Does the same for Data 360 mappings, a data graph, a context definition and the role hierarchy
 - Maps your Agentforce agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call
 - Draws a timeline in hours of when a new Data 360 record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through
@@ -90,7 +91,7 @@ The Flow at the top of this page comes from my [Data 360 Credit Consumption Aler
 
 ![A marketing journey imported from a Salesforce demo org into Diagramforce: three Send Email steps with waits between them, a Wait Until Event that ends in Forward to Bot or in a timeout, and a table of the Flow's facts beside it](https://mateuszdabrowski.pl/img/apps/diagramforce/import-flow-light.webp)
 
-Diagram: a journey from a Salesforce demo org, converted from its metadata and rendered headless by the Claude plugin.
+Diagram: a journey from a Salesforce demo org, converted from its metadata and rendered headless by the Claude plugin. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1VjbbuJGGH6VqdWLVoLIBw4JF5WMAxtYEkiATXZX0cixBxjF2HTGTkpXPFfv-2T9Z2x84BQjVZWai2CP_8M3_3nmh_KmtLSKYsOPol3ozQtVqSi_CSusGJgEmYzBdjyORixYBmJbqOsF70Ak8M7ix8R-t8LIW_CfhBpLaX2PlWHMQ4i1hM-dXQgp42RpJWj_ACBGs6KslZYKyLhYe1dauqZWlIXSqjdg8U94V1U1QZhwuwRcLmwPqjyx7iyIG3kEPgHyCCApQwh12G78XbgfzZm9WuQoYHszyMCUaEziDMsoND6_8dXkL1j3TDMlHkUvHuULxPeY1oSnVO2Iei5hk_UqD21A54vQB-sJgyQkKYtl-282l3bNOMzpZIgH5tfhdIIt8-6LOU7ph4zOqX-OomewfpzXkryl9CHAfbIWjgJh80RM3iBBnDotZerTGSVuz3fpG3Uj28PY9ZZAAYE3o_OIxWkASRPzon0Tor__ksEa-wMlXhCrPPEiSn0nwmhkR5xgrRhGjzY9FEW6DJmP40iwYwNf22sOUkhByzt8k-VLpLaBEprdiEs_bG1tz0LCULK8eS6i10uhr2t6efT1ffT6Lvr6MfT1w-jru-ilpqkfUg8_kJW3xp1bszfAxv52JFFc9fc31mxclt4YkpKQVISk0mSPJ7AUNi0f0NBxIsYrSDTjIDpUM_J0OUt0lkAFivkq8DlBHX8OpVaGMkQolEJGnIC5yGIE6rlYszkPHAovruhEgvDHT0QIgQDzbB5iZ2FDPGNGltSHBNykqZthK7pBQ4-EvOb9EMvTMJcVGjuB50E-QqaBhsh3Fjs1lviu3MYBV2h6OVfEZtBQFSVdwUp1osFWJykJjUA_Ft2vpdxaX5v9Wm1YG7XvLPOmbz0M6tNPd91-86Z3wEdObFHokZmNlmLkCkFXtXpNZnbkhTgxPH4M2Ctf2Q654DPXwc6SYyzxVasnFW8dwolwUEGbqtaT-tW__zR8SkkdjzqvE2Y7r2KKyOhDFmUdJVgR_yMaJ1guI586snDCyMUdRlfiuQjjyduWUU4fos9mryAgz2dBuPnEEzW8KIK0MxGP-m1OBF8EkeeazFnQN7KNnINoKZ9snZlRyPYP779HlEAYCoaM3nI6vv3iEbcsw3jthwtwsFOWcydLdMwjLiZC-4V6NFzjWeBEvHyGGJe1MzJEFxlS0Ie6iT5SAlI-M4x2b9wfd6f9dqdnWLXJ_WjauR8bnUfzUGb8e_H376XYiR3seulwbSzvpUZNPcNLBnhpAPqQJfVBeU_1kRKQ8l4ye91vT92n-1r95vHbdfvz9KbT7gzGd1__N146sYPMS3AEeocDEZ4EuB2ESa-tFf2T0EwCoMi5SJUOurwqN4olQtKGn_TdMECxVHIKjC07zZ29lLUhB2fIzHk8i-y5JC6Pux0_tXTWzsXAYRXG2ozn6DCSWRAs7ru7c2vHd3OW0pu1s2wluIvi9VPiY0doql47W7rnv6bQeXI4vhhQ_1WRTIZkSs-Y2UlvFTDBIn6qL0EYBsvC-bPEsJCXEAYrZZOHpJeGlM3zpSAdrdB7cCrKQMaSLQRMkn_b48Bmk_lf4DXOxKuXxXu0VpXEWz-Mt1Ya74lp_IMNHE3mktALc_vuBur_wQayxC6JeDvn74JtlAZ7Zt4cAH04H_YSrHkmpFJ5cxSO_hGcyzPhlEqLA3BKBsMevqvS-EpF_dFgO2kojMWd3BL6XNYMJmJwzrWCav1K3btnq6txK9ANPekFhlgJBW984VriTpAF76K5flfMUQ_JTlyRd4S4qWrJeUMLR86sZ3aw1rzUGrpqGNqVZijPle9KcmG1vYESS-PQDmUI9XzQSN1rBqdi9Mub9qv8LNR8IYwn_bjRlKs9mHvYGyXvKAZe-QA4nNF_Fr8XVsQY1BNxOSvSdCOlyVFxGbjyrgtk6areqKqNqtZQnp_BZHS-8MTVWpcyHj6AGbY3oMUvcGSOjyjgBw9yxCKeGESSQ8vmHw)
 
 ### Data 360 mapping diagrams, from source to Data Model Object
 
@@ -108,7 +109,7 @@ Hover over a field or select it, and Diagramforce highlights its path across the
 
 In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return: every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.
 
-![A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed](https://mateuszdabrowski.pl/img/apps/diagramforce/lineage.webp)
+![A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right, with the two LEFT JOINs and their conditions printed under it. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed](https://mateuszdabrowski.pl/img/apps/diagramforce/lineage.webp)
 
 ### Table view with CSV and Markdown export
 
@@ -130,7 +131,7 @@ The Marketing Cloud Engagement [Data Views](https://mateuszdabrowski.pl/docs/sal
 
 ![A data model of five Marketing Cloud Engagement Data Views in three groups: \_Job under Send, \_Sent, \_Open and \_Click under Tracking, and \_Subscribers. Each tracking view joins \_Job on JobID and \_Subscribers on SubscriberID, drawn in crow's foot notation with primary and foreign keys marked](https://mateuszdabrowski.pl/img/apps/diagramforce/data-model-light.webp)
 
-Diagram: the core email Data Views of Marketing Cloud Engagement, cut to the fields you query most.
+Diagram: the core email Data Views of Marketing Cloud Engagement, cut to the fields you query most. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.7Vhtb9s2EP4rGrcPGyZnlCw7jj8US5x0aGdvQJrsQ4egUCQmVqLIhiQ3SwP_993xTaQsy3GbFcViGJDF0_HhiXyeI0-P5CMZei4J4Y94e_7-nkdc8goak9GJc3IXJqmD0-X8lbD7Ah5hlIh-BxOaQltO3QTnV8X9G44wIsO_H601ckmBD-7JsEv7LpmS4X5vADF8IkPqkjk--4ffPsAV7Bjjp07Bshi6ngAcmV3edG5ml-QCAkb3I7xcgVt-fRn-6PWp63me23XpHg1-gk6n8Oj7Q9p_Tbv4sqlyVzaXnOF64wjL5dJ9bCBIFbTfozxo3--LoH1KwQLrPCQf3kJU8DSywH_hUwCjEnj85hgszLg3KOGqBXbJe1zZD_CSCb41cKHMFwxDQxi-Hn-Ed0xCmW3NNQ6WLdJUgTH0ytDLwgFFyzdkq6YNaIV0VICv89mdEZfRXA90BU5WVNiLh2GgqHapQmzG4UFpoHfRlMWYeCWQ2Vbik80aVoGeZWIEdQzZ-yPLLby6rR0zVt4WLpLu7GGuQ6ya62cMpVAKJ0WMi0o4_oArx-8HUjtKLS75WXi75Fet0WiWpuG8YLG2fFfJzZDCFsrtHvRr2i3zMLo1xVvgRuDy29mcZfI2ShNwaxb1ge96MKYH2Jaqe6P-4SiwVS1tQtVnODYm9acr2xv4q8p-J0IW0tYjbCltzNUbtD1OilID6UYdyaRDCk5NSEdhGU01VNVqw7pEryYwSAlFlCfQSSPWTK0vW2jfdvDf2cMKurC1yEF73nLPerLEUwffZ2WGM9rtimXoGQvPBqEFfsB5HvQNoUlmb6E0IY4n7zo0WOXmn0JDO26-bG5K0DfFeZbAsV5iGk3znLmCmBQL4dfEcXs3kTn7vyN509FqxHeHr8DyHZ0s0PPTsYQTd-ujW-TV2WucZLfGSdBoru8P9fGtdRLEXljJiZzKViztUJH0ey5dtG4CPWoKJJJc_RKFbHHi2ofTUa1aAqJYB67FumrJP4Biqef61LMPVt7xfnd0YB-spE2WS5qLxZdWTSaUErgeqxL4Zwhz_m3oEsuSwzjO8bOJUWdVppa6htc0ofasx12G5UKB6kZLpMJFlzUg-bezJGOxqmlMw4aCBp7cCFcT7jzTs2GC1syboRdmB31umC2yiI3gqjKCbWk9P3DPSHquXX-zGqsbn8KA9ZXZwKcNmylKc7vSDLWt9SY_Uu1hZiQCNWdphxKusi5Xmf7uY5xQ57Mc-18lLI07KbsqO2pDNL8NVbWj5Z8n11Orww_Y4RXX_yTMpmEJYaE9UvYcpj3mK3-IpjyME6DhcACJQ2SlDC-nlvLFNzb5NXUo3ncellN4FOOXKSdwqBM6PfhRx8MfrRk63PLemcCd73QGzthBw4Rfx9w4sFo4bZjqMpF8a_GU-eyWde6TuMRMpg1xWEzDPA8fVEd4pzLMr1lZxS4C1lGokfmYIqrnGdnIxGuY4W3FDLXSVvasM0RQuIlR9W7PyRNKB0dB_9vhSRXP1-bJZ4y8mSf-Wp7I4_8ug7zQDNLdihm7DPJSM0iwlieqPtqlkBeaQnrbUWOXQ_63OeRiufwX)
 
 ### Draw and edit any diagram by hand
 
@@ -193,7 +194,7 @@ draw\.io and Lucidchart are the two general diagramming tools closest to Diagram
 
 ![A Venn diagram of Diagramforce, Lucidchart and draw.io. Diagramforce and draw.io are free and need no account, Diagramforce and Lucidchart share Salesforce import, Lucidchart and draw.io share real-time co-editing, and no area holds all three](https://mateuszdabrowski.pl/img/apps/diagramforce/compare-light.webp)
 
-Diagram: free with no account, import from a Salesforce org and real-time co-editing. Each tool has two of the three.
+Diagram: free with no account, import from a Salesforce org and real-time co-editing. Each tool has two of the three. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.TVLLboMwEPwVa3uzCGreqg-VjANVJCgVSXtpc7CABKQkIJNHq4p_725MmlxseTy7nhnvL5xA9B3QuEHfHUzdITjwTApLvTF6t67QrsPCY1pmaYHTwjAclhl9dstKsHOhDyzXacFqXRrWICNvsAOZ0SYtygOmfDQ5Ql3IEf3E1eELaVEgPq2itNrV2KCH87LvmmRr98OeauJ-gxg9OvBDG8pvCDuDmE4QLECMJ4RSuX0GqlNutromSRdtmcJRNDcBAYgBljb5obmo2GIN5_feOcfaCOGH_mw6VE-YmqXdIrkSZnLkj8f_hC6k620w8YZ0u3LA5Bucj4t46dFqn13I0F8EcaJ8zr_2nM-jtzhZogD0JNWN9xozqVT8_rq0vCDxfcvy7liJL8Pech51zVQchtIjWtuu2vYP)
 
 |                          | Diagramforce                                                                                                                                                                                    | draw\.io                                            | Lucidchart                                             |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------ |

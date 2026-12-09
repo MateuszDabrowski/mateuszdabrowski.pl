@@ -1,20 +1,22 @@
 # AMPScript Style Guide
 
-> Script with style. Readable code is a few rules & best practices away. Naming, letter case, indentation and comment rules for AMPScript in Marketing Cloud Engagement.
+> Script with style. Readable code is a few rules & best practices away. Naming, letter case, indentation and comment rules for AMPScript in Marketing Cloud Engagement and Next.
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ampscript/ampscript-style-guide/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-09-24  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Script with style. Readable code is a few rules & conventions away.
 
-First things first: this Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) AMPScript style guide is highly subjective. You may use it as it is, implement only some parts of it, or ignore it altogether. There are only two rules that I believe are a must-have:
+First things first: this Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) AMPScript style guide is highly subjective. You may use it as it is, implement only some parts of it, or ignore it altogether. There are only two rules that I believe are a must-have:
 
 1. Be consistent across your codebase.
 2. Strive for good readability.
 
 Everything else is preference. And you are just about to learn about mine.
+
+The same style works for AMPScript in Marketing Cloud Next (MCN), which [has run AMPScript](https://developer.salesforce.com/docs/marketing/marketing-cloud-ampscript/references/mc-ampscript-references/mc-ampscript-references-index.html) since the Summer '26 release. Not every function is available there yet, but naming, letter case, indentation and comments work the same on both platforms.
 
 ## Naming Convention
 
@@ -348,7 +350,7 @@ It is a long article, so let's gather all the recommendations in one place:
 
 If you want to share something I'm missing or have arguments for a different recommendation - [let me know](https://www.linkedin.com/in/mateusz-dabrowski-marketing/).
 
-Looking for more MCE style? Check out my:
+Looking for more MCE (Marketing Cloud Engagement) style? Check out my:
 
 - [MCE SSJS Style Guide](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/ssjs-style-guide/)
 - [MCE SQL Style Guide](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-style-guide/)

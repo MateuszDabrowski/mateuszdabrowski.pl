@@ -29,7 +29,7 @@ SELECT
 FROM [Master-Subscriber DE]
 ```
 
-There are, however, two cases specific to Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) that adds a twist. System Data Views and Enterprise Data Extensions.
+There are, however, two cases specific to Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) that adds a twist. System Data Views and Enterprise Data Extensions.
 
 ## System Data Views
 
@@ -90,7 +90,7 @@ Remember that account permissions restrictions may apply. In the parent Business
 >
 > Since 2020, trying to do so will result in [an error](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#table-has-a-multi-part-specification): `An error occurred while checking the query syntax. Errors: The 123456.DataExtensionOnChildBU table has a multi-part specification. This is not allowed.` The workaround is to use Shared Data Extensions.
 >
-> MCE legend says that there are still some instances that support this legacy type of querying. You might try it, but even if you are the lucky one, I would recommend using the Shared Data Extensions to worry not about unexpected Automation errors in the future.
+> MCE (Marketing Cloud Engagement) legend says that there are still some instances that support this legacy type of querying. You might try it, but even if you are the lucky one, I would recommend using the Shared Data Extensions to worry not about unexpected Automation errors in the future.
 
 ## Enterprise System Data Views
 

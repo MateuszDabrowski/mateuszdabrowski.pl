@@ -9,7 +9,7 @@ Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Problem with debugging Catalog data
 
-Marketing Cloud Personalization (MCP, formerly Interaction Studio) can pull [product, content and related catalog data](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/) from multiple sources and does it continuously. That's perfect when all works great, but debugging features are minimal once you see some data discrepancies.
+Marketing Cloud Personalization (formerly Interaction Studio) can pull [product, content and related catalog data](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/) from multiple sources and does it continuously. That's perfect when all works great, but debugging features are minimal once you see some data discrepancies.
 
 Sure, SFTP stores processed CSV Feed files, but finding the culprit takes work, especially if you push frequently with delta files.
 
@@ -22,7 +22,7 @@ Knowing which exact ETL load introduced problematic attribute values is a tremen
 
 Inspired by the excellent User Metadata Serverside template created by [Christopher Long](https://www.linkedin.com/in/christopherlong/) available [here](https://github.com/christopher-longSFDC/mcp/wiki/Serverside-Templates) I decided to create something similar for the Catalog Object data.
 
-A Serverside Template that leverages built-in Simulated Payload Preview available in Template Editor to display hidden changelog for ETL updates: attribute's current value, timeframe it was first introduced and first CSV that provided it to MCP.
+A Serverside Template that leverages built-in Simulated Payload Preview available in Template Editor to display hidden changelog for ETL updates: attribute's current value, timeframe it was first introduced and first CSV that provided it to MCP (Marketing Cloud Personalization).
 
 ```json title="Example response"
 "item": {

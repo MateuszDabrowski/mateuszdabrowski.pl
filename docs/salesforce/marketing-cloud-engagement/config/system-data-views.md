@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Dive deep into System Data Views - the backend Marketing Cloud Engagement data. Actionable pearls await.
@@ -15,9 +15,15 @@ System Data Views are **built-in backend Data Extensions** that you can use to f
 
 Data Views have **data retention settings set to 6 months**. If you want to store any data for a more extended period, you must create an Automation that will be copying data to your Data Extension.
 
-Be careful, however, as some of the System Data Views can get absurdly big quick, and making copies within your MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) Instance may lead to performance issues. In such cases, a much better idea might be to export that data on a scheduled basis to an external Data Warehouse.
+Be careful, however, as some of the System Data Views can get absurdly big quick, and making copies within your instance of Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) may lead to performance issues. In such cases, a much better idea might be to export that data on a scheduled basis to an external Data Warehouse.
 
 Another important point related to Data Views is always knowing which Data View you genuinely want to use. For example, in most cases, you will be interested in parent-level [`_Subscribers`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_subscribers) Data View, which means you will need to use the [`Ent.`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/#enterprise-data-extension) prefix in your query.
+
+Most reports you build will join a few Data Views, and the keys for those joins are spread over the notes for each view below, so the diagram puts them in one place. **You will use `JobID` and `SubscriberID` in most of your joins.** The email tracking Data Views meet [`_Job`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_job) on the first and [`_Subscribers`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_subscribers) on the second, while the Journey and Automation Data Views reach the email data through `_Job`.
+
+![Data model of Marketing Cloud Engagement System Data Views in three columns. Left, the views that send an email: \_AutomationInstance joins \_AutomationActivityInstance on AutomationInstanceID, \_AutomationActivityInstance joins \_Job on JobID, \_Job joins \_JourneyActivity on TriggererSendDefinitionObjectID to JourneyActivityObjectID, and \_JourneyActivity joins \_Journey on VersionID. Middle, the tracking views \_Sent, \_Open, \_Click, \_Bounce, \_Complaint and \_Unsubscribe, each with JobID, ListID, BatchID and SubscriberID, join \_Job on JobID. Right, those six views, \_ListSubscribers and \_BusinessUnitUnsubscribes join \_Subscribers on SubscriberID, and \_EnterpriseAttribute joins it on \_SubscriberID.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-system-data-views-light.webp)
+
+Diagram: the keys that join the System Data Views below, from the Automations and Journeys that send an email, through its tracking events, to the subscriber. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.7Zptb9s2EMe_iqBubzYpk_xsvyiWx7WdgwJz2w0bCk-26ViJIgkS1Swt8t13pydLMmWTsTNoBhPANmnyjvr_7iTS5Df1izoyNdWCN9U8aRsnhqqpr6EQBzMFVZRzx4sWyqV7A24w6kbK5DGk5F5BHZVPNnkIoQ8OH93eg9IOlFNNr1H47IJ-Qdfn6uivZAAhhoXGoKKpPrb8Rx11Wh1NfVRHrQ4MNsTKBxjv0NDUFby3B1D7Fb41DKgBxUfqdJIYXc2h8Kod_0HRwq5v8GWJ9Vfxn_oE3X_MR_dz_ulV_umneLAO9Hnnzd5egCVS-FygqmVsNPVP_DC99Wb2Akp_qyM3chyNxVVLTI_tkOa280LVeGIlMe5AI17rZxadr3Lz69I2-zNsxesAbg3hPLDBUO6lUrVNpzBvutPfZ_SIgeP5xOUMHHPQ4o2c94lVGTlHHDlzx57fcYZOu2Pwhs55albGzhHHzsyLYMbEGTyd4YA3eM4yuzJ6jvnO48E8FKamvDOeXrfHffcpmJYxdMQxFLl5L84oGpjcE-ePJeMyjo44jqyIevfJGnV7GHV7yerLNAtR1Oq34ijqtzaD6DS3_NYNYR1deK5d9c7a3e5mLJnn5mXLFIqlTS-5cjVf5StxLVtLZ_qttbDTDhs60iDaIWP8u4tNH_nkbJtdhpzDzjY5Mw-NlnUpJGtNOrzEjSJHBo35GHU6Jiejd7HJg8PgksHfLkMlcFOBPwT2zQ0JSDAh7uKCLG3XRk6JErnP3a3q4dOsbwh9F3lfL-4rAisKXPIollzdXp8bXNX8C0AsuahIXP9tWdrikyXVxEr7cEqakv8ERDCFswEUy_U0vySthLnx8eoN22K8XoKTgDD-bmHYaZcOv0qfjze_-Ov5QLgDQN80WLc65FJDYFKynVAwL_rt8-FBpojPmAj5XBMhNpC17V_jqCKMunowa3d3cUsuODjvnAgDqtzStgAab9hvAqTnzVZfdnK__lUnKix8eIlUblopEdaE-CwKbZeE4Ud4BFYc_X_R5OIRl5LAD-yQnFJ46M8iSjgV7A_7nApeMn0cXLwpQ73pM-WbRrwCUps6xFhrtt7e3FyEFVfybSNZybdKC_lYBQdfPmzdwQPjy5J8V2hBU3-Ayr6Bw_kehxPv8umRrSm65fsO0ZMaTQktN9RDuNIlNIURQtc_sAO1Agqily7O5Lq4botxce1e_cWxtiCXpVkBXtPg4NeEe5Z6YRWR7hWfjG0XY-FrPHpTW2-5ppucvhdg-6VNnIXukCXVsyl7cUs2MVxqC1PpVanxd9j4dazoteWuLApDwPp5Vh94kbsgmMOnWBVYCzsCaQeYDbGILr78hmL1O5CHV9DydxBLSze302MM0AZH4Vt0BQ0WGFCKbrYUfaCMFQP-x3FxoFwXSkaKwcVNea3iJKSBd0f0B3tBMXRhOCDuDaE8DjNXsZNkACKuKgAhWfcCmEEp3TOLIMuzMBb8aleJdS-suCUslJfpHrLMyyYBFMlLFkCZl03DGm-4CyVmtkUvM7NRCEVSk4lQ5mbTwCYHGoSSMz8DIbOzWRBF0pMNUeZn42682bkOsedn4TSIzNLGoRR6jtahlLnaNMCFozlC2Vo-0iPztYE4RTJ2C06Zs02DfGvpla3qnXw3jySwOK03hstpm_na2UeC3Q-sN9NvLQGosxoouw6yMPDuCI268xsS-r7QLcsWevIyT-89-wFcbSth7g3Tsg_PknkssYi2dDRWxIIEvhdwJxSaZ20epDnYXKuurwS83-9UUST2I1X1XI4E3GzAxBLiyz46tBPUNDoKzHuq_t8C_vz09C8)
 
 > **Note: You Should Know**
 >
@@ -125,7 +131,7 @@ When working with `_EnterpriseAttribute` Data View:
 
 1. If you are using the query in the child Business Unit, always use `ENT.` prefix as it is enterprise-level only Data View.
 2. When querying or joining `_EnterpriseAttribute`, always include the underscore before SubscriberID - this is the only Data View that requires it.
-3. Despite the `Email Address` field is visible in the Salesforce MCE UI when you go to Profile Attributes, it is not part of the `_EnterpriseAttribute` Data View. To get the Email Address of your Subscriber, query the `_Subscribers` Data View.
+3. Despite the `Email Address` field is visible in the Salesforce MCE (Marketing Cloud Engagement) UI when you go to Profile Attributes, it is not part of the `_EnterpriseAttribute` Data View. To get the Email Address of your Subscriber, query the `_Subscribers` Data View.
 4. Unfortunately, the default Preference Attribute `HTML Email` is not accessible via query.
 5. `_EnterpriseAttribute` Data View is unique, as it might contain spaces in field names. You build it by creating the Profile Attributes in Email Studio. If your profile attribute name contains space, you will have to use the square bracket notation to capture it: `SELECT [Attribute With Spaces] FROM _EnterpriseAttribute`.
 6. This Data View, along with [`_Subscribers`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_subscribers), [`_BusinessUnitUnsubscribes`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_businessunitunsubscribes) and [`_ListSubscribers`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_listsubscribers) , does not have six-month data retention.
@@ -177,7 +183,7 @@ Stores information about your Email Sends Jobs. Great for capturing detailed dat
 | ResolveLinksWithCurrentData     | If the job resolved links with current data                                         | Boolean   |          |
 | EmailSendDefinition             | The email send definition used in the job                                           | Text      | X        |
 | DeduplicateByEmail              | Whether the email addresses in the job are used to deduplicate subscribers          | Boolean   |          |
-| TriggererSendDefinitionObjectID | The object ID for the triggered send definition                                     | Number    | X        |
+| TriggererSendDefinitionObjectID | The object ID for the triggered send definition                                     | Text      | X        |
 | TriggeredSendCustomerKey        | The customer key for the triggered send                                             | Text      | X        |
 
 **Field Picklist Values**

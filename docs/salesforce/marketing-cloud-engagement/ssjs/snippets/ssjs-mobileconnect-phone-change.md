@@ -11,7 +11,7 @@ Control your MobileConnect data with hidden \_MobileAddress features.
 
 ## Problem with changing MobileConnect Mobile Number
 
-There is a lot to like about the Salesforce Marketing Cloud Engagement (MCE, formerly Salesforce Marketing Cloud) Mobile Connect, but Contact management is not the one.
+There is a lot to like about the Salesforce Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) Mobile Connect, but Contact management is not the one.
 
 One of the problems is managing the Mobile Phone Number. It is a crucial data point because we are using it to send the SMS and because it is the key value for many of the [MobileConnect Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#mobileconnect-data-views).
 
@@ -19,7 +19,7 @@ There are many scenarios when we might want to update the user's Mobile Number. 
 
 The official approach is to import the contact with the new Mobile Number. It, however, won't overwrite the previous phone. It will merely add a new one to the record with higher [priority](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress). Not perfect.
 
-So what you can do? Leverage the [`_MobileAddress` Data View](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress) along with simple SSJS snippet and force MCE to do what you want it to do.
+So what you can do? Leverage the [`_MobileAddress` Data View](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress) along with simple SSJS snippet and force MCE (Marketing Cloud Engagement) to do what you want it to do.
 
 > **Note: You Should Know**
 >

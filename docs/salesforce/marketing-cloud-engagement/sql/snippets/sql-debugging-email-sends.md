@@ -4,16 +4,16 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-email-sends/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-11  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Make finding problems with email delivery in MCE great again. SQL Studio to the rescue.
 
 ## Problem with straightforward Email Send analysis
 
-Deliverability issues, unfortunately, are a standard both during the MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud) implementation phase as well as after the go-live.
+Deliverability issues, unfortunately, are a standard both during the implementation of Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) as well as after the go-live.
 
-The test you sent to yourself during the MCE implementation that never arrived in the inbox. The subscriber that asks where is his newsletter with the promo code.
+The test you sent to yourself during the MCE (Marketing Cloud Engagement) implementation that never arrived in the inbox. The subscriber that asks where is his newsletter with the promo code.
 
 You can try debugging it with Journey Builder data or Reports, but in most cases, those solutions provide either not enough or way too much for the specific check you need to make.
 
@@ -172,4 +172,6 @@ If, after all those checks, there is still no answer to the root cause - create 
 
 Prefer complex processes visualised? Got you covered:
 
-![Flowchart with visual representation of the debugging email sends process](https://mateuszdabrowski.pl/img/article/article-image-sfmc-debugging-email-sends.png)
+![Flowchart titled Marketing Cloud Engagement: Debugging Email Sends, starting from a subscriber who did not get an email. Step 1, Query System Data Views: when data is available and BounceDate is filled, check the bounce details, which point to an invalid address or a block by the recipient's admin (B2B). When OpenDate or ClickDate is filled, compare the Delivery, Open and Click dates: within one second means a bot antispam blocked the email (B2B), otherwise it was delivered correctly. When only DeliveryDate is filled, the email is in the Spam or Promotion folder. With no data, or no DeliveryDate, step 2, Check Send Log: with data, an empty ErrorCode column means a deliverability or antispam issue and a filled one means checking the Error Code meaning. With no data, step 3, Check All Subscribers List: a missing subscriber means List Detective validation failed, and a status that is not Active means a non-sendable subscriber status. Otherwise step 4, Check Personalised Email Preview: a preview that errors out for all subscribers means an email asset issue, and for that subscriber only a personalisation data issue. A working preview leads to step 5, Check Suppressions and Exclusions, and then step 6, Create Support Ticket.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-debugging-email-sends-light.webp)
+
+Diagram: the six debugging steps as one flowchart, with the check at each step and the root cause each answer points to. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.5Vptb9pIEP4rK9-d1FYG-Q1j-NATEHKqlLS9S9Xe6dQPBm8SK4uNvEsIPfW_3-z6DcLSrI-Y2Do-gGxsmHn2eWbGs_OPdq8NTV3z4UMzu7bRNTRdewsHgswMUEETEq8CNI1u4G8464boDM9WNzf8u-nCDwm6wlFA4T7uQs4SPUf1kkOfu_Qb__OJNvw7NYEy4F92IyzMOYnXn3CyCCOfk1XXlvzyB21oObq24R9gMuXn1mB139W1W23Yt-DkN_jSMAxwhH875m_X8Js_mWd9ezKAX_pj5-gL3N7twX2EX_mJL_pqRudJCAuEgjBAUczQDWbIj1IX4R7xe-fiBUfn3ABdewMnXYNj9gt3YUMZXnRWoY464DzBnfSMjqgf0Q7FSXjNvQVKfEn8ZeaINvfJ_NUadZDlvRa4PVwAhSfxClQztHUNExIuaQiOs2SFv8NLz-AL7nfB-1iA_wg503arQmeLVw5d3-kP-ucFdLrW1YaeDsdDbxtGs4t-X-Fkg66E44hLDX0O8ZqeCEGjMoLcxF0Uz_A8pFzAEgJ6EhhNw_sBjufu2O71chyLo30KCqxG98A2f0bwrzlg5sScWmYGmPucgBld10Jv0LoaZDO4BCLgk4i5J4BsLGzhwRSdh4TgoOGoTW7x_O4pyfaMDDn3NJoVRqEUSgjtkD9JQ9WagjiNAoWU0Xf-M4pnI2da0q842qffu-jeJ5AtRkGQwBqiOEFjEs_vcIBmGzgLVqFXY2v8upnpI17iaELCx4z8gZjtgVufmD-AOULKAKMwqw26nseLpZ9gVU07pnMaTadmgZxJeA_5WEccXShnghRanphxQ1UO9fwVhto1eJKWOao9x6k1LWOK1iG7BTWDbYgK4xrLyPhOLUDaXgqeO7BqC5Dp40FGQoiKkzhJ4LGLbJoZEGcxU8POterHbiuTjOFpZBSxkC79RZMTSpBFG-V84hl1Cjezpg1phK-sGvXymOdZdcsWwt0VJxykY0hoi5j3NNB5TAKcNPRxGEfBRXyj-Eg8MLyTpGKri9IKm3dJUGpfA7MuiW-qPAmbhmX87x-FcZLEyYT3t1QDXr2wTXN7INGS1YL3rpZs01j4snThz0ISsk218Dfo1Rf-znbs4vGvSL7vKF3hZkY_QcZqIJpm9Y6qMopp0BOURIKTl9iPeJe9kej5hPAWsGo71XRPkzzsPHmMCEFlj5qii5CyZiaSRUhpusxqicTyaoyIW239y9SuBkdDhvnekWJ_q8go1sCrTcOcZbwlmBqGPvNul5_WgZCbcdDQOpD5bEWVCehYNXaor4QtKKRiS0nszza3nkmBq8g_x6mvwfo-jjq8bOZV4Fb4Q1f5CjeQfcsE34d4rZpJev3TdPmdPJOku-ugZIqDbP_2Y2FyA_NJhqcoJJQ17Xo1ajqDK61tAMQPK9ZYSUNdo4icewrohC0UXUNN6O9WNM1FkFLMKtbVrvQp7zmbMyNuVZMfR_gISkXU-jV2U8uol9YvosPQYPjoarnke4qpSJUyiXeiGY9e0dAqbaRia2n6MCcrcdjMVMLC-R1mqngOnNM847mAZ4J5k5oDGicMfcrtbCSGjGCjxLAcyNvPJTuljeNZAkB7P5EUUBweOiuyQz7CBWDYRgpGvyoYYCLc-mcxgPbIO1PNO9P0Krp3aG5uN4fW4xkp1iwbb-zCgvOd_2_87wxTL6cE86k8zkVegMFHZxYzFi925gfT6bPti1i85FcIpyP-JpMBWKT9zL98KyC-9KNbn4FN_M55fj4BIgbi-XLETyV-EEK9D7op_THV_dkzVO5N1v9-MY-sKh5JjE3Cm1u241Qxq7V9GcHXrHandO1CTHkK0QQhdwkMGYpNKz_TQyqKv8QcAo9tdhnbAJWvBS72kbjIVrvYKjr1aqsD8z5-AhdHGRcpDw7RJR9SazVnesdhI6HM9rRUi0njVgRGxoZDzEnr_ZPzpvCtr-zbocXc96wc8Gq1HryjoZFIYmveo8WKGChDI-eCLFZsjbC9XIGkXvEdslcmdDZ9EbeeUwymeTQyeQAol_yu6bg8KQRTvQA9oPx9vpSDTa0On6Z9LDTKRWiBYWtoo16Hyj2WQFNOI71c-FQvIeXW7othe16o3XJwj8RGsuTlBEabQ6h6CXqIDJnHj4usnSmpdpPHOxojCX22xp8ajM7TBFKvRuWCkUBTTuS8XGtLvRaVW7sfTB_Ny7RaEpZ5JDyy6iKfkWhxOLWsKk3rfXcl9ejWiEu7KWMfB42EMeXkSpspo16Nyv09DEw-SPFyUbRX1TeZyfui2BoSabcm3OfARxZLd3bj26yOfpXy4geEL7lTjse0mzvescjIGqTFEEyba1JLvSY9LBQJOsU4xskD6tfv3_8F)

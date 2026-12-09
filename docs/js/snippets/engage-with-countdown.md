@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/js/snippets/engage-with-countdown/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-10-04  
+Last updated: 2026-12-09  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Start boosting conversion rates right now! There are many ways to engage customers, and urgency is the king among them. Learn how to leverage it today.
@@ -83,7 +83,7 @@ For example, did you know there is only  left till the next anniversary of the f
 
 ### JavaScript
 
-There is much more fun in the JavaScript part. Worry not - you don't need to know the language at all. Let's have a look at the lines to understand what is happening on the general level and then focus on personalisation options.
+There is much more fun in the JavaScript part. Worry not - you don't need to know the language at all. Let's have a look at the lines to understand what is happening on the general level and then focus on personalisation options. If you want to know more, [JS DOM](https://mateuszdabrowski.pl/docs/js/js-dom/#should-you-use-getelement-or-queryselector) explains how `querySelector` finds the clock's elements, and how [innerHTML](https://mateuszdabrowski.pl/docs/js/js-dom/#innertext-and-innerhtml) writes the time into them.
 
 #### Function `getTimeRemaining`
 
@@ -127,7 +127,7 @@ const deadline = new Date(Date.parse(new Date()) + 15 * 24 * 60 * 60 * 1000);
 
 ## Take advantage of dynamic content
 
-Simple countdown on landing page already can make an enormous difference to your conversion rate. But, of course, you can get even more out of it by using the toolset of your marketing automation tool.
+Simple countdown on landing page already can make an enormous difference to your conversion rate. But, of course, you can get even more out of it by using the toolset of your marketing automation tool. And if you want to change more of the page than the clock, [Tailor the experience with data logic](https://mateuszdabrowski.pl/docs/js/snippets/tailor-with-data/) shows how to do it with the data you already have.
 
 There are many cases where urgency is a perfect solution, however, not always all visitors should
 see the same timeframe. An example? Renewal notification that counts downtime before a subscription expires. Instead of a

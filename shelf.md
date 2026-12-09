@@ -86,9 +86,11 @@ Need your IBAN while you fill in a form? Shelf lives in the Mac's menu bar. Swit
 
 Show a voucher, a gym pass, a train ticket or a loyalty card as the code the till or the gate expects. Shelf draws it full screen and bright, ready for the scanner.
 
-- Draws a QR code, a barcode (Code 128, Code 39, ITF, Codabar, EAN-13 or EAN-8), Aztec or PDF417
+- Draws a QR code, a barcode (Code 128, Code 39, Code 93, ITF, Codabar, MSI, EAN-13, EAN-8 or UPC-E), Aztec or PDF417
 - Reads a code from a screenshot or a photo, so you do not have to type it
 - Scans a code, or any text you tap, with the camera on iPhone and iPad
+- Picks the kind of barcode too when you tap the number printed on a card
+- Marks a code it can't draw, such as a DataMatrix ticket, as not supported the moment you scan it, so you know to keep the original
 - Does all of it on your device, and keeps no image
 
 ![A coffee voucher's QR code on an unfolded iPhone Duo, with its value and a Copy button under it, beside the list of stuff with Near Me, Expiring and Pinned](https://mateuszdabrowski.pl/img/apple/shelf/page/codes.webp)
@@ -100,7 +102,7 @@ Save where stuff belongs, like the door a code opens or the shop a voucher is fo
 - Shows the door code itself in an arrival reminder, on the Lock Screen and on your Apple Watch
 - Takes a place from where you stand, from the map or from a saved address
 - Lists stuff under Expiring from three days before its last day, soonest first, and can remind you the morning before
-- Keeps expired stuff, marked Expired, until you delete it
+- Moves expired stuff to an Expired group at the end of the list, where it stays until you delete it
 - Never shows a hidden value in a reminder, and encrypts places like everything else
 
 ![Shelf on iPhone - Near Me with the office door code first, then a loyalty card and a parking gate code, then a voucher that expires in 3 days, then Pinned](https://mateuszdabrowski.pl/img/apple/shelf/page/near-me.webp)
@@ -216,7 +218,7 @@ Need help, found a bug, or want to suggest a feature? Email **shelf_support \[at
 
 ## Privacy Policy
 
-Last updated: November 20, 2026
+Last updated: December 5, 2026
 
 Shelf is built by Mateusz Dąbrowski. This policy explains what the Shelf app does with your data. It is short because there is not much to say: Shelf sends nothing to me, and what it keeps, it encrypts on your device first.
 
@@ -261,7 +263,7 @@ With Show Values in Reminders on, which is the default, such a reminder also sho
 
 ### Scannable codes
 
-You can show an item as a QR code or barcode, and read one from an image you pick. The image is read on your device and not kept: Shelf saves only the code's text, encrypted like any value, and its format. Picking an image needs no access to your photo library, because the system picker shares only the image you choose. On iPhone and iPad, Scan with Camera asks for camera access the first time you use it. The camera reads a code or text you tap, on your device, and nothing is recorded, saved or sent. Apple Watch draws QR codes and barcodes itself. For an Aztec or PDF417 code it asks your paired iPhone to draw it: the value goes from your watch to your iPhone over Apple's encrypted connection between them, and the drawn code comes back. Neither device keeps it, and nothing leaves your devices.
+You can show an item as a QR code or barcode, and read one from an image you pick. The image is read on your device and not kept: Shelf saves only the code's text, encrypted like any value, and its format. Picking an image needs no access to your photo library, because the system picker shares only the image you choose. On iPhone and iPad, Scan with Camera asks for camera access the first time you use it. The camera reads a code or text you tap, on your device. When you tap text, Shelf also takes one still picture to look for that text's barcode, reads it on your device and drops it at once. Nothing is saved or sent. Apple Watch draws QR codes and barcodes itself. For an Aztec or PDF417 code it asks your paired iPhone to draw it: the value goes from your watch to your iPhone over Apple's encrypted connection between them, and the drawn code comes back. Neither device keeps it, and nothing leaves your devices.
 
 ### App Lock
 
