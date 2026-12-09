@@ -12,6 +12,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { LeadText } from '/src/components/LeadText.js';
 import { ButtonRow } from '/src/components/Buttons.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText content="Win-back your e-commerce customers with MCE Behavioral Triggers." />
 
@@ -56,6 +57,14 @@ Behavioral Triggers seems to be easy to implement, but a lot is going in the bac
 9. Once there is an event ripe for reengagement, Behavioral Trigger will put it into a system created Data Extension (one per scenario) with three data points: subscriber key, timestamp and encrypted data.
 10. Now you can use this to add the customer to a Customer Journey.
 11. In the Journey, you can use an Email with a built-in Behavioral Trigger Content Block. At the moment of sending, this block makes a call to Einstein Backend (IgoDigital) and gets the real-time state of your customer interaction. It validates that he or she did not convert to purchase in the meantime and provides all the details required for creating personalised content in the email presenting the abandoned products.
+
+<Diagram
+    name="article-image-sfmc-behavioral-triggers"
+    alt="Sequence diagram titled Marketing Cloud Engagement: Behavioral Triggers, with five lanes: the customer, the e-commerce site with Collect.js, the Einstein backend (IgoDigital), Behavioral Triggers, and the Journey with its email. The customer views products, adds them to the wishlist or cart, and buys. For each, Collect.js sends an event to the Einstein backend, which stores every event: a page view for Abandoned Browse, a wishlist event for Abandoned Wishlist, a cart event for Abandoned Cart, and a purchase that blocks Abandoned Cart. In a loop, Behavioral Triggers ask the Einstein backend for events older than the configured delay of 15 minutes to 3 hours, get them back unless a later event overrides them, as a cart overrides a page view, and put each into its scenario's Data Extension, which is the Journey entry. At send, the email's content block asks the Einstein backend for the customer's live state, and it confirms no purchase since and sends the product details. The customer gets an email with the abandoned products."
+    width={804}
+    height={964}
+    caption="Diagram: the steps above as messages between the customer, your site with Collect.js, the Einstein backend, Behavioral Triggers and the Journey."
+/>
 
 As you can see, a lot is happening, and it's time to dive deeper into each step to understand it better.
 
