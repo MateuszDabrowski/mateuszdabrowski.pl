@@ -12,6 +12,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { LeadText } from '/src/components/LeadText.js';
 import { ButtonRow } from '/src/components/Buttons.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -28,6 +29,16 @@ They hold two kinds of data, though. [`_SMSMessageTracking`](#_smsmessagetrackin
 The data covers all numbers on your private short and long codes, but only opted-in numbers on shared short codes.
 
 Some of the MobileConnect Data Views are legacy. Salesforce no longer supports [`_MobileAddress`](#_mobileaddress) and [`_MobileSubscription`](#_mobilesubscription), and [`_SubscriberSMS`](#_subscribersms) stays empty, so none of them belongs in your regular processes. Still, keep them in mind for edge cases and dirty workarounds. `_MobileAddress` is even unique among all Data Views, as you can update it with SSJS - for example to [change a Mobile Number](/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/ssjs-mobileconnect-phone-change.mdx).
+
+Most reports you build will join a few of these Data Views, and the diagram shows where each join lands. **The Mobile Number is the one key all of them share**, because MobileConnect assigns most of its data to the number, not the Contact (more on that in [Mobile Numbers and Contacts](#mobile-numbers-and-contacts)). [`_SMSMessageTracking`](#_smsmessagetracking) sits in the middle, as it is the only one that also carries the Journey and send IDs.
+
+<Diagram
+    name="article-image-sfmc-mobileconnect-data-views"
+    alt="Data model of the Marketing Cloud Engagement MobileConnect Data Views, with _SMSMessageTracking in the middle. Its ResponseToMobileMessageTrackingID joins its own MobileMessageTrackingID. On the left, its JBDefinitionID joins _Journey on VersionID, its JBActivityID joins _JourneyActivity on ActivityID, and _JourneyActivity joins _Journey on VersionID. Its SubscriberID, SMSJobID and SMSBatchID join the SMS Send Log Data Extension on SubID, SmsJobID and SmsBatchID. On the right, its Mobile joins the MobileNumber of _SMSSubscriptionLog and _UndeliverableSMS and the _MobileNumber of _MobileAddress, which also holds _ContactID, and its KeywordID joins _SMSSubscriptionLog on SubscriptionDefinitionID."
+    width={1018}
+    height={572}
+    caption="Diagram: how the MobileConnect Data Views join on the Mobile Number, and how _SMSMessageTracking connects them to the Journey Data Views and the SMS Send Log."
+/>
 
 :::note You Should Know
 
