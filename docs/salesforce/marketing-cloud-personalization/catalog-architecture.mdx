@@ -103,32 +103,13 @@ In most cases, your systems already use flat files and FTPs for communication, a
 
 While you can begin with Sitemap and then migrate to the ETL approach, the transitory period may be problematic due to issues described in the [Why not both?](#why-not-both) section above. I recommend finding a workaround and starting with the better option.
 
-```mermaid
-graph TB
- source[(Catalog Data Source)]
- mcp[(MCP Catalog)]:::success
- isRealTimeNeeded{{Do you need real-time updates?}}:::check
- isEtlTooSlow{{Is update every 15 minutes really too slow?}}:::check
- canPrepareFile{{Can you schedule a .csv export to MCP SFTP?}}:::check
- etl[Use ETL]:::process
- sitemap[Use Sitemap]:::process
-
- source --> isRealTimeNeeded
- isRealTimeNeeded -->|Yes| isEtlTooSlow
- isRealTimeNeeded -->|No| canPrepareFile
- isEtlTooSlow -->|No| etl
- isEtlTooSlow -->|Yes| sitemap
- canPrepareFile -->|No| sitemap
- canPrepareFile -->|Yes| etl
- sitemap --> mcp
- etl --> mcp
-
- classDef success fill:#1d73c9,color:#ffffff
- classDef check fill:#f6b355,color:#ffffff
- classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: choose the Sitemap if ETL updates every 15 minutes are too slow or you cannot schedule a .csv export to :product[MCP] SFTP, and choose ETL otherwise.*
+<Diagram
+    name="article-image-mcp-catalog-method-decision"
+    alt="Flowchart. Catalog Data Source leads to the question Do you need real-time updates? Yes leads to the question Is update every 15 minutes really too slow?, where Yes leads to Use Sitemap and No to Use ETL. No leads to the question Can you schedule a .csv export to MCP SFTP?, where Yes leads to the same Use ETL and No to a second Use Sitemap. All three outcomes lead to the MCP Catalog."
+    width={708}
+    height={636}
+    caption="Diagram: choose the Sitemap if ETL updates every 15 minutes are too slow or you cannot schedule a .csv export to MCP SFTP, and choose ETL otherwise."
+/>
 
 Once you know how to populate the MC Personalization Catalog, it's time to decide what you will be filling in.
 
@@ -318,52 +299,13 @@ Understanding when MC Personalization decides to recommend an Item might not be 
     - Product must have Price
     - Product must have Inventory
 
-```mermaid
-graph TB
- item[(Item in Catalog)]
- recommendation([Recommended]):::success
- noRecommendation([Not recommended]):::fail
- isItemArchived{{Archived?}}:::check
- isItemPromotable{{Current Promotion State?}}:::check
- isItemBeforePublished{{Published date in the future?}}:::check
- isItemAfterExpired{{Expiration date in the past?}}:::check
- hasName{{Name filled?}}:::check
- hasURL{{URL filled?}}:::check
- isProduct{{Is it Product?}}:::check
- hasImage{{Image URL filled?}}:::check
- hasPrice{{Price > 0?}}:::check
- hasInventory{{Inventory Count > 0?}}:::check
-
- item --> isItemArchived
- isItemArchived -->|True| noRecommendation
- isItemArchived -->|False| isItemPromotable
- isItemPromotable -->|Excluded| noRecommendation
- isItemPromotable -->|Eligible| isItemBeforePublished
- isItemBeforePublished -->|Yes| noRecommendation
- isItemBeforePublished -->|No| isItemAfterExpired
- isItemBeforePublished -->|NULL| isItemAfterExpired
- isItemAfterExpired -->|Yes| noRecommendation
- isItemAfterExpired -->|No| hasName
- isItemAfterExpired -->|NULL| hasName
- hasName -->|No| noRecommendation
- hasName -->|Yes| hasURL
- hasURL -->|No| noRecommendation
- hasURL -->|Yes| isProduct
- isProduct -->|Yes| hasImage
- hasImage -->|No| noRecommendation
- hasImage -->|Yes| hasPrice
- hasPrice -->|No| noRecommendation
- hasPrice -->|Yes| hasInventory
- hasInventory -->|No| noRecommendation
- hasInventory -->|Yes| recommendation
- isProduct -->|No| recommendation
-
- classDef fail fill:#da4e55,color:#ffffff
- classDef success fill:#1d73c9,color:#ffffff
- classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: an Item gets recommended when it is unarchived, eligible, published, unexpired and has a Name and URL, and a Product also needs an Image, a Price and Inventory.*
+<Diagram
+    name="article-image-mcp-catalog-recommendation-eligibility"
+    alt="Flowchart, top to bottom. An Item in Catalog goes through three groups of checks. Status: Archived? (True leads to Not recommended, False to the next check) and Current Promotion State? (Excluded leads to Not recommended, Eligible to the next). Dates: Published date in the future? and Expiration date in the past? (Yes leads to Not recommended, No or NULL to the next). Fields: Name filled? and URL filled? (No leads to Not recommended, Yes to the next). Then Is it Product?: No leads to Recommended, and Yes leads through Products: Image URL filled?, Price > 0? and Inventory Count > 0?, where No leads to Not recommended and Yes to the next, and Yes to the last leads to Recommended. Not recommended and Recommended sit side by side at the bottom."
+    width={494}
+    height={1404}
+    caption="Diagram: an Item gets recommended when it is unarchived, eligible, published, unexpired and has a Name and URL, and a Product also needs an Image, a Price and Inventory."
+/>
 
 ### Items missing in MCP Catalog
 
