@@ -259,7 +259,7 @@ Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at
 
 ## Privacy Policy
 
-Last updated: 18 November 2026
+Last updated: 11 December 2026
 
 Slot is built by Mateusz Dąbrowski. This policy explains what the Slot app does with your data. The short version: Slot sends nothing to me, and it keeps every account apart from every other one. The longer version matters, because Slot is a container for accounts you already have with Google and Microsoft, and a lot of what happens inside it is between you and them.
 
@@ -288,15 +288,15 @@ Slot **never asks for, reads, stores or logs your password.** Signing in happens
 
 All of this stays on your Mac, in Slot's own container. None of it is uploaded anywhere.
 
-- **Your account list** - for each account: a name, any name you set yourself, the address the account reports, the colour you chose, which surfaces you enabled, which browser opens its links, your notification and quiet-hours settings, the calendar feed address if you added one, and the last unread count Slot showed you.
+- **Your account list** - for each account: a name, any name you set yourself, the address the account reports, the colour you chose, which surfaces you enabled, which browser opens its links, your notification and quiet-hours settings, the calendar feed address if you added one, the last unread count Slot showed you, and the Google Chat count when you last looked at its Chat.
 - **Profile pictures** - the picture shown on the account rail, cached as a file.
-- **App settings** - appearance, notification and sound preferences, meeting reminder lead times, whether the menu bar item and its countdown are shown, whether Slot asks for Touch ID on unlock, which add-ons are on and for which accounts, whether your name and picture show on Slot's own bars, the time zones each account tracks, and the tab and note each account last had open.
+- **App settings** - appearance, notification and sound preferences, meeting reminder lead times, whether the menu bar item and its countdown are shown, whether Slot asks for Touch ID on unlock, which add-ons are on and for which accounts, whether your name and picture show on Slot's own bars, the time zones each account tracks, whether Slot asks how to paste Markdown or formatted text, and the tab and note each account last had open.
 - **Your notes** - the notes in Slot's own note panel, up to four, with their formatting, saved as files. A note you made shared belongs to the app; a note you made per account is one file per account, deleted with that account. Nothing in them is sent anywhere.
 - **Your favourites** - the metadata of documents you chose to keep: each one's address, the name it had when you kept it, any name or tags you gave it, and which account it belongs to.
 - **Your availability** - the dates you marked in the month view as limited availability or as travel, and the repeating pattern if you set one. You type these into Slot yourself; they are read from no calendar and belong to no account.
 - **Each account's website data** - cookies, local storage and caches, held by macOS in that account's isolated store.
 
-Attachments you download go to a folder you pick once through the system's own panel - Downloads by default. Addresses you copy go to the clipboard. Both are ordinary macOS behaviour and both are yours.
+Attachments you download go to a folder you pick once through the system's own panel - Downloads by default. Addresses you copy go to the clipboard. Both are ordinary macOS behaviour and both are yours. Slot looks at what is on your clipboard only when you paste: to see whether it is Markdown, or formatted text in another font or size than your message, so it can ask how to paste it, and to convert it when you choose that. This happens on your Mac, nothing is kept, and your clipboard is left as it was. Both questions can be switched off in Settings.
 
 ### What Slot itself sends, and where
 
@@ -313,12 +313,14 @@ Two things are worth stating plainly. The calendar feed address is a secret in i
 
 ### What Slot reads from the pages it shows
 
-Slot reads a small number of specific things out of provider pages so it can show them natively. It installs no permanent scripts on any provider's page and registers no channel a page could call into, with one exception, which belongs to the Diagramforce add-on and is described after this list. There are four reads, all one-shot and read-only:
+Slot reads a small number of specific things out of provider pages so it can show them natively. It installs no permanent scripts on any provider's page and registers no channel a page could call into, with one exception, which belongs to the Diagramforce add-on and is described after this list. There are six reads, all one-shot and read-only:
 
 - The address of your profile picture, from the Gmail page's own header.
 - Your unread count and display name, from the Outlook mailbox page, together with the sender and subject of the newest message - the same three things the Gmail feed carries, so a notification can say who wrote.
 - Today's meeting times and titles from the Google Meet page - **only** if you switched on the Meet fallback, which exists for accounts whose administrator has disabled calendar feeds.
 - The address of the attachment Gmail is showing you, and **only** at the moment you press Command-P while its viewer is open. Slot looks at pictures and frames, never at text, and asks for one address so it can print that file instead of the mailbox behind it.
+- How many Google Chat messages are unread, from the label on Chat in Gmail's own left bar, in the account's Mail tab. Only the number, read each time Slot checks for mail. It shows a small mark on the account's tile and can raise an alert that says only that a Chat message arrived. Slot reads no sender and no message.
+- Where the text cursor stands in the page, and the font and size in use there, **only** at the moment you press Command-V with Markdown or formatted text on the clipboard. That is how the question about how to paste it opens at the cursor, and how Slot knows not to ask when the paste would already match your message. Slot reads a position, a height, a font name and a size, and whether the cursor is in the message or in a one-line field such as To or Subject, where it asks nothing. It reads none of the text around it.
 
 None of them reads a form field, a password, a cookie or a session token, and none reads the body of your mail. Nothing read this way is sent anywhere by Slot.
 
@@ -330,7 +332,7 @@ The Diagramforce add-on adds three things, all inside that account's Diagramforc
 
 ### Notifications
 
-When Slot tells you about new mail, the notification carries the account name, the sender, and the subject line - the same preview any mail app shows. Meeting reminders carry the meeting's title. macOS keeps notifications in Notification Center until they are cleared, which is the system's own storage, not Slot's. You can switch mail or meeting notifications off entirely, per account or globally, in Settings.
+When Slot tells you about new mail, the notification carries the account name, the sender, and the subject line - the same preview any mail app shows. Meeting reminders carry the meeting's title. A Google Chat alert carries the account name and the words "New Chat message", nothing more, and follows the account's mail notification switch. macOS keeps notifications in Notification Center until they are cleared, which is the system's own storage, not Slot's. You can switch mail or meeting notifications off entirely, per account or globally, in Settings.
 
 ### Camera and microphone
 
