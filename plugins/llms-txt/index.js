@@ -11,8 +11,7 @@
  * - /llms-full.txt: all doc copies in one file, then the page copies.
  *
  * The copies come from the MDX source, not the HTML, because the source has
- * what the HTML lacks for a reader without JavaScript: Mermaid diagrams (drawn
- * in the browser only) and clean code blocks. Each MDX component becomes
+ * clean code blocks, which the HTML lacks. Each MDX component becomes
  * plain markdown: Tabs become one bold label per tab followed by its content,
  * Image becomes a markdown image, Button a link, SidebarDocList a list of
  * links read from the same sidebar, admonitions a quote. Unknown

@@ -149,7 +149,6 @@ module.exports = {
     },
     markdown: {
         format: 'mdx',
-        mermaid: true,
         hooks: {
             onBrokenMarkdownLinks: 'throw',
             onBrokenMarkdownImages: 'throw',
@@ -342,9 +341,6 @@ module.exports = {
             theme: lightTheme,
             darkTheme: darkTheme,
             additionalLanguages: ['sql', 'json'],
-        },
-        mermaid: {
-            theme: { light: 'neutral', dark: 'dark' },
         },
         footer: {
             style: 'dark',
@@ -941,7 +937,6 @@ module.exports = {
                 ],
             },
         ],
-        '@docusaurus/theme-mermaid',
         [
             './plugins/structured-data',
             {
