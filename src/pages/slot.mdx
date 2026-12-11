@@ -121,7 +121,6 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <p className={app.jumpTitle}>On this page</p>
   <a href="#why-slot">Who it is for</a>
   <a href="#unread">Unread and notifications</a>
-  <a href="#paste">Markdown paste</a>
   <a href="#isolation">Accounts side by side</a>
   <a href="#links">Links</a>
   <a href="#agenda">Agenda across accounts</a>
@@ -193,9 +192,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </div>
 
-{/* The rows follow the three points above: mail as a Mac app (1, 2), every account at once (3, 4),
-    meetings and calls (5 to 7). The paste row joined as row 2 with Slot 1.8.0 (11 December 2026).
-    Until 3 December 2026 there were nine rows in the order of the
+{/* The rows follow the three points above: mail as a Mac app (1), every account at once (2, 3),
+    meetings and calls (4 to 6). Until 3 December 2026 there were nine rows in the order of the
     App Store screenshots, with the accounts row last. Each heading names its feature in the words
     people search for.
     The pictures are the Showcase set of Slot 1.7.3 since 4 December 2026, and the unread one was
@@ -240,26 +238,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </Feature>
 
-{/* Row 2: Markdown paste, new in Slot 1.8.0 (Documentation/functions/markdown-paste.md in its
-    project). Text only until its picture exists. */}
-<Feature reverse>
-
-### Paste Markdown into Gmail and Outlook as formatted text {#paste}
-
-<p>Did text from an AI tool or a notes app land in your message as asterisks, hashes and rows of pipes? Slot pastes Markdown as the headings, lists and tables it stands for, at the size of the text around it.</p>
-
-<ul>
-  <li>Asks at the text cursor how to paste it, formatted or as written. The Edit menu and the right-click menu paste it formatted straight away</li>
-  <li>Asks the same when formatted text comes in another font or size, so the paste can match the rest of your message</li>
-  <li>Works in Gmail, Outlook and Google Chat, and asks nothing in a one-line field such as To or Subject</li>
-</ul>
-
-<p className={app.small}>Both questions can be switched off in Settings.</p>
-
-</Feature>
-
-{/* Row 3: Accounts. The last two lines came from the checklist and from the links row. */}
-<Feature themed src="/img/apple/slot/page/accounts.webp" alt="Two Slot windows: the main window in front on an Outlook mailbox, in amber, with the rail of four accounts, and a Gmail inbox behind it in a window of its own, in blue">
+{/* Row 2: Accounts. The last two lines came from the checklist and from the links row. */}
+<Feature reverse themed src="/img/apple/slot/page/accounts.webp" alt="Two Slot windows: the main window in front on an Outlook mailbox, in amber, with the rail of four accounts, and a Gmail inbox behind it in a window of its own, in blue">
 
 ### Multiple Gmail and Outlook accounts, signed in side by side {#isolation}
 
@@ -273,8 +253,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </Feature>
 
-{/* Row 4: Links. The picture is the per-account settings, where each account's browser is set. */}
-<Feature reverse themed src="/img/apple/slot/page/links.webp" alt="The account chooser that a mail link opens: send to an address from Personal, Outlook, Work or Gmail, each with its picture and colour">
+{/* Row 3: Links. The picture is the per-account settings, where each account's browser is set. */}
+<Feature themed src="/img/apple/slot/page/links.webp" alt="The account chooser that a mail link opens: send to an address from Personal, Outlook, Work or Gmail, each with its picture and colour">
 
 ### Links and mailto: that open in the right account {#links}
 
@@ -289,10 +269,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </Feature>
 
-{/* Row 5: The agenda, with its month view as the last line (a row of its own until 3 December 2026).
+{/* Row 4: The agenda, with its month view as the last line (a row of its own until 3 December 2026).
     It stands before the calls row since 4 December 2026: its picture and the menu bar's both show
     an agenda, and one under the other they read as the same picture twice. */}
-<Feature themed src="/img/apple/slot/page/agenda.webp" alt="The agenda over an Outlook mailbox: meetings of three accounts in their colours, two overlapping meetings side by side, the line for now with Dubai's time, and a meeting's card that names the overlap and gives its time in Dubai">
+<Feature reverse themed src="/img/apple/slot/page/agenda.webp" alt="The agenda over an Outlook mailbox: meetings of three accounts in their colours, two overlapping meetings side by side, the line for now with Dubai's time, and a meeting's card that names the overlap and gives its time in Dubai">
 
 ### One agenda for every account's calendar {#agenda}
 
@@ -310,10 +290,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </Feature>
 
-{/* Row 6: Calls. The screenshot is a Teams call in its own window: the camera and microphone
+{/* Row 5: Calls. The screenshot is a Teams call in its own window: the camera and microphone
     pills with the next meeting's countdown, the agenda, notes and favourites buttons, and the
     drawing tools open. */}
-<Feature reverse themed src="/img/apple/slot/page/calls.webp" alt="The top of a Teams call in its own Slot window: Slot's bar with the camera and microphone muted, the agenda, notes and favourites buttons, and Teams' toolbar under it">
+<Feature themed src="/img/apple/slot/page/calls.webp" alt="The top of a Teams call in its own Slot window: Slot's bar with the camera and microphone muted, the agenda, notes and favourites buttons, and Teams' toolbar under it">
 
 ### Meet and Teams calls, with mute in every window {#meetings}
 
@@ -328,8 +308,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </Feature>
 
-{/* Row 7: The menu bar */}
-<Feature themed src="/img/apple/slot/page/menu-bar.webp" alt="The top right of a Mac's screen: Slot's menu bar item with the date, a call's muted microphone and camera and the countdown to the next meeting, and the top of the agenda open under it">
+{/* Row 6: The menu bar */}
+<Feature reverse themed src="/img/apple/slot/page/menu-bar.webp" alt="The top right of a Mac's screen: Slot's menu bar item with the date, a call's muted microphone and camera and the countdown to the next meeting, and the top of the agenda open under it">
 
 ### Your agenda, next meeting and mute in the menu bar {#menu-bar}
 
@@ -385,10 +365,14 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 {/* What no row above covers, from the earlier page's list of what Slot adds to Gmail and Outlook.
     Of its other fifteen lines, fourteen said what the rows say, and the nineteen apps moved to
-    the accounts row. Its title was "Everything Gmail and Outlook already give you, and". */}
+    the accounts row. Its title was "Everything Gmail and Outlook already give you, and".
+    The Markdown paste of Slot 1.8.0 is its first line since 12 December 2026, at the author's word:
+    it has no picture, and a feature this size takes a line here, not a row
+    (Documentation/functions/markdown-paste.md in the Slot project). */}
 <div className={app.box} style={{marginTop: '1.5rem'}}>
   <p className={app.boxTitle}>Also in Slot</p>
   <ul className={clsx(app.checklist, app.columns)}>
+    <li>Pasting into emails and messages can match formatting or format Markdown</li>
     <li>Idle tabs give their memory back, and reload when you return</li>
     <li>Docs, Sheets, Slides, Word, Excel and PowerPoint in their own windows</li>
     <li><Link to="/diagramforce/">Diagramforce</Link>, a free diagramming tool, as an optional add-on</li>
