@@ -9,6 +9,7 @@ toc_max_heading_level: 4
 ---
 
 import { LeadText } from '/src/components/LeadText.js';
+import Diagram from '/src/components/Diagram.jsx';
 
 <LeadText />
 
@@ -66,30 +67,13 @@ This is why the decision in the next section deserves a proper planning rather t
 
 Every Business Unit conversation collapses into the same two questions: do you need to separate data by region, and do you need to separate it logically (by brand, team or business line)? The answer routes you to one of three architectures.
 
-```mermaid
-graph TB
-    start(("Start")):::process
-    q1{"Regional data<br/>separation required?"}:::check
-    q2{"Logical/team<br/>separation required?"}:::check
-    sure["Are you sure?"]:::check
-    single["Single Data Space<br/>Workspaces & Permissions"]:::success
-    multi["Multiple Business Units<br/>one Data 360 org"]:::process
-    orgs["Multiple Data 360 Orgs"]:::process
-
-    start --> q1
-    q1 -- No --> q2
-    q1 -- Yes --> orgs
-    q2 -- No --> single
-    q2 -- Yes --> sure
-    sure -- No --> single
-    sure -- Yes --> multi
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: regional separation leads to multiple :product[Data 360] orgs, confirmed logical separation leads to multiple Business Units, and everything else stays in one Data Space with Workspaces and permissions.*
+<Diagram
+    name="article-image-mcn-bu-decision"
+    alt="Flowchart. Start leads to the question Regional data separation required? Yes leads to Multiple Data 360 Orgs. No leads to the question Logical/team separation required? There, Yes leads to the question Are you sure?, where Yes leads to Multiple Business Units in one Data 360 Org. The No of Logical/team separation required? and the No of Are you sure? both lead to Single Data Space, Workspaces & Permissions."
+    width={788}
+    height={524}
+    caption="Diagram: regional separation leads to multiple Data 360 orgs, confirmed logical separation leads to multiple Business Units, and everything else stays in one Data Space with Workspaces and permissions."
+/>
 
 **Single Business Unit & Data Space, with Workspaces and :product[Data 360] governance for separation** is the default recommendation. Keep everyone in one Data Space and use content Workspaces plus :product[Data 360]'s RBAC/ABAC policies (and Salesforce Core's record-level security downstream) to separate teams logically. You get unified segmentation, shared Flows, global campaigns and out-of-the-box company-wide reporting. The catch: none of that governance layer reaches what a segment or Calculated Insight computes (yet?) - more on that in the [governance section](#governance-and-market-scoped-access) below. It's not perfect, but it's the one to default to unless you have a concrete reason not to.
 
@@ -252,25 +236,13 @@ Either way you're building the routing logic yourself - the choice is whether it
 
 And that's the part no routing design fixes: an anonymous profile becomes known **in place**, not across the wall. Standard :product[Data 360] identity resolution reconciles an anonymous unified profile into a known one only inside the Data Space where it already lives. Data Spaces don't share data by design, so there's no mechanism to reach into a different Data Space and merge a matching anonymous record in from there.
 
-```mermaid
-graph TB
-    p(("One person")):::process
-    b["Browses anonymously<br/>global site, no country signal"]:::process
-    dsA[("Data Space A<br/>anonymous profile,<br/>all browsing history")]:::fail
-    id["Identifies later<br/>checkout with Country B data"]:::process
-    dsB[("Data Space B<br/>known profile,<br/>no history")]:::fail
-    wall["No merge, ever - the Data Space wall"]:::fail
-
-    p -- first --> b --> dsA
-    p -- later --> id --> dsB
-    dsA -.-> wall
-    dsB -.-> wall
-
-    classDef fail fill:#da4e55,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: one person browses anonymously into Data Space A, identifies later with Country B data into Data Space B, and the two profiles never merge.*
+<Diagram
+    name="article-image-mcn-bu-data-space-wall"
+    alt="One person splits into two lanes. On the first visit the person browses anonymously (global site, no country signal), which leads to Data Space A (anonymous profile, all browsing history). On the next visit the person identifies later (checkout with Country B data), which leads to Data Space B (known profile, no history). An amber wall runs down between the two lanes and ends under No merge, ever - the Data Space wall."
+    width={660}
+    height={500}
+    caption="Diagram: one person browses anonymously into Data Space A, identifies later with Country B data into Data Space B, and the two profiles never merge."
+/>
 
 The result of that split isn't a merge - it's two disconnected records: an orphaned anonymous profile stranded in Data Space A with nowhere to go, and a fresh known profile in Data Space B with no browsing history behind it. There's no retroactive fix once that happens, because it's the same structural wall that blocks every other cross-Data-Space read in this article. Get the ingestion boundary right at the source - country captured in the event schema, filters mapped before traffic starts flowing - rather than a single global default and a plan to reclassify anonymous activity later. There isn't a later for this one.
 
@@ -348,42 +320,25 @@ Everything in this group runs inside one :product[Data 360] org. What varies is 
 
 #### MC Next Single BU
 
-```mermaid
-graph LR
-    bu1["Business Unit"]:::success
-    ds1[("Data Space")]:::process
-    org[("One Data 360 Org")]:::check
-
-    bu1 --> ds1 --> org
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: one Business Unit maps to one Data Space in one :product[Data 360] org.*
+<Diagram
+    name="article-image-mcn-bu-single"
+    alt="Left to right: Business Unit points to Data Space, which points to the Data 360 Org."
+    width={732}
+    height={148}
+    caption="Diagram: one Business Unit maps to one Data Space in one Data 360 org."
+/>
 
 The baseline from the [decision tree](#mcn-business-unit-decision): one Business Unit, one Data Space, one org. Separation - if any is needed at all - comes from Marketing Workspaces and record-level permissions, not from splitting Business Units. Default to this until a concrete requirement pushes you further down this list.
 
 #### MC Next Multi BU
 
-```mermaid
-graph LR
-    bu1["Business Unit A"]:::success
-    ds1[("Data Space A")]:::process
-    bu2["Business Unit B"]:::success
-    ds2[("Data Space B")]:::process
-    org[("One Data 360 Org")]:::check
-
-    bu1 --> ds1 --> org
-    bu2 --> ds2 --> org
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: Business Units A and B each map to their own Data Space in one :product[Data 360] org.*
+<Diagram
+    name="article-image-mcn-bu-multi"
+    alt="Left to right: Business Unit A points to Data Space A, and Business Unit B points to Data Space B. Both Data Spaces point to the Data 360 Org."
+    width={764}
+    height={292}
+    caption="Diagram: Business Units A and B each map to their own Data Space in one Data 360 org."
+/>
 
 The only way to scale Business Units within one org: each new Business Unit gets its own dedicated, never-shared Data Space. This isn't one option among several - it's the platform's sole mechanism, so "1:1 Mapping" is what Multi BU *means* in practice. Reach for it once you know you need more than one Business Unit for separate teams or brands, and budget your Business Unit entitlement accordingly - there's no cheaper multi-BU variant to fall back on.
 
@@ -397,30 +352,13 @@ A common ask once a Multi BU rollout is on the table: add one more Business Unit
 
 **The cost**: a Global Business Unit built to *reach* the customers who already live in the regional Data Spaces unifies each of them a second time. Identity Resolution runs (and bills) again for that person, and a second unified profile is stored. On a Profiles licence, that person counts as two billable profiles. Segments in the Global Data Space bill every record of their source object, like those of any other Data Space. Calculated Insights bill only the records of their own Data Space. A real-time data graph there bills its events a second time, as each graph counts on its own. Ordinary regional splitting is different. An EMEA Business Unit and an APAC Business Unit with fully distinct customers duplicate no one, so each person is unified and billed once (the [licensing and consumption costs](#licensing--consumption-costs) above cover what does grow).
 
-```mermaid
-graph LR
-    srcA(("Regional<br/>Customer Data A")):::process
-    srcB(("Regional<br/>Customer Data B")):::process
-    dsA[("Data Space A")]:::success
-    dsB[("Data Space B")]:::success
-    dsg[("Global Data Space")]:::fail
-    org[("One Data 360 Org")]:::check
-
-    srcA --> dsA
-    srcB --> dsB
-    srcA -. same data again<br/>second IR + own segments .-> dsg
-    srcB -. same data again<br/>second IR + own segments .-> dsg
-    dsA --> org
-    dsg --> org
-    dsB --> org
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef fail fill:#da4e55,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: regional data A and B feed their own Data Spaces, and the Global Data Space takes the same data again, with a second Identity Resolution and its own segments.*
+<Diagram
+    name="article-image-mcn-bu-global"
+    alt="Left to right: Regional Customer Data A points to Data Space A, and Regional Customer Data B points to Data Space B. The Global Data Space sits between them: dashed lines from both regional sources point to it, each labelled same data again, second IR (Identity Resolution) + own segments. Data Space A, the Global Data Space and Data Space B all point to the Data 360 Org."
+    width={772}
+    height={412}
+    caption="Diagram: regional data A and B feed their own Data Spaces, and the Global Data Space takes the same data again, with a second Identity Resolution and its own segments."
+/>
 
 What a Global Business Unit realistically does, given the query ceiling above:
 
@@ -449,29 +387,13 @@ An AMPscript `Lookup()` that finds no matching Marketing Object row doesn't send
 
 :::
 
-```mermaid
-graph LR
-    csv(("CSV Import")):::success
-    al[("Actionable List<br/>Lead or Contact")]:::success
-    lf["List Flow"]:::success
-    mo[("Marketing Object<br/>reference data")]:::success
-    send(("Send")):::success
-
-    d360[("Data 360 Sync")]:::check
-    ir(("Identity<br/>Resolution")):::check
-    dg[("Data Graph")]:::check
-    sf["Segment Flow"]:::check
-
-    csv --> al --> lf --> send
-    mo -. AMPscript Lookup .-> lf
-
-    csv -.-> d360 -.-> ir -.-> dg -.-> sf -.-> send
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: a CSV import feeds an Actionable List and List Flow straight to the send, skipping the :product[Data 360] sync, Identity Resolution, Data Graph and Segment Flow route.*
+<Diagram
+    name="article-image-mcn-bu-global-workaround"
+    alt="Two routes from CSV Import to Send. The blue route: CSV Import points to Actionable List (Lead or Contact), which points to List Flow, which points to Send. Marketing Object (reference data) points to List Flow with a dashed line labelled AMPscript Lookup. The orange Data 360 route, the one the workaround goes around, in dashed lines: CSV Import points to Data 360 Sync, which points to Identity Resolution, then Data Graph, then Segment Flow, which points to Send."
+    width={812}
+    height={740}
+    caption="Diagram: a CSV import feeds an Actionable List and List Flow straight to the send, skipping the Data 360 sync, Identity Resolution, Data Graph and Segment Flow route."
+/>
 
 The blue lane is the whole point: an Actionable List and a Marketing Object never touch the orange lane at all. That's the entire saving - not a faster version of :product[Data 360], a route around it.
 
@@ -489,28 +411,13 @@ The only group where the org boundary itself multiplies - and the only lever tha
 
 #### Multi-Org Expansion
 
-```mermaid
-graph LR
-    subgraph org1["Data 360 Org 1 - Single BU"]
-        bu1["Business Unit A"]:::success
-        ds1[("Data Space A")]:::process
-        bu1 --> ds1
-    end
-    subgraph org2["Data 360 Org 2 - Multi BU"]
-        bu2["Business Unit B"]:::success
-        ds2[("Data Space B")]:::process
-        bu3["Business Unit C"]:::success
-        ds3[("Data Space C")]:::process
-        bu2 --> ds2
-        bu3 --> ds3
-    end
-    org1 ~~~ org2
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: :product[Data 360] Org 1 runs a single Business Unit, and :product[Data 360] Org 2 runs Business Units B and C, each with its own Data Space.*
+<Diagram
+    name="article-image-mcn-bu-multi-org"
+    alt="Two frames side by side. Data 360 Org 1 - Single BU holds Business Unit A, which points to Data Space A. Data 360 Org 2 - Multi BU holds Business Unit B, which points to Data Space B, and Business Unit C, which points to Data Space C."
+    width={800}
+    height={316}
+    caption="Diagram: Data 360 Org 1 runs a single Business Unit, and Data 360 Org 2 runs Business Units B and C, each with its own Data Space."
+/>
 
 Separate Business Units in entirely separate :product[Data 360] orgs is the only pattern that satisfies a data-residency mandate (US vs EU, for instance) - a Data Space wall inside a single org is still the same org, running on the same infrastructure footprint. Reserve it for complete infrastructure isolation.
 
@@ -522,28 +429,13 @@ The diagram above deliberately shows Org 1 running Single BU and Org 2 running M
 
 Going Multi-Org for residency doesn't mean giving up a federated view, either: **Data 360-to-Data 360 Data Sharing** (zero-copy) is Salesforce's documented mechanism for sharing specific objects, typically computed Calculated Insights rather than raw customer records, between separate :product[Data 360] orgs - its own example is a retailer with separate EU and US :product[Data 360] orgs sharing insights back to US headquarters, and a "federated executive dashboard" pattern where each regional org shares aggregated Calculated Insights with a dedicated Executive org. This is the native alternative to both a duplicating Global Business Unit and an external BI tool, when the split happened at the org level rather than the Business Unit level.
 
-```mermaid
-graph LR
-    subgraph dco["Data Cloud One - consolidation"]
-        home[("Home Org<br/>Data 360")]:::process
-        compA(("Companion<br/>Org A")):::check
-        compB(("Companion<br/>Org B")):::check
-        compA -.-> home
-        compB -.-> home
-    end
-    subgraph d2d["Data 360-to-Data 360 Sharing - federation"]
-        org1[("Data 360<br/>Org 1")]:::success
-        org2[("Data 360<br/>Org 2")]:::success
-        org1 == zero-copy CI share ==> org2
-    end
-    dco ~~~ d2d
-
-    classDef process fill:#333333,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-    classDef success fill:#1d73c9,color:#ffffff
-```
-
-*Diagram: :product[Data Cloud]{as-written} One connects companion orgs A and B to one home :product[Data 360] org, and Data 360-to-Data 360 Sharing passes zero-copy Calculated Insights between separate orgs.*
+<Diagram
+    name="article-image-mcn-bu-multi-org-sharing"
+    alt="Two frames side by side. Data Cloud One - consolidation holds Companion Org A and Companion Org B, each linked to the Home Org, which runs Data 360, by a dashed line with arrows at both ends. Data 360-to-Data 360 Sharing - federation holds Data 360 Org 1, which points to Data 360 Org 2 with a thick line labelled zero-copy CI (Calculated Insight) share."
+    width={848}
+    height={344}
+    caption="Diagram: Data Cloud One connects companion orgs A and B to one home Data 360 org, and Data 360-to-Data 360 Sharing passes zero-copy Calculated Insights between separate orgs."
+/>
 
 :::
 
