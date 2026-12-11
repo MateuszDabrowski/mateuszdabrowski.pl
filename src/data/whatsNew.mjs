@@ -33,6 +33,13 @@
  */
 export const whatsNew = [
     {
+        date: '2026-12-11',
+        kind: 'App',
+        title: 'Slot 1.8',
+        url: '/slot/',
+        description: 'Slot works with all your Google and Microsoft accounts in one place. New: Slot now offers to format Markdown pasted into emails and messages, alerts you on the rail and with a notification about new Google Chat messages, automatically tags new favourites, and supports pinch to zoom on all apps.',
+    },
+    {
         date: '2026-12-09',
         kind: 'App',
         title: 'Diagramforce 1.30',
