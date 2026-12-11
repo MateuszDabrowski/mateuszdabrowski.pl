@@ -64,16 +64,6 @@ Gmail's count covers the whole Inbox, Promotions and Social included, so it can 
 
 ![The account rail beside a Gmail inbox: unread counts on the account tiles, a New marker and a meeting countdown on the Outlook tile, the Chat mark on the Work tile for a new Google Chat message, and a signed-out Gmail tile marked with an exclamation mark](https://mateuszdabrowski.pl/img/apple/slot/page/unread.webp)
 
-### Paste Markdown into Gmail and Outlook as formatted text
-
-Did text from an AI tool or a notes app land in your message as asterisks, hashes and rows of pipes? Slot pastes Markdown as the headings, lists and tables it stands for, at the size of the text around it.
-
-- Asks at the text cursor how to paste it, formatted or as written. The Edit menu and the right-click menu paste it formatted straight away
-- Asks the same when formatted text comes in another font or size, so the paste can match the rest of your message
-- Works in Gmail, Outlook and Google Chat, and asks nothing in a one-line field such as To or Subject
-
-Both questions can be switched off in Settings.
-
 ### Multiple Gmail and Outlook accounts, signed in side by side
 
 Work and personal stay signed in at the same time, one click apart, and you never sign out of one to check the other. Give each account its own colour, and the whole window tells you which identity you are in before you read a word.
@@ -151,6 +141,7 @@ Drive's Starred list covers one account. Slot's favourites hold the documents of
 
 Also in Slot
 
+- Pasting into emails and messages can match formatting or format Markdown
 - Idle tabs give their memory back, and reload when you return
 - Docs, Sheets, Slides, Word, Excel and PowerPoint in their own windows
 - [Diagramforce](https://mateuszdabrowski.pl/diagramforce/), a free diagramming tool, as an optional add-on
