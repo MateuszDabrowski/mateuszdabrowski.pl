@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/what-is-the-difference-between-sf-marketing-clouds/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-11  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## What is SFMC?
@@ -51,47 +51,9 @@ Let's dive deeper into products supporting marketing automation, real-time perso
 
 Salesforce currently offers three different marketing automation products under the Salesforce Marketing umbrella, each targeting different audiences and use cases:
 
-```mermaid
----
-title: Salesforce Marketing Cloud Products Positioning
----
-classDiagram
+![Salesforce Marketing Cloud Products Positioning, with the MD logo. One row per product, each with an arrow labelled targets to its audience. MCE (Marketing Cloud Engagement) targets B2C: B2C focused features; Enterprise & large businesses; Large teams with IT support. MCAE (Marketing Cloud Account Engagement) targets B2B: B2B focused features; Large & medium businesses; Small to medium teams. MCN (Marketing Cloud Next) targets D360: Both B2C and B2B; Businesses already running Data 360; Everyday marketing on unified data.](https://mateuszdabrowski.pl/img/article/article-image-salesforce-marketing-positioning-light.webp)
 
-    %% Platform Classes
-    class MCE {
-      Marketing Cloud Engagement
-    }
-    class MCAE {
-      Marketing Cloud Account Engagement
-    }
-    class MCN {
-      Marketing Cloud Next
-    }
-
-    %% Target Audience Classes
-    class B2C {
-      - B2C focused features
-      - Enterprise & large businesses
-      - Large teams with IT support
-    }
-    class B2B {
-      - B2B focused features
-      - Large & medium businesses
-      - Small to medium teams
-    }
-    class D360 {
-      - Both B2C and B2B
-      - Businesses already running Data 360
-      - Everyday marketing on unified data
-    }
-
-    %% Define Relationships between Platforms and their Audiences
-    MCE --> B2C : targets
-    MCAE --> B2B : targets
-    MCN --> D360 : targets
-```
-
-*Diagram: Marketing Cloud Engagement targets B2C enterprises, Account Engagement targets B2B businesses, and Marketing Cloud Next targets B2C and B2B businesses that already run Data 360.*
+Diagram: Marketing Cloud Engagement targets B2C enterprises, Account Engagement targets B2B businesses, and Marketing Cloud Next targets B2C and B2B businesses that already run Data 360. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.3VfbbtNAEP2V1QJ9QHbwJYmTPFRq0hQhtaWCSiDRPmzsdbPCl8i7bgkoEt_F5_AlzKzt4JC0NdBGbf1gy-Pd8Zw5c3Z3vtFLOrANyuBB7ZZrtWxq0F3MAoN6DFMAS3RdK0gQGUVpHpCTLA1yX0lykkqBSDF3hgbAMn8qFGQ2zziYysQeYfYrVK_x_yM6-FREoYSKuFVOXyHYoDMc-oUOnLZB5_DoQcQSbVd00G5bBp2Wxq_wtCwwMPwa4e30RgzgPIQBz-x9zx314e0APRj0JRg9C8N5geHMpeKxmQuDmIAk4mZhMYhkiTQlz0QIQyFCmPoRJyjQE10sFkYNnN0IXGcTOPcGcNewoGEddIdup1PC6t05rNjnvzHVBLYGyu7YNVROr6dRec4aqiHeWnQAAwx9X4XxbuXtAzhudcDHW5w1zTgObiSFM-rnsMjGZlyVwxl9tYtCWKb1aDReFsfIHjt2kUXb-6csgufJ0vMfMhonFxCtXsc3_bD9V2RdCikmIhIKsl68RLzG2MTxb2GsbfUKytxOjTLXKgrRttoNOXP1VXHmtb2-d_CfnOUAco2noTNaVru-7oynn99_EPBOwhSKhQck5AyXM3mW4Jdxong2y4TkZIdELLvgZJJL2HKkrIYcaqviLJbkSqgpeXNKZD6bpZnaGPKdMh37rKE4Ha__-MS5ty117vl-midqyyqdNFSp03Ufmkr9NIZj5HyDUIf3KtThNUItVLhDYh6IPF4T6fuYRRFRafVdy3Ub8kyaqbNteY9PncdbEucxHqrvXY6B27Ua6tHt2w9OjwVdaF1jar9Adm-iTGHTwy0UGilUaKG44VKBhEUZZ8GcZHmCx1aCHRmBmMot9pJn84DNybLUSJqQPBGhAJUjoG3olJu1Q1PZErYORfKZakqBY-iblp1VcSTWW_xAP8xMXEzVSsNV-KuPiXioh-jKSPC2kX8Y8Rw_7upKPGLJlCmICGf6lR066iTg2NjsoSljsKpBPfZw8qHutnTNBgKxQLADq9UxaBqGkkM4dhXEacWjwuVTyTK3blEXXagLyNF5_bBh1natBmliTfI0eXJ5Ssz6atIgT8mtaSodPok8nS8WvwA)
 
 #### Salesforce Marketing Cloud Engagement
 

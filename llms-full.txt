@@ -488,7 +488,7 @@ When an alert (or the dashboard) flags a spike, work through it in this order:
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-07  
+Last updated: 2026-12-11  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## MCN vs MCE Business Units
@@ -541,30 +541,9 @@ This is why the decision in the next section deserves a proper planning rather t
 
 Every Business Unit conversation collapses into the same two questions: do you need to separate data by region, and do you need to separate it logically (by brand, team or business line)? The answer routes you to one of three architectures.
 
-```mermaid
-graph TB
-    start(("Start")):::process
-    q1{"Regional data<br/>separation required?"}:::check
-    q2{"Logical/team<br/>separation required?"}:::check
-    sure["Are you sure?"]:::check
-    single["Single Data Space<br/>Workspaces & Permissions"]:::success
-    multi["Multiple Business Units<br/>one Data 360 org"]:::process
-    orgs["Multiple Data 360 Orgs"]:::process
+![Flowchart. Start leads to the question Regional data separation required? Yes leads to Multiple Data 360 Orgs. No leads to the question Logical/team separation required? There, Yes leads to the question Are you sure?, where Yes leads to Multiple Business Units in one Data 360 Org. The No of Logical/team separation required? and the No of Are you sure? both lead to Single Data Space, Workspaces & Permissions.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-decision-light.webp)
 
-    start --> q1
-    q1 -- No --> q2
-    q1 -- Yes --> orgs
-    q2 -- No --> single
-    q2 -- Yes --> sure
-    sure -- No --> single
-    sure -- Yes --> multi
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: regional separation leads to multiple Data 360 orgs, confirmed logical separation leads to multiple Business Units, and everything else stays in one Data Space with Workspaces and permissions.*
+Diagram: regional separation leads to multiple Data 360 orgs, confirmed logical separation leads to multiple Business Units, and everything else stays in one Data Space with Workspaces and permissions. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.3ZZdb5swFIb_iuV9aKtIZgwBykWnNl1603RT16ma1l54xEmsEshsWNpN_e87NoEmSkZYt6jtuCCxseE9j18fn5_4Ow5tCzP4wXbbIW2CLbwHjX4XnYB0dJAr4KkU-pSITIVoNhbRGDEZjUUGBHPJYYLWXtrDKnH2NfMyliP91S4OvxTfVhkYbz4RVqQXp7MzLiciYdqlFp7q4dc47FAL3-CQuqBV6b4ZyKXEwmMcugF0_oCHhEAH008P9G0I73zmmAvedKpbvuvv-j1oncP0dgfmxXrkWbHaRomZ1TMXtHowzrPwDnR6RCN5oYXeqIxPWrmwUAtCjHmr6LGQYolqKS7FUMcE2M4lm87l4ojF0asZaiEavDZ0ro-BaDfNYVOEjoV5HIupEhBeJnN-C5dVQPpmLxM65JFQ2lh3fKhr-Ng2XQTkewaQTeoI9bwDp9MpCVWtVUKnfAQfZbFxFVJ8yqTxN5KQRITkg7clPrtrv6P2NvCRtkfRDpqtAnTrANKmAKnvbQ_gcToSEMWbjLPJk-Kn7nZ3DUGfbh_hvuToJs2RVvSguOr2aypHqlFOI8WmpYvAKAkMsID8i6zWz-NMQMxIn3XI8Qh6X4h7hGluorX-ATe6S7bPbfnYu0hEgqDOWML5cDRr9yycvDFvgNN2A4PTCdw1-7YWp33oO93dEmfVWnO4GjEFtY9TFvGL5DyVV0r_Vegl-qCFKZ1Q1OOkGVdH8LwobMPEK2zQOIRA5VTVVmVJM02lKYfgp_U1zbJ0slR1mUN9cUyWTvUAgzjRt7UehRHP9cM9s6p9loxZBpL0zKjsh6I6GfABTNrXXZINRA4hBQvh0MbhrOiUYjTOlkKZ57vFQTEfZluPxsLHppA0yzsQOhYoyUMK51A6HCoOauxSw1lpxc9czU3l3JkKyFxWbJz7s1m3zvQB1vk3ZEi7U4fmJN1Axm1Ohm50zbyoeCyu2cBms20694ezxjZV-n4au2qjdbzm-XPVF6vmKWuF_8Y9_t_waeqfiuMTMtDl7e0v)
 
 **Single Business Unit & Data Space, with Workspaces and Data 360 governance for separation** is the default recommendation. Keep everyone in one Data Space and use content Workspaces plus Data 360's RBAC/ABAC policies (and Salesforce Core's record-level security downstream) to separate teams logically. You get unified segmentation, shared Flows, global campaigns and out-of-the-box company-wide reporting. The catch: none of that governance layer reaches what a segment or Calculated Insight computes (yet?) - more on that in the [governance section](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#governance-and-market-scoped-access) below. It's not perfect, but it's the one to default to unless you have a concrete reason not to.
 
@@ -723,25 +702,9 @@ Either way you're building the routing logic yourself - the choice is whether it
 
 And that's the part no routing design fixes: an anonymous profile becomes known **in place**, not across the wall. Standard Data 360 identity resolution reconciles an anonymous unified profile into a known one only inside the Data Space where it already lives. Data Spaces don't share data by design, so there's no mechanism to reach into a different Data Space and merge a matching anonymous record in from there.
 
-```mermaid
-graph TB
-    p(("One person")):::process
-    b["Browses anonymously<br/>global site, no country signal"]:::process
-    dsA[("Data Space A<br/>anonymous profile,<br/>all browsing history")]:::fail
-    id["Identifies later<br/>checkout with Country B data"]:::process
-    dsB[("Data Space B<br/>known profile,<br/>no history")]:::fail
-    wall["No merge, ever - the Data Space wall"]:::fail
+![One person splits into two lanes. On the first visit the person browses anonymously (global site, no country signal), which leads to Data Space A (anonymous profile, all browsing history). On the next visit the person identifies later (checkout with Country B data), which leads to Data Space B (known profile, no history). An amber wall runs down between the two lanes and ends under No merge, ever - the Data Space wall.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-data-space-wall-light.webp)
 
-    p -- first --> b --> dsA
-    p -- later --> id --> dsB
-    dsA -.-> wall
-    dsB -.-> wall
-
-    classDef fail fill:#da4e55,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: one person browses anonymously into Data Space A, identifies later with Country B data into Data Space B, and the two profiles never merge.*
+Diagram: one person browses anonymously into Data Space A, identifies later with Country B data into Data Space B, and the two profiles never merge. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1Zdtb5swEMe_iuVt0jY5GU9JaF5UCtk6TeqDtHXqi7WaDDHBKoXINk2zKd99ZxNoolCVqk278gLkw4d9v__ZPv7iazy0CabwwHbXtboWJngfGkdjdAxTR0EhgaeU6GfGlRwilTCkAaIfMxoxNKdpCh568lRECVdAtRAMTCuoR5p8FdFXPfYYD3-VM5iVQpMGrQie6b43eOi4DsELeHowX6mNc5hy3yI4wcO-Nv6Bl5YFBqrfBvrWxUOfwEf0PYaPv3HNBZbvujXwBnuDA2idwae6PfjGifZKBNOdW1E9x4Vk4hx_2tccU-1-Cr4nGUN1WGbkA3NB6wDGGhD8EYwDS2N-p6NeSMWuOgUnqAPAUtYpLQRJmskODMFjvFwuSUksFPlcsvuIeQaY7fbXiDm9viE2cF6O2Aw6bBELTEgS0SzPFld5IdPFU6IjOKxGmqZ5SFMkIUkJynIU5UWmxAIM04ymjYN6DxiK4GsuechTroB-2UjZmnh8Avsgjxf3yOd6_6t-MsnNmv4d0umWjt_K6DhImcLuJnYkYpSw6DIvFJpzlaDxSsLATHX3Ek7kqN3iczy_QTzfbyne55H3pderxKtbjxFPN0Mqtxfg2m4-2pFo9dpGUETEUOkQBOcGMrsZ5BNKOJQ-YvEc-gUtV9_rFDDYkYCXWT7PbsWDzfPZJAupuE8yy2_YMH0jmFNVCPbelmKeUcyrIugH7q1idatRsQ38FQJ7bH9x7Echhzih5joTdLYKAkc0jd7PUQc53gdTVN0cQjlmtj0InGCWpnwmOQStRMGWt9jWCrO7uNl-meruoOmgaV1aPSTVN8Ad5-iKiSnkE7tmAmJsri2fKp-fEG5qV2hX_wpdcLzEhpdrWVBQ1yV3XQzOcqE99KOTslht1OJ1XbfeS-Uz3cmgz_St8SSHHm_1y32j9BHNEqpgVtozquzwu5VN2AScRtok6IQXEJWvnQ9NOW6YTLiOB35vzCmWx7FkapUrlsmUju0uqxmdVjLGXEiF9MJVK33cUp8-6APMLmpqzuOoCT5NNrGtVVSvEFym_6_acHNbc2vMozBXKr_aAFfWMc_NrA7Iax3QHQo3hhS8REgXy-U_)
 
 The result of that split isn't a merge - it's two disconnected records: an orphaned anonymous profile stranded in Data Space A with nowhere to go, and a fresh known profile in Data Space B with no browsing history behind it. There's no retroactive fix once that happens, because it's the same structural wall that blocks every other cross-Data-Space read in this article. Get the ingestion boundary right at the source - country captured in the event schema, filters mapped before traffic starts flowing - rather than a single global default and a plan to reclassify anonymous activity later. There isn't a later for this one.
 
@@ -813,42 +776,17 @@ Everything in this group runs inside one Data 360 org. What varies is only how m
 
 #### MC Next Single BU
 
-```mermaid
-graph LR
-    bu1["Business Unit"]:::success
-    ds1[("Data Space")]:::process
-    org[("One Data 360 Org")]:::check
+![Left to right: Business Unit points to Data Space, which points to the Data 360 Org.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-single-light.webp)
 
-    bu1 --> ds1 --> org
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: one Business Unit maps to one Data Space in one Data 360 org.*
+Diagram: one Business Unit maps to one Data Space in one Data 360 org. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.vZXfT8IwEMf_lebUF9PNjgEbeyARFF9EEpH4ID4MKGxxTLJuKpr97951jEAgwUR0D23u2-v17tMf-4I38CwOPnZgmbYwBXBootFtsztMnbUyhTyVYoM4TJXH-ggqkqw1QD9K2U_GQZgiyyyRKK1Qdol3WccNrdgG76lYd5Stpm7vDocF-X2AV6lyWFKHCSrS3jFHF8UAvDqJnzgohMC0abRFjQmeyzEGtVOMfWJdOXa7gcr9lvWIocwaxujRrCCR5PwjjEMYZ3hB58acrnmKRQ7hokkQIwr1QHu5yQpWiXT0h1YHl3Y4nKPoCMJ8RgyWKpVzIws5MxBdJI1C4Uz5sTKUTMIp5HnOC3YTdYhdrX4EeLb-SnhO1Wk4nV_CI3PkK7kDjW4j6y_8sfwTYq_J7ACyquseAVmn3rJrtRLZ2jrCeSN1PzW7LlhP11cc-bZ1XbGOxC2ySmyr59C8DeMX0DBsIfDNWL8q-kIvXhPyps5IwlmQbr01-txuukRyqj000ZiavUcNPU5psKn3r-vHgZ9iPjRzXOr4L4kncoKTLklK_EmY4Ta6G7VUflzLTqK7tRQn6v-Lec7zbw)
 
 The baseline from the [decision tree](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#mcn-business-unit-decision): one Business Unit, one Data Space, one org. Separation - if any is needed at all - comes from Marketing Workspaces and record-level permissions, not from splitting Business Units. Default to this until a concrete requirement pushes you further down this list.
 
 #### MC Next Multi BU
 
-```mermaid
-graph LR
-    bu1["Business Unit A"]:::success
-    ds1[("Data Space A")]:::process
-    bu2["Business Unit B"]:::success
-    ds2[("Data Space B")]:::process
-    org[("One Data 360 Org")]:::check
+![Left to right: Business Unit A points to Data Space A, and Business Unit B points to Data Space B. Both Data Spaces point to the Data 360 Org.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-multi-light.webp)
 
-    bu1 --> ds1 --> org
-    bu2 --> ds2 --> org
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: Business Units A and B each map to their own Data Space in one Data 360 org.*
+Diagram: Business Units A and B each map to their own Data Space in one Data 360 org. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1ZZRb9owEID_inVbXyYncwgkkAekmo69jFXaVu1h3YOB0EQNAcXOtm7Kf9-dQyoQlZoOWNU82LrL2b777pzLH_gBkcdB4QSe6wtXAIchCpMR-4iuM1lq5Kk1u8pToyM2KTOTMnmFZuSxKmZJahBlWcSo2pCcEO4mjPd04Aiib_Wx0_J8s3Y3OxzWZPgLok6Xwx1N6KAm3U8UhOCQQBSQ8reVUaHoraTBhajPcQ8aF7j3K-8i9EcD1Hzakb5iuG4P97ikVUkRk3ErjNcwK_GCLp0lXXODUV7D2yFBzGirL5TLbVaMwrSujO2D0hgPDzm8QWUoCPQZUbjTJl46ZcqZg_Sy2Kk1nGmVa0fHRbqAqqp4jW-uH8UXHIOfb5-GX9gNB-H4QH4kTpWO97jRhWSf12oWnwjatJTtas4L-i-76OSJik62LLoDAT5T1Z2G2qq4eYRaT9TUBsEh0MaB9Hu9Btq9dISqI-3D3PxAsEsbX134I-9dxzsSt8xrsG06sfshzW_BwvCFwHZ139DqZrJeFWROk1OkN4nZ6XP1F3PbJosX1sQyzWl4sNzQ4jW9HNoMTlSeKIMe0cpZo8cfmXwez3HROakKNU9LTGR_K5pO62j2Pd2Ppi6qbRuzWv-_YPwnpEa2SI181tR0n5Aa-Q-pma4MXqPTx_O9qv4C)
 
 The only way to scale Business Units within one org: each new Business Unit gets its own dedicated, never-shared Data Space. This isn't one option among several - it's the platform's sole mechanism, so "1\:1 Mapping" is what Multi BU *means* in practice. Reach for it once you know you need more than one Business Unit for separate teams or brands, and budget your Business Unit entitlement accordingly - there's no cheaper multi-BU variant to fall back on.
 
@@ -862,30 +800,9 @@ A common ask once a Multi BU rollout is on the table: add one more Business Unit
 
 **The cost**: a Global Business Unit built to *reach* the customers who already live in the regional Data Spaces unifies each of them a second time. Identity Resolution runs (and bills) again for that person, and a second unified profile is stored. On a Profiles licence, that person counts as two billable profiles. Segments in the Global Data Space bill every record of their source object, like those of any other Data Space. Calculated Insights bill only the records of their own Data Space. A real-time data graph there bills its events a second time, as each graph counts on its own. Ordinary regional splitting is different. An EMEA Business Unit and an APAC Business Unit with fully distinct customers duplicate no one, so each person is unified and billed once (the [licensing and consumption costs](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs) above cover what does grow).
 
-```mermaid
-graph LR
-    srcA(("Regional<br/>Customer Data A")):::process
-    srcB(("Regional<br/>Customer Data B")):::process
-    dsA[("Data Space A")]:::success
-    dsB[("Data Space B")]:::success
-    dsg[("Global Data Space")]:::fail
-    org[("One Data 360 Org")]:::check
+![Left to right: Regional Customer Data A points to Data Space A, and Regional Customer Data B points to Data Space B. The Global Data Space sits between them: dashed lines from both regional sources point to it, each labelled same data again, second IR (Identity Resolution) + own segments. Data Space A, the Global Data Space and Data Space B all point to the Data 360 Org.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-global-light.webp)
 
-    srcA --> dsA
-    srcB --> dsB
-    srcA -. same data again<br/>second IR + own segments .-> dsg
-    srcB -. same data again<br/>second IR + own segments .-> dsg
-    dsA --> org
-    dsg --> org
-    dsB --> org
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef fail fill:#da4e55,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: regional data A and B feed their own Data Spaces, and the Global Data Space takes the same data again, with a second Identity Resolution and its own segments.*
+Diagram: regional data A and B feed their own Data Spaces, and the Global Data Space takes the same data again, with a second Identity Resolution and its own segments. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.3ZZtb9owEMe_iuVtb7aEOU8k8IKJ0FJNGqvE1m3SqCYDBqKFgOKwrpvy3XfnkEALUkN5qLq8SHSXs3P_n8_O_aW_aN3QKIcHNSoWqzCq0QYYnRb5CKkTfyGBp5TkKgoSWScX4azPQ-JfQRymzOPBJEiA5SIW4Fqi7CDvXMcFfrFF69-z78p40FwOvrs-Gp1j5G9aN22N3uIDUpTouwGDeRqd0LprgvMP2oxB4vjWx1uF1iFAU_cRzP3CUhd4umi5tltz22B9BcEVB-a4xFGTWGBwKZA9FfZDJrHgU9mjbxuIMMRpPsMcXTGGVedhL2otYCdPRUyw0giKVQm11QVWG1JwNfoanC5D4K-Qxa1MxFRfBBrRAWIo9MyjEckjqUsRByOapqlWUPRLUvTY_4DRPwrGoXywFquHKEbjzLVatZxiYe1Lsc-l2CCocH2a84E4Uu0N5bgkNMMx96F21rTPHSenVlhHobY82FbwjoTOL1tv-23bJyq44-zSWfxQwTnsIAXXrvrWquAKax9qA3WK6ejdDs6qMnKpBGYL1zLOTeNA4PgYuqG1E27VPq3QGZaXoWPr6IwaU-hstoGuSF_yqVByifpOL5ICZA_J-y55Q2Y3EZFC9aky11b8PVCbnWmr7qZNw5Qhk284IIH29b5av5xa07KfudrQyJUuG9bKhyD6SVX-FmPQ1RV937Llms9ijMeHHgfjSXKnH8x-hesxoRipEMUhwtvWHgAiXuLLhqLe4dGEJ5ASjhzkfmj4o6EYwqAmumI-DBYA31uTY-4ixy8hx39SOdY-q9OfJXBo3NMzPrkehoPfwXuP2PDui-rhcROZyyPD89LrQrG9zwIms_kzk-uUlru5szbLNfvFbSFymmqt7iBm_Agxp9177g5q_EeoWW3P4-q5TtN_)
 
 What a Global Business Unit realistically does, given the query ceiling above:
 
@@ -912,29 +829,9 @@ Both features are young enough that the best hands-on documentation is a practit
 >
 > An AMPscript `Lookup()` that finds no matching Marketing Object row doesn't send with blank values, and doesn't fail loudly either - the message enters **Retry** status and keeps retrying until a matching row exists. A single bad reference row (an `en-US` vs `en_US` locale mismatch is enough) silently stalls that part of the send. Validate value formats before import, because fixing them after means deleting the whole Marketing Object and re-importing it.
 
-```mermaid
-graph LR
-    csv(("CSV Import")):::success
-    al[("Actionable List<br/>Lead or Contact")]:::success
-    lf["List Flow"]:::success
-    mo[("Marketing Object<br/>reference data")]:::success
-    send(("Send")):::success
+![Two routes from CSV Import to Send. The blue route: CSV Import points to Actionable List (Lead or Contact), which points to List Flow, which points to Send. Marketing Object (reference data) points to List Flow with a dashed line labelled AMPscript Lookup. The orange Data 360 route, the one the workaround goes around, in dashed lines: CSV Import points to Data 360 Sync, which points to Identity Resolution, then Data Graph, then Segment Flow, which points to Send.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-global-workaround-light.webp)
 
-    d360[("Data 360 Sync")]:::check
-    ir(("Identity<br/>Resolution")):::check
-    dg[("Data Graph")]:::check
-    sf["Segment Flow"]:::check
-
-    csv --> al --> lf --> send
-    mo -. AMPscript Lookup .-> lf
-
-    csv -.-> d360 -.-> ir -.-> dg -.-> sf -.-> send
-
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: a CSV import feeds an Actionable List and List Flow straight to the send, skipping the Data 360 sync, Identity Resolution, Data Graph and Segment Flow route.*
+Diagram: a CSV import feeds an Actionable List and List Flow straight to the send, skipping the Data 360 sync, Identity Resolution, Data Graph and Segment Flow route. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.zZdbb9owFMe_iuVtL1NguZGEPHQabFSVYJt6WR_WajKJU6yGBNkJXTfx3XfsBApKJFIV1vAQ5Fty_r9zfHz8Fy-xb2iYwB82upbe1bGGT6AxGaKvYDoa5AJ4CoGuEpYJH53G6ZTEaHCFrlN-T8CRSQhLpPWEBzOWAdacU-gqqU4k-rWkU_nxIfZ_FiYEYlmu3fWUhhdy4m_s26au4UfsmzZYK2TnAxjcNzU8w75rQucfGNR1mEXk6EA-utj3NHiJfEbw8jfGZ9ca9qHnfKd1Da_q9uAd3-SqGadyciOmNziCsLjBH04kxVguv4S1w4sf6Gy-SHmGyy-P1A9aI_iWq-H30OnqEvI7qfpRZHTeyZmGOkArpp2iR0OCJKIjKGcRXq1WWoGLxHtomV5By7CcLVym4bw6rkBuzCCrEJMZK03INKZozMRBsWl4uv7KmJIQpRwNCytqv2I_490aXjLBpixmGdAuGjHd8lQcNfSUrZzSJk9FcfpQcZP0DRrByFHiGpLnHlp2AUu3WwaL0yDlYQWXqgQySH6oPGeOE9ZgKuXyGFdmHT-qBd3k-n352tG9liVsOicsrnjqopB0-JgWj0mwh1XPcg6RrUfOwOr11qw2rRdl6xxK0XlH9laIyeoJWY6OLgqFhb-GxhfTOBA6xhuCM22vZeBYErIlC3NSjbSzEKpg2FnonIo0zlWFeAx64V1DeuDDltGTzV9l2Vgfd6ecLGZHwSaihtheeGIfAZug6jYoapKbGtg5uA8KLTbW0Mo7U3fMknusSFi6DheLzdWjKPVVaeyrv05Mo2znQqLK2-0ZWbqQExTNRD4UM9d2--7oiRnMeCsHT5TzJiSZkQzMkSuDdb-6plCZ6T_JLk5CloMLvS0pZmMpFTunaQbpckeLKgBfTYvVWEvFzhot5bH_amrsxmpUIflcz6zj8KhiNPwRxj0ktYzV_VfllZBJUQFckDsu5I00igQFw4y1OZebe9Lkuwg4W2RonKb3-aLcwFaxgR3YwADsdoOs94J9ydndbHdjlrXM_w6AJ2YbXU5jXTU21wSDKjVaoMttrKticY0qVQK0QJXXWFXF4ro0FLVDVb95DLY3uW7pul2t_gE)
 
 The blue lane is the whole point: an Actionable List and a Marketing Object never touch the orange lane at all. That's the entire saving - not a faster version of Data 360, a route around it.
 
@@ -952,28 +849,9 @@ The only group where the org boundary itself multiplies - and the only lever tha
 
 #### Multi-Org Expansion
 
-```mermaid
-graph LR
-    subgraph org1["Data 360 Org 1 - Single BU"]
-        bu1["Business Unit A"]:::success
-        ds1[("Data Space A")]:::process
-        bu1 --> ds1
-    end
-    subgraph org2["Data 360 Org 2 - Multi BU"]
-        bu2["Business Unit B"]:::success
-        ds2[("Data Space B")]:::process
-        bu3["Business Unit C"]:::success
-        ds3[("Data Space C")]:::process
-        bu2 --> ds2
-        bu3 --> ds3
-    end
-    org1 ~~~ org2
+![Two frames side by side. Data 360 Org 1 - Single BU holds Business Unit A, which points to Data Space A. Data 360 Org 2 - Multi BU holds Business Unit B, which points to Data Space B, and Business Unit C, which points to Data Space C.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-multi-org-light.webp)
 
-    classDef success fill:#1d73c9,color:#ffffff
-    classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: Data 360 Org 1 runs a single Business Unit, and Data 360 Org 2 runs Business Units B and C, each with its own Data Space.*
+Diagram: Data 360 Org 1 runs a single Business Unit, and Data 360 Org 2 runs Business Units B and C, each with its own Data Space. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.3Zddb9owFIb_imc2qZscli9IygUSSdvdjE0aq3ax9sJAWqKGgJykLZ3473tPDCwVbZVuQ6jNhR2b45xzHr8nMb_4Ne9Ygkt03Go6ZtPkgncx6IfsC0JnQZGBZ5ax0zTOsw7rF0keG9gldnwL2WSUqCiDl2o0iXNQLVSEqRXUPpFfZ_SJfIe881NHMFOX1mrxeiMFn5PNLe_YruAL6hBmRnM3NPAFn6Bv2Zi94x2T_KSFTAbxHdzkqoCXYzjgw6KHh40zahOLnyNHekhAzQUcqsuhPLCstmCWbVHjCYbs_few_4bfG57rHXonGP0AoWYLQeRqdhUdyWwilYLmOzzVETdhYAvcoENYCbn4rjdZMqdtMqJlMYMNwCOJWHAK2xNYtwX_ADvPJOgU1LVUB4aRg7sxV9hXtaBwAMPawFguxQae_Tg839-m53p2fXpBSY_aYRGW99Qm5DJx9o_TBs5Siv-JppbL9jvjD1JXE_XNqh5NsyTadjVQjM0qGaTil5n4OqKGdeQ54eGayWakmeAZX2nVREVkXKu4z_iowGdjakzp45NDYGf8Y5dXud2rYNZbwWmclNeKnVdl944oLLI8mhpFLJiBQk4iQ88IlqHojSxS8QUHPf5mXcdrkrrkapC0fPdfUDrl9Yi8_g4lDYcyi7YQltIbzOUo2j0_XXpP8XOoPF6BFIPdoLQrUqyL8mVqcecA9av_KYAtp_0qtBjuXot1Ub5MLe4cYLI5Kq7O583PcXrFSyiOaeIQuznm6o_5fKbInDpjOMuhhnvHX_2dqhrlszlZlGxTah4kCIu39GO33Mq-TCcyR0S0crSex9-bdByNsahHU0qO4wIb6j_4wk_sZyQW1Eks2GdilR1znpFYWCexcM-JnS-XvwE)
 
 Separate Business Units in entirely separate Data 360 orgs is the only pattern that satisfies a data-residency mandate (US vs EU, for instance) - a Data Space wall inside a single org is still the same org, running on the same infrastructure footprint. Reserve it for complete infrastructure isolation.
 
@@ -985,28 +863,9 @@ The diagram above deliberately shows Org 1 running Single BU and Org 2 running M
 >
 > Going Multi-Org for residency doesn't mean giving up a federated view, either: **Data 360-to-Data 360 Data Sharing** (zero-copy) is Salesforce's documented mechanism for sharing specific objects, typically computed Calculated Insights rather than raw customer records, between separate Data 360 orgs - its own example is a retailer with separate EU and US Data 360 orgs sharing insights back to US headquarters, and a "federated executive dashboard" pattern where each regional org shares aggregated Calculated Insights with a dedicated Executive org. This is the native alternative to both a duplicating Global Business Unit and an external BI tool, when the split happened at the org level rather than the Business Unit level.
 >
-> ```mermaid
-> graph LR
->     subgraph dco["Data Cloud One - consolidation"]
->         home[("Home Org<br/>Data 360")]:::process
->         compA(("Companion<br/>Org A")):::check
->         compB(("Companion<br/>Org B")):::check
->         compA -.-> home
->         compB -.-> home
->     end
->     subgraph d2d["Data 360-to-Data 360 Sharing - federation"]
->         org1[("Data 360<br/>Org 1")]:::success
->         org2[("Data 360<br/>Org 2")]:::success
->         org1 == zero-copy CI share ==> org2
->     end
->     dco ~~~ d2d
+> ![Two frames side by side. Data Cloud One - consolidation holds Companion Org A and Companion Org B, each linked to the Home Org, which runs Data 360, by a dashed line with arrows at both ends. Data 360-to-Data 360 Sharing - federation holds Data 360 Org 1, which points to Data 360 Org 2 with a thick line labelled zero-copy CI (Calculated Insight) share.](https://mateuszdabrowski.pl/img/article/article-image-mcn-bu-multi-org-sharing-light.webp)
 >
->     classDef process fill:#333333,color:#ffffff
->     classDef check fill:#f6b355,color:#ffffff
->     classDef success fill:#1d73c9,color:#ffffff
-> ```
->
-> *Diagram: Data Cloud One connects companion orgs A and B to one home Data 360 org, and Data 360-to-Data 360 Sharing passes zero-copy Calculated Insights between separate orgs.*
+> Diagram: Data Cloud One connects companion orgs A and B to one home Data 360 org, and Data 360-to-Data 360 Sharing passes zero-copy Calculated Insights between separate orgs. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.5Zdbb5swFMe_iudu0jZBZgMhlIdOTdpsk9JVWjvtYe0DCaRBJRAZ6JZM-e77Hy4RXXpJ1lZTtUjBYI7tc37nYvOLX3FXatxDw2XLFC3BNb6Hh6Me-wzVWTdPwTNN2dc4zFKXETzWi5LcZ8dxwICq7DJtoWeJXt-zk4mniKlWGOap0STMQDxXAboq4EfkldraD6RXj7vfS-38UVKNrX2s8RmJ_OSuYWl8Tg0sSKnvB3ct4Wh8gk5HoHfBXUHLxLkXnYQLrJKpHIscYn4-SqazfUxHbRftJJnS7JGki8HPgYMm7dJlDAXUxdB7LaWtMWlIunQ0BlDOG8h_wfudjtXZ7fTx9A0wW20olankMjjwUkBQSA-Xx6UFLQgYGm7QQM2Iljgt46FJVWfwXZpEoV9Gksb7GGFr_C1kO4J8RIpdeeq1rmdwkz5TCAM1J5UASK4ALZdaxdPwb-VpWc46UDhxU6CJuiB2aAxCaP47hLdEIYCOAz9Qj0azDqH1ItOgWkIt8NVQpV1GqW2VTA0hRJMVjHMK25xSp52-3TXb7ZrS6qmkhDmOadREBSS8UTU446mHnWacoIzJM_5ujzch9mCXFwMSQx1m-xWZHdmTh4aswHWa4F4RgHmaBVM9DzWmI7GjQC97NJZ6caqngQrHHOj4iyqvmxS791A0LPHcMXafGGNVv-6iKE27jGHhNDE61nYYzeJ3S87-HcZRjlPPVKfeNYwfYRgRrPn1i9_D-Gl8-GfFuHF6a4tJNX4VpuEwjMKMClXxEAU3-qoqlXf5qm3cUDgMIbZzlTzomL3d2lWrp6dy1ariUsDLx3RYDRH7VwOisSHE6wH_rCgaT0wxWgVideBtDcL4khdgTCFwKlydG-vtbpYoGkCNPkwy2HHtRFkVoqZUlsxIpEAc0-WW3b44VlcfUJAqxnvZBCI-HUaZYLrNBkyXFm4H-NtswWk_5i9Jfq8IhSMvnngZrKElR3U_vjViP6DTzz51Kc8PcwSEoMHv8d5hFl9P1MjYik73P6Njbkynqnj3wKlSejs45kMsdGjwoPjeKIqGH5It-LZzBTFPxuM0gC6yVuG0TtJFoBJ9lMzmrPeJ0fE0qFLTLFPTRmqC_Xkj486Xy98)
 
 ---
 
@@ -18534,7 +18393,7 @@ Video: [When AppExchange is right and what to do when it's wrong Webinar Recordi
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-11  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Catalog Basics & Limitations
@@ -18628,32 +18487,9 @@ In most cases, your systems already use flat files and FTPs for communication, a
 
 While you can begin with Sitemap and then migrate to the ETL approach, the transitory period may be problematic due to issues described in the [Why not both?](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/#why-not-both) section above. I recommend finding a workaround and starting with the better option.
 
-```mermaid
-graph TB
- source[(Catalog Data Source)]
- mcp[(MCP Catalog)]:::success
- isRealTimeNeeded{{Do you need real-time updates?}}:::check
- isEtlTooSlow{{Is update every 15 minutes really too slow?}}:::check
- canPrepareFile{{Can you schedule a .csv export to MCP SFTP?}}:::check
- etl[Use ETL]:::process
- sitemap[Use Sitemap]:::process
+![Flowchart. Catalog Data Source leads to the question Do you need real-time updates? Yes leads to the question Is update every 15 minutes really too slow?, where Yes leads to Use Sitemap and No to Use ETL. No leads to the question Can you schedule a .csv export to MCP SFTP?, where Yes leads to the same Use ETL and No to a second Use Sitemap. All three outcomes lead to the MCP Catalog.](https://mateuszdabrowski.pl/img/article/article-image-mcp-catalog-method-decision-light.webp)
 
- source --> isRealTimeNeeded
- isRealTimeNeeded -->|Yes| isEtlTooSlow
- isRealTimeNeeded -->|No| canPrepareFile
- isEtlTooSlow -->|No| etl
- isEtlTooSlow -->|Yes| sitemap
- canPrepareFile -->|No| sitemap
- canPrepareFile -->|Yes| etl
- sitemap --> mcp
- etl --> mcp
-
- classDef success fill:#1d73c9,color:#ffffff
- classDef check fill:#f6b355,color:#ffffff
- classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: choose the Sitemap if ETL updates every 15 minutes are too slow or you cannot schedule a .csv export to MCP SFTP, and choose ETL otherwise.*
+Diagram: choose the Sitemap if ETL updates every 15 minutes are too slow or you cannot schedule a .csv export to MCP SFTP, and choose ETL otherwise. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.7Zdtb5swEMe_iuVt0jZBxEOAlBedVrpMk9qpWjJV09IXLjgNGsURhjbZ1O--O55CG9akSlOl1XgBucOGu5__nC9_6BV1dYUyuFC9Y2odnSp0H4xj74R48JhIXLhkEKYcIBGRkE_DIxiBwVZ6UCp-xwi5Cv4zvsaj7s_iZSU3pVqDfiSucR3OmUTvFEfPqGuYtkLncO1CcBKd12BomkIn1LVscP7ObXAwvHuApzE88pWZH_Cob2g5XWfP6YN1Cul1LJgX4cgh3CuTIvh2MqjCyp_Rzw-w-jALAnkPTlvTwPEGo55LoKBmoUJUSDjiauFRiGSxVCVPwjEmCAt-mrBpGTz1WeS_vSYqMXrvclazIxCoJzL4JlxToTyKwqkMIdk0yfgNHEqBLOEsSqF83IHG_VCiuhQalD8HEzYF8HTCZ-wiv3MXp25oLTyd-3j27QPTsiqetbXM81CQuchIzHlAMGQVYybZFDTI5YcKre7pnwx9I7QLMqkQElBsAAaAFDqztwfmiywpEH7Fk_ko1i1yGcYZYBnFSCqaE8iEYCrb4eTLqw0YmZaxdUYei3P1SH_Cgyzio5iRDoRN-GwqknQUp4JgJRr0hyfbYSSL0qbfBnVS17b6U-rmMLpaE4Zub1qZFNqhbk8B2-01wXyXvKq6rdXJefTqpD2sOvE0WonMsp-cWbE97SCvUmfGKmjdXu-_0Jrg_GK_Xrt1sFr3unvB6YeO6e1V4GpruVw1mqLd7Bmiuo6VTWwHJv6ieeqmpkGnV_eCdUeGhRbbObio5yJNxeWtNrHRhjRHpmKKw3KSMZ5a-y4Y8Rpv7udLd8ziCUshMpzpV374LxAHPIBJH9GVsCDMJKp0kZWxdlb_iLYlr0UT8dRpKfQo74vz5Q5CTAoWwrVhhxHjseQQjF7FMKyk94PLUmTmQmSA6KyGZG4BUtFBPAtAX8UKPt21-bRLowVPo3l4ISKyHh9S0Sm8DA3Za-NZ_nKeN5rV0nEel02jYXoZ2umtvzW3l5W2-lw3I0_KSGvszXtrp7Ws9t3MSNceulLGTud1dnPzFw)
 
 Once you know how to populate the MC Personalization Catalog, it's time to decide what you will be filling in.
 
@@ -18833,52 +18669,9 @@ Understanding when MC Personalization decides to recommend an Item might not be 
    - Product must have Price
    - Product must have Inventory
 
-```mermaid
-graph TB
- item[(Item in Catalog)]
- recommendation([Recommended]):::success
- noRecommendation([Not recommended]):::fail
- isItemArchived{{Archived?}}:::check
- isItemPromotable{{Current Promotion State?}}:::check
- isItemBeforePublished{{Published date in the future?}}:::check
- isItemAfterExpired{{Expiration date in the past?}}:::check
- hasName{{Name filled?}}:::check
- hasURL{{URL filled?}}:::check
- isProduct{{Is it Product?}}:::check
- hasImage{{Image URL filled?}}:::check
- hasPrice{{Price > 0?}}:::check
- hasInventory{{Inventory Count > 0?}}:::check
+![Flowchart, top to bottom. An Item in Catalog goes through three groups of checks. Status: Archived? (True leads to Not recommended, False to the next check) and Current Promotion State? (Excluded leads to Not recommended, Eligible to the next). Dates: Published date in the future? and Expiration date in the past? (Yes leads to Not recommended, No or NULL to the next). Fields: Name filled? and URL filled? (No leads to Not recommended, Yes to the next). Then Is it Product?: No leads to Recommended, and Yes leads through Products: Image URL filled?, Price > 0? and Inventory Count > 0?, where No leads to Not recommended and Yes to the next, and Yes to the last leads to Recommended. Not recommended and Recommended sit side by side at the bottom.](https://mateuszdabrowski.pl/img/article/article-image-mcp-catalog-recommendation-eligibility-light.webp)
 
- item --> isItemArchived
- isItemArchived -->|True| noRecommendation
- isItemArchived -->|False| isItemPromotable
- isItemPromotable -->|Excluded| noRecommendation
- isItemPromotable -->|Eligible| isItemBeforePublished
- isItemBeforePublished -->|Yes| noRecommendation
- isItemBeforePublished -->|No| isItemAfterExpired
- isItemBeforePublished -->|NULL| isItemAfterExpired
- isItemAfterExpired -->|Yes| noRecommendation
- isItemAfterExpired -->|No| hasName
- isItemAfterExpired -->|NULL| hasName
- hasName -->|No| noRecommendation
- hasName -->|Yes| hasURL
- hasURL -->|No| noRecommendation
- hasURL -->|Yes| isProduct
- isProduct -->|Yes| hasImage
- hasImage -->|No| noRecommendation
- hasImage -->|Yes| hasPrice
- hasPrice -->|No| noRecommendation
- hasPrice -->|Yes| hasInventory
- hasInventory -->|No| noRecommendation
- hasInventory -->|Yes| recommendation
- isProduct -->|No| recommendation
-
- classDef fail fill:#da4e55,color:#ffffff
- classDef success fill:#1d73c9,color:#ffffff
- classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: an Item gets recommended when it is unarchived, eligible, published, unexpired and has a Name and URL, and a Product also needs an Image, a Price and Inventory.*
+Diagram: an Item gets recommended when it is unarchived, eligible, published, unexpired and has a Name and URL, and a Product also needs an Image, a Price and Inventory. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1Zt_b6M2GIC_CqObdJtIhfmd_NGpl7ZTpV5V9e52m7b7g6aksY5AZKCX3tTvvtc2P5yElFBCoK2UFEPC-zwY-7VN_5Mf5RFSZBfeZHSsq8dIVuQT2PgwvpHG8DV--DCSLmNvLhFvEs6h2t0zOgmq9QO-wz6On-AjNPqsgiiZ0A_UekbzBz3vWB79w88OB98nkzhKP5tdSEVe0OOWEJWtKfKTPBrqKgQa0dLv8kgzVEWeySMdOVD6Qx6p9GxB4vof8Q84WUwSONc5nEZmXugXEjyh7zig9TAkNFy2b7BwWbTsgGwjP4oXfAU39NTv6csUAiUPd-47hCxFQhqiL7Yiqceq8yt89hb2H9mGPbQvYOsLMBybEHpMwm_emRvNXELgXhnJASc9hgOAUaFvAOPTU3yC3TeFmgvYZynyb1BqqyoU0BAeXfJuMIihYg0g9LlLnujJqTKDGdOM5-dnhWueYs-_r5ZsOkaJZA1ZVZIDd06_LyE-vNKNzCOUdGfwIqNu7A8qu1etTzfV1-lbJHc-jmbePXypt1xgwv7KSzOZ6a7uhJ6lGhr7jGI3TqqFIqbuFUJdMpnhR26RhPOQNcRKXlzc8um-7pR-zEw0diowp1Yv_PD7mTfBEae_T__8OHMXoEueeUv3ge3JvQ9T74Yjele5dzNta2FbXTd1dGG9100z85JvcS8i8Gka5u8p4hEao3MNpQZMbsBiBn6hGE8R9DqDBCvSALoT3xvwEkWK3CAaRB7BUxkcyD8V1SozIl76pkq01Xt7r0rGCSHQ20g3WbwSrRXeIQwJDU9TQ7qjtWboJouT5jSehAMpnnnSNIkT0oom3t5nloomuakjY7WD3aujcxolT8pESdCyxe0rShOApn6s1QZ_r36uIURpin2_nbYnTbEyITwVaurDRu01xJ9vrw6nA0dppr8HKY7R3k10GUmYNcQ01v16yVWkA5KmGoZWe-3tJY1RareG5EO_orvmI7TG2YtqtVdBbmiQ0omkHkSJOFhtrAVZ7TWul1mg0jhMgvjf4GCG4Mg1OW7s3rmRV5bEldYL6wUBOvvZku6vCKBzI9DlppMlGfoF-1lN72uiAxzk_1-Iu0gDlyeuP3n3XRpIGhuJzN3lFQ48Jh7SMBgn-j5eRDjiQ6LnoukJwrX295NH5jhw6ZxgYUvjYwukOWLngwyjWtfZqXFe1Jd8q6QzDuNiJomlVpu6zK51PYlj_u26VK3Ul7ND9UJntj4eZr7yrU1ftxWuOq9a60PrjYnaQphORdC7EYlDKoS4L2Rv-ComdOgcYsaf34yUX38l_5LNIvzFR0YkrhxJ1sDTkVYT75zNpfrdEK5PNu1AaKwkYrsQXodSSKTrz1dXB2EsHcbVADQN6y0BihOvO9BZtlOT7m_WILaPtTmWqoFlO-rbwMrHRDXghqrVO7iVgU0NFqRqRk-vVPnYpA4b0qy3wra21rUbn6Y5b4UvT02mLvZfxkNZLmfaAp1lVMJ9gmxo33RpMkbzMEoJyZ9wsxUZye5UmjmsR3W-nPiJkHIehizPRHYn04eoHlkLlfFFqCz32B3JGOr9RmLZxu48lmbW47kOD4pDk4zdaWzN7jUN74t35xnaqNc8vP-t0YCrtt7vC5R3ujWgkN3ve6jIaIOwIo8YOnwu3xQvk6F2QLQtm81XjdMHwY6vcPBNZoFBFoSU4nmqdA5yERL2_BO8De7COA7nKw9aic8kCEfG4YIexigD-lI60whH_Ex3njClH9xg5sYQF_3kJCsnYZLOD53SIuLeYxjgjxzhLhqsPyRQybYl6hI-cbW9O8CNNf9Kwm1xlyEKy-UdIq4v2lcjbom7BFF4_KgzwLX19kq88phL4NJV6u7IxGXySqySaEuY-EJzd0jCQncl0WasJUDiUnF3WBsL1tW9wJa4yxCzZ1K7wxMXoavRSuIt7QH4Am6Xrb-whLxDy78Zb9nVEhZhO7xi60vB1VdtS9wliHylqyu46d7SEt-bxqstfnjwZkQVwfaXjvQPbW9pSO_Q9pOA9A6rafbRO6BmuUfvcJp3yj1s_5p2yP27SnvriHuGBmenGWzjhJfgh1lckV7kx7SaYCjyn-w_zZbsWQU-4UTnBVdKkI6s56_w-_w_)
 
 ### Items missing in MCP Catalog
 
@@ -23785,7 +23578,7 @@ What next? Take the code, implement on a landing page, build an urgency fueled s
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/what-is-the-difference-between-sf-marketing-clouds/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-11  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## What is SFMC?
@@ -23832,47 +23625,9 @@ Let's dive deeper into products supporting marketing automation, real-time perso
 
 Salesforce currently offers three different marketing automation products under the Salesforce Marketing umbrella, each targeting different audiences and use cases:
 
-```mermaid
----
-title: Salesforce Marketing Cloud Products Positioning
----
-classDiagram
+![Salesforce Marketing Cloud Products Positioning, with the MD logo. One row per product, each with an arrow labelled targets to its audience. MCE (Marketing Cloud Engagement) targets B2C: B2C focused features; Enterprise & large businesses; Large teams with IT support. MCAE (Marketing Cloud Account Engagement) targets B2B: B2B focused features; Large & medium businesses; Small to medium teams. MCN (Marketing Cloud Next) targets D360: Both B2C and B2B; Businesses already running Data 360; Everyday marketing on unified data.](https://mateuszdabrowski.pl/img/article/article-image-salesforce-marketing-positioning-light.webp)
 
-    %% Platform Classes
-    class MCE {
-      Marketing Cloud Engagement
-    }
-    class MCAE {
-      Marketing Cloud Account Engagement
-    }
-    class MCN {
-      Marketing Cloud Next
-    }
-
-    %% Target Audience Classes
-    class B2C {
-      - B2C focused features
-      - Enterprise & large businesses
-      - Large teams with IT support
-    }
-    class B2B {
-      - B2B focused features
-      - Large & medium businesses
-      - Small to medium teams
-    }
-    class D360 {
-      - Both B2C and B2B
-      - Businesses already running Data 360
-      - Everyday marketing on unified data
-    }
-
-    %% Define Relationships between Platforms and their Audiences
-    MCE --> B2C : targets
-    MCAE --> B2B : targets
-    MCN --> D360 : targets
-```
-
-*Diagram: Marketing Cloud Engagement targets B2C enterprises, Account Engagement targets B2B businesses, and Marketing Cloud Next targets B2C and B2B businesses that already run Data 360.*
+Diagram: Marketing Cloud Engagement targets B2C enterprises, Account Engagement targets B2B businesses, and Marketing Cloud Next targets B2C and B2B businesses that already run Data 360. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.3VfbbtNAEP2V1QJ9QHbwJYmTPFRq0hQhtaWCSiDRPmzsdbPCl8i7bgkoEt_F5_AlzKzt4JC0NdBGbf1gy-Pd8Zw5c3Z3vtFLOrANyuBB7ZZrtWxq0F3MAoN6DFMAS3RdK0gQGUVpHpCTLA1yX0lykkqBSDF3hgbAMn8qFGQ2zziYysQeYfYrVK_x_yM6-FREoYSKuFVOXyHYoDMc-oUOnLZB5_DoQcQSbVd00G5bBp2Wxq_wtCwwMPwa4e30RgzgPIQBz-x9zx314e0APRj0JRg9C8N5geHMpeKxmQuDmIAk4mZhMYhkiTQlz0QIQyFCmPoRJyjQE10sFkYNnN0IXGcTOPcGcNewoGEddIdup1PC6t05rNjnvzHVBLYGyu7YNVROr6dRec4aqiHeWnQAAwx9X4XxbuXtAzhudcDHW5w1zTgObiSFM-rnsMjGZlyVwxl9tYtCWKb1aDReFsfIHjt2kUXb-6csgufJ0vMfMhonFxCtXsc3_bD9V2RdCikmIhIKsl68RLzG2MTxb2GsbfUKytxOjTLXKgrRttoNOXP1VXHmtb2-d_CfnOUAco2noTNaVru-7oynn99_EPBOwhSKhQck5AyXM3mW4Jdxong2y4TkZIdELLvgZJJL2HKkrIYcaqviLJbkSqgpeXNKZD6bpZnaGPKdMh37rKE4Ha__-MS5ty117vl-midqyyqdNFSp03Ufmkr9NIZj5HyDUIf3KtThNUItVLhDYh6IPF4T6fuYRRFRafVdy3Ub8kyaqbNteY9PncdbEucxHqrvXY6B27Ua6tHt2w9OjwVdaF1jar9Adm-iTGHTwy0UGilUaKG44VKBhEUZZ8GcZHmCx1aCHRmBmMot9pJn84DNybLUSJqQPBGhAJUjoG3olJu1Q1PZErYORfKZakqBY-iblp1VcSTWW_xAP8xMXEzVSsNV-KuPiXioh-jKSPC2kX8Y8Rw_7upKPGLJlCmICGf6lR066iTg2NjsoSljsKpBPfZw8qHutnTNBgKxQLADq9UxaBqGkkM4dhXEacWjwuVTyTK3blEXXagLyNF5_bBh1natBmliTfI0eXJ5Ssz6atIgT8mtaSodPok8nS8WvwA)
 
 #### Salesforce Marketing Cloud Engagement
 
