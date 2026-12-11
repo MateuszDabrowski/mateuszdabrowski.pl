@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-11  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Catalog Basics & Limitations
@@ -98,32 +98,9 @@ In most cases, your systems already use flat files and FTPs for communication, a
 
 While you can begin with Sitemap and then migrate to the ETL approach, the transitory period may be problematic due to issues described in the [Why not both?](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-personalization/catalog-architecture/#why-not-both) section above. I recommend finding a workaround and starting with the better option.
 
-```mermaid
-graph TB
- source[(Catalog Data Source)]
- mcp[(MCP Catalog)]:::success
- isRealTimeNeeded{{Do you need real-time updates?}}:::check
- isEtlTooSlow{{Is update every 15 minutes really too slow?}}:::check
- canPrepareFile{{Can you schedule a .csv export to MCP SFTP?}}:::check
- etl[Use ETL]:::process
- sitemap[Use Sitemap]:::process
+![Flowchart. Catalog Data Source leads to the question Do you need real-time updates? Yes leads to the question Is update every 15 minutes really too slow?, where Yes leads to Use Sitemap and No to Use ETL. No leads to the question Can you schedule a .csv export to MCP SFTP?, where Yes leads to the same Use ETL and No to a second Use Sitemap. All three outcomes lead to the MCP Catalog.](https://mateuszdabrowski.pl/img/article/article-image-mcp-catalog-method-decision-light.webp)
 
- source --> isRealTimeNeeded
- isRealTimeNeeded -->|Yes| isEtlTooSlow
- isRealTimeNeeded -->|No| canPrepareFile
- isEtlTooSlow -->|No| etl
- isEtlTooSlow -->|Yes| sitemap
- canPrepareFile -->|No| sitemap
- canPrepareFile -->|Yes| etl
- sitemap --> mcp
- etl --> mcp
-
- classDef success fill:#1d73c9,color:#ffffff
- classDef check fill:#f6b355,color:#ffffff
- classDef process fill:#333333,color:#ffffff
-```
-
-*Diagram: choose the Sitemap if ETL updates every 15 minutes are too slow or you cannot schedule a .csv export to MCP SFTP, and choose ETL otherwise.*
+Diagram: choose the Sitemap if ETL updates every 15 minutes are too slow or you cannot schedule a .csv export to MCP SFTP, and choose ETL otherwise. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.7Zdtb5swEMe_iuVt0jZBxEOAlBedVrpMk9qpWjJV09IXLjgNGsURhjbZ1O--O55CG9akSlOl1XgBucOGu5__nC9_6BV1dYUyuFC9Y2odnSp0H4xj74R48JhIXLhkEKYcIBGRkE_DIxiBwVZ6UCp-xwi5Cv4zvsaj7s_iZSU3pVqDfiSucR3OmUTvFEfPqGuYtkLncO1CcBKd12BomkIn1LVscP7ObXAwvHuApzE88pWZH_Cob2g5XWfP6YN1Cul1LJgX4cgh3CuTIvh2MqjCyp_Rzw-w-jALAnkPTlvTwPEGo55LoKBmoUJUSDjiauFRiGSxVCVPwjEmCAt-mrBpGTz1WeS_vSYqMXrvclazIxCoJzL4JlxToTyKwqkMIdk0yfgNHEqBLOEsSqF83IHG_VCiuhQalD8HEzYF8HTCZ-wiv3MXp25oLTyd-3j27QPTsiqetbXM81CQuchIzHlAMGQVYybZFDTI5YcKre7pnwx9I7QLMqkQElBsAAaAFDqztwfmiywpEH7Fk_ko1i1yGcYZYBnFSCqaE8iEYCrb4eTLqw0YmZaxdUYei3P1SH_Cgyzio5iRDoRN-GwqknQUp4JgJRr0hyfbYSSL0qbfBnVS17b6U-rmMLpaE4Zub1qZFNqhbk8B2-01wXyXvKq6rdXJefTqpD2sOvE0WonMsp-cWbE97SCvUmfGKmjdXu-_0Jrg_GK_Xrt1sFr3unvB6YeO6e1V4GpruVw1mqLd7Bmiuo6VTWwHJv6ieeqmpkGnV_eCdUeGhRbbObio5yJNxeWtNrHRhjRHpmKKw3KSMZ5a-y4Y8Rpv7udLd8ziCUshMpzpV374LxAHPIBJH9GVsCDMJKp0kZWxdlb_iLYlr0UT8dRpKfQo74vz5Q5CTAoWwrVhhxHjseQQjF7FMKyk94PLUmTmQmSA6KyGZG4BUtFBPAtAX8UKPt21-bRLowVPo3l4ISKyHh9S0Sm8DA3Za-NZ_nKeN5rV0nEel02jYXoZ2umtvzW3l5W2-lw3I0_KSGvszXtrp7Ws9t3MSNceulLGTud1dnPzFw)
 
 Once you know how to populate the MC Personalization Catalog, it's time to decide what you will be filling in.
 
@@ -303,52 +280,9 @@ Understanding when MC Personalization decides to recommend an Item might not be 
    - Product must have Price
    - Product must have Inventory
 
-```mermaid
-graph TB
- item[(Item in Catalog)]
- recommendation([Recommended]):::success
- noRecommendation([Not recommended]):::fail
- isItemArchived{{Archived?}}:::check
- isItemPromotable{{Current Promotion State?}}:::check
- isItemBeforePublished{{Published date in the future?}}:::check
- isItemAfterExpired{{Expiration date in the past?}}:::check
- hasName{{Name filled?}}:::check
- hasURL{{URL filled?}}:::check
- isProduct{{Is it Product?}}:::check
- hasImage{{Image URL filled?}}:::check
- hasPrice{{Price > 0?}}:::check
- hasInventory{{Inventory Count > 0?}}:::check
+![Flowchart, top to bottom. An Item in Catalog goes through three groups of checks. Status: Archived? (True leads to Not recommended, False to the next check) and Current Promotion State? (Excluded leads to Not recommended, Eligible to the next). Dates: Published date in the future? and Expiration date in the past? (Yes leads to Not recommended, No or NULL to the next). Fields: Name filled? and URL filled? (No leads to Not recommended, Yes to the next). Then Is it Product?: No leads to Recommended, and Yes leads through Products: Image URL filled?, Price > 0? and Inventory Count > 0?, where No leads to Not recommended and Yes to the next, and Yes to the last leads to Recommended. Not recommended and Recommended sit side by side at the bottom.](https://mateuszdabrowski.pl/img/article/article-image-mcp-catalog-recommendation-eligibility-light.webp)
 
- item --> isItemArchived
- isItemArchived -->|True| noRecommendation
- isItemArchived -->|False| isItemPromotable
- isItemPromotable -->|Excluded| noRecommendation
- isItemPromotable -->|Eligible| isItemBeforePublished
- isItemBeforePublished -->|Yes| noRecommendation
- isItemBeforePublished -->|No| isItemAfterExpired
- isItemBeforePublished -->|NULL| isItemAfterExpired
- isItemAfterExpired -->|Yes| noRecommendation
- isItemAfterExpired -->|No| hasName
- isItemAfterExpired -->|NULL| hasName
- hasName -->|No| noRecommendation
- hasName -->|Yes| hasURL
- hasURL -->|No| noRecommendation
- hasURL -->|Yes| isProduct
- isProduct -->|Yes| hasImage
- hasImage -->|No| noRecommendation
- hasImage -->|Yes| hasPrice
- hasPrice -->|No| noRecommendation
- hasPrice -->|Yes| hasInventory
- hasInventory -->|No| noRecommendation
- hasInventory -->|Yes| recommendation
- isProduct -->|No| recommendation
-
- classDef fail fill:#da4e55,color:#ffffff
- classDef success fill:#1d73c9,color:#ffffff
- classDef check fill:#f6b355,color:#ffffff
-```
-
-*Diagram: an Item gets recommended when it is unarchived, eligible, published, unexpired and has a Name and URL, and a Product also needs an Image, a Price and Inventory.*
+Diagram: an Item gets recommended when it is unarchived, eligible, published, unexpired and has a Name and URL, and a Product also needs an Image, a Price and Inventory. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.1Zt_b6M2GIC_CqObdJtIhfmd_NGpl7ZTpV5V9e52m7b7g6aksY5AZKCX3tTvvtc2P5yElFBCoK2UFEPC-zwY-7VN_5Mf5RFSZBfeZHSsq8dIVuQT2PgwvpHG8DV--DCSLmNvLhFvEs6h2t0zOgmq9QO-wz6On-AjNPqsgiiZ0A_UekbzBz3vWB79w88OB98nkzhKP5tdSEVe0OOWEJWtKfKTPBrqKgQa0dLv8kgzVEWeySMdOVD6Qx6p9GxB4vof8Q84WUwSONc5nEZmXugXEjyh7zig9TAkNFy2b7BwWbTsgGwjP4oXfAU39NTv6csUAiUPd-47hCxFQhqiL7Yiqceq8yt89hb2H9mGPbQvYOsLMBybEHpMwm_emRvNXELgXhnJASc9hgOAUaFvAOPTU3yC3TeFmgvYZynyb1BqqyoU0BAeXfJuMIihYg0g9LlLnujJqTKDGdOM5-dnhWueYs-_r5ZsOkaJZA1ZVZIDd06_LyE-vNKNzCOUdGfwIqNu7A8qu1etTzfV1-lbJHc-jmbePXypt1xgwv7KSzOZ6a7uhJ6lGhr7jGI3TqqFIqbuFUJdMpnhR26RhPOQNcRKXlzc8um-7pR-zEw0diowp1Yv_PD7mTfBEae_T__8OHMXoEueeUv3ge3JvQ9T74Yjele5dzNta2FbXTd1dGG9100z85JvcS8i8Gka5u8p4hEao3MNpQZMbsBiBn6hGE8R9DqDBCvSALoT3xvwEkWK3CAaRB7BUxkcyD8V1SozIl76pkq01Xt7r0rGCSHQ20g3WbwSrRXeIQwJDU9TQ7qjtWboJouT5jSehAMpnnnSNIkT0oom3t5nloomuakjY7WD3aujcxolT8pESdCyxe0rShOApn6s1QZ_r36uIURpin2_nbYnTbEyITwVaurDRu01xJ9vrw6nA0dppr8HKY7R3k10GUmYNcQ01v16yVWkA5KmGoZWe-3tJY1RareG5EO_orvmI7TG2YtqtVdBbmiQ0omkHkSJOFhtrAVZ7TWul1mg0jhMgvjf4GCG4Mg1OW7s3rmRV5bEldYL6wUBOvvZku6vCKBzI9DlppMlGfoF-1lN72uiAxzk_1-Iu0gDlyeuP3n3XRpIGhuJzN3lFQ48Jh7SMBgn-j5eRDjiQ6LnoukJwrX295NH5jhw6ZxgYUvjYwukOWLngwyjWtfZqXFe1Jd8q6QzDuNiJomlVpu6zK51PYlj_u26VK3Ul7ND9UJntj4eZr7yrU1ftxWuOq9a60PrjYnaQphORdC7EYlDKoS4L2Rv-ComdOgcYsaf34yUX38l_5LNIvzFR0YkrhxJ1sDTkVYT75zNpfrdEK5PNu1AaKwkYrsQXodSSKTrz1dXB2EsHcbVADQN6y0BihOvO9BZtlOT7m_WILaPtTmWqoFlO-rbwMrHRDXghqrVO7iVgU0NFqRqRk-vVPnYpA4b0qy3wra21rUbn6Y5b4UvT02mLvZfxkNZLmfaAp1lVMJ9gmxo33RpMkbzMEoJyZ9wsxUZye5UmjmsR3W-nPiJkHIehizPRHYn04eoHlkLlfFFqCz32B3JGOr9RmLZxu48lmbW47kOD4pDk4zdaWzN7jUN74t35xnaqNc8vP-t0YCrtt7vC5R3ujWgkN3ve6jIaIOwIo8YOnwu3xQvk6F2QLQtm81XjdMHwY6vcPBNZoFBFoSU4nmqdA5yERL2_BO8De7COA7nKw9aic8kCEfG4YIexigD-lI60whH_Ex3njClH9xg5sYQF_3kJCsnYZLOD53SIuLeYxjgjxzhLhqsPyRQybYl6hI-cbW9O8CNNf9Kwm1xlyEKy-UdIq4v2lcjbom7BFF4_KgzwLX19kq88phL4NJV6u7IxGXySqySaEuY-EJzd0jCQncl0WasJUDiUnF3WBsL1tW9wJa4yxCzZ1K7wxMXoavRSuIt7QH4Am6Xrb-whLxDy78Zb9nVEhZhO7xi60vB1VdtS9wliHylqyu46d7SEt-bxqstfnjwZkQVwfaXjvQPbW9pSO_Q9pOA9A6rafbRO6BmuUfvcJp3yj1s_5p2yP27SnvriHuGBmenGWzjhJfgh1lckV7kx7SaYCjyn-w_zZbsWQU-4UTnBVdKkI6s56_w-_w_)
 
 ### Items missing in MCP Catalog
 
