@@ -1,7 +1,13 @@
 /* The devices an App Store app runs on, as icons (DeviceIcons.jsx). The place that shows them
    sets their margin, colour and alignment: the first screen of an app page (.devices in
    AppPage.module.css) or an app card (.cardDevices in src/pages/styles.module.css). */
+/* position: relative keeps the screen-reader sentence (.srOnly, absolute) inside the icons' own
+   line. Without it, its nearest positioned ancestor sat outside the homepage's App Store
+   carousel, so the copy in the last card escaped the carousel's own scroll box and widened the
+   whole page to 1,206 px on a 375 px phone. iPhone Safari let readers scroll into that blank
+   space (found 11 December 2026). */
 .devices {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

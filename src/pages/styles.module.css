@@ -97,8 +97,8 @@
      dark theme on a phone. The band is #212121 on a darker page, so its edge
      sat right under the last line of the text. */
   .hero {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .heroInner {
@@ -1228,12 +1228,11 @@ html[data-theme='dark'] .appCarouselEdgeEnd {
   text-decoration: none;
 }
 
+/* On a phone the light sections have no side padding of their own, as the
+   dark one never had: the container's 16px gutter lines the search, the
+   panels and the app rows up with the popular-docs cards. Until 11 December
+   2026 an extra 20px made them 40px narrower than those cards. */
 @media only screen and (max-width: 768px) {
-  .sectionAlt {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
   .toolGithubLink {
     width: 100%;
     text-align: center;
