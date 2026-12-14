@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 SELECT your data FROM Salesforce Marketing Cloud Engagement WHERE drag-and-drop Filters are not enough.
@@ -27,7 +27,7 @@ SQL (Structured Query Language) is one of the best ways to work with relational 
 
 The main difference from standard SQL (MCE uses more or less SQL Server 2022, although Salesforce's [SQL Reference](https://help.salesforce.com/s/articleView?id=mktg.mc_as_sql_reference.htm\&type=5) still says 2016) is that MCE [supports only the `SELECT` statement](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#only-select-queries-are-valid). Neither `INSERT`, `UPDATE` or `DELETE` are officially supported. It is because the queries are executed as a part of the backend query and are limited to provide non-breakable functionality.
 
-Do not expect anything newer than SQL Server 2022, though. I tested functions added in SQL Server 2025, and none of them work, while the [JSON functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-json-functions/) added in SQL Server 2022 run fine. Some 2022 additions fail as well, such as the `WINDOW` clause of [window functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#over-and-partition-by), while others, such as their `IGNORE NULLS`, work.
+But do not expect anything newer than SQL Server 2022. I tested functions added in SQL Server 2025, and none of them work, but the [JSON functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-json-functions/) added in SQL Server 2022 run fine. Some 2022 additions fail as well (the `WINDOW` clause of [window functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#over-and-partition-by), for example), but others, like their `IGNORE NULLS`, work.
 
 Another limiting characteristic of MCE SQL is visible in the data accessible by queries. Only data stored in data extensions or system data views is available. Moreover, you can save the results only to the data extensions. The reason is other data structures of MCE are not relational databases.
 
@@ -35,7 +35,7 @@ Finally, the significant limitation you might hit as your MCE grows is AutoKill.
 
 ## Where to learn MCE SQL
 
-Before we start with the real deal, let's cover where to learn to write SQL. I recommend [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), my free SQL editor for MCE. It runs inside your own account and passes your SQL on unchanged, which makes it perfect for quickly learning how to query. On top of that, its [lint](https://mateuszdabrowski.pl/sql-studio/#lint) flags what would fail before you run anything and suggests a one-click fix. You learn faster that way, both how SQL works and where the SQL Server behind MCE behaves differently.
+Before we start with the real deal, let's cover where to learn to write SQL. I recommend [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), my free SQL editor for MCE. It runs inside your own account and passes your SQL on unchanged. That makes it perfect for quickly learning how to query. On top of that, its [lint](https://mateuszdabrowski.pl/sql-studio/#lint) flags what would fail before you run anything and suggests a one-click fix. You learn faster that way, both how SQL works and where the SQL Server behind MCE behaves differently.
 
 If you cannot deploy SQL Studio, there are still two other ways to learn:
 
@@ -328,7 +328,7 @@ If you send huge volumes, feel free to change the timeframe from last month to l
 5. Unfortunately, in MCE, you cannot use alias in WHERE/HAVING/ORDER BY and similar places - you have to use the function/calculation.
 6. When calculating Bounce Rate, do it so that the outcome is an integer equal to a percent.
 
-Important: Because of a bug in [Query Studio 2](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/#query-studio-2), as in the original Query Studio, you cannot have spaces around the multiplication symbol (`*`). Otherwise, it refuses the query with "'SELECT \*' statements are not allowed." SQL Studio sends your query to MCE unchanged, so it does not have this problem.
+Important: Because of a bug in [Query Studio 2](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/appexchange-solutions/#query-studio-2), as in the original Query Studio, you cannot have spaces around the multiplication symbol (`*`). Otherwise, it refuses the query with "'SELECT \*' statements are not allowed." SQL Studio sends your query to MCE unchanged and does not have this problem.
 
 **Solution**
 
@@ -357,12 +357,12 @@ Bonus: This query might be performance heavy. One option to make it perform bett
 
 ### Level 7 - PARTITION BY, ROW_NUMBER and LAG
 
-Find the latest record of each subscriber or the time between two events in a single query. Window functions compare rows without collapsing them, which saves you a chain of Query Activities and a staging Data Extension.
+Find the latest record of each subscriber or the time between two events in a single query. Window functions compare rows without collapsing them, and that saves you a chain of Query Activities and a staging Data Extension.
 
 #### Learning materials
 
 - [Window functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/) - focus on [OVER and PARTITION BY](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#over-and-partition-by), [ROW_NUMBER](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number) with its [ties](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ties-in-row_number), and [LAG and LEAD](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#lag-and-lead).
-- [Order of operations](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/#order-of-operations) - window functions run after `HAVING`, which decides where you can filter on them.
+- [Order of operations](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/#order-of-operations) - window functions run after `HAVING`, and that decides where you can filter on them.
 - [Open](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_open) and [Job](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_job) Data Views.
 
 #### Check your skills
@@ -376,10 +376,10 @@ If you send huge volumes, feel free to change the timeframe from the last 30 day
 **Hints**
 
 1. Start with `_Open` alone. Number the opens of each Subscriber with [`ROW_NUMBER`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number), newest first, and check the numbers before you add anything else.
-2. Window functions cannot go into `WHERE`, and MCE does not accept `WITH`, so keep only number 1 with a `WHERE` in an outer query around a subquery.
+2. Window functions cannot go into `WHERE`, and MCE does not accept `WITH`. Keep only number 1 with a `WHERE` in an outer query around a subquery.
 3. Calculate [`LAG`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#lag-and-lead) in the same subquery. Once the outer `WHERE` keeps only the latest open, the earlier ones are gone, and `LAG` has nothing to look back at.
 4. Use only unique opens (`IsUnique = 1`). Otherwise, the previous open is often the same email opened twice.
-5. Two opens can share the same time, so end both `ORDER BY`s with `JobID` to [settle the ties](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ties-in-row_number).
+5. Two opens can share the same time. End both `ORDER BY`s with `JobID` to [settle the ties](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ties-in-row_number).
 6. Join `_Job` on `JobID` to get the email name.
 
 **Solution**
@@ -413,7 +413,7 @@ FROM (
 WHERE lastOpen.OpenRecency = 1
 ```
 
-Bonus: swap `_Open` for `_Click`, and you get the last clicked email. Need the average number of days between opens instead? `AVG` cannot wrap `LAG` directly, so add one more query level around the subquery - [here is why](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#lag-and-lead).
+Bonus: swap `_Open` for `_Click`, and you get the last clicked email. Need the average number of days between opens instead? `AVG` cannot wrap `LAG` directly, and you need one more query level around the subquery - [here is why](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#lag-and-lead).
 
 ---
 
@@ -431,7 +431,7 @@ One of the key things to remember when building more complex queries is the orde
 
 [`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) > [`WHERE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-where/) > [`GROUP BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#group-by) > [`HAVING`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#having) > [`SELECT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/) with [window functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/) > [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct) > [`ORDER BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#top-with-order-by) > [`TOP`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#top)
 
-It means that rows filtered with `WHERE` will not be considered for `GROUP BY` and that `DISTINCT` deduplication will be applied to results grouped and filtered by `HAVING` - not the source data. Window functions see only the rows left after `HAVING`, which is why filtering on them needs a [subquery](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number).
+It means that rows filtered with `WHERE` will not be considered for `GROUP BY` and that `DISTINCT` deduplication will be applied to results grouped and filtered by `HAVING` - not the source data. Window functions see only the rows left after `HAVING`. That is why filtering on them needs a [subquery](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number).
 
 ![Flowchart titled Marketing Cloud Engagement: SQL Order of Operations. FROM and SELECT are always in a query, the rest are optional. As you write it: SELECT runs 5th, DISTINCT 6th and TOP 8th, then FROM runs 1st, WHERE 2nd, GROUP BY 3rd, HAVING 4th and ORDER BY 7th. As it runs: 1. FROM reads the tables and joins them. 2. WHERE keeps the rows that match, and the rows it removes never reach GROUP BY. 3. GROUP BY groups the rows. 4. HAVING keeps the groups that match. 5. SELECT computes the columns and window functions; window functions see only the rows HAVING kept, so filter on them in a subquery. 6. DISTINCT removes duplicate rows, from the grouped and filtered result, not the source data. 7. ORDER BY sorts the rows, and in MCE it fails without TOP. 8. TOP keeps the first rows in that order.](https://mateuszdabrowski.pl/img/article/article-image-sfmc-sql-order-light.webp)
 

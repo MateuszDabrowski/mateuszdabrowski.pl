@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Data Extensions. System Data Views. With the JOIN statement, use one query to rule them all.
@@ -169,7 +169,7 @@ WHERE
 
 Diagram: FULL EXCLUDING JOIN returns the contacts who are in only one of NovemberNewsletterSegment and DecemberNewsletterSegment. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.fVNNT4NAEP0rm_EKpLSaKgeTFmqDUkisNSbWA4ElYNZFWT5KTP-7M0sbLo3hsJmZ3TfvvRl-oQXHNiDGA2xrNrEmYMA9yd4FAVu9ucHO88M1e4z80GFh2XISEfJOCV7XvNpyvYkMLWMeTy5XEZLUxVWSFzXa3lQcUyfXNzSas-Q1kXPBeR8o6u0U3NQSTfUjzM-ykCbukzSzRgiTHxLRpDS7oUWaWa9YxOibkA7gXE8M6OlAtYpyHQaUzMGZzin7gA7cGkCgAxegJgiheK00FUHTO0nfy1HeXo4CN3jnyvbmM_cOjR3enA35981ydeNOF3D8MHRf6gikDTDR5RytIgoveFWWrYX_oUqqAkGfeM_8LQtpTtEzS5Ovy0XsE8s-yjRMV9R52ZBTC81yjJfIQH_HPw)
 
-The [`COALESCE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#coalesce) matters here. Each record comes back with `null` in the columns of the source it is missing from. The Subscriber Key has to come from whichever side has it. Select just `nov.SubscriberKey`, and every contact who joined in December gets an empty key. If the target Data Extension uses it as the Primary Key, that fails the whole run (see [Cannot Insert a NULL Value](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#cannot-insert-a-null-value)).
+Each record comes back with `null` in the columns of the source it is missing from, and the Subscriber Key has to come from whichever side has it. The [`COALESCE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#coalesce) matters here. Select just `nov.SubscriberKey`, and every contact who joined in December gets an empty key. If the target Data Extension uses it as the Primary Key, that fails the whole run (see [Cannot Insert a NULL Value](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#cannot-insert-a-null-value)).
 
 You can get the same Subscriber Keys as with a `LEFT EXCLUDING JOIN` from [`EXCEPT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/#except). But the join gives you more control. It matches on the `ON` clause alone and lets you select any column of the first source. `EXCEPT` compares every column you select - both queries need the same ones.
 
@@ -440,7 +440,7 @@ To simplify the difference between `JOIN` and `UNION`:
 > FROM FebruaryEventParticipantsSegment AS feb
 > ```
 >
-> Keep in mind that you will see the duplicates only if the target Data Extension doesn't have Primary Key defined on the duplicated value. Otherwise, the data action decides. Overwrite keeps one of the rows for each key, while Append fails the whole run with a [duplicate key error](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#violation-of-primary-key-constraint). Update keeps one row for a key the target already holds and fails on a new one.
+> Keep in mind that you will see the duplicates only if the target Data Extension doesn't have Primary Key defined on the duplicated value. Otherwise, the data action decides. Overwrite keeps one of the rows for each key, but Append fails the whole run with a [duplicate key error](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#violation-of-primary-key-constraint). Update keeps one row for a key the target already holds and fails on a new one.
 
 The obvious use case for `UNION` is gathering subscribers from multiple Data Extensions to build a master segment.
 

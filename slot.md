@@ -31,7 +31,7 @@ A countdown to each account's next meeting, one agenda across all of them, and y
 
 ## Why Slot
 
-Mailplane was my way to have Gmail as a desktop app on my Mac. In 2021 its makers stopped selling it and adding features, as they could no longer promise it would keep working. I tried many alternatives, and finally built Slot to replace it. It keeps several Google accounts side by side, and adds Microsoft accounts and everything I had missed in a browser tab.
+Mailplane was my way to have Gmail as a desktop app on my Mac. In 2021 its makers stopped selling it and adding features - they could no longer promise it would keep working. I tried many alternatives, and finally built Slot to replace it. It keeps several Google accounts side by side, and adds Microsoft accounts and everything I had missed in a browser tab.
 
 A good fit if you
 
@@ -57,10 +57,10 @@ Do you keep a Gmail tab open only to see whether something arrived? Slot watches
 - Marks an account **New** when a message arrived since you last looked
 - Puts a small Chat mark on a Google account's tile and sends an alert when a new Google Chat message arrives
 - Names the sender and subject in a native notification, and lets a meeting that is starting now through a Focus as a Time Sensitive alert
-- Gives each account its own quiet hours and pauses, so a work account can go quiet at 18\:00 while a personal one stays on
-- Flags a signed-out account on its tile and on the Dock, so it never reads as zero unread
+- Gives each account its own quiet hours and pauses - a work account can go quiet at 18\:00 while a personal one stays on
+- Flags a signed-out account on its tile and on the Dock (it never reads as zero unread)
 
-Gmail's count covers the whole Inbox, Promotions and Social included, so it can read higher than Gmail's Primary tab. Google Chat is watched for the accounts you opened recently. Hover over an account's tile to see whether its Chat is watched.
+Gmail's count covers the whole Inbox, Promotions and Social included, and it can read higher than Gmail's Primary tab. Google Chat is watched for the accounts you opened recently. Hover over an account's tile to see whether its Chat is watched.
 
 ![The account rail beside a Gmail inbox: unread counts on the account tiles, a New marker and a meeting countdown on the Outlook tile, the Chat mark on the Work tile for a new Google Chat message, and a signed-out Gmail tile marked with an exclamation mark](https://mateuszdabrowski.pl/img/apple/slot/page/unread.webp)
 
@@ -78,7 +78,7 @@ Work and personal stay signed in at the same time, one click apart, and you neve
 
 Which account should answer when you click an email address? With Slot as your Mac's handler for `mailto:` links, it asks, and shows every account by its picture and colour.
 
-- Sends each account's links to the browser you chose for it, so the Jira link in a work mail opens in the browser that is signed in as work
+- Sends each account's links to the browser you chose for it - the Jira link in a work mail opens in the browser that is signed in as work
 - Sends one account's links to Chrome and another's to Safari, and opens a Google account's Drive files in Slot or in the browser you choose
 - Opens a meeting or document link from Slack, Notes or a ticket as the right account, with a right-click and **Services → Open in Slot**, or with ⌘⇧O
 - Opens a SharePoint file shared to your Gmail address, or a Google Doc shared to your Outlook one, in the account it was sent to
@@ -123,7 +123,7 @@ Today's date and the time to your next meeting sit in the menu bar, in every app
 
 ### Notes, one click from any window
 
-Where do you write down what was agreed in a call? Up to four notes sit one click from every window, the call's included. A note is shared across all your accounts or belongs to one, so a client's notes open with that client's account.
+Where do you write down what was agreed in a call? Up to four notes sit one click from every window, the call's included. A note is shared across all your accounts or belongs to one, and a client's notes open with that client's account.
 
 - Formats headings, lists and checklists as you type, and shows your unfinished checkboxes as a count on the rail and on every window's bar
 - Keeps every note as a file on your Mac that syncs nowhere, and that TextEdit, Pages or Word can open
@@ -145,18 +145,18 @@ Also in Slot
 - Idle tabs give their memory back, and reload when you return
 - Docs, Sheets, Slides, Word, Excel and PowerPoint in their own windows
 - [Diagramforce](https://mateuszdabrowski.pl/diagramforce/), a free diagramming tool, as an optional add-on
-- Behaves like a Mac app: printing, drag-and-drop attachments, find in page, pinch to zoom, keyboard shortcuts between accounts and launch at login
+- Behaves like a Mac app (printing, drag-and-drop attachments, find in page, pinch to zoom, keyboard shortcuts between accounts and launch at login)
 - One purchase - no subscription, ever
 
 ### Nothing Reaches Me
 
-Is it safe to sign in to a work account here? Sign-in happens on your provider's own page, and Slot never asks for, reads or stores your password. Nothing reaches me either: there is no account to create, no server of mine, no analytics, no telemetry, no crash reporting and no third-party code of any kind. The [privacy policy](https://mateuszdabrowski.pl/slot/#privacy-policy) below has the details.
+Is it safe to sign in to a work account here? Sign-in happens on your provider's own page, and Slot never asks for, reads or stores your password. Nothing reaches me either - there is no account to create, no server of mine, no analytics, no telemetry, no crash reporting and no third-party code of any kind. The [privacy policy](https://mateuszdabrowski.pl/slot/#privacy-policy) below has the details.
 
 ### Yours to Lock
 
 Require Touch ID to open Slot, and while it is locked every window but your call's is covered, with no account names or pictures showing.
 
-- Hides Slot from your screen share with one switch: the main window, everything but one account, or every window. The audience sees a black card, and you keep seeing it all
+- Hides Slot from your screen share with one switch (the main window, everything but one account, or every window). The audience sees a black card, and you keep seeing it all
 - Takes your name, address and picture off Slot's own bars and window titles for the share. It cannot hide what Gmail or Teams show of you on the page
 - Gives the camera and microphone only to Meet and Teams, and refuses every other page before macOS is asked
 - Deletes all of an account's data when you remove the account
@@ -177,7 +177,7 @@ Mailplane, the app I used before Slot, and Smails, the closest one you can buy t
 | Links in your mail       | Open in the browser you choose for each account                                                                                              | Open in your default browser                                                  | Open in your default browser                                             |
 | Search across accounts   | No, on purpose: one search box would send the same words to every account, and a client's name would land in another client's search history | Across Gmail accounts                                                         | Across Gmail accounts                                                    |
 
-- **Pick Slot** if you want meeting countdowns and call controls beside your mail, or more than Gmail, Outlook and Calendar, such as Drive, Teams and OneDrive.
+- **Pick Slot** if you want meeting countdowns and call controls beside your mail, or more than Gmail, Outlook and Calendar, like Drive, Teams and OneDrive.
 - **Pick Smails** if you also work on Windows, or need a single account for free.
 - **Keep Mailplane** if you already own a Mailplane 4 licence and don't need more features.
 
@@ -189,7 +189,7 @@ Yes. Slot opens Gmail, Outlook and the rest of Google's and Microsoft's web apps
 
 **Is Slot a Mailplane alternative?**
 
-Yes. I built Slot to replace Mailplane, which stopped selling licences in 2021. Slot keeps several Google accounts side by side, as Mailplane did, and adds Microsoft accounts, meetings and calls. [How it compares](https://mateuszdabrowski.pl/slot/#comparison) sets Slot beside Mailplane and Smails.
+Yes. I built Slot to replace Mailplane (it stopped selling licences in 2021). Slot keeps several Google accounts side by side, as Mailplane did, and adds Microsoft accounts, meetings and calls. [How it compares](https://mateuszdabrowski.pl/slot/#comparison) sets Slot beside Mailplane and Smails.
 
 **Can I stay signed in to several Gmail and Outlook accounts at once on a Mac?**
 
@@ -197,7 +197,7 @@ Yes. Every Google and Microsoft account you add stays signed in at the same time
 
 **How is Slot different from browser profiles or pinned tabs?**
 
-It keeps your accounts apart as strictly as separate browser profiles do, because every account runs in its own website data store, enforced by macOS. On top of that, it adds what a browser tab cannot give you: unread counts on the Dock, native notifications with quiet hours for each account, meeting reminders, your call's mute one click away, and links that open in the browser you chose for each account.
+It keeps your accounts apart as strictly as separate browser profiles do, because every account runs in its own website data store, enforced by macOS. On top of that, it adds what a browser tab cannot give you, like unread counts on the Dock, native notifications with quiet hours for each account, meeting reminders, your call's mute one click away, and links that open in the browser you chose for each account.
 
 **Is Slot a subscription?**
 
@@ -205,7 +205,7 @@ No. Slot is one purchase on the Mac App Store, with no subscription, no ads and 
 
 **Is my mail stored on my Mac?**
 
-No. Slot shows Google's and Microsoft's web apps, so your mail, files and calendar stay on their servers exactly as they do in a browser. Slot is not an offline client and does not download your mailbox. What it keeps locally is small: your account list, its settings, and each account's session and website cache, as a browser keeps them.
+No. Slot shows Google's and Microsoft's web apps, and your mail, files and calendar stay on their servers exactly as they do in a browser. Slot is not an offline client and does not download your mailbox. What it keeps locally is small (your account list, its settings, and each account's session and website cache, as a browser keeps them).
 
 **Do my accounts share a login?**
 
@@ -213,7 +213,7 @@ Never. Each account has its own website data store, and cookies and sessions fro
 
 **My passkey doesn't work when signing in.**
 
-Passkeys and iCloud Keychain autofill need entitlements Apple grants only to browsers, so they cannot work inside any app that hosts a web view - Slot included. When Google asks for your passkey, choose "Try another way", then approve the sign-in on your phone or type your password. Microsoft offers the same choice among its other ways to sign in. Slot reminds you of this when you sign in.
+Passkeys and iCloud Keychain autofill need entitlements Apple grants only to browsers. They cannot work inside any app that hosts a web view, Slot included. When Google asks for your passkey, choose "Try another way", then approve the sign-in on your phone or type your password. Microsoft offers the same choice among its other ways to sign in. Slot reminds you of this when you sign in.
 
 To stop Google asking for your passkey first, turn off "Skip password when possible" in your Google Account, under Security. That applies wherever you sign in to Google, not only in Slot, and Google may still offer the passkey as a second step. Your passkey stays on your account.
 
@@ -233,7 +233,7 @@ Yes. Right-click any tab and choose **Open as Window**. The tab stays in the str
 
 **Does Diagramforce's Google file picker work in Slot?**
 
-On macOS 27.2 and later, yes - the whole-Drive search and Add to Shared Drive included. The first time you open it in an account, Google asks you to allow cookies, and then macOS asks the same. Allow both, and after that it opens straight away. On earlier macOS, WebKit sends the picker's frame no cookies inside an app, so it cannot sign in (reported to Apple as FB24880571, WebKit bug 324733). There, saving, loading and sharing work in Slot as they do in a browser, and the whole-Drive search and Add to Shared Drive need Diagramforce in a browser.
+On macOS 27.2 and later, yes - the whole-Drive search and Add to Shared Drive included. The first time you open it in an account, Google asks you to allow cookies, and then macOS asks the same. Allow both, and after that it opens straight away. On earlier macOS, WebKit sends the picker's frame no cookies inside an app, and it cannot sign in (reported to Apple as FB24880571, WebKit bug 324733). There, saving, loading and sharing work in Slot as they do in a browser, and the whole-Drive search and Add to Shared Drive need Diagramforce in a browser.
 
 **Does Slot support \[feature X]?**
 

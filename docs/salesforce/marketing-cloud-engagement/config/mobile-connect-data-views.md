@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data Views Basics
@@ -13,13 +13,13 @@ MobileConnect Data Views work mostly the same way as the [System Data Views](htt
 
 Below you can find the MobileConnect SMS Data Views. The push channel ones are in the [MobilePush Data Views article](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/), and the [Email Studio](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/system-data-views/#subscriber-data-views), [Journey Builder](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/system-data-views/#journey-data-views) and [Automation Studio](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/system-data-views/#automation-data-views) ones in the [System Data Views article](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/system-data-views/).
 
-They hold two kinds of data, though. [`_SMSMessageTracking`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smsmessagetracking) and [`_SMSSubscriptionLog`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smssubscriptionlog) log events (messages sent and received, and subscription changes), while [`_MobileAddress`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress) and [`_UndeliverableSMS`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_undeliverablesms) show only the current state of each Mobile Number.
+But they hold two kinds of data - [`_SMSMessageTracking`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smsmessagetracking) and [`_SMSSubscriptionLog`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smssubscriptionlog) log events (messages sent and received, and subscription changes), and [`_MobileAddress`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress) and [`_UndeliverableSMS`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_undeliverablesms) show only the current state of each Mobile Number.
 
-`_SMSSubscriptionLog` keeps more than 6 months of data, but Salesforce gives no retention for `_SMSMessageTracking`, so copy the messages you want to keep with a scheduled Automation. In high-volume accounts, a better idea is exporting them to an external Data Warehouse, as big copies can slow down Marketing Cloud Engagement (formerly Salesforce Marketing Cloud).
+`_SMSSubscriptionLog` keeps more than 6 months of data, but Salesforce gives no retention for `_SMSMessageTracking`. Copy the messages you want to keep with a scheduled Automation. In high-volume accounts, a better idea is exporting them to an external Data Warehouse - big copies can slow down Marketing Cloud Engagement (formerly Salesforce Marketing Cloud).
 
 The data covers all numbers on your private short and long codes, but only opted-in numbers on shared short codes.
 
-Some of the MobileConnect Data Views are legacy. Salesforce no longer supports [`_MobileAddress`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress) and [`_MobileSubscription`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobilesubscription), and [`_SubscriberSMS`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_subscribersms) stays empty, so none of them belongs in your regular processes. Still, keep them in mind for edge cases and dirty workarounds. `_MobileAddress` is even unique among all Data Views, as you can update it with SSJS - for example to [change a Mobile Number](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/ssjs-mobileconnect-phone-change/).
+Salesforce no longer supports [`_MobileAddress`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress) and [`_MobileSubscription`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobilesubscription), and [`_SubscriberSMS`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_subscribersms) stays empty. So some of the MobileConnect Data Views are legacy, and none of them belongs in your regular processes. Still, keep them in mind for edge cases and dirty workarounds. `_MobileAddress` is even unique among all Data Views. You can update it with SSJS, for example to [change a Mobile Number](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/ssjs/snippets/ssjs-mobileconnect-phone-change/).
 
 Most reports you build will join a few of these Data Views, and the diagram shows where each join lands. **The Mobile Number is the one key all of them share**, because MobileConnect assigns most of its data to the number, not the Contact (more on that in [Mobile Numbers and Contacts](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#mobile-numbers-and-contacts)). [`_SMSMessageTracking`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smsmessagetracking) sits in the middle, as it is the only one that also carries the Journey and send IDs.
 
@@ -605,9 +605,9 @@ When working with `_UndeliverableSMS` Data View:
 
 ## SMS Send Log
 
-The Data Views tell you what happened to each SMS, but not what your data looked like when you sent it. That is the job of the SMS Send Log - a [Feature on Demand](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/features-on-demand/) that logs data about each SMS you send. Ask for both of its parts - the SMSSendLog template and the backend Business Rule that fills it, as without the rule the log stays empty. Then create a Data Extension from the template in Contact Builder and keep it non-sendable.
+The Data Views tell you what happened to each SMS, but not what your data looked like when you sent it. That is the job of the SMS Send Log - a [Feature on Demand](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/features-on-demand/) that logs data about each SMS you send. Ask for both of its parts - the SMSSendLog template and the backend Business Rule that fills it. Without the rule, the log stays empty. Then create a Data Extension from the template in Contact Builder and keep it non-sendable.
 
-Don't skip it if you already have an email Send Log. Without the SMS one, MCE may write SMS sends to the email Send Log, which [Salesforce treats as an unsupported bug](https://help.salesforce.com/s/articleView?id=000387998\&type=1).
+Don't skip it if you already have an email Send Log. Without the SMS one, MCE may write SMS sends to the email Send Log. That is a case [Salesforce treats as an unsupported bug](https://help.salesforce.com/s/articleView?id=000387998\&type=1).
 
 The template comes with these fields:
 
@@ -618,11 +618,13 @@ The template comes with these fields:
 | SmsBatchID         | ID of the batch. Matches `SMSBatchID` in [`_SMSMessageTracking`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smsmessagetracking)                            |
 | SubID              | ID of the subscriber who got the message. Matches `SubscriberID` in [`_SMSMessageTracking`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smsmessagetracking) |
 
-The names come from the current template. If you created your SMS Send Log in the past, its batch field might be called `BatchID` - so if the query below fails, check that name in your log Data Extension first.
+If you created your SMS Send Log in the past, its batch field might be called `BatchID` (the names above come from the current template). If the query below fails, check that name in your log Data Extension first.
 
-You can also add your own fields to log more. Whenever a field name matches a list attribute or a field of the sending Data Extension, MCE writes its value at send time. The email Send Log works the same way, so my [Enhanced Send Log](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/enhanced-send-log/) article has ideas worth trying here, especially the [Custom Send Log](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/enhanced-send-log/#custom-send-log) part on choosing extra fields. However, the SMS documentation mentions only list attributes and Data Extension fields, so test AMPscript variables with an SMS send before you rely on them.
+You can also add your own fields to log more. Whenever a field name matches a list attribute or a field of the sending Data Extension, MCE writes its value at send time.
 
-Since Spring 2023, `_SMSMessageTracking` has the `SMSJobID` and `SMSBatchID` fields, so you can match each logged send with its tracking data. Both fields are empty for older sends, so those will not match:
+The email Send Log works the same way. My [Enhanced Send Log](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/enhanced-send-log/) article has ideas worth trying here, especially the [Custom Send Log](https://mateuszdabrowski.pldocs/salesforce/marketing-cloud-engagement/config/enhanced-send-log/#custom-send-log) part on choosing extra fields. However, the SMS documentation mentions only list attributes and Data Extension fields. Test AMPscript variables with an SMS send before you rely on them.
+
+Since Spring 2023, `_SMSMessageTracking` has the `SMSJobID` and `SMSBatchID` fields, and you can match each logged send with its tracking data. Both fields are empty for older sends, and those will not match:
 
 ```sql title="SMS Send Log with tracking data"
 SELECT

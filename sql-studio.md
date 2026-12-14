@@ -30,7 +30,7 @@ Turn a query into a page for Confluence, Jira or Markdown, or open it in Diagram
 
 ## Why SQL Studio
 
-Query Studio was the fast, easy way to write and test SQL in MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud). When it was removed from AgentExchange, I built SQL Studio to replace it, and to fix the gaps my SQL articles point out - from valid SQL that Query Studio refused to [error messages that are hard to debug](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/). Salesforce Labs has since published a successor ([compared below](https://mateuszdabrowski.pl/sql-studio/#sql-studio-or-query-studio-2)), and I still believe SQL Studio is the better pick for many teams. It sends your SQL to MCE exactly as you wrote it and runs it as a real Query Activity, so **a query that works in SQL Studio works in Automation Studio**. Its lint and its diagrams of joins and dates show you what MCE will refuse and which rows your query keeps, before you run anything.
+Query Studio was the fast, easy way to write and test SQL in MCE (Marketing Cloud Engagement, formerly Salesforce Marketing Cloud). When it was removed from AgentExchange, I built SQL Studio to replace it, and to fix the gaps my SQL articles point out - from valid SQL that Query Studio refused to [error messages that are hard to debug](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/). Salesforce Labs has since published a successor ([compared below](https://mateuszdabrowski.pl/sql-studio/#sql-studio-or-query-studio-2)), and I still believe SQL Studio is the better pick for many teams. It sends your SQL to MCE exactly as you wrote it and runs it as a real Query Activity. **A query that works in SQL Studio works in Automation Studio**. Its lint and its diagrams of joins and dates show you what MCE will refuse and which rows your query keeps, before you run anything.
 
 A good fit if you
 
@@ -48,10 +48,10 @@ Look elsewhere if you
 
 Some SQL looks fine and still fails in MCE, sometimes only when an automation runs it. SQL Studio's lint flags it in the editor before you run anything, and every finding says in plain words what is wrong and how to fix it. Its rules come from 400 tests of MCE's SQL engine on a real account.
 
-- Flags what MCE refuses to save or run, such as a query that opens with a common table expression, tables separated by commas (MCE's "old style JOIN") or a window function in WHERE
-- Catches a `--` line comment, which MCE's save treats as never closed (everything below it becomes part of the comment)
+- Flags what MCE refuses to save or run, like a query that opens with a common table expression, tables separated by commas (MCE's "old style JOIN") or a window function in WHERE
+- Catches a `--` line comment - MCE's save treats it as never closed (everything below it becomes part of the comment)
 - Knows the date traps, from a BETWEEN with reversed bounds to a `GETDATE() AT TIME ZONE` that converts nothing
-- Reports nothing for valid SQL that MCE runs, such as GROUPING SETS, join hints and TABLESAMPLE
+- Reports nothing for valid SQL that MCE runs, like GROUPING SETS, join hints and TABLESAMPLE
 
 **Fix all** applies every safe fix at once. Run and Save stop on a lint error, and Save anyway takes you past it when you know better.
 
@@ -69,11 +69,11 @@ Rest the pointer on a JOIN, or on the FROM of a query that joins, and the hover 
 
 ### See which dates a condition keeps
 
-Rest the pointer on a date function in a condition, such as DATEADD, or on its BETWEEN or its date column, and the hover draws a timeline of the moments the condition accepts. The window is green, with a mark for now, and `DATEADD(DAY, -30, GETDATE())` reads as the last 30 days before the run.
+Rest the pointer on a date function in a condition, like DATEADD, or on its BETWEEN or its date column, and the hover draws a timeline of the moments the condition accepts. The window is green, with a mark for now, and `DATEADD(DAY, -30, GETDATE())` reads as the last 30 days before the run.
 
 - Gives the window in MCE server time and in your own time zone, and reads AT TIME ZONE too
 - Warns that DATEDIFF counts midnights and not elapsed time, and that a date alone ends a window at midnight and leaves out the rest of that day
-- Flags a window that matches no row, such as one in the future or a BETWEEN with its bounds the wrong way round
+- Flags a window that matches no row, like one in the future or a BETWEEN with its bounds the wrong way round
 
 ![The hover of a BETWEEN over last week's whole days: a timeline of the window it keeps, relative to now, with its times in MCE server time and in the user's own time zone, under a warning that a date alone ends the window at midnight and leaves out the rest of the day](https://mateuszdabrowski.pl/img/apps/sql-studio/timeline.webp)
 
@@ -82,7 +82,7 @@ Rest the pointer on a date function in a condition, such as DATEADD, or on its B
 A query that feeds an automation stays in your account long after you wrote it, and the next person who opens it wants to know what it reads and where its rows end up. **Document**, in the toolbar, turns it into a document with the Query Activity and its target, the SQL, each source with its fields, what each join returns and each date filter.
 
 - Copies as rich text for Confluence or Jira, or as Markdown, or downloads a `.md` file
-- Marks the columns that copy personal data, such as an email address, and lists the lint findings of the moment
+- Marks the columns that copy personal data, like an email address, and lists the lint findings of the moment
 - Opens the query in [Diagramforce](https://mateuszdabrowski.pl/diagramforce/), my diagramming app, as a data model or as a lineage from each source field to the target
 - Sends the document nowhere, and gives Diagramforce only names and expressions, never a row of your data
 
@@ -94,16 +94,16 @@ The sidebar lists the System Data Views and your Business Unit's Data Extensions
 
 - Join to the query knows the relationships between the System Data Views, a Data Extension's send relationship and the key fields two Data Extensions share
 - Autocomplete suggests keywords, functions, tables and fields, and keeps what you type (`SELECT ID` and Enter stays `ID`)
-- After `=` or inside `IN (...)`, it suggests the known values of fields such as status codes and bounce categories
+- After `=` or inside `IN (...)`, it suggests the known values of fields like status codes and bounce categories
 - Hover over a table or function to see what it does, with links to my [System Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/) reference, Salesforce's documentation and Microsoft's T-SQL reference
 
 ![A query on \_Sent whose \_Job join Join to the query wrote, with the pointer on the Join to the query icon of \_Open in the Data Views list of the sidebar](https://mateuszdabrowski.pl/img/apps/sql-studio/join.webp)
 
 ### Save results to a Data Extension
 
-Results you want to keep, such as an audience to send to or an extract for a colleague, go into a Data Extension with **Save to DE**. SQL Studio drafts a new one from your results, with a field for each column, and moves the rows with the tab's own Query Activity. There is no export and no import to do.
+Results you want to keep (an audience to send to, or an extract for a colleague) go into a Data Extension with **Save to DE**. SQL Studio drafts a new one from your results, with a field for each column, and moves the rows with the tab's own Query Activity. There is no export and no import to do.
 
-- A field you selected keeps its type and length, and a computed column gets the type its SQL gives, such as a Number for COUNT
+- A field you selected keeps its type and length, and a computed column gets the type its SQL gives, like a Number for COUNT
 - You pick the folder, the retention and the relationship to Subscribers, and see how many API calls the save takes before you click Save
 - Adds the rows to a Data Extension you already have with Append, Update or Overwrite, after checking that every required field has a column
 - Overwrite asks first, with the number of rows it will replace
@@ -112,7 +112,7 @@ Results you want to keep, such as an audience to send to or an extract for a col
 
 ### Run a query and page through every row
 
-Run creates a temporary Data Extension, runs your query into it and opens the results in a paged, sortable grid with a filter on every column. Dates sort as dates and numbers as numbers, and a date passed through a derived table or a function such as LAG or MAX still shows as its field does. Export CSV downloads every row, across all pages. When a run fails, you see MCE's own error, followed by SQL Studio's explanation and fix wherever it recognises the error. Every run also shows the API calls it used, because they count against your [yearly API limit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/).
+Run creates a temporary Data Extension, runs your query into it and opens the results in a paged, sortable grid with a filter on every column. Dates sort as dates and numbers as numbers, and a date passed through a derived table or a function like LAG or MAX still shows as its field does. Export CSV downloads every row, across all pages. When a run fails, you see MCE's own error, followed by SQL Studio's explanation and fix wherever it recognises the error. Every run also shows the API calls it used, because they count against your [yearly API limit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/).
 
 ### Four queries at once
 
@@ -120,7 +120,7 @@ Four query tabs sit above the editor. Each keeps its query, results and messages
 
 ### Snippets shared with your team
 
-Save the SQL your team writes again and again as a snippet, such as the filter that leaves out test sends. Everyone who uses SQL Studio in your Business Unit can insert it with a click, and a hover shows its SQL, who saved it and when. Only its author can rename or delete it in SQL Studio. However, the snippets live in a Data Extension in your account, and anyone with Data Extension access there can change them in Contact Builder.
+Save the SQL your team writes again and again as a snippet, like the filter that leaves out test sends. Everyone who uses SQL Studio in your Business Unit can insert it with a click, and a hover shows its SQL, who saved it and when. Only its author can rename or delete it in SQL Studio. However, the snippets live in a Data Extension in your account, and anyone with Data Extension access there can change them in Contact Builder.
 
 ### Save, open, history and Format
 
@@ -136,7 +136,7 @@ With the SQL Studio plugin, Claude checks the SQL it writes for you with SQL Stu
 
 To add it in the Claude app or on claude.ai, open Customize > Plugins > Add > Add marketplace, enter `MateuszDabrowski/claude` and add SQL Studio. [The marketplace](https://github.com/MateuszDabrowski/claude) always holds the latest release. In Claude Code, run `claude plugin marketplace add MateuszDabrowski/claude`, then `claude plugin install sql-studio@mateuszdabrowski`, and `claude plugin update sql-studio@mateuszdabrowski` to update it. You can also download the plugin file and add it with Add > Upload plugin.
 
-Did you add the earlier SF MCE SQL skill? Remove it under Customize > Skills, so Claude does not have two copies.
+Did you add the earlier SF MCE SQL skill? Remove it under Customize > Skills, and Claude will not have two copies.
 
 [Download the SQL Studio plugin](https://raw.githubusercontent.com/MateuszDabrowski/sqlstudio/main/plugin/sql-studio.plugin)
 [See the plugin on GitHub](https://github.com/MateuszDabrowski/sqlstudio/tree/main/plugin)
@@ -174,7 +174,7 @@ Query Studio made a comeback on 9 October 2026, when Salesforce Labs put Query S
 
 **Is SQL Studio a replacement for Query Studio?**
 
-Yes. It does what Query Studio did: you write a query, run it into a temporary Data Extension and check the results right below your SQL. It also adds lint with one-click fixes, four query tabs, shared snippets and saving results to a Data Extension. If you are choosing between SQL Studio and Query Studio 2, [How it compares](https://mateuszdabrowski.pl/sql-studio/#sql-studio-or-query-studio-2) sets them side by side.
+Yes. It does what Query Studio did - you write a query, run it into a temporary Data Extension and check the results right below your SQL. It also adds lint with one-click fixes, four query tabs, shared snippets and saving results to a Data Extension. If you are choosing between SQL Studio and Query Studio 2, [How it compares](https://mateuszdabrowski.pl/sql-studio/#sql-studio-or-query-studio-2) sets them side by side.
 
 **Is SQL Studio free, also for client work?**
 
@@ -190,11 +190,11 @@ Enterprise 2.0 or Core edition, with Data Extension and Automation Studio permis
 
 **Do I deploy SQL Studio in every Business Unit?**
 
-No. Deploy it once, in the parent (Enterprise) Business Unit, and it serves every child Business Unit. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, such as the ones from Marketing Cloud Connect, with their fields for autocomplete. Installed in a child Business Unit, it sees only that Business Unit's own Data Extensions.
+No. Deploy it once, in the parent (Enterprise) Business Unit, and it serves every child Business Unit. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, like the ones from Marketing Cloud Connect, with their fields for autocomplete. Installed in a child Business Unit, it sees only that Business Unit's own Data Extensions.
 
 **Who can see my snippets?**
 
-Everyone who uses SQL Studio in your Business Unit, as sharing them is the point. In SQL Studio, only you can rename or delete your own. However, the snippets live in a Data Extension in the Business Unit that holds SQL Studio Backend, and anyone with Data Extension access there can read, change or delete them in Contact Builder. **Keep values you would not share out of a snippet's SQL.** If your team should not have snippets at all, your admin can turn them off with one line in the Backend's settings.
+Everyone who uses SQL Studio in your Business Unit - sharing them is the point. In SQL Studio, only you can rename or delete your own. However, the snippets live in a Data Extension in the Business Unit that holds SQL Studio Backend, and anyone with Data Extension access there can read, change or delete them in Contact Builder. **Keep values you would not share out of a snippet's SQL.** If your team should not have snippets at all, your admin can turn them off with one line in the Backend's settings.
 
 **Why does SQL Studio ask me to renew my session?**
 
@@ -218,7 +218,7 @@ No. It is my own project. It is not created, sponsored or endorsed by Salesforce
 
 **Does SQL Studio support \[feature X]?**
 
-What SQL Studio does today is listed above. If the feature you need isn't there, write in, as feature requests inform what ships next.
+What SQL Studio does today is listed above. If the feature you need isn't there, write in - feature requests inform what ships next.
 
 ## Support
 
@@ -253,7 +253,7 @@ What you need
 
 - Marketing Cloud Engagement, Enterprise 2.0 or Core edition.
 - An admin who can create Installed Packages, Code Resources and Cloud Pages.
-- The parent (Enterprise) Business Unit to install it in. One deployment there serves every child BU, also when your team works in one child BU and the parent is an empty shell. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, such as the ones from Marketing Cloud Connect, with their fields for autocomplete.
+- The parent (Enterprise) Business Unit to install it in. One deployment there serves every child BU, also when your team works in one child BU and the parent is an empty shell. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, like the ones from Marketing Cloud Connect, with their fields for autocomplete.
 - Data Extension and Automation Studio permissions for every SQL Studio user, ideally with "Data Extension | Manage Data Extension Retention". With the retention permission, temporary Data Extensions expire on their own. Without it, each new run deletes the previous run's temporary Data Extension, and SQL Studio deletes a user's own leftovers older than six hours when they open it.
 - A desktop browser that can reach `cdn.jsdelivr.net`, and for Document `diagramforce.com` with pop-ups allowed. The code editor loads from jsDelivr. If a network policy blocks it, SQL Studio falls back to a plain text box after 15 seconds, and Run and Save still work.
 
@@ -263,7 +263,7 @@ What you need
 
 1. *On your computer*
    **Download the three release files**
-   Each link downloads the file from the latest release on GitHub. Open the files in a code editor such as the free VS Code, not in Word or TextEdit - they can turn the code's straight quotes into curly ones.
+   Each link downloads the file from the latest release on GitHub. Open the files in a code editor like the free VS Code, not in Word or TextEdit - they can turn the code's straight quotes into curly ones.
 
    | Piece               | Download                                                                                                                                        | Its first line                              |
    | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -282,7 +282,7 @@ What you need
    | SQL Studio Frontend | Code Resource → JavaScript                 |
    | SQL Studio          | Landing Page, in Code View, with no layout |
 
-   Start SQL Studio from a blank page with no layout, as with any Cloud Page App, since a layout adds its own HTML and styles around SQL Studio and breaks its full-height screen. **If your account has private domains**, CloudPages asks for URL settings as you create each piece: pick your domain, give each piece its own Site Key, such as `sql-studio`, `sql-studio-backend` and `sql-studio-frontend`, never a blank one, and turn HTTPS on.
+   Start SQL Studio from a blank page with no layout, as with any Cloud Page App, since a layout adds its own HTML and styles around SQL Studio and breaks its full-height screen. **If your account has private domains**, CloudPages asks for URL settings as you create each piece: pick your domain, give each piece its own Site Key, like `sql-studio`, `sql-studio-backend` and `sql-studio-frontend`, never a blank one, and turn HTTPS on.
 3. *In your code editor*
    **Paste the three URLs into the settings**
    The settings are lines near the top of two of the files, under `1. CONFIGURATION`. Find each one by searching the file for its placeholder with Ctrl+F (Cmd+F on a Mac), paste the URL over the placeholder, keep the quotes, and save the file.
@@ -333,7 +333,7 @@ What you need
 
 ### Update SQL Studio
 
-An update replaces code and keeps your settings, in the same order as the first deployment. You do not have to watch the repository: once a day, SQL Studio checks for a new release and shows an Update badge in the toolbar, with the key changes and a link to this guide.
+An update replaces code and keeps your settings, in the same order as the first deployment. You do not have to watch the repository. Once a day, SQL Studio checks for a new release and shows an Update badge in the toolbar, with the key changes and a link to this guide.
 
 1. *Web Studio → CloudPages*
    **Replace SQL Studio Frontend**
@@ -346,11 +346,11 @@ An update replaces code and keeps your settings, in the same order as the first 
 3. *In SQL Studio*
    **Check the build**
    Hard refresh and open Help > About SQL Studio. Its Build row shows "Frontend" and eight letters and digits. They must equal the end of the first line of the Frontend file you pasted.
-   If they differ, MCE is still serving the older file: paste, save and publish again.
+   If they differ, MCE is still serving the older file. Paste, save and publish again.
 
 > **Note: You Should Know**
 >
-> **For 1.5.0, paste all three files:** the Frontend, the Backend and the Cloud Page, in that order, with the Cloud Page last. The new Cloud Page keeps the Frontend in your browser, so a later open of the same build skips the download. An older Cloud Page still works with the new Frontend, but opens slower. 1.5.0 adds no setting.
+> **For 1.5.0, paste all three files:** the Frontend, the Backend and the Cloud Page, in that order, with the Cloud Page last. The new Cloud Page keeps the Frontend in your browser, and a later open of the same build skips the download. An older Cloud Page still works with the new Frontend, but opens slower. 1.5.0 adds no setting.
 
 ## Your data
 

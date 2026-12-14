@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-string-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Take control over strings with built-in SQL functions. Let the query do the job.
@@ -105,7 +105,7 @@ While wildcards give `PATINDEX` an edge over [`CHARINDEX`](https://mateuszdabrow
 
 ## SUBSTRING
 
-`SUBSTRING` cuts a part out of the middle of a value. You pass the value, the index of the first character you want and the number of characters to take. Paired with [`CHARINDEX`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-string-functions/#charindex), it takes everything after a character, such as the domain of an email address, which you need for deliverability reports by mailbox provider:
+`SUBSTRING` cuts a part out of the middle of a value. You pass the value, the index of the first character you want and the number of characters to take. Paired with [`CHARINDEX`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-string-functions/#charindex), it takes everything after a character, like the domain of an email address (you need it for deliverability reports by mailbox provider):
 
 ```sql {3} title="Email domain of each subscriber"
 SELECT
@@ -115,13 +115,13 @@ FROM _Subscribers
 /* EmailAddress: 'anna@example.com', Output: 'example.com' */
 ```
 
-`LEN(EmailAddress)` asks for more characters than are left after the `@`, and that is fine, as `SUBSTRING` stops at the end of the value.
+`LEN(EmailAddress)` asks for more characters than are left after the `@`, and that is fine - `SUBSTRING` stops at the end of the value.
 
-For the part before the `@`, use `LEFT(EmailAddress, CHARINDEX('@', EmailAddress) - 1)`, but only on values that have the `@`, for example with `WHERE EmailAddress LIKE '%@%'`. Without it, `CHARINDEX` returns 0, `LEFT` gets -1 as the number of characters, and the query fails during the run with no reason given. `SUBSTRING` is safe here, as a missing `@` makes it start from the first character and return the whole value.
+For the part before the `@`, use `LEFT(EmailAddress, CHARINDEX('@', EmailAddress) - 1)`, but only on values that have the `@`, for example with `WHERE EmailAddress LIKE '%@%'`. Without it, `CHARINDEX` returns 0, `LEFT` gets -1 as the number of characters, and the query fails during the run with no reason given. `SUBSTRING` is safe here. A missing `@` makes it start from the first character and return the whole value.
 
 ## REPLACE and TRANSLATE
 
-`REPLACE` swaps every occurrence of one text for another, so it is the find and replace of SQL. Mobile numbers from web forms are a good use, as people type them with spaces, while your SMS sends and deduplication need one format:
+`REPLACE` swaps every occurrence of one text for another - the find and replace of SQL. Mobile numbers from web forms are a good use. People type them with spaces, but your SMS sends and deduplication need one format:
 
 ```sql {3} title="Remove spaces from mobile numbers"
 SELECT
@@ -131,7 +131,7 @@ FROM Leads
 /* MobileNumber: '+48 601 234 567', Output: '+48601234567' */
 ```
 
-Real numbers come with brackets and hyphens as well. You could nest one `REPLACE` in another for each character, but `TRANSLATE` swaps many characters in one go. It takes the characters to find and the same number of replacements, so turn them all into one placeholder and remove it with a single `REPLACE`:
+Real numbers come with brackets and hyphens as well. You could nest one `REPLACE` in another for each character, but `TRANSLATE` swaps many characters in one go. It takes the characters to find and the same number of replacements. Turn them all into one placeholder and remove it with a single `REPLACE`:
 
 ```sql {3} title="Remove spaces, brackets and hyphens at once"
 SELECT
@@ -176,7 +176,7 @@ You can concatenate any number of strings by just adding them comma-separated.
 
 ## STRING_AGG
 
-`CONCAT` joins values from one row. `STRING_AGG` joins values from many rows into one, which you need whenever an email should list them, such as the categories a customer bought from:
+`CONCAT` joins values from one row, but `STRING_AGG` joins values from many rows into one. You need it whenever an email should list them, like the categories a customer bought from:
 
 ```sql {3} title="Categories of each subscriber in one field"
 SELECT
@@ -198,7 +198,9 @@ chloe-3101    | Travel
 */
 ```
 
-`STRING_AGG` works like the [aggregate functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/), so it needs `GROUP BY`. `WITHIN GROUP` sets the order of the values, as without it, the order can change between runs. There is no `DISTINCT` inside `STRING_AGG`, so the subquery removes the repeated categories first. Without it, Ben would get Books three times.
+`STRING_AGG` works like the [aggregate functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/) and needs `GROUP BY`. `WITHIN GROUP` sets the order of the values (without it, the order can change between runs).
+
+There is no `DISTINCT` inside `STRING_AGG`, and the subquery removes the repeated categories first. Without it, Ben would get Books three times.
 
 Two limits apply. On a `VARCHAR` field, such as `Status` of `_Subscribers`, `STRING_AGG` fails with ["Argument data type nvarchar is invalid for argument 2 of string_agg function."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#string_agg-argument-data-type), as MCE [adds an `N`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-style-guide/#apostrophes-in-comments) to every text value in your query, the separator included. And on a Text field, the result stops at 4,000 characters, so a longer list [fails the run](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#automation-failed-due-to-system-error). Convert the field to `NVARCHAR(MAX)` first, as in `STRING_AGG(CONVERT(NVARCHAR(MAX), Status), ', ')`, and neither limit applies.
 
@@ -216,7 +218,7 @@ FROM Preferences AS preference
 STRING_SPLIT(preference.Interests, is not a known data extension or system data view. You can only query existing data extensions or system data views. */
 ```
 
-The workaround goes through JSON. Turn the list into a JSON array with `REPLACE`, and read its items with the [array trick from my JSON article](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-json-functions/#openjson):
+For a workaround, turn the list into a JSON array with `REPLACE`, and read its items with the [array trick from my JSON article](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-json-functions/#openjson):
 
 ```sql {3,7,16} title="✅ Split a comma-separated value into rows"
 SELECT
@@ -245,7 +247,7 @@ anna-1042     | books
 */
 ```
 
-`STRING_ESCAPE` adds a backslash before quotes and the other characters JSON does not allow as they are. That way, one value with a quote cannot break the array and stop the whole query. `TRIM` removes the spaces people type after commas. `TOP 10` sets the maximum number of items per value, so raise it for longer lists.
+`STRING_ESCAPE` adds a backslash before quotes and the other characters JSON does not allow as they are. That way, one value with a quote cannot break the array and stop the whole query. `TRIM` removes the spaces people type after commas. `TOP 10` sets the maximum number of items per value. Raise it for longer lists.
 
 ## LTRIM, RTRIM and TRIM
 

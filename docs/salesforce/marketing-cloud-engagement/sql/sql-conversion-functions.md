@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Break from the limits of source data types. Use the full power of SQL to transform your values.
@@ -29,7 +29,7 @@ WHERE DateJoined > CAST('2020-10-30' AS DATE)
 
 It takes a value and expected datatype with `AS` operator in between.
 
-However, in MCE, it is much better to use `CONVERT` function instead. It covers all features of `CAST` plus adds quite a lot more. Whichever you use, [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), my free SQL editor that runs inside your own MCE account, flags a `DECIMAL` with no precision, which rounds every value to a whole number, and adds `(18, 2)` with one click.
+However, in MCE, it is much better to use `CONVERT` function instead. It covers all features of `CAST` plus adds quite a lot more. Whichever you use, [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), my free SQL editor that runs inside your own MCE account, flags a `DECIMAL` with no precision (it rounds every value to a whole number) and adds `(18, 2)` with one click.
 
 ### CONVERT
 
@@ -151,7 +151,7 @@ Behind each Data Extension field type, there is one of the SQL Server types abov
 | Phone        | NVARCHAR(50)           | Unicode text up to 50 characters                                                                                                              |
 | Locale       | VARCHAR(5)             | Codes such as `en-GB`, without Unicode                                                                                                        |
 
-Data Views follow their own types. In `_Subscribers`, `DateJoined` is a `SMALLDATETIME`, which has no seconds, and `Status` is a `VARCHAR`, while `EventDate` of `_Sent` is a `DATETIME` with milliseconds.
+In `_Subscribers`, `DateJoined` is a `SMALLDATETIME` (no seconds) and `Status` is a `VARCHAR`, but `EventDate` of `_Sent` is a `DATETIME` with milliseconds. Data Views follow their own types.
 
 ### CONVERT Date Style Codes
 
@@ -210,7 +210,7 @@ You can find the full list of style codes on [Microsoft .Net Doc Pages](https://
 
 `CONVERT` stops the whole query when a single value does not fit the target type, such as a birth date typed as `31/02/1990` in a web form. In MCE, it happens during the run, and the Action Log in Automation Studio gives the reason for only some types. A conversion to `DATE` gets ["Could not convert date and/or time from string data type."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#could-not-convert-date), and one to `INT`, `SMALLINT`, `TINYINT` or `BIT` [quotes the value that failed](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#conversion-failed-when-converting). A conversion to `DATETIME`, `DECIMAL` or `BIGINT` gets only ["Automation failed due to system error."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#automation-failed-due-to-system-error) In every case, one bad row out of a million is enough.
 
-`TRY_CONVERT` takes the same arguments, [style code](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#convert-date-style-codes) included, but returns `NULL` for a value it cannot convert, so the query keeps running:
+`TRY_CONVERT` takes the same arguments, [style code](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#convert-date-style-codes) included, but returns `NULL` for a value it cannot convert, and the query keeps running:
 
 ```sql {3} title="Birth dates from a web form, with NULL for the invalid ones"
 SELECT
@@ -236,9 +236,9 @@ WHERE TRY_CONVERT(DATE, BirthDateText, 103) IS NULL
 
 ## Booleans
 
-Boolean fields hold `BIT` values: 1 for true, 0 for false, or `NULL` when empty. SQL Server also converts the text `'True'` and `'False'`, so `WHERE IsVip = 1` and `WHERE IsVip = 'True'` return the same rows.
+Boolean fields hold `BIT` values (1 for true, 0 for false, or `NULL` when empty). SQL Server also converts the text `'True'` and `'False'`, and `WHERE IsVip = 1` and `WHERE IsVip = 'True'` return the same rows.
 
-The trap is the empty value. `WHERE IsVip != 'True'` looks like it returns everyone who is not a VIP, but it skips the customers with an empty field, as any comparison with [`NULL`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#null-with-relational-operators) is neither true nor false. Treat empty as false with [`ISNULL`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#isnull):
+`WHERE IsVip != 'True'` looks like it returns everyone who is not a VIP, but it skips the customers with an empty field (any comparison with [`NULL`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#null-with-relational-operators) is neither true nor false). The trap is the empty value. Treat empty as false with [`ISNULL`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#isnull):
 
 ```sql {3} title="Everyone who is not a VIP, empty values included"
 SELECT SubscriberKey
@@ -258,4 +258,4 @@ SELECT
 FROM WebFormLeads
 ```
 
-`IN` compares text without regard to case in MCE, so `'yes'` matches as well.
+`IN` compares text without regard to case in MCE, and `'yes'` matches as well.

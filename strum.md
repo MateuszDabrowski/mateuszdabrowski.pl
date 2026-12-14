@@ -38,7 +38,7 @@ A good fit if you
 - play ukulele or guitar, and write your own tabs, arrangements or songbook
 - want to hear a tab on a recorded instrument as you write it or learn it
 - learn a song by playing along, or train at a tempo that rises step by step
-- want the tab to scroll by itself while you play, so both hands stay on the instrument
+- want the tab to scroll by itself while you play, with both hands on the instrument
 - want your songs on iPhone, iPad and Mac, synced through your own iCloud
 - want to pay once, with no subscription and no account
 
@@ -57,9 +57,9 @@ Do you read tab, notation or only the chord names? Strum shows the song you writ
 
 - Sets each string's fret, picks a chord from a grid you can filter, and drops in a rest, a mute, a chuck or a drum hit
 - Writes hammer-ons, pull-offs, slides, vibrato, harmonics, grace notes, accents and staccato, and plays the harmonics, grace notes, accents and staccato as written
-- Keeps your choice of rows for the device, or for one song only, such as the lyrics for a song whose words matter
+- Keeps your choice of rows for the device, or for one song only, like the lyrics for a song whose words matter
 - Builds a long song from named sections and repeats with 1st and 2nd endings, and copies whole measures and sections
-- Gives a section its own time signature, tempo and feel, such as a slower bridge or a swung chorus
+- Gives a section its own time signature, tempo and feel, like a slower bridge or a swung chorus
 
 ![The Edit beat sheet on an iPhone, on beat 1 of Greensleeves' first bar: the frets set to A 0, E 0, C 0 and g 2, a grace note before the beat that hammers on from the open g string, the buttons for a drum hit, a chuck, a mute, a rest, an accent and staccato, and the song's chords with Am selected](https://mateuszdabrowski.pl/img/apple/strum/page/editor.webp)
 
@@ -79,12 +79,12 @@ Do you hold an E with other fingers than the book shows? Strum comes with over 4
 
 ### A built-in tuner for every tuning, capo included
 
-Pluck a string, and the tuner shows whether it is flat, sharp or in tune. It learns the background noise of your room, so the needle stays steady.
+Pluck a string, and the tuner shows whether it is flat, sharp or in tune. It learns the background noise of your room, and the needle stays steady.
 
 - Tunes to every tuning you use, your own custom ones included
-- Switches to the pitches under your capo, so you can check your intonation with the capo on
-- Offers concert pitches from 415 to 446 Hz, such as 442, to match whoever you play with
-- Opens from the library too, so you can tune before you open a song
+- Switches to the pitches under your capo - you can check your intonation with the capo on
+- Offers concert pitches from 415 to 446 Hz (442, for example) to match whoever you play with
+- Opens from the library too - tune before you open a song
 
 Strum uses the microphone only for tuning. Audio is processed on your device and never recorded or sent anywhere.
 
@@ -92,23 +92,23 @@ Strum uses the microphone only for tuning. Audio is processed on your device and
 
 ### Hear your tab on a recorded ukulele or guitar
 
-Does the tab you wrote sound like the song? Press play and listen. The ukulele was recorded for this app, so chords ring and fade the way the real thing does, body taps and muted chucks included.
+Does the tab you wrote sound like the song? Press play and listen. The ukulele was recorded for this app. Chords ring and fade the way the real thing does, body taps and muted chucks included.
 
 - Plays guitar and electric guitar from recordings of real instruments too
 - Follows your repeats with their 1st and 2nd endings, each section's own tempo, and swing in eighths or sixteenths
 - Plays the whole song or a single section
-- Scrolls the tab to the bar that is playing, so you can read along with both hands on the instrument
-- Switches to a lighter built-in synth with one setting, kept per device, so your iPhone and iPad can differ
+- Scrolls the tab to the bar that is playing - read along with both hands on the instrument
+- Switches to a lighter built-in synth with one setting, kept per device (your iPhone and iPad can differ)
 - Lets you pick the metronome's click too: a recorded mechanical one or a clean digital one
 
 ![Greensleeves playing on an iPad: the playhead on bar 3, beat 3, under G, the beat counter lit on 3 and the play button showing its stop square, over the chord boxes and bars 1 to 4 with staff, tab, strum arrows and lyrics](https://mateuszdabrowski.pl/img/apple/strum/page/playback.webp)
 
 ### Practise with a metronome that scrolls the tab
 
-With both hands on the instrument, you cannot scroll. Follow tab moves the song along with the metronome and highlights the beat and the chord you are on. When a passage is too fast, Train loops it and raises the tempo step by step, which builds the muscle memory to play it at speed.
+With both hands on the instrument, you cannot scroll. Follow tab moves the song along with the metronome and highlights the beat and the chord you are on. When a passage is too fast, Train loops it and raises the tempo step by step. That builds the muscle memory to play it at speed.
 
 - Ramps the tempo from a start to a target in the steps you set, over a measure, a section or the whole song
-- Mutes the click for a few measures at a time in drop-out training, so you hear whether you hold the tempo on your own
+- Mutes the click for a few measures at a time in drop-out training - you hear whether you hold the tempo on your own
 - Counts you in before playback begins
 - Locks the metronome to your time signature and subdivision, with a tempo wheel for changes while you play
 - Runs as a plain metronome from the library too
@@ -119,7 +119,7 @@ With both hands on the instrument, you cannot scroll. Follow tab moves the song 
 
 Write a song on your iPad, and it is on your iPhone when you pick up the instrument. Your library syncs through your private iCloud, and it stays tidy, with colour-coded folders, a star for the songs you come back to and a section at the top for the one you are learning now.
 
-- Sorts the songs in your folders by title, artist or last edit, or keeps the order you drag them into, such as a setlist
+- Sorts the songs in your folders by title, artist or last edit, or keeps the order you drag them into, like a setlist
 - Finds a song by its title or artist
 - Brings a deleted song back with Undo, and keeps it in Deleted for 7 days
 - Puts the library beside the song on an iPad, a Mac and an unfolded iPhone Duo, and carries on where you were when you fold the Duo
@@ -131,19 +131,19 @@ Write a song on your iPad, and it is on your iPhone when you pick up the instrum
 
 Does the songbook say Capo 2? Set it on the song, and playback moves to the sounding pitch while the tab keeps the frets you actually hold.
 
-- Keeps chord names as the shapes you know: a C shape is still "C", with a "Capo 2" badge on the song and on exported PDFs
-- Moves the standard notation with the capo, as notation shows what you hear
+- Keeps chord names as the shapes you know - a C shape is still "C", with a "Capo 2" badge on the song and on exported PDFs
+- Moves the standard notation with the capo (notation shows what you hear)
 
 ### Ukulele and guitar tunings, and your own
 
 Strum knows ukulele in high-G, low-G and baritone, and guitar and electric guitar in standard, E♭ standard, Drop D and Drop C. Each built-in tuning comes with chord shapes ready to use.
 
 - Builds a custom tuning at any open-string pitch, set by hand or by ear from a string you pluck
-- Copies a song into its partner tuning with the same frets and chord names: high G and low G, standard and E♭, Drop D and Drop C
+- Copies a song into its partner tuning with the same frets and chord names (high G and low G, standard and E♭, Drop D and Drop C)
 
 ### Transcribe Songs with Claude
 
-Got a song as a chord sheet, a Guitar Pro file or a PDF tab? With the Strum plugin, Claude turns it into a Strum file, and checks that file against Strum's import rules before it hands it over, so the song opens as written.
+Got a song as a chord sheet, a Guitar Pro file or a PDF tab? With the Strum plugin, Claude turns it into a Strum file, and checks that file against Strum's import rules before it hands it over. The song opens as written.
 
 - Writes a chord sheet with lyrics bar by bar, with its strum pattern and the chord shapes from Strum's library
 - Reads every note, rhythm and technique from a Guitar Pro 7 or 8 file, and every fret from a PDF tab
@@ -152,7 +152,7 @@ Got a song as a chord sheet, a Guitar Pro file or a PDF tab? With the Strum plug
 
 To install it, open Plugins in Claude, choose Add > Add marketplace, enter `MateuszDabrowski/claude` and install Strum. Each plugin release matches the Strum version on the App Store, so the files it writes open in the app you have.
 
-Do you work with another AI assistant? The LLM Spec describes the Strum file format in one document, written to be handed to any model along with the song you want. That model writes the file by hand, so reading Guitar Pro files and PDF tabs exactly and the import check come only with the plugin.
+Do you work with another AI assistant? The LLM Spec describes the Strum file format in one document, written to be handed to any model along with the song you want. That model writes the file by hand. Reading Guitar Pro files and PDF tabs exactly, and the import check, come only with the plugin.
 
 [See the plugin on GitHub](https://github.com/MateuszDabrowski/claude/tree/main/plugins/strum)
 [Read the LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/)
@@ -165,7 +165,7 @@ Your songs, folders and preferences are stored on your devices and synced throug
 
 Export any song as a clean PDF or image to print and share. You can also send the native `.strum` file directly to another Strum user, who can open it and keep editing. A Strum file opens straight from Mail, Messages, AirDrop or Files.
 
-An AI assistant can write a Strum file for you too: Claude with the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin), and any other assistant from the [LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/), which describes the whole format in one document.
+An AI assistant can write a Strum file for you too - Claude with the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin), and any other assistant from the [LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/) (it describes the whole format in one document).
 
 ## Frequently asked questions
 
@@ -207,7 +207,7 @@ Yes. In a song, open the song menu (**⋯** at the top on iPad and Mac, **More �
 
 **Can I get a song in without typing it out?**
 
-Three ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. With Claude, the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin) turns a chord sheet, a Guitar Pro file or a PDF tab into a Strum file and checks it before you import it. With any other AI assistant, such as Gemini or ChatGPT, hand it the [LLM Spec](pathname:///strum/llm-spec.md) along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in, so a malformed file can't corrupt your library.
+Three ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. With Claude, the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin) turns a chord sheet, a Guitar Pro file or a PDF tab into a Strum file and checks it before you import it. With any other AI assistant, like Gemini or ChatGPT, hand it the [LLM Spec](pathname:///strum/llm-spec.md) along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in - a malformed file can't corrupt your library.
 
 **Does Strum support \[feature X]?**
 

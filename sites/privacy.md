@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/sites/privacy/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Legal stuff. Short and simple.
@@ -31,7 +31,7 @@ Cloudflare delivers this site and keeps bots away from it.
 
 ### Local storage
 
-Your browser also keeps a few entries in its local storage, and none of them leave your device. Algolia's search box keeps two: your recent searches, so it can show them again, and a cache of its answers. The site itself remembers whether you closed the announcement bar, which theme you picked, and which tab you chose in tabbed examples, so the next page opens on the same one.
+Your browser also keeps a few entries in its local storage, and none of them leave your device. Algolia's search box keeps two (your recent searches, to show them again, and a cache of its answers). The site itself remembers whether you closed the announcement bar, which theme you picked, and which tab you chose in tabbed examples, and the next page opens on the same one.
 
 ## Data processing
 
@@ -52,10 +52,10 @@ If you subscribe to the newsletter, you give me your email address. Together wit
 - **What I collect:** your email address, the time you asked to subscribe and the time you confirmed it, and any topics you turned off, with the time of that choice. No name, no tracking of what you read.
 - **Why:** to send you the newsletter. The address is used for nothing else and is never shared or sold.
 - **Legal basis:** your consent, given when you confirm the subscription. Unsubscribing withdraws it.
-- **Where it goes:** the form posts straight from your browser to a script in my Google Workspace account, so nothing passes through this site. Cloudflare Turnstile checks first that you are not a bot. You get a confirmation email, and the address is added to the list only when you open its link and confirm on the page it opens. Any topics you deselect on the form wait with the sign-up and apply at the same moment. The list and its consent log live in Sling, my own newsletter app, encrypted on my Mac, with a copy of the consent log in a Google Sheet in my Google Workspace account. The emails go out through Gmail. Google processes the data on my behalf under its Workspace terms.
+- **Where it goes:** the form posts straight from your browser to a script in my Google Workspace account - nothing passes through this site. Cloudflare Turnstile checks first that you are not a bot. You get a confirmation email, and the address is added to the list only when you open its link and confirm on the page it opens. Any topics you deselect on the form wait with the sign-up and apply at the same moment. The list and its consent log live in Sling, my own newsletter app, encrypted on my Mac, with a copy of the consent log in a Google Sheet in my Google Workspace account. The emails go out through Gmail. Google processes the data on my behalf under its Workspace terms.
 - **How long:** until you unsubscribe. After that I keep the address only as unsubscribed, so a later email never goes to you by accident. If you subscribe again, the newest choice wins. The topics you turned off stay with the address, so they are still off when you come back, unless you choose topics on a sign-up form, where the new choice replaces them. A sign-up you never confirm expires after 7 days and never reaches the list. Write to legal \[at] mateuszdabrowski.pl if you want the address gone entirely.
 - **Unsubscribing:** the link in any email, the "Unsubscribe" option on the newsletter page, or an email to newsletter \[at] mateuszdabrowski.pl from the subscribed address.
-- **Changing topics:** the link in any email, or the "Change topics" option on the newsletter page, which emails that link to the address you enter. The address is kept for up to 2 days, only to limit how many emails it can get.
+- **Changing topics:** the link in any email, or the "Change topics" option on the newsletter page (it emails that link to the address you enter). The address is kept for up to 2 days, only to limit how many emails it can get.
 
 ## Contact form
 
@@ -65,7 +65,7 @@ If you write to me through the form at the end of the About Me page, you give me
 - **Why:** to read your message and reply to it. The address is used for nothing else and is never shared or sold.
 - **Newsletter box:** the form has a box for the newsletter, and it is never ticked for you. If you tick it, the form also asks for a newsletter sign-up with your address. From there everything in [Newsletter](https://mateuszdabrowski.pl/sites/privacy/#newsletter) applies: you get a confirmation email, and nothing is added until you confirm.
 - **Legal basis:** my legitimate interest in answering a message you chose to send me.
-- **Where it goes:** the form posts straight from your browser to a script in my Google Workspace account, so nothing passes through this site. Cloudflare Turnstile checks first that you are not a bot. The script puts your message straight into my inbox and keeps no copy of it. No email is sent. To stop floods of messages, it keeps the times of the day's messages, and for six hours a one-way hash of your address, which cannot be turned back into it. Google processes the data on my behalf under its Workspace terms.
+- **Where it goes:** the form posts straight from your browser to a script in my Google Workspace account - nothing passes through this site. Cloudflare Turnstile checks first that you are not a bot. The script puts your message straight into my inbox and keeps no copy of it. No email is sent. To stop floods of messages, it keeps the times of the day's messages, and for six hours a one-way hash of your address (it cannot be turned back into it). Google processes the data on my behalf under its Workspace terms.
 - **How long:** the email stays in my inbox for as long as our conversation needs it. Write to legal \[at] mateuszdabrowski.pl if you want it deleted sooner.
 
 ## Your rights

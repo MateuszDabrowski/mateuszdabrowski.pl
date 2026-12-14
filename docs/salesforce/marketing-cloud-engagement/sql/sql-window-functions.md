@@ -4,12 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-Queries in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) have no variables, no loops and no temporary tables. So whenever a row needs to know something about its neighbours - is this the latest order of the subscriber, how many days passed since the previous one, how much did they spend in total - the classic answer is a chain of Query Activities with a staging Data Extension or two in between. Window functions answer it in a single query. They look at a group of related rows, called the window, calculate a value for each row and, unlike [`GROUP BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#group-by), keep every row in the output.
+Queries in Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) have no variables, no loops and no temporary tables. So whenever a row needs to know something about its neighbours - is this the latest order of the subscriber, how many days passed since the previous one, how much did they spend in total - the classic answer is a chain of Query Activities with a staging Data Extension or two in between.
 
-All examples below use one small `Orders` Data Extension with one row per order:
+Window functions look at a group of related rows, called the window, calculate a value for each row and, unlike [`GROUP BY`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#group-by), keep every row in the output. So they answer it in a single query.
+
+All examples below use one small `Orders` Data Extension with one row per order.
 
 **Orders Data Extension**
 
@@ -26,7 +28,7 @@ All examples below use one small `Orders` Data Extension with one row per order:
 
 **Create It with SQL**
 
-Want to run the examples in your own account? Run this query in [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) and keep its results with [Save to DE](https://mateuszdabrowski.pl/sql-studio/#save-to-de) as a Data Extension named `Orders`. In the form, make sure `OrderDate` is a Date and `OrderTotal` a Decimal with 2 decimal places before you save, as `SUM`, `AVG` and the percentiles need numbers.
+Want to run the examples in your own account? Run this query in [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) and keep its results with [Save to DE](https://mateuszdabrowski.pl/sql-studio/#save-to-de) as a Data Extension named `Orders`. In the form, make sure `OrderDate` is a Date and `OrderTotal` a Decimal with 2 decimal places before you save - `SUM`, `AVG` and the percentiles need numbers.
 
 ```sql title="Orders, ready for Save to DE"
 SELECT
@@ -45,13 +47,13 @@ UNION ALL SELECT 'ben-2077', 'ORD-1312', '2026-06-03', 9.99, 'Music', NULL
 UNION ALL SELECT 'chloe-3101', 'ORD-1199', '2026-04-18', 210.00, 'Travel', NULL
 ```
 
-Anna is a returning customer with a different category each time, Ben buys often and placed two orders on the same day, and Chloe placed one big order. Each of them sets off a different trap, so keep the table at hand.
+Anna is a returning customer with a different category each time, Ben buys often and placed two orders on the same day, and Chloe placed one big order. Each of them sets off a different trap. Keep the table at hand.
 
 ## OVER and PARTITION BY
 
 **`OVER` turns an aggregate function into a window function, and `PARTITION BY` decides which rows it looks at.**
 
-Take an order confirmation that also shows how many orders the subscriber placed with you and how much they spent in total. `GROUP BY` gets you the totals, but it collapses the orders into one row per subscriber, so you would need a second query and a join to put them back together. Add `OVER` to the same [aggregate functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/), and every order keeps its row with the totals next to it:
+Take an order confirmation that also shows how many orders the subscriber placed with you and how much they spent in total. `GROUP BY` gets you the totals, but it collapses the orders into one row per subscriber, and you would need a second query and a join to put them back together. Add `OVER` to the same [aggregate functions](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/), and every order keeps its row with the totals next to it:
 
 ```sql {5-6} title="Totals per subscriber next to every order"
 SELECT
@@ -75,7 +77,9 @@ chloe-3101    | ORD-1199 | 210.00     | 1                   | 210.00
 */
 ```
 
-`PARTITION BY SubscriberKey` splits the orders into one window per subscriber, so `COUNT` and `SUM` see only the orders of that subscriber. Leave `PARTITION BY` out, as in `SUM(OrderTotal) OVER ()`, and the window covers every row of the result, so each order gets the total of all orders, 573.46. Divide the total of an order by it, and you get its share of all sales:
+`PARTITION BY SubscriberKey` splits the orders into one window per subscriber, and `COUNT` and `SUM` see only the orders of that subscriber.
+
+Leave `PARTITION BY` out (as in `SUM(OrderTotal) OVER ()`), and the window covers every row of the result. Each order then gets the total of all orders, 573.46. Divide the total of an order by it, and you get its share of all sales:
 
 ```sql {4-5} title="Share of each order in all sales"
 SELECT
@@ -98,11 +102,11 @@ ORD-1199 | 210.00     | 573.46         | 36.62
 */
 ```
 
-Chloe's single order brings in over a third of all sales. Rounded to two decimal places, the shares add up to 100.01, so keep the unrounded value for any further calculation.
+Chloe's single order brings in over a third of all sales. Rounded to two decimal places, the shares add up to 100.01. Keep the unrounded value for any further calculation.
 
-When does SQL Server calculate all that? In the [order of operations](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/#order-of-operations), after `WHERE`, `GROUP BY` and `HAVING`, but before [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct). Window functions see only the rows your filters left, and they can work on the results of `GROUP BY`, which you will use to [rank your customers](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#rank-grouped-results).
+When does SQL Server calculate all that? In the [order of operations](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-basics/#order-of-operations), after `WHERE`, `GROUP BY` and `HAVING`, but before [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct). Window functions see only the rows your filters left, and they can work on the results of `GROUP BY` (you will use that to [rank your customers](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#rank-grouped-results)).
 
-It would be handy to write a window shared by several columns only once. SQL Server 2022 added the `WINDOW` clause for that: you name the window at the end of the query, and each `OVER` refers to the name. Unfortunately, MCE (Marketing Cloud Engagement) stops it during the syntax check:
+It would be handy to write a window shared by several columns only once. SQL Server 2022 added the `WINDOW` clause for that. You name the window at the end of the query, and each `OVER` refers to the name. Unfortunately, MCE (Marketing Cloud Engagement) stops it during the syntax check:
 
 ```sql {5} title="❌ The WINDOW clause fails the syntax check"
 SELECT
@@ -112,13 +116,19 @@ FROM Orders
 WINDOW subscriberOrders AS (PARTITION BY SubscriberKey) /* Error: Incorrect syntax near 'subscriberOrders'. */
 ```
 
-The error names the window, not `WINDOW`, as SQL Server first reads `WINDOW` as an [alias of `Orders`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near). Referring to the name inside the brackets, as in `OVER (subscriberOrders)`, fails as well. The engine is not to blame. MCE runs SQL Server 2022 at compatibility level 160, which is the level `WINDOW` [needs](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-window-transact-sql), and other 2022 additions, such as [`IGNORE NULLS`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ignore-nulls), work fine. It looks like the clause clashes with the way MCE wraps every query before it runs it, the same wrapper that [refuses `ORDER BY` without `TOP`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#order-by-without-top). So whenever several columns share a window, write it out in each `OVER`.
+The error names the window, not `WINDOW` - SQL Server first reads `WINDOW` as an [alias of `Orders`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near). Referring to the name inside the brackets (`OVER (subscriberOrders)`) fails as well.
+
+MCE runs SQL Server 2022 at compatibility level 160 (the level `WINDOW` [needs](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-window-transact-sql)), and other 2022 additions like [`IGNORE NULLS`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ignore-nulls) work fine. The engine is not to blame.
+
+It looks like the clause clashes with the way MCE wraps every query before it runs it, the same wrapper that [refuses `ORDER BY` without `TOP`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#order-by-without-top). So whenever several columns share a window, write it out in each `OVER`.
 
 ### Count Distinct Values per Window
 
-**`COUNT(DISTINCT ...)` does not work with `OVER`, so count in a subquery and join the counts back.**
+`COUNT(DISTINCT ...)` does not work with `OVER`, so count in a subquery and join the counts back.
 
-A cross-sell campaign might target subscribers who bought from a single category and show them their past orders. That needs every order, with the number of categories of its subscriber next to it. `COUNT(DISTINCT Category) OVER (PARTITION BY SubscriberKey)` looks like the answer, but SQL Server stops it with ["Use of DISTINCT is not allowed with the OVER clause."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#window-function-errors) So for distinct values, you are back to the `GROUP BY` and the join that `OVER` saves you elsewhere. Count the categories of each subscriber in a subquery, and join the counts to the orders:
+A cross-sell campaign might target subscribers who bought from a single category and show them their past orders. That needs every order, with the number of categories of its subscriber next to it. `COUNT(DISTINCT Category) OVER (PARTITION BY SubscriberKey)` looks like the answer, but SQL Server stops it with ["Use of DISTINCT is not allowed with the OVER clause."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#window-function-errors)
+
+So for distinct values, you are back to the `GROUP BY` and the join that `OVER` saves you elsewhere. Count the categories of each subscriber in a subquery, and join the counts to the orders:
 
 ```sql {7-14} title="Every order with the number of categories its subscriber bought from"
 SELECT
@@ -151,13 +161,19 @@ chloe-3101    | ORD-1199 | Travel   | 1
 
 For the campaign itself, add `HAVING COUNT(DISTINCT Category) = 1` to the subquery. The `INNER JOIN` then keeps only the orders of single-category buyers, here the Travel order of Chloe.
 
-Search for that error, and you will find a trick with two [`DENSE_RANK`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#rank-and-dense_rank)s instead: `DENSE_RANK() OVER (PARTITION BY SubscriberKey ORDER BY Category) + DENSE_RANK() OVER (PARTITION BY SubscriberKey ORDER BY Category DESC) - 1`. It works in MCE, but I do not recommend it. Each `DENSE_RANK` sorts all the rows on its own, which adds up on a large Data Extension, and the trick counts `NULL` as one more category, which takes a third window function to correct. The join reads like the question it answers and counts exactly as `COUNT(DISTINCT ...)` does.
+Search for that error, and you will find a trick with two [`DENSE_RANK`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#rank-and-dense_rank)s instead: `DENSE_RANK() OVER (PARTITION BY SubscriberKey ORDER BY Category) + DENSE_RANK() OVER (PARTITION BY SubscriberKey ORDER BY Category DESC) - 1`. It works in MCE, but I do not recommend it.
+
+Each `DENSE_RANK` sorts all the rows on its own, and that adds up on a large Data Extension. The trick also counts `NULL` as one more category, and correcting it takes a third window function.
+
+The join reads like the question it answers and counts exactly as `COUNT(DISTINCT ...)` does.
 
 ## ROW_NUMBER
 
 **`ROW_NUMBER` numbers the rows of each window, which makes it the tool for keeping one row per subscriber.**
 
-Sendable Data Extensions need one row per subscriber, while order data has one row per order, so Anna comes with three rows. [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct) does not help here, as it removes only rows that match in every column, and her orders differ in all but the key. Say you want to ask for a review of the latest order only. Number the orders of each subscriber from the newest one, then keep number 1:
+Sendable Data Extensions need one row per subscriber, but order data has one row per order, and Anna comes with three rows. [`DISTINCT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/#distinct) does not help here. It removes only rows that match in every column, and her orders differ in all but the key.
+
+Say you want to ask for a review of the latest order only. Number the orders of each subscriber from the newest one, then keep number 1:
 
 ```sql {10-13,16} title="Keep the latest order of each subscriber"
 SELECT
@@ -185,17 +201,25 @@ chloe-3101    | ORD-1199 | 2026-04-18
 */
 ```
 
-`PARTITION BY` restarts the numbering for each subscriber, and `ORDER BY ... DESC` gives number 1 to the newest order. The outer query then keeps only those rows. Change `= 1` to `<= 3`, and you get the three latest orders of each subscriber. Keep the `ORDER BY` even when you do not care which row wins, as `ROW_NUMBER` refuses to work without it ("The function 'ROW_NUMBER' must have an OVER clause with ORDER BY.").
+`PARTITION BY` restarts the numbering for each subscriber, and `ORDER BY ... DESC` gives number 1 to the newest order. The outer query then keeps only those rows. Change `= 1` to `<= 3`, and you get the three latest orders of each subscriber.
+
+Keep the `ORDER BY` even when you do not care which row wins - `ROW_NUMBER` refuses to work without it ("The function 'ROW_NUMBER' must have an OVER clause with ORDER BY.").
 
 > **Note: You Should Know**
 >
-> Why the subquery? Window functions run after `WHERE`, so `WHERE ROW_NUMBER() OVER (...) = 1` cannot work and fails with ["Windowed functions can only appear in the SELECT or ORDER BY clauses."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#window-function-errors) In SQL Server, you would usually name such a step with `WITH` (a common table expression). MCE does not accept that either, as its syntax check wants `SELECT` as the first word of every query ("Only SELECT queries are valid. Select must be the first word of the query."). So a subquery in `FROM` is the way to filter on a window function. If you write your queries in [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), it catches the `WITH` before MCE does and offers to rewrite it into a subquery for you.
+> Why the subquery? Window functions run after `WHERE`, and `WHERE ROW_NUMBER() OVER (...) = 1` cannot work. It fails with ["Windowed functions can only appear in the SELECT or ORDER BY clauses."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#window-function-errors)
+>
+> In SQL Server, you would usually name such a step with `WITH` (a common table expression). MCE does not accept that either - its syntax check wants `SELECT` as the first word of every query ("Only SELECT queries are valid. Select must be the first word of the query."). So a subquery in `FROM` is the way to filter on a window function.
+>
+> If you write your queries in [SQL Studio](https://mateuszdabrowski.pl/sql-studio/), it catches the `WITH` before MCE does and offers to rewrite it into a subquery for you.
 
 ### Ties in ROW_NUMBER
 
-**End the `ORDER BY` of `ROW_NUMBER` with a column that is unique, so ties cannot happen.**
+End the `ORDER BY` of `ROW_NUMBER` with a column that is unique, so ties cannot happen.
 
-Ben placed two orders on 3 June, and dates in Data Extensions often come without the time. Order by the date alone, and both orders tie for number 1. `ROW_NUMBER` still has to give it to one of them, and SQL Server picks either, so the same query can keep `ORD-1311` in one run and `ORD-1312` in the next. That is hard to spot and harder to debug once the result lands in a sendable Data Extension. `OrderId` is unique, so adding it after the date settles every tie:
+Ben placed two orders on 3 June, and dates in Data Extensions often come without the time. Order by the date alone, and both orders tie for number 1. `ROW_NUMBER` still has to give it to one of them, and SQL Server picks either - the same query can keep `ORD-1311` in one run and `ORD-1312` in the next.
+
+That is hard to spot and harder to debug once the result lands in a sendable Data Extension. `OrderId` is unique, and adding it after the date settles every tie:
 
 ```sql title="Break the ties yourself"
 /* ❌ Ben gets ORD-1311 or ORD-1312, depending on the run */
@@ -205,11 +229,11 @@ ROW_NUMBER() OVER (PARTITION BY SubscriberKey ORDER BY OrderDate DESC)
 ROW_NUMBER() OVER (PARTITION BY SubscriberKey ORDER BY OrderDate DESC, OrderId DESC)
 ```
 
-The same goes for every window function that depends on the order of rows, which includes all the remaining sections of this article.
+The same goes for every window function that depends on the order of rows (all the remaining sections of this article).
 
 ### Latest Open with Its Email
 
-**On Data Views, `ROW_NUMBER` keeps the whole row of the latest event, not only its date.**
+On Data Views, `ROW_NUMBER` keeps the whole row of the latest event, not only its date.
 
 The same pattern works on [Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/). If you need only the date of the last open, [`MAX`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#min-and-max) with `GROUP BY` is enough. `ROW_NUMBER` comes in when you also need other fields of that open, for example the `JobID` that tells you which email it was:
 
@@ -239,7 +263,7 @@ The `WHERE` inside the subquery is there for a reason. On a busy account, [`_Ope
 
 **`RANK` and `DENSE_RANK` number rows like `ROW_NUMBER`, but they give tied rows the same number.**
 
-Ties are everywhere in marketing data: the same order value, the same score, the same date. Take a year-in-review email that shows the two biggest orders of each subscriber. Ben has two orders for exactly 59.00, so which one comes second? Compare how the three functions handle it:
+Ties are everywhere in marketing data (the same order value, the same score, the same date). Take a year-in-review email that shows the two biggest orders of each subscriber. Ben has two orders for exactly 59.00 - which one comes second? Compare how the three functions handle it:
 
 ```sql {4-6} title="Three ways to number the orders of Ben by value"
 SELECT
@@ -260,13 +284,15 @@ ORD-1312 | 9.99       | 4              | 4         | 3
 */
 ```
 
-`ROW_NUMBER` splits the tie in any order it likes, so the 1 and 2 of the two 59.00 orders can swap between runs. `RANK` gives both of them 1 and skips 2, like a sports league table. `DENSE_RANK` skips nothing, so the next value gets 2.
+`ROW_NUMBER` splits the tie in any order it likes, and the 1 and 2 of the two 59.00 orders can swap between runs. `RANK` gives both of them 1 and skips 2, like a sports league table. `DENSE_RANK` skips nothing, and the next value gets 2.
 
-The difference matters once you filter. Keep the rows numbered 2 or lower, and `RANK` returns the two 59.00 orders, while `DENSE_RANK` adds `ORD-1311` as well. For "top N" lists, I prefer `RANK`: tied rows stay together, and the list grows past N only when a tie crosses the cut-off.
+Keep the rows numbered 2 or lower, and `RANK` returns the two 59.00 orders, but `DENSE_RANK` adds `ORD-1311` as well. The difference matters once you filter.
+
+For "top N" lists, I prefer `RANK` - tied rows stay together, and the list grows past N only when a tie crosses the cut-off.
 
 ### Rank Grouped Results
 
-**Window functions run after `GROUP BY`, so they can rank the groups themselves.**
+Window functions run after `GROUP BY`, so they can rank the groups themselves.
 
 A VIP campaign needs your top customers by lifetime spend, not your top orders. Group the orders by subscriber and rank the sums in the same query:
 
@@ -286,13 +312,13 @@ ben-2077      | 143.49        | 3
 */
 ```
 
-The `ORDER BY` inside `OVER` reads the sum of each group, as `GROUP BY` has already done its work. Wrap the query in a subquery with `WHERE SpendRank <= 100`, and you have the list for your top 100 customers.
+The `ORDER BY` inside `OVER` reads the sum of each group (`GROUP BY` has already done its work). Wrap the query in a subquery with `WHERE SpendRank <= 100`, and you have the list for your top 100 customers.
 
 ## NTILE
 
 **`NTILE` splits the rows into the number of groups you ask for, as equal in size as the rows allow.**
 
-Segmentation often needs tiers: the top half of your customers, quintiles for an RFM model or test groups of equal size. `NTILE(2)` over the lifetime spend from the previous example puts each subscriber into the top or the bottom half:
+Segmentation often needs tiers, like the top half of your customers, quintiles for an RFM model or test groups of equal size. `NTILE(2)` over the lifetime spend from the previous example puts each subscriber into the top or the bottom half:
 
 ```sql {4} title="Split subscribers into two halves by spend"
 SELECT
@@ -310,13 +336,13 @@ ben-2077      | 143.49        | 2
 */
 ```
 
-Three subscribers do not split evenly into two groups, so `NTILE` gives the extra row to the first group. With real volumes, the groups differ by one row at most.
+Three subscribers do not split evenly into two groups, and `NTILE` gives the extra row to the first group. With real volumes, the groups differ by one row at most.
 
 ### Random Test Groups
 
-**Order by `NEWID()`, and `NTILE` assigns subscribers to random test groups.**
+Order by `NEWID()`, and `NTILE` assigns subscribers to random test groups.
 
-Journey Builder has a Random Split activity for A/B tests. However, when you need the same groups across several sends or channels, or want to report on them later, the split should live in a Data Extension. `NEWID()` returns a new random value for every row, so ordering by it shuffles the subscribers before `NTILE` cuts them into groups:
+Journey Builder has a Random Split activity for A/B tests. However, when you need the same groups across several sends or channels, or want to report on them later, the split should live in a Data Extension. `NEWID()` returns a new random value for every row, and ordering by it shuffles the subscribers before `NTILE` cuts them into groups:
 
 ```sql {3} title="Assign subscribers to three random test groups"
 SELECT
@@ -325,11 +351,13 @@ SELECT
 FROM _Subscribers
 ```
 
-Every run shuffles the subscribers again. Run the query once, then use the stored groups. If it runs on a schedule, subscribers keep moving between groups, and your test compares nothing.
+If the query runs on a schedule, subscribers keep moving between groups (every run shuffles them again), and your test compares nothing. Run it once, then use the stored groups.
 
 > **Note: You Should Know**
 >
-> `NTILE` also looks like a good way to split a huge query into several Query Activities, each safely below the [30-minute limit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/#limits-and-guardrails) of Automation Studio. I do not recommend it, as its groups move here too. If new rows arrive between the activities, the group boundaries shift, so some rows land in two parts and others in none. On top of that, every part has to number all the rows before `WHERE` can drop the other groups, so each Query Activity still orders the whole source.
+> `NTILE` also looks like a good way to split a huge query into several Query Activities, each safely below the [30-minute limit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/licence-limits/#limits-and-guardrails) of Automation Studio. I do not recommend it - its groups move here too.
+>
+> If new rows arrive between the activities, the group boundaries shift, and some rows land in two parts and others in none. On top of that, every part has to number all the rows before `WHERE` can drop the other groups. Each Query Activity still orders the whole source.
 >
 > Split by a value calculated from each row instead. `CHECKSUM` turns the key into a number, and the remainder of dividing it by the number of parts picks the part:
 >
@@ -341,7 +369,11 @@ Every run shuffles the subscribers again. Run the query once, then use the store
 > WHERE ABS(CHECKSUM(SubscriberKey) % 4) = 0
 > ```
 >
-> The next three Query Activities take 1, 2 and 3. `ABS` is there because `CHECKSUM` can return a negative number. A subscriber always lands in the same part, whatever happens to the other rows, and no part has to order the whole source first. The parts are not exactly equal, as my 181 test subscribers split into 45, 31, 48 and 57, so leave some headroom when you pick the number of parts. On Data Views, ranges of `EventDate` split the rows just as well.
+> The next three Query Activities take 1, 2 and 3. `ABS` is there because `CHECKSUM` can return a negative number.
+>
+> A subscriber always lands in the same part, whatever happens to the other rows, and no part has to order the whole source first. The parts are not exactly equal (my 181 test subscribers split into 45, 31, 48 and 57). Leave some headroom when you pick the number of parts.
+>
+> On Data Views, ranges of `EventDate` split the rows just as well.
 
 ## Running Totals and Frames
 
@@ -380,7 +412,7 @@ The `ROWS BETWEEN` line sets the frame: the part of the window that `SUM` adds u
 
 > **Note: You Should Know**
 >
-> **Write the frame yourself whenever the window has an `ORDER BY`.** Leave it out, and SQL Server uses `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, which treats rows with the same `ORDER BY` value as one. Order the orders of Ben by date alone, and his two orders from 3 June both show the total after the second one:
+> **Write the frame yourself whenever the window has an `ORDER BY`.** Leave it out, and SQL Server uses `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. That treats rows with the same `ORDER BY` value as one. Order the orders of Ben by date alone, and his two orders from 3 June both show the total after the second one:
 >
 > ```sql {3} title="❌ The default frame with two orders on one day"
 > SELECT
@@ -398,7 +430,7 @@ The `ROWS BETWEEN` line sets the frame: the part of the window that `SUM` adds u
 > */
 > ```
 >
-> `ROWS` is also the faster of the two in SQL Server, which matters on large Data Extensions.
+> `ROWS` is also the faster of the two in SQL Server (it matters on large Data Extensions).
 
 ## LAG and LEAD
 
@@ -434,9 +466,13 @@ chloe-3101    | ORD-1199 | 2026-04-18 | NULL              | First order
 */
 ```
 
-`LAG` returns [`NULL`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/) for the first order of each subscriber, as there is no order before it. If you prefer a value, pass it as the third argument, after the number of rows to go back. That is how `PreviousCategory` says "First order", which also makes category switches easy to spot: Anna went from Music to Travel to Books. The default gets the data type of the column, length included, so keep it within the field length, or it gets cut off.
+`LAG` returns [`NULL`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/) for the first order of each subscriber (there is no order before it). If you prefer a value, pass it as the third argument, after the number of rows to go back. That is how `PreviousCategory` says "First order", and category switches become easy to spot (Anna went from Music to Travel to Books).
 
-Now for the timing of the reminder. [`DATEDIFF`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/) turns the two dates into the number of days between orders, and [`AVG`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#avg) averages them per subscriber. Put `LAG` straight into `AVG` with a `GROUP BY`, and you get an error saying that `OrderDate` "is invalid in the select list because it is not contained in either an aggregate function or the GROUP BY clause." The message is confusing, as `OrderDate` sits inside `AVG`. The reason is the order of operations: window functions run after `GROUP BY`, so by the time `LAG` wants the dates, the orders are already grouped. Calculate `LAG` in a subquery first, and `AVG` works on its output:
+The default gets the data type of the column, length included. Keep it within the field length, or it gets cut off.
+
+For the timing of the reminder, [`DATEDIFF`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/) turns the two dates into the number of days between orders, and [`AVG`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-aggregate-functions/#avg) averages them per subscriber.
+
+Put `LAG` straight into `AVG` with a `GROUP BY`, and you get an error saying that `OrderDate` "is invalid in the select list because it is not contained in either an aggregate function or the GROUP BY clause." The message is confusing (`OrderDate` sits inside `AVG`). The reason is the order of operations - window functions run after `GROUP BY`, and by the time `LAG` wants the dates, the orders are already grouped. Calculate `LAG` in a subquery first, and `AVG` works on its output:
 
 ```sql {3,8-11} title="Average number of days between orders"
 SELECT
@@ -462,15 +498,17 @@ chloe-3101    | NULL
 */
 ```
 
-Anna orders every 45 days on average, which tells you when to send her a reminder. SQL Server averages whole numbers into a whole number, so her 45.5 days show as 45. Write `AVG(1.0 * DATEDIFF(...))` if you need the decimals. Chloe has a single order and no gap to average, so she gets `NULL`. And Ben? His two orders from 3 June add a gap of 0 days, which pulls his average down. If same-day orders are split shipments in your data, leave such gaps out with a `WHERE` in the subquery.
+Anna orders every 45 days on average - that tells you when to send her a reminder. SQL Server averages whole numbers into a whole number, and her 45.5 days show as 45. Write `AVG(1.0 * DATEDIFF(...))` if you need the decimals.
 
-`LEAD` looks forward the same way. An order with no next order is the latest one of its subscriber, so [`IIF`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-case/#iif-shorthand) around `LEAD(OrderId) OVER (...) IS NULL`, with the same window, flags it with `1`. That is another way to get what [`ROW_NUMBER`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number) did earlier.
+Chloe gets `NULL` (she has a single order and no gap to average). And Ben? His two orders from 3 June add a gap of 0 days, and that pulls his average down. If same-day orders are split shipments in your data, leave such gaps out with a `WHERE` in the subquery.
+
+`LEAD` looks forward the same way as `LAG` looks back. An order with no next order is the latest one of its subscriber, and [`IIF`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-case/#iif-shorthand) around `LEAD(OrderId) OVER (...) IS NULL`, with the same window, flags it with `1`. That is another way to get what [`ROW_NUMBER`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number) did earlier.
 
 ## FIRST_VALUE and LAST_VALUE
 
 **`FIRST_VALUE` and `LAST_VALUE` return a value from the first or the last row of the frame.**
 
-The category of the first order tells you what brought a subscriber to you, which makes a good segment for a welcome series or a cohort report. `FIRST_VALUE` returns it on every order of the subscriber, and `DISTINCT` leaves one row each:
+The category of the first order tells you what brought a subscriber to you (a good segment for a welcome series or a cohort report). `FIRST_VALUE` returns it on every order of the subscriber, and `DISTINCT` leaves one row each:
 
 ```sql {3-6} title="The category of the first order"
 SELECT DISTINCT
@@ -489,7 +527,7 @@ chloe-3101    | Travel
 */
 ```
 
-`LAST_VALUE` looks like its mirror image, so you would expect Books, the category of Anna's latest order, in all three rows. With the same window, however, you get the category of each order itself, and no error tells you something is wrong:
+`LAST_VALUE` looks like its mirror image, and you would expect Books (the category of Anna's latest order) in all three rows. With the same window, however, you get the category of each order itself, and no error tells you something is wrong:
 
 ```sql {4-7} title="❌ The default frame makes LAST_VALUE return the current row"
 SELECT
@@ -510,7 +548,7 @@ ORD-1305 | Books    | Books
 */
 ```
 
-Remember the default frame from the [running totals](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#running-totals-and-frames)? It ends at the current row, so for every row, the last row of the frame is the row itself. Stretch the frame to the end of the window, and `LAST_VALUE` does what its name says:
+Remember the default frame from the [running totals](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#running-totals-and-frames)? It ends at the current row, and for every row, the last row of the frame is the row itself. Stretch the frame to the end of the window, and `LAST_VALUE` does what its name says:
 
 ```sql {7} title="✅ LAST_VALUE with the whole window as the frame"
 SELECT
@@ -532,11 +570,13 @@ ORD-1305 | Books    | Books
 */
 ```
 
-Drop the `WHERE` and add `DISTINCT`, as with `FIRST_VALUE`, and you get the last category of every subscriber: Books for Anna, Music for Ben and Travel for Chloe. Ben shows once more why ties matter. His last two orders share a date, so without `OrderId` in the `ORDER BY`, his last category could be Books or Music, depending on the run.
+Drop the `WHERE` and add `DISTINCT` (as with `FIRST_VALUE`), and you get the last category of every subscriber - Books for Anna, Music for Ben and Travel for Chloe.
+
+Ben's last two orders share a date, and without `OrderId` in the `ORDER BY`, his last category could be Books or Music, depending on the run. He shows once more why ties matter.
 
 ### IGNORE NULLS
 
-**Since SQL Server 2022, `IGNORE NULLS` makes `FIRST_VALUE`, `LAST_VALUE`, `LAG` and `LEAD` skip empty values.**
+Since SQL Server 2022, `IGNORE NULLS` makes `FIRST_VALUE`, `LAST_VALUE`, `LAG` and `LEAD` skip empty values.
 
 Not every order has a coupon code, and the latest order often has none. To avoid offering the same coupon again, you need the last coupon each subscriber used, not the empty value of their latest order. Add `IGNORE NULLS` between the function and `OVER`:
 
@@ -563,9 +603,9 @@ chloe-3101    | NULL              | NULL
 */
 ```
 
-Chloe never used a coupon, so even `IGNORE NULLS` has nothing to return for her.
+Chloe never used a coupon, and even `IGNORE NULLS` has nothing to return for her.
 
-`LAG` and `LEAD` take `IGNORE NULLS` the same way. With it, `LAG(CouponCode)` returns the last coupon used before each order, skipping orders without one, so ORD-1305 of Anna gets SPRING10, even though ORD-1187 in between had none.
+`LAG` and `LEAD` take `IGNORE NULLS` the same way. With it, `LAG(CouponCode)` returns the last coupon used before each order, skipping orders without one. ORD-1305 of Anna gets SPRING10, even though ORD-1187 in between had none.
 
 ## PERCENTILE_CONT and PERCENTILE_DISC
 
@@ -585,9 +625,11 @@ AverageOrderValue | MedianOrderValue
 */
 ```
 
-Half of the orders are 59.00 or less, while the average suggests over 70.00. `PERCENTILE_CONT` takes the percentile as a fraction (`0.5` for the median) and the column to sort in `WITHIN GROUP`. It is a window function only, so it always needs `OVER`, which is why the query uses `DISTINCT` to keep a single row. It also returns a float, hence the [`CAST`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#cast) to two decimal places. Leave `OVER` out, and you get "The function 'PERCENTILE_CONT' must have an OVER clause."
+Half of the orders are 59.00 or less, but the average suggests over 70.00.
 
-`PERCENTILE_DISC` works the same way, with one difference that shows with an even number of rows. `PERCENTILE_CONT` returns the midpoint between the two middle values, while `PERCENTILE_DISC` returns a value that exists in the data:
+`PERCENTILE_CONT` takes the percentile as a fraction (`0.5` for the median) and the column to sort in `WITHIN GROUP`. It is a window function only and always needs `OVER` - that is why the query uses `DISTINCT` to keep a single row. It also returns a float, hence the [`CAST`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#cast) to two decimal places. Leave `OVER` out, and you get "The function 'PERCENTILE_CONT' must have an OVER clause."
+
+`PERCENTILE_DISC` works the same way, with one difference that shows with an even number of rows. `PERCENTILE_CONT` returns the midpoint between the two middle values, but `PERCENTILE_DISC` returns a value that exists in the data:
 
 ```sql {3-4} title="Median order value of each subscriber"
 SELECT DISTINCT
@@ -604,17 +646,19 @@ chloe-3101    | 210              | 210.00
 */
 ```
 
-Ben has four orders, so his middle two are 15.50 and 59.00. Chloe shows the float again: without a `CAST`, her median comes back as 210, with no decimals. `PERCENTILE_CONT` returns 37.25, an amount he never spent, and `PERCENTILE_DISC` returns 15.50, the lower of the two.
+Ben has four orders, and his middle two are 15.50 and 59.00. `PERCENTILE_CONT` returns 37.25 (an amount he never spent), and `PERCENTILE_DISC` returns 15.50, the lower of the two.
 
-SQL Server has two more distribution functions, `PERCENT_RANK` and `CUME_DIST`, which return the position of each row as a fraction between 0 and 1. Both work in MCE. For segmentation, I find [`NTILE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ntile) simpler, as it gives you the groups directly.
+Chloe shows the float again - without a `CAST`, her median comes back as 210, with no decimals.
+
+SQL Server has two more distribution functions, `PERCENT_RANK` and `CUME_DIST`. They return the position of each row as a fraction between 0 and 1, and both work in MCE. For segmentation, I find [`NTILE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ntile) simpler - it gives you the groups directly.
 
 ---
 
 ## Sum Up
 
 1. Add `OVER` to an aggregate function to keep every row and get the totals next to it [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#over-and-partition-by)
-2. Write the window out in each `OVER`, as MCE rejects the `WINDOW` clause [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#over-and-partition-by)
-3. Count distinct values in a `GROUP BY` subquery and join them back, as `COUNT(DISTINCT ...)` fails with `OVER` [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#count-distinct-values-per-window)
+2. Write the window out in each `OVER` (MCE rejects the `WINDOW` clause) [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#over-and-partition-by)
+3. Count distinct values in a `GROUP BY` subquery and join them back - `COUNT(DISTINCT ...)` fails with `OVER` [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#count-distinct-values-per-window)
 4. Keep one row per subscriber with `ROW_NUMBER` in a subquery [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number)
 5. End every `ORDER BY` inside `OVER` with a unique column [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#ties-in-row_number)
 6. Narrow Data Views down before numbering their rows [🔗](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#latest-open-with-its-email)

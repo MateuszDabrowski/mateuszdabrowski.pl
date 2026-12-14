@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/export-import-document-sfmc-roles/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Backup, clone, and move cross-account the Marketing Cloud Engagement roles. In seconds.
@@ -301,11 +301,13 @@ It will [loop](https://mateuszdabrowski.pl/docs/js/js-loops/) through all the pe
 
 > **Note: You Should Know**
 >
-> The importer matches permissions by their full path, not by the checkbox ID. MCE numbers the checkboxes by their position in the permission tree, so a Release that adds a permission shifts the ID of every permission below it. When four Custom Domains permissions arrived after my June 2026 export, 385 permissions got new IDs. An import by ID gives each of them the Allow and Deny state of the permission four rows below it in the export, with no warning. Restoring my June backup of Marketing Cloud Administrator that way would get 144 of them wrong.
+> The importer matches permissions by their full path, not by the checkbox ID. MCE numbers the checkboxes by their position in the permission tree, and a Release that adds a permission shifts the ID of every permission below it.
+>
+> When four Custom Domains permissions arrived after my June 2026 export, 385 permissions got new IDs. An import by ID gives each of them the Allow and Deny state of the permission four rows below it in the export, with no warning. Restoring my June backup of Marketing Cloud Administrator that way would get 144 of them wrong.
 
 Your export and the target Role don't have to match one to one:
 
-- If the page has permissions that are not in your export (for example, a Release added them after you exported), they stay unchanged. The Console lists them with their full path, so you can set them manually.
+- If the page has permissions that are not in your export (for example, a Release added them after you exported), they stay unchanged. The Console lists them with their full path, and you can set them manually.
 - If your export has permissions that are not on the page (for example, renamed or removed in a Release), they are skipped. The Console lists them as well.
 
 That's it. You cloned a Role.

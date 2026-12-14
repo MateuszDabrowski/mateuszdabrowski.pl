@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-11  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data 360 Licensing Models
@@ -17,7 +17,7 @@ Diagram: the three layers of Data 360 licensing, from the base licence down to t
 
 The first one switches Data 360 on, and it needs a Salesforce org on [Enterprise Edition or higher](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm\&type=5). Help calls that licence Data Cloud Provisioning, and the pricing calculator lists it as a USD 0 SKU. Many orgs already have it through Salesforce Foundations, which [comes with Data 360](https://help.salesforce.com/s/articleView?id=xcloud.base_features.htm\&type=5).
 
-However, one full identity resolution run over 3.3 million source profiles already uses up all 250,000 Flex Credits of the free allocation. It's fine for a proof of concept or an Agentforce pilot, but for a real implementation, you buy Data 360 on its own or with a product that runs on it, such as Marketing Cloud Next, Agentforce 360 or Tableau Next.
+However, one full identity resolution run over 3.3 million source profiles already uses up all 250,000 Flex Credits of the free allocation. It's fine for a proof of concept or an Agentforce pilot, but for a real implementation, you buy Data 360 on its own or with a product that runs on it, like Marketing Cloud Next, Agentforce 360 or Tableau Next.
 
 In the second layer, everything you do in Data 360, from ingestion to segment publishes, burns credits from one of two consumption cards in Digital Wallet. Flex Credits is the newer card, and the only one Salesforce still publishes a price for. Data Services is the older card (the one you have if you bought credits before 24 February 2026), and it has [its own section below](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-flex-credits-vs-data-services-credits).
 
@@ -34,7 +34,7 @@ The third layer, the Data 360 Profiles or Enterprise Profiles add-on, is optiona
 
 The prices come from Salesforce's [Data 360 pricing page](https://www.salesforce.com/data/pricing/) and its [pricing calculator](https://www.salesforce.com/data/pricing/calculator/). A paid Data 360 SKU (also called Starter) costs USD 60,000 a year and already includes 10 million Flex Credits (worth USD 50,000).
 
-While the two Profiles add-ons are the only ones that change how your processing bills, there are many other [add-on licences](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm\&type=5) that you can use to extend your Data 360 capabilities:
+While the two Profiles add-ons are the only ones that change how your processing bills, there are many other [add-on licences](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm\&type=5) that you can use to extend your Data 360 capabilities.
 
 | Add-On                                  | What It Adds                                                      |
 | --------------------------------------- | ----------------------------------------------------------------- |
@@ -51,19 +51,19 @@ The pricing page gives no price for any of them. According to it, Enterprise Pro
 
 You may still meet an older licence, Customer Data Platform. I leave it out here - Salesforce no longer sells or renews it, and it has its own billing rules (Help calls them "profile-based pricing" too, but they have nothing to do with the Profiles add-on). To see which licence your org has, [check the License column](https://help.salesforce.com/s/articleView?id=002330973\&type=1) of the Data 360 Architect permission set in Setup.
 
-Let's dive into the details: how Flex Credits bill, what the add-on changes, how the older card compares, and what it all means for Marketing Cloud Next (MCN).
+Let's dive into the details, starting with how Flex Credits bill.
 
 > **Note: You Should Know**
 >
 > All prices in this article are list prices, and your Account Executive can discount each of them. Redo every calculation below with the rates from your Order Form (especially the [Profiles break-even](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-break-even-calculations)).
 >
-> As Salesforce changes Data 360 pricing often, everything in this article reflects the public sources as of 27 November 2026: the pricing page and calculator, the [Flex Credits rate card](https://www.salesforce.com/agentforce/rates/) updated on 3 November 2026, the [Data Services rate card](https://www.salesforce.com/data/rates/multipliers/) and Help in the Winter '27 release. Check those dates before you quote a number to a client.
+> Everything in this article reflects the public sources as of 27 November 2026 (the pricing page and calculator, the [Flex Credits rate card](https://www.salesforce.com/agentforce/rates/) updated on 3 November 2026, the [Data Services rate card](https://www.salesforce.com/data/rates/multipliers/) and Help in the Winter '27 release). Salesforce changes Data 360 pricing often - check those dates before you quote a number to a client.
 
 ### How Flex Credits Bill
 
 **Every usage type has its own price in credits, and that price drops as your monthly volume grows.**
 
-Flex Credits bill by a formula: units of a usage type times its multiplier from the rate card. The card groups everything Data 360 processes into 11 [usage types](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm\&type=5), and these are the ones you will meet most:
+Flex Credits bill by a formula: units of a usage type times its multiplier from the rate card. The card groups everything Data 360 processes into 11 [usage types](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm\&type=5), and you will meet seven of them most often.
 
 | Usage Type         | What It Covers                                                    | Base    | Tier 2  | Tier 3  | Tier 4 |
 | ------------------ | ----------------------------------------------------------------- | ------- | ------- | ------- | ------ |
@@ -77,9 +77,11 @@ Flex Credits bill by a formula: units of a usage type times its multiplier from 
 
 *Credits per million rows (per million events and API calls for the Real-Time Pipeline). A usage type starts each calendar month at Base and moves to Tier 2 after 300,000 credits, Tier 3 after 1.5 million and Tier 4 after 12.5 million. Rate card updated on 3 November 2026.*
 
-The choice of pipeline has the biggest impact on your costs. Take a million new customer records from loading to activation: ingestion, a transform, an insight, a segment and an activation. At list prices, that costs about USD 1 in batch and USD 70 streamed, and on a real-time data graph it is an eye-watering USD 1,250 before a single API call.
+The choice of pipeline has the biggest impact on your costs. Take a million new customer records from loading to activation (ingestion, a transform, an insight, a segment and an activation). At list prices, that costs about USD 1 in batch and USD 70 streamed, and on a real-time data graph it is an eye-watering USD 1,250 before a single API call.
 
-Identity resolution adds USD 375 on top of each. You pay that once per profile and then only when the profile changes. The rest repeats for every row you send through. Pick your poison (and pay for it).
+Identity resolution adds USD 375 on top of each. You pay that once per profile and then only when the profile changes. The rest repeats for every row you send through.
+
+Pick your poison (and pay for it).
 
 The rate card adds a few rules of its own:
 
@@ -92,7 +94,7 @@ A segment or query in a data space bills [every record of its source object](htt
 
 > **Note: You Should Know**
 >
-> This may change, as Salesforce is working on billing that takes the data space filter into account. A segment would then count only its own data space's records. Until that ships, size every segment on the whole source object.
+> Salesforce is working on billing that takes the data space filter into account. A segment would then count only its own data space's records. Until that ships, size every segment on the whole source object.
 
 ---
 
@@ -100,21 +102,21 @@ A segment or query in a data space bills [every record of its source object](htt
 
 **The better choice depends on how many rows you process for each customer.**
 
-The comparison is not strictly either-or, as an org with Profiles still uses Flex Credits, just not for every step. The add-on takes the batch processing (identity resolution, transforms, insights, segments and activations) off your credits, and everything else keeps billing Flex:
+The comparison is not strictly either-or - an org with Profiles still uses Flex Credits, just not for every step. The add-on takes the batch processing (identity resolution, transforms, insights, segments and activations) off your credits, and everything else keeps billing Flex:
 
 ![Data 360 processing in three lanes and a shared row. In the batch lane, batch ingestion is free on both models, and batch data transforms, identity resolution, batch calculated insights, segments and batch activation are free with Profiles. Everything in the streaming and real-time lanes, from ingestion to activation and profile API calls, and everything in the read and share row, from queries and previews to zero-copy sharing out and unstructured data, is billed on both.](https://mateuszdabrowski.pl/img/article/article-image-d360-licensing-pipeline-light.webp)
 
 Diagram: what each stage of Data 360 costs on Flex alone and with the Profiles add-on, as of 27 November 2026. [Open in Diagramforce](https://diagramforce.com/#diagram=v2.xVltj6M2EP4rlPbDbksiIORl8-Gk271uddKe7mVbndTqhEhwEnQs5GyS7G6V_34ztkkgL4Q4AvIhNuCXeZ4Zz4zt__WlPrQM3YNCt9p2v23qhv5GSOhpnZ6pPQRjEjGgZ6jdh-RZWzJR_qF9ovEErRZ6oPAeHc-CBFhdUAKvJKkfkPkU0V84950-_E9IEJKpO6GEyAH8SfuBTEnkw_McWz7rQ8c09Bd92LFB2Fd9aDsmvPDwI1t5yXiGtQn0_dU0B7dODzGF-O5v1BwMrcWRNoqTmb5er43trGDLk4JZO3bZaa13_c7dzf60qyCZbQnamdwL_ILJe2bJyZcevWq1IiC4NZpewwhfUKK-07_p38PTV9BsVq7bIAyJf4CQER_UyC2oPQ0MTBiL4bsVijQwdJCjy9-CjCbqO1p44WPwCupO6AK0_ScoWh-5uLIMKBPKi0AU44AXjIiPsGygDF3e3JWNQ15xZR_-EZ9415BX3HSEUNRcMdI3yddtShWdjrwry-oZmmVb-Nc3NLNtdg-zBkATGn8n7zw28ygF_zbUe5oDX9vw1TagAkWOW0khtx3Ol90z9Hto5hj679jdxIW11VoCbqE1p7B26ct1VheSrn3vZei_ZHSVaqcvZrO4saTqsQaOUE9PWpC5sSDOCKAYcBADI7d4JBebJ2lBH7HPjJKJdBp51BoIDJELHd4BxIjzK_XmUjJ97IXjq5XW0mznmjuJ5wdw13fxAiLEELCQMAzmLGDChtZSvnv-y9HEDeRMlmzbvIQludYlS5unciyhS9YS6kVsAgGFVcBVzogU2OmYgwbYee9DchAkLxolLA4XFdlRlhvuPs7l5qbXmOUgVEhAEvDdAQTi6Syp2nqESz2TImfgNEDRI-GZcNWMiPB0JiPdvt2Y0WTS0CqZgThJvKdcyNpJH9JUSjV_YDIgMuHxmVi-bJMw8O8uSxMGrLgsTRGw4rJmUoLHDDUXpwXsRFqQ1cOG-e6lucHBfPL4UkxlqDQjyHJSmAMUUaKeCKhSUlPkZ8XRrYgT9RCnbiY1RDN2wncXUaLuwFUpqcltw3RhEjyRo1473YOqem3qkiUMR11_yguej1JhnFTmF9T15sJNY2tXtg15xaXpng8rLk0dOlZcutnz8ZorBqrdwX8BEluSxYsdvCTsmJVmFLZRUade976Bq5Fl5RmXNAYFOupy7Vs6-M5uCqhnFVNSuKkroER9Y6dKSVDzpo4Wh70ibmqKehlu6oh69MQeroAR9X2cKiOsjj1cGm0UGKkrDZDHxdrbT-9x0x9WnBhBmCP-qWPf3k0W-8AUGYDlnMwAfuAuDaeAchFBbG0kQPuaF_laKsfFUfpHUSKZ8rlzCtB36llPnxeEBoRxwHNKlgFZ1WBA5xCSptV1MfIvoXFrHM9fuAFgeh0vkkopEYZ-BiWpi6mLkn9QwAW_ovN54lIpHTvXOZwVebnahiG-7xyfvWKqgkg395Xpbcg8ptgZi9YoTpL4KXeTKcfPtkriOTbhnEX4t89TuwuC6r_hxzdcXx-8aOYlICD2HKfvKeD0udLe4ivq-cECoA7yMLfXVCoo98Q_CDJoGuT29k1JlaVA8uGbBJm5VFRBuSf_QZRi_CZhbi9L1XDuIzgIVEzQHNDc8fAxnNkzoH2srJwTYk07oezRtyrSMo6INb1GM6f66kjLrFPWuPlmT8aOIc3sXPaBynOlE0DlDE3i3J75KeL0p2VwNhxDs6eZijjLhFHa9BLNndMqAi2zQmnjkTR7BK0MtVQwTeeoHeu39fon)
 
-So which one should you pick? Profiles charges a fixed price per profile. Flex charges for the data you process, at a lower rate the more you process in a month. The add-on pays off if you publish segments and refresh insights often for a modest customer base (within its [limits](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-billing-and-limits)). Flex alone wins if the base gets large or if your data arrives already prepared in its sources. The [break-even below](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-break-even-calculations) puts numbers on both.
+So which one should you pick? Profiles charges a fixed price per profile. Flex charges for the data you process, at a lower rate the more you process in a month.
+
+The add-on pays off if you publish segments and refresh insights often for a modest customer base (within its [limits](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-billing-and-limits)). Flex alone wins if the base gets large or if your data arrives already prepared in its sources. The [break-even below](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-profiles-break-even-calculations) puts numbers on both.
 
 ### Data 360 Profiles Billing and Limits
 
-**Salesforce sells Data 360 Profiles as a "predictable, flat-rate model". It is flat for the batch processing that builds your profiles. Streaming, real-time and every query still bill credits.**
+Salesforce sells Data 360 Profiles as a "predictable, flat-rate model". It is flat for the batch processing that builds your profiles. Streaming, real-time and every query still bill credits.
 
-You have to choose between Flex alone, Profiles and Enterprise Profiles, as [your whole org](https://help.salesforce.com/s/articleView?id=data.c360_a_d360_profile_billing_considerations.htm\&type=5) will be using the one you go with. You cannot use one type of billing for Marketing Cloud Next processing, and another for Agentforce 360 or Tableau Next. So an informed choice needs you to be aware of all the Data 360 use cases planned for the contract period.
-
-The table lists everything that differs between the three models:
+You have to choose between Flex alone, Profiles and Enterprise Profiles - [your whole org](https://help.salesforce.com/s/articleView?id=data.c360_a_d360_profile_billing_considerations.htm\&type=5) will be using the one you go with. You cannot use one type of billing for Marketing Cloud Next (MCN) processing, and another for Agentforce 360 or Tableau Next. So an informed choice needs you to be aware of all the Data 360 use cases planned for the contract period.
 
 | Billing Item                                 | Flex           | Profiles                                        | Enterprise Profiles                             |
 | -------------------------------------------- | -------------- | ----------------------------------------------- | ----------------------------------------------- |
@@ -127,11 +129,15 @@ The table lists everything that differs between the three models:
 | Included Flex Credits                        | None           | 1 per profile a year                            | 2 per profile a year                            |
 | Data Masking, Ad Audiences                   | Add-ons        | Add-ons                                         | Listed as included                              |
 
-*Flex Credits per million rows at the Base tier of the rate card updated on 3 November 2026. List prices from the pricing page and limits from Help, as of 27 November 2026.*
+*Everything that differs between the three models. Flex Credits per million rows at the Base tier of the rate card updated on 3 November 2026. List prices from the pricing page and limits from Help, as of 27 November 2026.*
 
-Every Free above comes with a limit, and each limit can change what you planned to build. Segments, calculated insights and batch transforms have [hard limits](https://help.salesforce.com/s/articleView?id=data.c360_a_limits_and_guidelines_d360_profiles.htm\&type=5). Once you reach one, you buy more from your Account Executive: segments in blocks of 10, insights and batch transforms in blocks of 2. Deactivated segments don't count. Streaming insights aren't limited at all (they bill the Streaming Pipeline), and a real-time segment keeps billing the Real-Time Pipeline for the events it processes. The batch activation cap is the only soft limit, and Help doesn't say what happens above it.
+Every Free above comes with a limit, and each limit can change what you planned to build.
 
-For segments, Free covers the Segmentation line only. A segment also [runs queries](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_segmentation.htm\&type=5): the member count in the editor, every preview, and the query that builds each publish. Those bill with or without the add-on.
+Segments, calculated insights and batch transforms have [hard limits](https://help.salesforce.com/s/articleView?id=data.c360_a_limits_and_guidelines_d360_profiles.htm\&type=5). Once you reach one, you buy more from your Account Executive (segments in blocks of 10, insights and batch transforms in blocks of 2). Deactivated segments don't count.
+
+Streaming insights aren't limited at all (they bill the Streaming Pipeline), and a real-time segment keeps billing the Real-Time Pipeline for the events it processes. The batch activation cap is the only soft limit, and Help doesn't say what happens above it.
+
+For segments, Free covers the Segmentation line only. A segment also [runs queries](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_segmentation.htm\&type=5) (the member count in the editor, every preview, and the query that builds each publish), and those bill with or without the add-on.
 
 Identity resolution rulesets get no number in the Profiles limits table. That leaves the general Data 360 limit of [5 rulesets per primary DMO per data space](https://help.salesforce.com/s/articleView?id=data.c360_a_limits_and_guidelines.htm\&type=5), a hard one.
 
@@ -139,11 +145,13 @@ The limits cover the home org and its Data Cloud One companion orgs together - s
 
 > **Note: You Should Know**
 >
-> The pricing page lists the Data Masking and Ad Audiences add-ons on the Enterprise Profiles card. But Help's [Data 360 Editions and Licenses](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm\&type=5) still lists Data Masking as a separate add-on from your Account Executive. Check your Order Form before you design masking into a solution. Then check the org too. I've seen an add-on confirmed on the contract and still not provisioned.
+> The pricing page lists the Data Masking and Ad Audiences add-ons on the Enterprise Profiles card. But Help's [Data 360 Editions and Licenses](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm\&type=5) still lists Data Masking as a separate add-on from your Account Executive.
+>
+> Check your Order Form before you design masking into a solution. Then check the org too. I've seen an add-on confirmed on the contract and still not provisioned.
 
 ### Data 360 Billable Profiles
 
-**The profile count includes more than your customers.**
+**Your billable profiles are your known unified profiles, 4% of the anonymous ones, and every Profile record no ruleset unifies.**
 
 In a data space with an active ruleset, your [billable profiles](https://help.salesforce.com/s/articleView?id=data.c360_a_d360_profiles_billable_profile_calcs.htm\&type=5) are the sum of three numbers:
 
@@ -159,15 +167,25 @@ Every profile above your entitlement is charged at your overage rate from your O
 
 Check any sizing against that formula before it turns into a quote that costs much more than it should. I've seen a quick estimate add anonymous profiles at full weight - that counts each of them 25 times over. In the example above, that mistake turns 590,000 profiles into 1.55 million.
 
-Every active ruleset adds its unified profiles to the count. An extra ruleset looks free on a Profiles licence, as it burns no credits. It isn't. Put a second ruleset over the same 500,000 customers and they count twice. A ruleset you run only by hand counts as well. Deleting it takes its profiles out of the count. Delete a test ruleset as soon as you finish with it, and question every extra one.
+Every active ruleset adds its unified profiles to the count. An extra ruleset looks free on a Profiles licence (it burns no credits). It isn't.
 
-The third number, the records you map to a Profile DMO outside your rulesets, is the one that grows unnoticed. A staging or test source mapped to a Profile DMO counts in full. The same goes for any object you map to a Profile DMO but leave out of the ruleset. If your CRM data is in Data 360, check Account and Lead first. Data space filters don't lower the count. A DLO counts with all its records, however few of them a data space shows. A ruleset filter does: the records it keeps out of unification don't count at all. If a ruleset over 1 million contacts filters out 200,000 business accounts and unifies the rest into 700,000 known profiles, you are billed for 700,000. A DLO stays out if you leave it unmapped or map it to a DMO of another category.
+Put a second ruleset over the same 500,000 customers and they count twice. A ruleset you run only by hand counts as well, and deleting it takes its profiles out of the count.
+
+Delete a test ruleset as soon as you finish with it, and question every extra one.
+
+The third number, the records you map to a Profile DMO outside your rulesets, is the one that grows unnoticed. A staging or test source mapped to a Profile DMO counts in full. The same goes for any object you map to a Profile DMO but leave out of the ruleset. If your CRM data is in Data 360, check Account and Lead first.
+
+A DLO counts with all its records, however few of them a data space shows. Data space filters don't lower the count.
+
+A ruleset filter does - the records it keeps out of unification don't count at all. If a ruleset over 1 million contacts filters out 200,000 business accounts and unifies the rest into 700,000 known profiles, you are billed for 700,000.
+
+A DLO stays out if you leave it unmapped or map it to a DMO of another category.
 
 > **Note: You Should Know**
 >
-> Decide the categories when you map, because you can change a DMO from Profile to Other only while no segment or activation uses it. Fixing a wrong category after go-live means deleting those segments and activations first.
+> You can change a DMO from Profile to Other only while no segment or activation uses it. Fixing a wrong category after go-live means deleting those segments and activations first. Decide the categories when you map.
 
-The profile entitlement covers the [whole cluster](https://help.salesforce.com/s/articleView?id=data.c360_a_licenses_billing_limits.htm\&type=5) (every sandbox of your home org included), so each sandbox's profiles are added to production's count at 80%. But segments, insights and transforms work the other way - each sandbox counts its own against a copy of the home org's limits.
+The profile entitlement covers the [whole cluster](https://help.salesforce.com/s/articleView?id=data.c360_a_licenses_billing_limits.htm\&type=5) (every sandbox of your home org included), and each sandbox's profiles are added to production's count at 80%. But segments, insights and transforms work the other way - each sandbox counts its own against a copy of the home org's limits.
 
 The two models bill a sandbox for different things:
 
@@ -178,19 +196,25 @@ Keep lower environments on Developer or Partial Copy sandboxes with a small, rep
 
 > **Note: You Should Know**
 >
-> Don't look for the count in Digital Wallet - it doesn't show profile licence usage (yet?). Take the known and anonymous unified profiles from the Identity Resolution Summary of each active ruleset. That covers only the first two numbers. The third needs a record count of every DLO mapped to a Profile DMO outside your rulesets, and it's the one most likely to surprise you.
+> Don't look for the count in Digital Wallet - it doesn't show profile licence usage (yet?). Take the known and anonymous unified profiles from the Identity Resolution Summary of each active ruleset. That covers only the first two numbers.
+>
+> The third needs a record count of every DLO mapped to a Profile DMO outside your rulesets, and it's the one most likely to surprise you.
 
 ### Included Flex Credits
 
-**Profiles add-ons come with Flex Credits for what they don't cover, such as streaming, real-time and queries.**
+Profiles add-ons come with Flex Credits for what they don't cover, like streaming, real-time and queries.
 
 Standard Profiles comes with [1 Flex Credit per profile a year](https://www.salesforce.com/data/pricing/) and Enterprise Profiles with 2. You can (of course) buy more with the Flex Credits SKU. A million profiles bring a million Flex Credits a year (worth USD 5,000 at list).
 
-At 3,500 credits per million rows, 1 million credits cover about 286 million streamed rows a year, or 24 million a month, so for streaming that goes a long way. That holds as long as nothing else draws on them. A real-time data graph changes that. At 250,000 credits per million, the same credits cover about 4 million events and API calls in the real-time layer for the whole year. Send 5 million web events a month through a real-time data graph, and you burn over a million credits in that month alone, even after the tiers.
+At 3,500 credits per million rows, 1 million credits cover about 286 million streamed rows a year, or 24 million a month. For streaming, that goes a long way - as long as nothing else draws on them.
 
-Queries draw on the same credits, and nothing in the add-on covers them. Segment previews, flow lookups, send-time reads and report views all bill 3 credits per million rows processed. That looks cheap, but a query can process far more rows than it returns. If one flow lookup on a large object costs 10 credits, a flow that runs it for 100,000 customers burns the whole million.
+And on a real-time data graph? At 250,000 credits per million, the same credits cover about 4 million events and API calls in the real-time layer for the whole year. Send 5 million web events a month through a real-time data graph, and you burn over a million credits in that month alone, even after the tiers.
 
-They are also ordinary Flex Credits - the same pool [pays for](https://www.salesforce.com/data/pricing/) Data 360 and Agentforce 360, so plan them for both. [Set up credit alerts on the Flex Credits card](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/#credit-thresholds-for-specific-cards) on the first day of a Profiles contract.
+Queries draw on the same credits, and nothing in the add-on covers them. Segment previews, flow lookups, send-time reads and report views all bill 3 credits per million rows processed. That looks cheap, but a query can process far more rows than it returns.
+
+If one flow lookup on a large object costs 10 credits, a flow that runs it for 100,000 customers burns the whole million.
+
+They are also ordinary Flex Credits - the same pool [pays for](https://www.salesforce.com/data/pricing/) Data 360 and Agentforce 360. Plan them for both, and [set up credit alerts on the Flex Credits card](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/#credit-thresholds-for-specific-cards) on the first day of a Profiles contract.
 
 ### Data 360 Profiles Break-Even Calculations
 
@@ -212,7 +236,7 @@ The add-on pays off once the batch processing it stops metering would burn more 
 
 #### Break-Even at the Profiles Limits
 
-Is your batch processing worth that much? The add-on's own limits give the range, and the table sets its yearly price against what the processing it covers would cost on Flex, with every limit in use and with half of them:
+Is your batch processing worth that much? The add-on's own limits give the range - its yearly price against what the processing it covers would cost on Flex, with every limit in use and with half of them.
 
 | A Year at List Prices                                                                                               | 100,000 Profiles          | 1,000,000 Profiles          | 10,000,000 Profiles         |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------- | --------------------------- | --------------------------- |
@@ -227,13 +251,13 @@ Is your batch processing worth that much? The add-on's own limits give the range
 
 Standard Profiles wins with its limits in use, up to about a million profiles, and loses at half of them. Enterprise Profiles wins at every size with its limits in use, and on a small base even at half of them.
 
-The gap narrows as the base grows, because the profile price stays the same for every profile at list, while Flex gets cheaper per row when your monthly volume grows. That is why a large base favours Flex.
+The profile price stays the same for every profile at list, but Flex gets cheaper per row when your monthly volume grows. That is why the gap narrows as the base grows, and why a large base favours Flex.
 
 Those figures count the profiles and the engagement records each publish reads. A publish bills the profiles and every engagement record inside the [lookback window](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_segmentation.htm\&type=5).
 
 #### Break-Even for an Example Workload
 
-The table above prices the limits at three sizes of base. This example takes one base, 100,000 billable profiles on standard Profiles, and changes one thing at a time. First, where the Flex cost comes from, with everything run daily and every segment publish reading 30 rows per profile:
+The table above prices the limits at three sizes of base. This example takes one base, 100,000 billable profiles on standard Profiles, and changes one thing at a time, starting with where the Flex cost comes from (everything run daily, every segment publish reading 30 rows per profile).
 
 | Billing Item              | What Runs                               | Flex Credits a Month | Flex a Year    |
 | ------------------------- | --------------------------------------- | -------------------- | -------------- |
@@ -246,7 +270,7 @@ The table above prices the limits at three sizes of base. This example takes one
 
 *At list prices, with the monthly Flex tiers applied. Profiles for the same base costs USD 23,500 a year (its price minus the included Flex Credits).*
 
-Segments make up 84% of that bill, so the second table changes only them: how often they are published, and how many rows each publish reads per profile.
+The second table changes only the segments (84% of that bill) - how often they are published, and how many rows each publish reads per profile.
 
 | Segments Published | 10 Rows per Profile  | 30 Rows per Profile      | 100 Rows per Profile      |
 | ------------------ | -------------------- | ------------------------ | ------------------------- |
@@ -256,11 +280,11 @@ Segments make up 84% of that bill, so the second table changes only them: how of
 
 *Flex a year for the whole workload at list prices, against USD 23,500 for Profiles. Rows per profile are what one publish reads for each profile: the profile itself and its engagement records in the lookback window. Insights, transforms, identity resolution and activation stay as in the first table.*
 
-Weekly publishing never pays for Profiles here. Daily publishing does once a publish reads about 20 rows per profile, and the lookback window decides that number.
+Daily publishing pays for Profiles once a publish reads about 20 rows per profile, and the lookback window decides that number. Weekly publishing never does here.
 
 Identity resolution rarely pays for the add-on on its own. After the first run, a ruleset counts only new or modified source profiles, at 0.075 credits each on the Base tier. The break-even of 3.9 credits a month is 52 of them per customer. With one source record per customer, that record would have to change almost twice a day.
 
-That changes with the number of sources, as a customer who arrives from five systems is five source profiles, and each one counts again whenever it changes. If all five change twice a week, identity resolution alone comes to about 3.3 credits per customer a month - close to the break-even. Profiles counts that customer once, as one unified profile, as long as your ruleset unifies the five. So many sources for a small pool of customers move the answer towards Profiles.
+But a customer who arrives from five systems is five source profiles, and each one counts again whenever it changes. If all five change twice a week, identity resolution alone comes to about 3.3 credits per customer a month - close to the break-even. Profiles counts that customer once (as one unified profile), as long as your ruleset unifies the five. So many sources for a small pool of customers move the answer towards Profiles.
 
 Even a full rerun after a ruleset change costs little on Flex. For a million customers with three source profiles each, it takes 225,000 credits, about USD 1,125 - under 0.5% of a year of Profiles for the same customers.
 
@@ -274,7 +298,7 @@ Your workload will differ - run your own numbers. Salesforce's [pricing calculat
 
 Flex alone fits if your base is large or your data arrives prepared. With a large base, the price per profile adds up fast and Flex gets cheaper per row. And if your sources already deliver clean, joined data, the batch processing Profiles would cover stays small.
 
-It also fits every org whose Data 360 usage is mostly something the add-on doesn't cover: streaming and real-time, queries, zero-copy, or unstructured data for Agentforce 360. Profiles would bill you per profile and change none of that.
+It also fits every org whose Data 360 usage is mostly something the add-on doesn't cover (streaming and real-time, queries, zero-copy, or unstructured data for Agentforce 360). Profiles would bill you per profile and change none of that.
 
 The more profiles you have in your sandboxes, the better value you might get from Flex. A full CI/CD pipeline means several sandboxes, and each one [adds 80% of the profiles it holds](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-billable-profiles) to a Profiles bill. A single Full Copy sandbox brings your whole CRM and can add up to 80% of your production profiles on its own. On Flex, a sandbox bills only the processing it runs.
 
@@ -284,9 +308,11 @@ Profiles fits a smaller base whose segments, insights and activations run often.
 
 It also fits a small pool of customers fed by many sources. Flex bills identity resolution [per source record](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#break-even-for-an-example-workload), and Profiles counts the unified customer once.
 
-It also buys some predictability, as a fixed price per profile makes that part of your budget follow your billable profile count (something finance can forecast). Rows processed are much harder to predict, especially in the first year. And some of them stay on your bill. In Marketing Cloud Next, every flow lookup on a DMO and every send-time read is a [query that Profiles doesn't cover](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next).
+A fixed price per profile also buys some predictability - that part of your budget follows your billable profile count (something finance can forecast). Rows processed are much harder to predict, especially in the first year. And some of them stay on your bill. In Marketing Cloud Next, every flow lookup on a DMO and every send-time read is a [query that Profiles doesn't cover](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next).
 
-Go for Enterprise Profiles if the standard limits get tight. For 75% more per profile, you get 5 times the segments, 4 times the calculated insights and batch transforms, and twice the included Flex Credits. The pricing page also lists the Data Masking and Ad Audiences add-ons. If you need only a few more segments or insights, blocks of them on the standard tier may cost less - ask your Account Executive for both quotes.
+Go for Enterprise Profiles if the standard limits get tight. For 75% more per profile, you get 5 times the segments, 4 times the calculated insights and batch transforms, and twice the included Flex Credits. The pricing page also lists the Data Masking and Ad Audiences add-ons.
+
+If you need only a few more segments or insights, blocks of them on the standard tier may cost less - ask your Account Executive for both quotes.
 
 ---
 
@@ -294,19 +320,25 @@ Go for Enterprise Profiles if the standard limits get tight. For 75% more per pr
 
 **Data Services uses a different rate card, with different usage types. The same workload can cost more or less after a move to Flex, depending on which parts of the platform you use the most.**
 
-Both cards follow the same formula and differ in their usage types. The Data Services card bills over 20 of them, one per feature, such as Batch Data Pipeline, Batch Profile Unification or Streaming Calculated Insights. The Flex Credits card groups the same processing into 11 usage types, and most of them cover several of the old lines at one rate.
+Both cards follow the same formula and differ in their usage types. The Data Services card bills over 20 of them, one per feature, like Batch Data Pipeline, Batch Profile Unification or Streaming Calculated Insights. The Flex Credits card groups the same processing into 11 usage types, and most of them cover several of the old lines at one rate.
 
 ### Who Gets Which Credit Card
 
-If you bought credits before 24 February 2026, your org consumes [Data Services credits](https://help.salesforce.com/s/articleView?id=data.c360_a_data_usage_types.htm\&type=5). Orgs buying or renewing after that date can have either card - your Order Form or Digital Wallet tells you which. There is no forced migration (but Salesforce will gladly move you towards Flex). A Data Services customer can stay on that card at renewal (for now). Moving to Flex Credits or to the Profiles add-on means [swapping all existing Data Services credits](https://www.salesforce.com/data/pricing/).
+If you bought credits before 24 February 2026, your org consumes [Data Services credits](https://help.salesforce.com/s/articleView?id=data.c360_a_data_usage_types.htm\&type=5). Orgs buying or renewing after that date can have either card - your Order Form or Digital Wallet tells you which.
 
-An older contract can show both cards in Digital Wallet. For example, its Data Services card pays for all Data 360 usage (Marketing Cloud Next included), and its newer Flex Credits card pays for Agentforce 360. With both cards on one contract, [Data Services credits are consumed first](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm\&type=5) for Data 360 usage. Once they run out, you pay Data Services overage. Flex Credits take over only if your contract has a SKU linking the two cards. To see which card pays for your data, open View Consumption Details on each card and look for the Data 360 usage types.
+There is no forced migration (but Salesforce will gladly move you towards Flex). A Data Services customer can stay on that card at renewal (for now). Moving to Flex Credits or to the Profiles add-on means [swapping all existing Data Services credits](https://www.salesforce.com/data/pricing/).
+
+An older contract can show both cards in Digital Wallet. For example, its Data Services card pays for all Data 360 usage (Marketing Cloud Next included), and its newer Flex Credits card pays for Agentforce 360.
+
+With both cards on one contract, [Data Services credits are consumed first](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm\&type=5) for Data 360 usage. Once they run out, you pay Data Services overage. Flex Credits take over only if your contract has a SKU linking the two cards.
+
+To see which card pays for your data, open View Consumption Details on each card and look for the Data 360 usage types.
 
 ### Flex vs Data Services Rate Cards
 
-Data Services has none of the [Flex rules above](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#how-flex-credits-bill): no monthly tiers and no shared pool. It also bills what Flex leaves free - 2,000 credits per million rows for batch ingestion from external sources, and 70 for zero-copy federation. Accelerated zero-copy is the expensive kind, as its cache refresh [bills as batch ingestion](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm\&type=5) - at 2,000, not at 70. Streaming ingestion, transforms, insights and data actions each have their own rate. Ingestion from Salesforce orgs is free on both cards.
+Data Services has none of the [Flex rules above](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#how-flex-credits-bill): no monthly tiers and no shared pool. It also bills what Flex leaves free - 2,000 credits per million rows for batch ingestion from external sources, and 70 for zero-copy federation. Accelerated zero-copy is the expensive kind - its cache refresh [bills as batch ingestion](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm\&type=5), at 2,000 instead of 70.
 
-The table compares the same processing on both cards, in credits per million rows:
+Streaming ingestion, transforms, insights and data actions each have their own rate. Ingestion from Salesforce orgs is free on both cards.
 
 | Processing                            | Data Services | Flex Credits (Base)               | Change on Flex |
 | ------------------------------------- | ------------- | --------------------------------- | -------------- |
@@ -324,7 +356,11 @@ The table compares the same processing on both cards, in credits per million row
 | Queries                               | 2             | 3                                 | 1.5x           |
 | Real-time events and API calls        | 70,000        | 250,000                           | 3.6x           |
 
-These ratios compare credits only, as Salesforce no longer publishes a list price for a Data Services credit, while a Flex Credit costs USD 0.005 at list. Only your contracts can tell you what the move costs in money. If you plan to move SQL-heavy segmentation from Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) into Data 360, it lands on segmentation and batch activation, at 2.5 and 6 times the credits.
+*The same processing on both cards, in credits per million rows.*
+
+A Flex Credit costs USD 0.005 at list, but Salesforce no longer publishes a list price for a Data Services credit. So these ratios compare credits only, and only your contracts can tell you what the move costs in money.
+
+If you plan to move SQL-heavy segmentation from Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) into Data 360, it lands on segmentation and batch activation, at 2.5 and 6 times the credits.
 
 Queries look cheap at 3 credits, but they add up in places nobody plans for. Every page load of a record with a Related List Enrichment bills them. Every Data 360 report view and every send-time read in Marketing Cloud Next does too ([read more about it below](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next)).
 
@@ -343,7 +379,7 @@ Price a renewal onto Flex from the split by usage type in Digital Wallet's View 
 
 ### Flex Credits or Profiles for Marketing Cloud Next
 
-Your segments decide it. In the [example workload](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#break-even-for-an-example-workload), they are 84% of the bill that Profiles replaces.
+In the [example workload](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#break-even-for-an-example-workload), segments are 84% of the bill that Profiles replaces. Your segments decide it.
 
 - **Flex alone** if your team runs a few dozen segments, publishes them weekly, or works on a large base.
 - **Profiles** if you publish a lot or your segments read long lookbacks. On 100,000 profiles, it pays off from about 70 segment publishes a day at 30 rows per profile, or about 20 at 100 rows. A million profiles take about twice as many.
@@ -376,21 +412,32 @@ Your segments decide it. In the [example workload](https://mateuszdabrowski.pl/d
 
 Customer and consent data both have to be ingested and unified before a segment or a send can use them. Ingestion from Salesforce orgs is [free](https://help.salesforce.com/s/articleView?id=005132106\&type=1), and that [covers consent](https://help.salesforce.com/s/articleView?id=005389887\&type=1) kept in your CRM. The cost comes from external sources, streamed events and identity resolution.
 
-A data graph [creates a transform in the background](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_graphs.htm\&type=5), and a standard graph needs a full refresh every day. Each refresh bills as a transform, at 40 credits per million rows on Flex (Prep) against 400 on Data Services. A graph over 10 million rows costs 4,000 credits a day on Data Services and 400 on Flex. With Profiles, the refresh is free like any batch transform, but the graph doesn't count as one toward your batch transform limit.
+A data graph [creates a transform in the background](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_graphs.htm\&type=5), and a standard graph needs a full refresh every day. Each refresh bills as a transform, at 40 credits per million rows on Flex (Prep) against 400 on Data Services. A graph over 10 million rows costs 4,000 credits a day on Data Services and 400 on Flex.
+
+With Profiles, the refresh is free like any batch transform, but the graph doesn't count as one toward your batch transform limit.
 
 ### Sends, Flows and Reports
 
-The read side costs the same on Flex with or without Profiles. Send-time personalisation reads the data graph, flows read DMOs with Get Records, and a real-time data graph bills every event it includes. The add-on covers none of that. The tiers don't change it either - each usage type has [its own monthly counter](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#how-flex-credits-bill), so your queries reach the same tier with or without Profiles. Data Services bills the same reads at fewer credits per row (2 against 3 for queries, 800 against 3,500 for Wait Until Event), but its credits have their own price.
+The read side costs the same on Flex with or without Profiles. Send-time personalisation reads the data graph, flows read DMOs with Get Records, and a real-time data graph bills every event it includes. The add-on covers none of that.
 
-A flow lookup bills the rows Data 360 reads to find a record, not the record it returns. On a large object, that is over ten credits a run. Flows also query with no lookup on the canvas. Salesforce's [own credit tips](https://help.salesforce.com/s/articleView?id=004633782\&type=1) name two cases: the re-entry check of a flow set to After Completion or Never, and contact point selection in a segment-triggered flow.
+Each usage type has [its own monthly counter](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#how-flex-credits-bill), and your queries reach the same tier with or without Profiles - the tiers don't change it either. Data Services bills the same reads at fewer credits per row (2 against 3 for queries, 800 against 3,500 for Wait Until Event), but its credits have their own price.
+
+A flow lookup bills the rows Data 360 reads to find a record, not the record it returns. On a large object, that is over ten credits a run.
+
+Flows also query with no lookup on the canvas. Salesforce's [own credit tips](https://help.salesforce.com/s/articleView?id=004633782\&type=1) name two cases:
+
+- The re-entry check of a flow set to After Completion or Never.
+- Contact point selection in a segment-triggered flow.
 
 On both a Flex and a Profiles contract, size the Flex Credits against your send and flow volume, not your profile count.
 
-Reporting gives Flex one more win, as Tableau Next queries started by a user with an unmetered licence consume no credits [on the Flex Credits card](https://help.salesforce.com/s/articleView?id=analytics.tua_about_unmetered_usage.htm\&type=5). On Data Services, the same dashboard views bill Data Queries. The sends themselves bill message credits on their own cards, whichever Data 360 model you have.
+Tableau Next queries started by a user with an unmetered licence consume no credits [on the Flex Credits card](https://help.salesforce.com/s/articleView?id=analytics.tua_about_unmetered_usage.htm\&type=5). On Data Services, the same dashboard views bill Data Queries. Reporting gives Flex one more win.
+
+The sends themselves bill message credits on their own cards, whichever Data 360 model you have.
 
 ### Business Units
 
-Business Units add their own cost, as each one is a data space with its own rulesets, segments and insights. A customer who lives in two of them is unified twice - you pay for both runs on Flex, and for two billable profiles with Profiles.
+Business Units add their own cost - each one is a data space with its own rulesets, segments and insights. A customer who lives in two of them is unified twice - you pay for both runs on Flex, and for two billable profiles with Profiles.
 
 [Marketing Cloud Next Business Units](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/#licensing--consumption-costs)
 

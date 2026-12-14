@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-style-guide/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Query with style. Readable, bug-free code is a few shifts & spaces away.
@@ -101,7 +101,7 @@ FROM WELCOMECAMPAIGNSEGMENT AS WEL
 
 > **Note: You Should Know**
 >
-> If you want to make your Style Guide even safer, you can decide on writing all Columns and Table names in square brackets. Some of SQL's reserved keywords fail as plain names, such as `AS Key`, which stops the query with ["Incorrect syntax near the keyword 'Key'."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near). Square brackets protect you from that. The cost, however, is much more characters and less readable queries.
+> If you want to make your Style Guide even safer, you can decide on writing all Columns and Table names in square brackets. Some of SQL's reserved keywords fail as plain names, and `AS Key`, for example, stops the query with ["Incorrect syntax near the keyword 'Key'."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near). Square brackets protect you from that. The cost, however, is much more characters and less readable queries.
 >
 > ```sql title="You need to decide how hard you want to leverage the square brackets"
 > SELECT
@@ -237,7 +237,7 @@ UNION ALL SELECT 'chloe-3101', 'ORD-1199', 210.00
 
 **Align main SQL keywords to the left.**
 
-This rule focuses on writing speed. While I prefer the Vertically Aligned Space approach's aesthetics, I don't see any significant readability gains. On the other hand, writing in this style in MCE is a pain, as there is no autoformatter supporting it in Query Activity. The Format button in my [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) (a free SQL editor that runs inside your own MCE account) follows this guide, so it will not add them either. We would have to add all those additional spaces manually. It's just not worth it.
+This rule focuses on writing speed. While I prefer the Vertically Aligned Space approach's aesthetics, I don't see any significant readability gains. On the other hand, writing in this style in MCE is a pain, as there is no autoformatter supporting it in Query Activity. The Format button in my [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) (a free SQL editor that runs inside your own MCE account) follows this guide and will not add them either. We would have to add all those additional spaces manually. It's just not worth it.
 
 ```sql
 /* ✅ Left Aligned Keywords */
@@ -324,7 +324,7 @@ However, there is another place where spacing is beneficial for readability but 
 
 I try to use it whenever possible, but when there is huge imbalance in length (for example one Column requires multi-function calculation or there is a single complex `WHEN` in [`CASE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-case/)) equal spacing might make the query harder to read. Always decide which approach works best for your query from readability perspective.
 
-When you equalize aliases or `THEN` keywords, put them at the first tab stop after the longest line. With the 4-spaces indent, it is exactly where a single press of the Tab key at the end of that line takes you, so you get the alignment without counting spaces. Do the same with Table aliases in [`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) and [`JOIN`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/), but treat them as a separate group with its own longest line. The `ON` lines do not count, as they carry no alias.
+When you equalize aliases or `THEN` keywords, put them at the first tab stop after the longest line. With the 4-spaces indent, it is exactly where a single press of the Tab key at the end of that line takes you, and you get the alignment without counting spaces. Do the same with Table aliases in [`FROM`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/) and [`JOIN`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/), but treat them as a separate group with its own longest line. The `ON` lines do not count (they carry no alias).
 
 ```sql
 /* ✅ Spacing around operators plus equalizing aliases and THEN */
@@ -401,7 +401,7 @@ WHERE
     END
 ```
 
-Comments at the end of the lines follow the same rule, exception included. When two or more lines of the select list carry one, put them all at the first tab stop after the longest of those lines, so they read as one more column. If one of those lines is far longer than the rest, leave its comment one space after it, and align the others:
+Comments at the end of the lines follow the same rule, exception included. When two or more lines of the select list carry one, put them all at the first tab stop after the longest of those lines, and they read as one more column. If one of those lines is far longer than the rest, leave its comment one space after it, and align the others:
 
 ```sql
 /* ✅ Equalized comments at the end of the lines */
@@ -421,7 +421,7 @@ SELECT
 
 Within a single query, I keep the lines together, as the indentation already shows its structure. A blank line helps in two places only.
 
-The first is around [`UNION`, `UNION ALL`, `INTERSECT` and `EXCEPT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/). Each query they put together keeps its own block, so you can see at a glance where one ends and the next one starts. Rows of sample values are the exception again, as they read better as one table.
+The first is around [`UNION`, `UNION ALL`, `INTERSECT` and `EXCEPT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/). Each query they put together keeps its own block, and you can see at a glance where one ends and the next one starts. Rows of sample values are the exception again (they read better as one table).
 
 ```sql
 /* ✅ Blank lines around UNION ALL */
@@ -674,13 +674,13 @@ Comments carry the context your query needs, like the reason behind a filter. Ho
 
 **Use block comments, never line comments.**
 
-A `--` line comment looks harmless, and the syntax check passes it. However, when MCE saves your query as a Query Activity, which my [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) also does behind every run, the comment no longer ends with its line. Everything after it is commented out, down to the end of the query. What breaks depends on where the comment sits:
+A `--` line comment looks harmless, and the syntax check passes it. However, when MCE saves your query as a Query Activity (my [SQL Studio](https://mateuszdabrowski.pl/sql-studio/) also does it behind every run), the comment no longer ends with its line. Everything after it is commented out, down to the end of the query. What breaks depends on where the comment sits:
 
 1. In the middle of the query, it comments out the rest of the query, `FROM` included. The save fails with [an error about a Column](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#errors-from-line-comments) that has nothing wrong with it, like "Invalid column name 'SubscriberKey'" or "The multi-part identifier "s.SubscriberKey" could not be bound".
 2. Before `SELECT`, it comments out the whole query, and the save fails with "Cannot find table 0."
 3. At the very end, the save goes through, but the run fails [without any reason given](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#automation-failed-due-to-system-error). Pressing Enter after the comment does not help.
 
-In my tests, a comment in the middle of the query failed the same way in Automation Studio and through the API. Block comments, `/* */`, have none of these problems, so I use them everywhere, even for a quick note at the end of a line.
+In my tests, a comment in the middle of the query failed the same way in Automation Studio and through the API. Block comments, `/* */`, have none of these problems, and I use them everywhere, even for a quick note at the end of a line.
 
 ```sql
 /* ✅ Block comment */
@@ -706,7 +706,7 @@ WHERE EmailAddress NOT LIKE '%@mateuszdabrowski.pl' -- skip internal test addres
 MCE adds the `N` prefix to every text value in your query on its own. To find those values, it looks for apostrophes, and it does not skip comments. That leaves you with two traps:
 
 1. A single apostrophe in a comment, like the one in `don't`, leaves an apostrophe without a pair. The syntax check passes, but saving the query fails with an error that points you somewhere else entirely: ["Error while processing square brackets"](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#error-while-processing-square-brackets). It happens in `--` line comments as well.
-2. Apostrophes in two different comments pair up with each other across your query, so it saves and runs. However, the `N` then lands inside your text values. In my test, a query with `/* it's a test */` both above and below `SELECT TOP 1 'a' AS A` returned `aN` instead of `a`.
+2. Apostrophes in two different comments pair up with each other across your query, and the query saves and runs. However, the `N` then lands inside your text values. In my test, a query with `/* it's a test */` both above and below `SELECT TOP 1 'a' AS A` returned `aN` instead of `a`.
 
 A pair inside a single comment, like `/* Output: 'MATEUSZ' */` in my examples, is safe, as it closes before the comment ends. Still, a comment with no apostrophes is the only kind you do not have to think about.
 

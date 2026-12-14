@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-select/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Selected information on the SELECT statement in Marketing Cloud Engagement SQL
@@ -172,7 +172,7 @@ ORDER BY
 
 The query will first sort using QuizScore to find people with the most points. Next, it will apply the second sort on the date of quiz completion. As an outcome, we will have the highest scorers sorted from first to last within each high score.
 
-`TOP` limits the whole result. Need the best scorers of each quiz, or the latest order of each subscriber, instead? `TOP` cannot do that, but [`ROW_NUMBER`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number) in a subquery can.
+`TOP` limits the whole result, not each group. Need the best scorers of each quiz, or the latest order of each subscriber? `TOP` cannot do that, but [`ROW_NUMBER`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number) in a subquery can.
 
 ### TOP WITH TIES
 
@@ -222,7 +222,7 @@ With those two words added after the `TOP` clause, our query will return all row
 
 ### ORDER BY without TOP
 
-Sorted output looks tidy, so it is tempting to end every query with `ORDER BY`. In MCE, a query with `ORDER BY` but no `TOP` fails:
+Sorted output looks tidy, and it is tempting to end every query with `ORDER BY`. In MCE, a query with `ORDER BY` but no `TOP` fails:
 
 ```sql {5} title="❌ ORDER BY without TOP"
 SELECT
@@ -233,13 +233,17 @@ ORDER BY QuizScore DESC
 /* Error: The ORDER BY clause is invalid in views, inline functions, derived tables, subqueries, and common table expressions, unless TOP, OFFSET or FOR XML is also specified. */
 ```
 
-Your query has no derived table, so why the complaint? Because MCE wraps every query in one before it runs it. SQL Server accepts `ORDER BY` inside a derived table only when it decides which rows to keep, as it does with `TOP`.
+Your query has no derived table - so why the complaint? Because MCE wraps every query in one before it runs it. SQL Server accepts `ORDER BY` inside a derived table only when it decides which rows to keep (as it does with `TOP`).
 
-You do not lose anything by it. A Data Extension does not promise any order of its rows, so a sorted result would land there in no particular order anyway. Sort when you read the data instead, for example with AMPscript's `LookupOrderedRows` in an email, and keep `ORDER BY` in your queries for picking rows with `TOP`.
+A Data Extension does not promise any order of its rows, and a sorted result would land there in no particular order anyway. You do not lose anything by it.
 
-Coming from MySQL or PostgreSQL? There, `LIMIT 10` at the end of the query picks the rows. SQL Server does not know it and stops the query with ["Incorrect syntax near 'LIMIT'."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near), or near the number when `LIMIT` comes right after the table name, which SQL Server then reads as an alias. Use `TOP 10` after `SELECT` instead.
+Sort when you read the data instead, for example with AMPscript's `LookupOrderedRows` in an email, and keep `ORDER BY` in your queries for picking rows with `TOP`.
 
-You may also see `OFFSET 0 ROWS` after the `ORDER BY` suggested as a fix, as the error message itself lists `OFFSET`. It runs, and in my test, the rows even came back in that order. However, the Data Extension does not promise it, so the next run or a bigger table can return them in any order. `OFFSET` has a better use. Together with `FETCH`, it skips rows before it takes them, which `TOP` cannot do. Consolation prizes for places 4 to 10 of your quiz?
+Coming from MySQL or PostgreSQL? There, `LIMIT 10` at the end of the query picks the rows. SQL Server does not know it and stops the query with ["Incorrect syntax near 'LIMIT'."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#incorrect-syntax-near), or near the number when `LIMIT` comes right after the table name (SQL Server then reads `LIMIT` as an alias). Use `TOP 10` after `SELECT` instead.
+
+You may also see `OFFSET 0 ROWS` after the `ORDER BY` suggested as a fix (the error message itself lists `OFFSET`). It runs, and in my test, the rows even came back in that order. However, the Data Extension does not promise it, and the next run or a bigger table can return them in any order.
+
+Together with `FETCH`, `OFFSET` skips rows before it takes them - a better use, and something `TOP` cannot do. Consolation prizes for places 4 to 10 of your quiz?
 
 ```sql {8} title="Places 4 to 10 of the quiz"
 SELECT
@@ -275,7 +279,7 @@ SELECT DISTINCT
 
 In the above case, you will get a separate row for each Subscriber Key - Domain pair. It means that you might receive multiple rows with the same Subscriber Key (but each with a different Domain). And you will undoubtedly see numerous rows with the same domain (but each with a different Subscriber key).
 
-The same happens after a [`JOIN`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/), which usually adds a column that differs on every row, like the date of each open. Need one row per Subscriber Key, with the other columns taken from a row you choose, such as the latest one? `DISTINCT` cannot do that, but [`ROW_NUMBER`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number) can.
+The same happens after a [`JOIN`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/) - it usually adds a column that differs on every row, like the date of each open. Need one row per Subscriber Key, with the other columns taken from a row you choose (the latest one)? `DISTINCT` cannot do that, but [`ROW_NUMBER`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-window-functions/#row_number) can.
 
 ### DISTINCT with TOP
 

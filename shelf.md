@@ -35,7 +35,7 @@ The names, values and places of your stuff are encrypted before they are stored 
 
 A good fit if you
 
-- keep retyping or looking up the same small things: a door code, an IBAN, an address, a command or a prompt
+- keep retyping or looking up the same small things, like a door code, an IBAN, an address, a command or a prompt
 - show vouchers, passes, tickets or loyalty cards at a till or a gate
 - use more than one Apple device, and want the same stuff on all of them
 - want it encrypted on your device, with no account to create
@@ -52,7 +52,7 @@ Look elsewhere if you
 
 ### Snippets, numbers and addresses, recognised as you paste them
 
-Paste a value, and Shelf works out what it is: an email, a phone number, a link, an address, an IBAN, a date, a colour or code. Each row then shows its type's icon, so you can tell a code from an IBAN at a glance.
+Paste a value, and Shelf works out what it is (an email, a phone number, a link, an address, an IBAN, a date, a colour or code). Each row then shows its type's icon, and you can tell a code from an IBAN at a glance.
 
 - Highlights the syntax of code snippets, and shows hex, rgb and hsl values with a swatch of their colour
 - Gives IDs and prompts their own types too
@@ -68,7 +68,7 @@ How long do you scroll through old chats for a booking code? Shelf searches as y
 
 - Sorts by most used, most recent or your own order
 - Gives every folder one of 460+ icons
-- Shows or hides each folder per device, so Work stays off your personal iPhone
+- Shows or hides each folder per device - Work stays off your personal iPhone
 
 ![Shelf on iPad with the word code typed in the search field: the folders with their icons in the sidebar, and four matches from three folders - a pinned alarm code, a promo code, a booking code and a locker code](https://mateuszdabrowski.pl/img/apple/shelf/page/find.webp)
 
@@ -77,7 +77,7 @@ How long do you scroll through old chats for a booking code? Shelf searches as y
 Need your IBAN while you fill in a form? Shelf lives in the Mac's menu bar. Switch on its global shortcut, and its panel opens over whatever you are doing, with what expires soon and what you pinned at the top. Type a few letters to find anything else, and copy it without leaving the keyboard.
 
 - Saves what you just copied as new stuff, with one click
-- Hides from the Dock, so Shelf is there only when you call it
+- Hides from the Dock (Shelf is there only when you call it)
 - Keeps the full window a click away for organising, drag-and-drop ordering and CSV import and export
 
 ![The Mac's menu bar with Shelf's item open and its panel under it: a search field, a coffee voucher selected under Expiring, then a company IBAN, an alarm code shown as a hidden value, a brand colour and a promo code](https://mateuszdabrowski.pl/img/apple/shelf/page/mac.webp)
@@ -87,10 +87,10 @@ Need your IBAN while you fill in a form? Shelf lives in the Mac's menu bar. Swit
 Show a voucher, a gym pass, a train ticket or a loyalty card as the code the till or the gate expects. Shelf draws it full screen and bright, ready for the scanner.
 
 - Draws a QR code, a barcode (Code 128, Code 39, Code 93, ITF, Codabar, MSI, EAN-13, EAN-8 or UPC-E), Aztec or PDF417
-- Reads a code from a screenshot or a photo, so you do not have to type it
+- Reads a code from a screenshot or a photo - you do not have to type it
 - Scans a code, or any text you tap, with the camera on iPhone and iPad
 - Picks the kind of barcode too when you tap the number printed on a card
-- Marks a code it can't draw, such as a DataMatrix ticket, as not supported the moment you scan it, so you know to keep the original
+- Marks a code it can't draw (a DataMatrix ticket, for example) as not supported the moment you scan it - you know to keep the original
 - Does all of it on your device, and keeps no image
 
 ![A coffee voucher's QR code on an unfolded iPhone Duo, with its value and a Copy button under it, beside the list of stuff with Near Me, Expiring and Pinned](https://mateuszdabrowski.pl/img/apple/shelf/page/codes.webp)
@@ -143,7 +143,7 @@ Tap a row, and its value is on your clipboard, with a haptic tick to say so.
 
 Unfold an iPhone Duo, and your folders sit beside your stuff, as they do on iPad.
 
-- Opens a code or a value in the folders' place, so the list stays next to it and the next voucher is one tap away
+- Opens a code or a value in the folders' place - the list stays next to it, and the next voucher is one tap away
 - Keeps the folder strip above the list when closed, with its buttons along the edge, in reach of the hand that holds that side
 
 ### Encrypted Before It Leaves Your Hands
@@ -158,7 +158,7 @@ Your stuff is yours, in a format you can leave with. Import a CSV to get started
 
 **What can I keep in Shelf?**
 
-The small things you keep retyping or showing: door codes, addresses, IBANs, promo codes, the command or prompt you paste again and again, and vouchers, passes and tickets as QR codes or barcodes. Paste anything, and Shelf recognises what it is.
+The small things you keep retyping or showing, like door codes, addresses, IBANs, promo codes, the command or prompt you paste again and again, and vouchers, passes and tickets as QR codes or barcodes. Paste anything, and Shelf recognises what it is.
 
 **Which devices does Shelf run on, and is it a subscription?**
 
@@ -194,7 +194,7 @@ A widget shows your stuff on the Home Screen, outside the app and its lock. So t
 
 **Can I copy from my Apple Watch?**
 
-No - watchOS has no clipboard for apps to write to. The Watch app is for reading and showing: browse your folders, search, open a value to read it, or show a code to scan. Copying happens on iPhone, iPad and Mac.
+No - watchOS has no clipboard for apps to write to. The Watch app is for reading and showing (browse your folders, search, open a value to read it, or show a code to scan). Copying happens on iPhone, iPad and Mac.
 
 ## Get Shelf
 

@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-14  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Take control over dates with built-in SQL functions. Let the query do the job.
@@ -217,7 +217,7 @@ FROM Ent._Subscribers
 WHERE DATEDIFF(DAY, DateJoined, GETDATE()) = 30
 ```
 
-`DATEDIFF` counts the midnights between the two dates, so the time of day does not matter here. For anniversaries, count years instead of days, as a year that includes 29 February has 366 of them. The [anniversary recipe](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#birthdays-and-anniversaries) below does that.
+`DATEDIFF` counts the midnights between the two dates, and the time of day does not matter here. For anniversaries, count years instead of days - a year that includes 29 February has 366 of them. The [anniversary recipe](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#birthdays-and-anniversaries) below does that.
 
 > **Note: You Should Know**
 >
@@ -257,7 +257,7 @@ Depending on the use case, it might be good or bad, so be sure to select the cor
 
 > **Note: You Should Know**
 >
-> There is a limit to how big the difference can be. If you go down to the `SECOND` [date part](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#date-parts), the query's maximum time difference is 68 years, 19 days, 3 hours, 14 minutes and 7 seconds. It shouldn't be an issue in MCE for most use cases. When it is, the run fails [without a reason](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#automation-failed-due-to-system-error), so switch to `DATEDIFF_BIG`, which takes the same arguments and returns a `BIGINT`.
+> There is a limit to how big the difference can be. If you go down to the `SECOND` [date part](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#date-parts), the query's maximum time difference is 68 years, 19 days, 3 hours, 14 minutes and 7 seconds. It shouldn't be an issue in MCE for most use cases. When it is, the run fails [without a reason](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#automation-failed-due-to-system-error). Switch to `DATEDIFF_BIG` - it takes the same arguments and returns a `BIGINT`.
 
 If the date field is nullable, be sure to use [`COALESCE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#coalesce) or add a [`NULL` checking condition](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions/#null).
 
@@ -446,11 +446,11 @@ You can find the complete list of custom date format specifiers on [Microsoft .N
 
 ## Date Recipes
 
-The functions above are the building blocks. Below, you will find how to combine them for the date questions that come up most often in MCE.
+Below, you will find how to combine the functions above (the building blocks) for the date questions that come up most often in MCE.
 
 ### Today and Yesterday
 
-`GETDATE` returns the current date and time, so `DATEADD(DAY, -1, GETDATE())` gives you the last 24 hours, not yesterday. Run it at 9\:00, and it skips the opens from yesterday morning while it includes the ones from this morning. Cut the time off with [`CONVERT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#convert) to `DATE`, and the boundaries fall on midnight:
+`GETDATE` returns the current date and time, and `DATEADD(DAY, -1, GETDATE())` gives you the last 24 hours, not yesterday. Run it at 9\:00, and it skips the opens from yesterday morning but includes the ones from this morning. Cut the time off with [`CONVERT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#convert) to `DATE`, and the boundaries fall on midnight:
 
 ```sql {5-7} title="Opens from yesterday"
 SELECT
@@ -464,13 +464,13 @@ WHERE
 
 For today, keep only `EventDate >= CONVERT(DATE, GETDATE())`.
 
-The range starts with `>=` and ends with `<` on the next midnight. It catches every moment of the last day, while `BETWEEN` with `23:59:59` at the end would miss an open at 23\:59\:59.500. The same pattern works for any period, as you will see in a moment.
+The range starts with `>=` and ends with `<` on the next midnight. It catches every moment of the last day, but `BETWEEN` with `23:59:59` at the end would miss an open at 23\:59\:59.500. The same pattern works for any period - you will see it again in a moment.
 
 The midnight here is the server's, in Central Standard Time without Daylight Saving Time. For subscribers in Poland, the server's yesterday runs from 7\:00 to 7\:00 their time in winter, and from 8\:00 in summer. If your report must follow their calendar, convert the dates first with [`AT TIME ZONE`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#at-time-zone-vs-todatetimeoffset).
 
 ### Last Full Month
 
-Monthly reports need the previous calendar month, whichever day the automation runs. SQL Server 2022 added `DATETRUNC`, which cuts a date down to the start of its month (or any other [date part](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#date-parts)), and it works in MCE:
+Monthly reports need the previous calendar month, whichever day the automation runs. SQL Server 2022 added `DATETRUNC` (it cuts a date down to the start of its month, or any other [date part](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#date-parts)), and it works in MCE:
 
 ```sql {5-7} title="Opens from the last full month"
 SELECT
@@ -482,7 +482,7 @@ WHERE
     AND EventDate < DATETRUNC(MONTH, GETDATE())
 ```
 
-Run it on 14 October, and it returns the opens from 1 to 30 September. For the last 12 full months, change `-1` to `-12`. Data Views keep only [six months of data](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#data-views-basics), so a report that long needs your own copy of the events.
+Run it on 14 October, and it returns the opens from 1 to 30 September. For the last 12 full months, change `-1` to `-12`. Data Views keep only [six months of data](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#data-views-basics), and a report that long needs your own copy of the events.
 
 ### Birthdays and Anniversaries
 
@@ -496,7 +496,7 @@ FROM Customers
 WHERE DATEADD(YEAR, DATEDIFF(YEAR, BirthDate, GETDATE()), BirthDate) = CONVERT(DATE, GETDATE())
 ```
 
-`DATEDIFF` counts the calendar years between the birth date and today, and `DATEADD` adds them back, which lands on this year's birthday. It also takes care of 29 February. In other years, `DATEADD` moves it to 28 February, as it [falls back to the last day of a shorter month](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#dateadd), so those customers get their email on 28 February.
+`DATEDIFF` counts the calendar years between the birth date and today, and `DATEADD` adds them back - that lands on this year's birthday. It also takes care of 29 February. In other years, `DATEADD` moves it to 28 February (it [falls back to the last day of a shorter month](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#dateadd)), and those customers get their email on 28 February.
 
 The same pattern sends subscription anniversaries from [`_Subscribers`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_subscribers):
 
@@ -510,11 +510,11 @@ WHERE
     AND DATEDIFF(YEAR, DateJoined, GETDATE()) > 0
 ```
 
-`DateJoined` has a time, so `CONVERT` cuts it off before the comparison. The second condition skips everyone who joined today, as zero years after today is still today.
+`DateJoined` has a time, and `CONVERT` cuts it off before the comparison. The second condition skips everyone who joined today - zero years after today is still today.
 
 ### Unix Timestamps
 
-Apps and web forms often send dates as Unix timestamps: the number of seconds since midnight on 1 January 1970 in UTC, such as `1791936000`. [`DATEADD`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#dateadd) turns them into a date:
+Apps and web forms often send dates as Unix timestamps, the number of seconds since midnight on 1 January 1970 in UTC (like `1791936000`). [`DATEADD`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#dateadd) turns them into a date:
 
 ```sql {3} title="Unix timestamps as dates"
 SELECT
@@ -538,11 +538,11 @@ FROM AppEvents
 /* CreatedAtMs: 1791936000123, Output: 2026-10-14 00:00:00.123 */
 ```
 
-Both outputs are in UTC. To compare them with MCE dates, subtract six hours with `DATEADD(HOUR, -6, ...)`, as the server stays at UTC-6 all year. Going the other way, `DATEDIFF(SECOND, '1970-01-01', GETUTCDATE())` returns the current Unix timestamp. For milliseconds, use `DATEDIFF_BIG`, as their number does not fit the `INT` of `DATEDIFF` either.
+To compare the outputs (both in UTC) with MCE dates, subtract six hours with `DATEADD(HOUR, -6, ...)` - the server stays at UTC-6 all year. Going the other way, `DATEDIFF(SECOND, '1970-01-01', GETUTCDATE())` returns the current Unix timestamp. For milliseconds, use `DATEDIFF_BIG` (their number does not fit the `INT` of `DATEDIFF` either).
 
 ### ISO 8601 for APIs
 
-APIs and data warehouses often expect dates as ISO 8601 text in UTC, such as `2026-10-14T09:05:07.123Z`. Build it with [`FORMAT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#custom-date-formats). `T` and `Z` are not format specifiers, so `FORMAT` copies them as they are. MCE dates are in UTC-6, so add six hours before the `Z` claims UTC:
+APIs and data warehouses often expect dates as ISO 8601 text in UTC (like `2026-10-14T09:05:07.123Z`). Build it with [`FORMAT`](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-date-functions/#custom-date-formats). `T` and `Z` are not format specifiers, and `FORMAT` copies them as they are. MCE dates are in UTC-6 - add six hours before the `Z` claims UTC:
 
 ```sql {3} title="Open dates for an API"
 SELECT
@@ -551,4 +551,4 @@ SELECT
 FROM _Open
 ```
 
-`FORMAT` calls .NET for every row, which makes it slow on a large Data View. `CONCAT(CONVERT(VARCHAR(23), DATEADD(HOUR, 6, EventDate), 126), 'Z')` gives the same text faster, with one catch: [style 126](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#convert-date-style-codes) drops `.000` when the milliseconds are zero, so the length of the output varies. Use it when the receiving system accepts both forms.
+`FORMAT` calls .NET for every row, and that makes it slow on a large Data View. `CONCAT(CONVERT(VARCHAR(23), DATEADD(HOUR, 6, EventDate), 126), 'Z')` gives the same text faster, with one catch - [style 126](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-conversion-functions/#convert-date-style-codes) drops `.000` when the milliseconds are zero, and the length of the output varies. Use it when the receiving system accepts both forms.

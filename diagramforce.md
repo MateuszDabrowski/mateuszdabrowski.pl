@@ -75,7 +75,7 @@ Document team hierarchy, roles, and responsibilities.
 
 ### Import a Salesforce Flow as an editable diagram
 
-Load the Flow, by file or by paste, and Diagramforce draws it from the org's own metadata, laid out the way Flow Builder had it. Each card keeps the detail behind it, such as the fields a Create or Update writes.
+Load the Flow, by file or by paste, and Diagramforce draws it from the org's own metadata, laid out the way Flow Builder had it. Each card keeps the detail behind it, like the fields a Create or Update writes.
 
 - Takes the Flow's `.flow-meta.xml` source file or its Tooling API response, and detects the format itself
 - Draws your objects as a data model from one pasted query result, and your Data 360 data model objects from one REST response
@@ -84,7 +84,7 @@ Load the Flow, by file or by paste, and Diagramforce draws it from the org's own
 - Does the same for Data 360 mappings, a data graph, a context definition and the role hierarchy
 - Maps your Agentforce agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call
 - Draws a timeline in hours of when a new Data 360 record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through
-- Converts the metadata in your browser, so **everything stays on your machine**
+- Converts the metadata in your browser - **everything stays on your machine**
 - Takes anything else through an LLM (the [Claude plugin or the LLM Spec](https://mateuszdabrowski.pl/diagramforce/#claude-plugin) maps it to one of the diagram types)
 
 The Flow at the top of this page comes from my [Data 360 Credit Consumption Alerts](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/) article, where you can open it in Diagramforce yourself.
@@ -99,7 +99,7 @@ Where does this field come from, and what breaks if I change it? A Data Mapping 
 
 - Every link carries its mapping type, from Standard and Formula to Calculated Insight, and can hold its expression
 - Templates for the Salesforce CRM Contact mapping and the Marketing Cloud Next email, push and SMS mappings
-- Works for any other pipeline too, such as an ETL job or a set of SQL views
+- Works for any other pipeline too, like an ETL job or a set of SQL views
 
 ![A Data 360 mapping of the Salesforce CRM Contact from its top: the source object, the Contact_Home Data Lake Object and the Individual, Contact Point Email and Contact Point Phone Data Model Objects, joined field by field](https://mateuszdabrowski.pl/img/apps/diagramforce/mapping.webp)
 
@@ -107,7 +107,7 @@ Where does this field come from, and what breaks if I change it? A Data Mapping 
 
 Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. That works on a SQL query or a Data 360 calculated insight too, because Diagramforce draws either one as a mapping. You get a card per table with the columns the query reads, each result column traced to the columns it comes from, and a Venn of the rows the joins return.
 
-In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return: every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.
+In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return - every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.
 
 ![A calculated insight drawn as a mapping: the Individual, Sales Order and Sales Order Product objects on the left, the Customer Value by Channel insight with its dimensions and measures in the middle, and a Venn of the two joins on the right, with the two LEFT JOINs and their conditions printed under it. The pointer is on Days to First Order, and its path lights the created date of the Individual and of the Sales Order while every other field is dimmed](https://mateuszdabrowski.pl/img/apps/diagramforce/lineage.webp)
 
@@ -156,10 +156,10 @@ Your diagrams save to your browser, or to your own Google Drive with a version h
 
 ### A Claude plugin that draws diagrams from your org
 
-With the Diagramforce plugin, Claude draws the diagram for you. The plugin validates every diagram before it hands it over, so it opens intact.
+With the Diagramforce plugin, Claude draws the diagram for you. The plugin validates every diagram before it hands it over. It opens intact.
 
 - Draws from a description, a screenshot, a whiteboard photo, or draw\.io or Mermaid source
-- Reads your org through the Salesforce CLI on your machine: Flows, objects, Agentforce agents, Data 360 mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline
+- Reads your org through the Salesforce CLI on your machine (Flows, objects, Agentforce agents, Data 360 mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline)
 - Renders a diagram to PNG, WEBP or SVG in a headless browser, ready for your documentation
 - Hands back an embed code for the page you are writing, when you ask for one
 
@@ -178,7 +178,7 @@ My SQL editor for Marketing Cloud Engagement opens a query in Diagramforce as a 
 ![Slot app icon](https://mateuszdabrowski.pl/img/apple/slot/Slot_light.webp)[Slot](https://mateuszdabrowski.pl/slot/)
 My Mac app for your Google and Microsoft accounts offers Diagramforce as an add-on for each account, with its own diagrams and its own Google Drive connection.
 
-The diagrams in my articles also come with an Open in Diagramforce button, so you can take any of them as the starting point for your own.
+The diagrams in my articles also come with an Open in Diagramforce button. Take any of them as the starting point for your own.
 
 ### Nothing Reaches Me
 
@@ -208,7 +208,7 @@ Diagram: free with no account, import from a Salesforce org and real-time co-edi
 | Source code              | Open, under the EUPL 1.2                                                                                                                                                                        | Open, under Apache 2.0                              | Not published                                          |
 
 - **Pick Diagramforce** if your diagrams are about Salesforce. It draws Flows, objects, Agentforce agents and Data 360 mappings from your org's metadata, and it is free with no account.
-- **Pick draw\.io** if you need a free, general editor inside the tools your team already uses, such as Confluence, Jira, Google Drive or VS Code.
+- **Pick draw\.io** if you need a free, general editor inside the tools your team already uses, like Confluence, Jira, Google Drive or VS Code.
 - **Pick Lucidchart** if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.
 
 ## Frequently asked questions
@@ -227,7 +227,7 @@ Yes. Load the Flow's `.flow-meta.xml` file or its Tooling API response, or the m
 
 **Where are my diagrams stored?**
 
-In your browser's storage, until you connect your own Google Drive. A browser can clear a site's storage after a few weeks without a visit, so **save a diagram you care about as a file, or connect Drive**. Diagramforce marks a diagram that lives only on your device.
+In your browser's storage, until you connect your own Google Drive. A browser can clear a site's storage after a few weeks without a visit. **Save a diagram you care about as a file, or connect Drive**. Diagramforce marks a diagram that lives only on your device.
 
 **Can two people edit a diagram at the same time?**
 
@@ -235,7 +235,7 @@ No, not at the same time. A Google Drive link shares the live file with the peop
 
 **Can I embed a diagram in Confluence, Notion or my own site?**
 
-Yes. Share copies an embed code - a read-only view that shows the diagram alone, fitted to its frame, with a way to open it in Diagramforce. Nothing is uploaded, as the diagram travels inside the code. A diagram you share publicly from Google Drive can get a live embed, which always shows the latest version.
+Yes. Share copies an embed code - a read-only view that shows the diagram alone, fitted to its frame, with a way to open it in Diagramforce. Nothing is uploaded - the diagram travels inside the code. A diagram you share publicly from Google Drive can get a live embed that always shows the latest version.
 
 **Can I import a diagram from Mermaid or draw\.io?**
 
@@ -243,7 +243,7 @@ Mermaid source imports as an editable diagram, and the import is still in beta. 
 
 **Does it work on a phone or a tablet?**
 
-It opens and has a layout for small screens, and touch works with limits. Diagramforce is built for drawing with a mouse or a trackpad, so use a computer for anything more than a look or a small fix.
+It opens and has a layout for small screens, and touch works with limits. Diagramforce is built for drawing with a mouse or a trackpad. Use a computer for anything more than a look or a small fix.
 
 **Is Diagramforce a Salesforce product?**
 
@@ -251,7 +251,7 @@ No. It is my own project. It is not created, sponsored or endorsed by Salesforce
 
 **Does Diagramforce support \[feature X]?**
 
-What Diagramforce does today is listed above. If the feature you need isn't there, write in, as feature requests inform what ships next.
+What Diagramforce does today is listed above. If the feature you need isn't there, write in - feature requests inform what ships next.
 
 ## Support
 
