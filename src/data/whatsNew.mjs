@@ -88,7 +88,7 @@ export const whatsNew = [
         kind: 'App',
         title: 'Soar 1.0',
         url: '/soar/',
-        description: 'New app. Bodyweight workouts on iPhone and Apple Watch that plan every set for you, so all you have to do is start. Six exercises to pick from: push-ups, pull-ups, dips, squats, lunges and plank, with knee push-ups, inverted rows and bench dips to start on until you can do the full ones.',
+        description: 'New app. Bodyweight workouts on iPhone and Apple Watch that plan every set for you. All you have to do is start. Six exercises to pick from (push-ups, pull-ups, dips, squats, lunges and plank), with knee push-ups, inverted rows and bench dips to start on until you can do the full ones.',
     },
     {
         date: '2026-11-09',

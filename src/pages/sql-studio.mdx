@@ -130,7 +130,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <div className={app.narrow}>
 
-<p>Query Studio was the fast, easy way to write and test SQL in :product[MCE]. When it was removed from AgentExchange, I built SQL Studio to replace it, and to fix the gaps my SQL articles point out - from valid SQL that Query Studio refused to <Link to="/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/">error messages that are hard to debug</Link>. Salesforce Labs has since published a successor (<a href="#sql-studio-or-query-studio-2">compared below</a>), and I still believe SQL Studio is the better pick for many teams. It sends your SQL to MCE exactly as you wrote it and runs it as a real Query Activity, so **a query that works in SQL Studio works in Automation Studio**. Its lint and its diagrams of joins and dates show you what MCE will refuse and which rows your query keeps, before you run anything.</p>
+<p>Query Studio was the fast, easy way to write and test SQL in :product[MCE]. When it was removed from AgentExchange, I built SQL Studio to replace it, and to fix the gaps my SQL articles point out - from valid SQL that Query Studio refused to <Link to="/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/">error messages that are hard to debug</Link>. Salesforce Labs has since published a successor (<a href="#sql-studio-or-query-studio-2">compared below</a>), and I still believe SQL Studio is the better pick for many teams. It sends your SQL to MCE exactly as you wrote it and runs it as a real Query Activity. **A query that works in SQL Studio works in Automation Studio**. Its lint and its diagrams of joins and dates show you what MCE will refuse and which rows your query keeps, before you run anything.</p>
 
 </div>
 
@@ -167,10 +167,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <p>Some SQL looks fine and still fails in :product[MCE], sometimes only when an automation runs it. SQL Studio's lint flags it in the editor before you run anything, and every finding says in plain words what is wrong and how to fix it. Its rules come from 400 tests of MCE's SQL engine on a real account.</p>
 
 <ul>
-  <li>Flags what MCE refuses to save or run, such as a query that opens with a common table expression, tables separated by commas (MCE's "old style JOIN") or a window function in WHERE</li>
-  <li>Catches a <code>--</code> line comment, which MCE's save treats as never closed (everything below it becomes part of the comment)</li>
+  <li>Flags what MCE refuses to save or run, like a query that opens with a common table expression, tables separated by commas (MCE's "old style JOIN") or a window function in WHERE</li>
+  <li>Catches a <code>--</code> line comment - MCE's save treats it as never closed (everything below it becomes part of the comment)</li>
   <li>Knows the date traps, from a BETWEEN with reversed bounds to a <code>GETDATE() AT TIME ZONE</code> that converts nothing</li>
-  <li>Reports nothing for valid SQL that MCE runs, such as GROUPING SETS, join hints and TABLESAMPLE</li>
+  <li>Reports nothing for valid SQL that MCE runs, like GROUPING SETS, join hints and TABLESAMPLE</li>
 </ul>
 
 <p>**Fix all** applies every safe fix at once. Run and Save stop on a lint error, and Save anyway takes you past it when you know better.</p>
@@ -197,12 +197,12 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 ### See which dates a condition keeps {#date-timeline}
 
-<p>Rest the pointer on a date function in a condition, such as DATEADD, or on its BETWEEN or its date column, and the hover draws a timeline of the moments the condition accepts. The window is green, with a mark for now, and <code>DATEADD(DAY, -30, GETDATE())</code> reads as the last 30 days before the run.</p>
+<p>Rest the pointer on a date function in a condition, like DATEADD, or on its BETWEEN or its date column, and the hover draws a timeline of the moments the condition accepts. The window is green, with a mark for now, and <code>DATEADD(DAY, -30, GETDATE())</code> reads as the last 30 days before the run.</p>
 
 <ul>
   <li>Gives the window in :product[MCE] server time and in your own time zone, and reads AT TIME ZONE too</li>
   <li>Warns that DATEDIFF counts midnights and not elapsed time, and that a date alone ends a window at midnight and leaves out the rest of that day</li>
-  <li>Flags a window that matches no row, such as one in the future or a BETWEEN with its bounds the wrong way round</li>
+  <li>Flags a window that matches no row, like one in the future or a BETWEEN with its bounds the wrong way round</li>
 </ul>
 
 </Feature>
@@ -216,7 +216,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <ul>
   <li>Copies as rich text for Confluence or Jira, or as Markdown, or downloads a <code>.md</code> file</li>
-  <li>Marks the columns that copy personal data, such as an email address, and lists the lint findings of the moment</li>
+  <li>Marks the columns that copy personal data, like an email address, and lists the lint findings of the moment</li>
   <li>Opens the query in <Link to="/diagramforce/">Diagramforce</Link>, my diagramming app, as a data model or as a lineage from each source field to the target</li>
   <li>Sends the document nowhere, and gives Diagramforce only names and expressions, never a row of your data</li>
 </ul>
@@ -234,7 +234,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <ul>
   <li>Join to the query knows the relationships between the System Data Views, a Data Extension's send relationship and the key fields two Data Extensions share</li>
   <li>Autocomplete suggests keywords, functions, tables and fields, and keeps what you type (<code>SELECT ID</code> and Enter stays <code>ID</code>)</li>
-  <li>After <code>=</code> or inside <code>IN (...)</code>, it suggests the known values of fields such as status codes and bounce categories</li>
+  <li>After <code>=</code> or inside <code>IN (...)</code>, it suggests the known values of fields like status codes and bounce categories</li>
   <li>Hover over a table or function to see what it does, with links to my <Link to="/docs/salesforce/marketing-cloud-engagement/config/system-data-views/">System Data Views</Link> reference, Salesforce's documentation and Microsoft's T-SQL reference</li>
 </ul>
 
@@ -245,10 +245,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 ### Save results to a Data Extension {#save-to-de}
 
-<p>Results you want to keep, such as an audience to send to or an extract for a colleague, go into a Data Extension with **Save to DE**. SQL Studio drafts a new one from your results, with a field for each column, and moves the rows with the tab's own Query Activity. There is no export and no import to do.</p>
+<p>Results you want to keep (an audience to send to, or an extract for a colleague) go into a Data Extension with **Save to DE**. SQL Studio drafts a new one from your results, with a field for each column, and moves the rows with the tab's own Query Activity. There is no export and no import to do.</p>
 
 <ul>
-  <li>A field you selected keeps its type and length, and a computed column gets the type its SQL gives, such as a Number for COUNT</li>
+  <li>A field you selected keeps its type and length, and a computed column gets the type its SQL gives, like a Number for COUNT</li>
   <li>You pick the folder, the retention and the relationship to Subscribers, and see how many API calls the save takes before you click Save</li>
   <li>Adds the rows to a Data Extension you already have with Append, Update or Overwrite, after checking that every required field has a column</li>
   <li>Overwrite asks first, with the number of rows it will replace</li>
@@ -262,7 +262,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 ### Run a query and page through every row {#results}
 
-<p>Run creates a temporary Data Extension, runs your query into it and opens the results in a paged, sortable grid with a filter on every column. Dates sort as dates and numbers as numbers, and a date passed through a derived table or a function such as LAG or MAX still shows as its field does. Export CSV downloads every row, across all pages. When a run fails, you see MCE's own error, followed by SQL Studio's explanation and fix wherever it recognises the error. Every run also shows the API calls it used, because they count against your <Link to="/docs/salesforce/marketing-cloud-engagement/config/licence-limits/">yearly API limit</Link>.</p>
+<p>Run creates a temporary Data Extension, runs your query into it and opens the results in a paged, sortable grid with a filter on every column. Dates sort as dates and numbers as numbers, and a date passed through a derived table or a function like LAG or MAX still shows as its field does. Export CSV downloads every row, across all pages. When a run fails, you see MCE's own error, followed by SQL Studio's explanation and fix wherever it recognises the error. Every run also shows the API calls it used, because they count against your <Link to="/docs/salesforce/marketing-cloud-engagement/config/licence-limits/">yearly API limit</Link>.</p>
 
   </div>
   <div className={app.box}>
@@ -279,7 +279,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 ### Snippets shared with your team {#snippets}
 
-<p>Save the SQL your team writes again and again as a snippet, such as the filter that leaves out test sends. Everyone who uses SQL Studio in your Business Unit can insert it with a click, and a hover shows its SQL, who saved it and when. Only its author can rename or delete it in SQL Studio. However, the snippets live in a Data Extension in your account, and anyone with Data Extension access there can change them in Contact Builder.</p>
+<p>Save the SQL your team writes again and again as a snippet, like the filter that leaves out test sends. Everyone who uses SQL Studio in your Business Unit can insert it with a click, and a hover shows its SQL, who saved it and when. Only its author can rename or delete it in SQL Studio. However, the snippets live in a Data Extension in your account, and anyone with Data Extension access there can change them in Contact Builder.</p>
 
   </div>
   <div className={app.box}>
@@ -313,7 +313,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <p>To add it in the Claude app or on claude.ai, open Customize &gt; Plugins &gt; Add &gt; Add marketplace, enter <code>MateuszDabrowski/claude</code> and add SQL Studio. <a href="https://github.com/MateuszDabrowski/claude">The marketplace</a> always holds the latest release. In Claude Code, run <code>claude plugin marketplace add MateuszDabrowski/claude</code>, then <code>claude plugin install sql-studio@mateuszdabrowski</code>, and <code>claude plugin update sql-studio@mateuszdabrowski</code> to update it. You can also download the plugin file and add it with Add &gt; Upload plugin.</p>
 
-<p className={app.small}>Did you add the earlier SF MCE SQL skill? Remove it under Customize &gt; Skills, so Claude does not have two copies.</p>
+<p className={app.small}>Did you add the earlier SF MCE SQL skill? Remove it under Customize &gt; Skills, and Claude will not have two copies.</p>
 
 <p className={app.heroActions} style={{margin: '1.5rem 0 0'}}>
   <DownloadFile path="plugin/sql-studio.plugin" className={clsx('button', styles.actionButton, styles.wrapButton)} fallback={<>The download failed. Get it from the <a href="https://github.com/MateuszDabrowski/sqlstudio/tree/main/plugin">plugin folder on GitHub</a>.</>}>Download the SQL Studio plugin</DownloadFile>
@@ -414,7 +414,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Is SQL Studio a replacement for Query Studio?</summary>
 
-  Yes. It does what Query Studio did: you write a query, run it into a temporary Data Extension and check the results right below your SQL. It also adds lint with one-click fixes, four query tabs, shared snippets and saving results to a Data Extension. If you are choosing between SQL Studio and Query Studio 2, [How it compares](#sql-studio-or-query-studio-2) sets them side by side.
+  Yes. It does what Query Studio did - you write a query, run it into a temporary Data Extension and check the results right below your SQL. It also adds lint with one-click fixes, four query tabs, shared snippets and saving results to a Data Extension. If you are choosing between SQL Studio and Query Studio 2, [How it compares](#sql-studio-or-query-studio-2) sets them side by side.
 
 </details>
 
@@ -442,14 +442,14 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Do I deploy SQL Studio in every Business Unit?</summary>
 
-  No. Deploy it once, in the parent (Enterprise) Business Unit, and it serves every child Business Unit. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, such as the ones from Marketing Cloud Connect, with their fields for autocomplete. Installed in a child Business Unit, it sees only that Business Unit's own Data Extensions.
+  No. Deploy it once, in the parent (Enterprise) Business Unit, and it serves every child Business Unit. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, like the ones from Marketing Cloud Connect, with their fields for autocomplete. Installed in a child Business Unit, it sees only that Business Unit's own Data Extensions.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>Who can see my snippets?</summary>
 
-  Everyone who uses SQL Studio in your Business Unit, as sharing them is the point. In SQL Studio, only you can rename or delete your own. However, the snippets live in a Data Extension in the Business Unit that holds SQL Studio Backend, and anyone with Data Extension access there can read, change or delete them in Contact Builder. **Keep values you would not share out of a snippet's SQL.** If your team should not have snippets at all, your admin can turn them off with one line in the Backend's settings.
+  Everyone who uses SQL Studio in your Business Unit - sharing them is the point. In SQL Studio, only you can rename or delete your own. However, the snippets live in a Data Extension in the Business Unit that holds SQL Studio Backend, and anyone with Data Extension access there can read, change or delete them in Contact Builder. **Keep values you would not share out of a snippet's SQL.** If your team should not have snippets at all, your admin can turn them off with one line in the Backend's settings.
 
 </details>
 
@@ -491,7 +491,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Does SQL Studio support [feature X]?</summary>
 
-  What SQL Studio does today is listed above. If the feature you need isn't there, write in, as feature requests inform what ships next.
+  What SQL Studio does today is listed above. If the feature you need isn't there, write in - feature requests inform what ships next.
 
 </details>
 
@@ -557,7 +557,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <ul className={app.checklist}>
     <li>Marketing Cloud Engagement, Enterprise 2.0 or Core edition.</li>
     <li>An admin who can create Installed Packages, Code Resources and Cloud Pages.</li>
-    <li>The parent (Enterprise) Business Unit to install it in. <span className={app.detail}>One deployment there serves every child BU, also when your team works in one child BU and the parent is an empty shell. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, such as the ones from Marketing Cloud Connect, with their fields for autocomplete.</span></li>
+    <li>The parent (Enterprise) Business Unit to install it in. <span className={app.detail}>One deployment there serves every child BU, also when your team works in one child BU and the parent is an empty shell. Only there does SQL Studio list the parent's shared and synchronized Data Extensions, like the ones from Marketing Cloud Connect, with their fields for autocomplete.</span></li>
     <li>Data Extension and Automation Studio permissions for every SQL Studio user, ideally with "Data Extension | Manage Data Extension Retention". <span className={app.detail}>With the retention permission, temporary Data Extensions expire on their own. Without it, each new run deletes the previous run's temporary Data Extension, and SQL Studio deletes a user's own leftovers older than six hours when they open it.</span></li>
     <li>A desktop browser that can reach <code>cdn.jsdelivr.net</code>, and for Document <code>diagramforce.com</code> with pop-ups allowed. <span className={app.detail}>The code editor loads from jsDelivr. If a network policy blocks it, SQL Studio falls back to a plain text box after 15 seconds, and Run and Save still work.</span></li>
   </ul>
@@ -573,7 +573,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <li>
     <p className={app.stepWhere}><em>On your computer</em></p>
     <p className={app.stepTitle}><strong>Download the three release files</strong></p>
-    <p>Each link downloads the file from the latest release on GitHub. Open the files in a code editor such as the free VS Code, not in Word or TextEdit - they can turn the code's straight quotes into curly ones.</p>
+    <p>Each link downloads the file from the latest release on GitHub. Open the files in a code editor like the free VS Code, not in Word or TextEdit - they can turn the code's straight quotes into curly ones.</p>
     <table>
       <thead><tr><th>Piece</th><th>Download</th><th>Its first line</th></tr></thead>
       <tbody>
@@ -596,7 +596,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
         <tr><td>SQL Studio</td><td>Landing Page, in Code View, with no layout</td></tr>
       </tbody>
     </table>
-    <p className={app.small}>Start SQL Studio from a blank page with no layout, as with any Cloud Page App, since a layout adds its own HTML and styles around SQL Studio and breaks its full-height screen. <strong>If your account has private domains</strong>, CloudPages asks for URL settings as you create each piece: pick your domain, give each piece its own Site Key, such as <code>sql-studio</code>, <code>sql-studio-backend</code> and <code>sql-studio-frontend</code>, never a blank one, and turn HTTPS on.</p>
+    <p className={app.small}>Start SQL Studio from a blank page with no layout, as with any Cloud Page App, since a layout adds its own HTML and styles around SQL Studio and breaks its full-height screen. <strong>If your account has private domains</strong>, CloudPages asks for URL settings as you create each piece: pick your domain, give each piece its own Site Key, like <code>sql-studio</code>, <code>sql-studio-backend</code> and <code>sql-studio-frontend</code>, never a blank one, and turn HTTPS on.</p>
   </li>
   <li>
     <p className={app.stepWhere}><em>In your code editor</em></p>
@@ -661,7 +661,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 ### Update SQL Studio {#updating}
 
-<p>An update replaces code and keeps your settings, in the same order as the first deployment. You do not have to watch the repository: once a day, SQL Studio checks for a new release and shows an Update badge in the toolbar, with the key changes and a link to this guide.</p>
+<p>An update replaces code and keeps your settings, in the same order as the first deployment. You do not have to watch the repository. Once a day, SQL Studio checks for a new release and shows an Update badge in the toolbar, with the key changes and a link to this guide.</p>
 
 <ol className={app.steps}>
   <li>
@@ -680,13 +680,13 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
     <p className={app.stepWhere}><em>In SQL Studio</em></p>
     <p className={app.stepTitle}><strong>Check the build</strong></p>
     <p>Hard refresh and open Help &gt; About SQL Studio. Its Build row shows "Frontend" and eight letters and digits. They must equal the end of the first line of the Frontend file you pasted.</p>
-    <p className={app.small}>If they differ, MCE is still serving the older file: paste, save and publish again.</p>
+    <p className={app.small}>If they differ, MCE is still serving the older file. Paste, save and publish again.</p>
   </li>
 </ol>
 
 :::note You Should Know
 
-**For 1.5.0, paste all three files:** the Frontend, the Backend and the Cloud Page, in that order, with the Cloud Page last. The new Cloud Page keeps the Frontend in your browser, so a later open of the same build skips the download. An older Cloud Page still works with the new Frontend, but opens slower. 1.5.0 adds no setting.
+**For 1.5.0, paste all three files:** the Frontend, the Backend and the Cloud Page, in that order, with the Cloud Page last. The new Cloud Page keeps the Frontend in your browser, and a later open of the same build skips the download. An older Cloud Page still works with the new Frontend, but opens slower. 1.5.0 adds no setting.
 
 :::
 

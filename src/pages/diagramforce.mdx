@@ -241,7 +241,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 ### Import a Salesforce Flow as an editable diagram {#salesforce-metadata}
 
-<p>Load the Flow, by file or by paste, and Diagramforce draws it from the org's own metadata, laid out the way Flow Builder had it. Each card keeps the detail behind it, such as the fields a Create or Update writes.</p>
+<p>Load the Flow, by file or by paste, and Diagramforce draws it from the org's own metadata, laid out the way Flow Builder had it. Each card keeps the detail behind it, like the fields a Create or Update writes.</p>
 
 <ul>
   <li>Takes the Flow's <code>.flow-meta.xml</code> source file or its Tooling API response, and detects the format itself</li>
@@ -251,7 +251,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <li>Does the same for :product[Data 360] mappings, a data graph, a context definition and the role hierarchy</li>
   <li>Maps your :product[Agentforce]{of=agentforce-360 as-written} agents - each agent's topics and actions, and the flows, Apex classes and prompt templates they call</li>
   <li>Draws a timeline in hours of when a new :product[Data 360] record is usable, from the schedules of the data stream, identity resolution, calculated insights, segment and activation it passes through</li>
-  <li>Converts the metadata in your browser, so <strong>everything stays on your machine</strong></li>
+  <li>Converts the metadata in your browser - <strong>everything stays on your machine</strong></li>
   <li>Takes anything else through an LLM (the <a href="#claude-plugin">Claude plugin or the LLM Spec</a> maps it to one of the diagram types)</li>
 </ul>
 
@@ -270,7 +270,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <ul>
   <li>Every link carries its mapping type, from Standard and Formula to Calculated Insight, and can hold its expression</li>
   <li>Templates for the Salesforce CRM Contact mapping and the :product[Marketing Cloud Next]{bare} email, push and SMS mappings</li>
-  <li>Works for any other pipeline too, such as an ETL job or a set of SQL views</li>
+  <li>Works for any other pipeline too, like an ETL job or a set of SQL views</li>
 </ul>
 
 </Feature>
@@ -293,7 +293,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <p>Hover over a field or select it, and Diagramforce highlights its path across the layers and dims the rest. That works on a SQL query or a :product[Data 360] calculated insight too, because Diagramforce draws either one as a mapping. You get a card per table with the columns the query reads, each result column traced to the columns it comes from, and a Venn of the rows the joins return.</p>
 
-<p>In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return: every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.</p>
+<p>In the picture, Days to First Order is a measure of a calculated insight over three objects. Its path lights the created date of the Individual and of the Sales Order, and the Sales Order Product stays dimmed. The Venn shows what the two LEFT JOINs return - every Individual, alone, with an order, or with an order and its lines. An order line without its order is the one combination this query cannot return, so that part of the circle stays empty.</p>
 
 </Feature>
 
@@ -382,11 +382,11 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 ### A Claude plugin that draws diagrams from your org {#claude-plugin}
 
-<p>With the Diagramforce plugin, Claude draws the diagram for you. The plugin validates every diagram before it hands it over, so it opens intact.</p>
+<p>With the Diagramforce plugin, Claude draws the diagram for you. The plugin validates every diagram before it hands it over. It opens intact.</p>
 
 <ul>
   <li>Draws from a description, a screenshot, a whiteboard photo, or draw.io or Mermaid source</li>
-  <li>Reads your org through the Salesforce CLI on your machine: Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents, :product[Data 360] mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline</li>
+  <li>Reads your org through the Salesforce CLI on your machine (Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents, :product[Data 360] mappings and batch data transforms, data graphs, the role hierarchy, and the job schedules behind a latency timeline)</li>
   <li>Renders a diagram to PNG, WEBP or SVG in a headless browser, ready for your documentation</li>
   <li>Hands back an embed code for the page you are writing, when you ask for one</li>
 </ul>
@@ -422,7 +422,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <div className={app.narrow}>
 
-<p className={app.small} style={{textAlign: 'center'}}>The diagrams in my articles also come with an Open in Diagramforce button, so you can take any of them as the starting point for your own.</p>
+<p className={app.small} style={{textAlign: 'center'}}>The diagrams in my articles also come with an Open in Diagramforce button. Take any of them as the starting point for your own.</p>
 
 </div>
 
@@ -507,7 +507,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <ul style={{marginTop: '1.5rem', fontSize: '1.1rem'}}>
   <li><strong>Pick Diagramforce</strong> if your diagrams are about Salesforce. It draws Flows, objects, :product[Agentforce]{of=agentforce-360 as-written} agents and :product[Data 360] mappings from your org's metadata, and it is free with no account.</li>
-  <li><strong>Pick draw.io</strong> if you need a free, general editor inside the tools your team already uses, such as Confluence, Jira, Google Drive or VS Code.</li>
+  <li><strong>Pick draw.io</strong> if you need a free, general editor inside the tools your team already uses, like Confluence, Jira, Google Drive or VS Code.</li>
   <li><strong>Pick Lucidchart</strong> if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.</li>
 </ul>
 
@@ -545,7 +545,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Where are my diagrams stored?</summary>
 
-  In your browser's storage, until you connect your own Google Drive. A browser can clear a site's storage after a few weeks without a visit, so **save a diagram you care about as a file, or connect Drive**. Diagramforce marks a diagram that lives only on your device.
+  In your browser's storage, until you connect your own Google Drive. A browser can clear a site's storage after a few weeks without a visit. **Save a diagram you care about as a file, or connect Drive**. Diagramforce marks a diagram that lives only on your device.
 
 </details>
 
@@ -559,7 +559,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Can I embed a diagram in Confluence, Notion or my own site?</summary>
 
-  Yes. Share copies an embed code - a read-only view that shows the diagram alone, fitted to its frame, with a way to open it in Diagramforce. Nothing is uploaded, as the diagram travels inside the code. A diagram you share publicly from Google Drive can get a live embed, which always shows the latest version.
+  Yes. Share copies an embed code - a read-only view that shows the diagram alone, fitted to its frame, with a way to open it in Diagramforce. Nothing is uploaded - the diagram travels inside the code. A diagram you share publicly from Google Drive can get a live embed that always shows the latest version.
 
 </details>
 
@@ -573,7 +573,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Does it work on a phone or a tablet?</summary>
 
-  It opens and has a layout for small screens, and touch works with limits. Diagramforce is built for drawing with a mouse or a trackpad, so use a computer for anything more than a look or a small fix.
+  It opens and has a layout for small screens, and touch works with limits. Diagramforce is built for drawing with a mouse or a trackpad. Use a computer for anything more than a look or a small fix.
 
 </details>
 
@@ -587,7 +587,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 <details className={styles.faqDetails}>
   <summary>Does Diagramforce support [feature X]?</summary>
 
-  What Diagramforce does today is listed above. If the feature you need isn't there, write in, as feature requests inform what ships next.
+  What Diagramforce does today is listed above. If the feature you need isn't there, write in - feature requests inform what ships next.
 
 </details>
 
