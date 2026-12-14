@@ -203,7 +203,7 @@ WHERE
     caption="Diagram: FULL EXCLUDING JOIN returns the contacts who are in only one of NovemberNewsletterSegment and DecemberNewsletterSegment."
 />
 
-The [`COALESCE`](/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions.mdx#coalesce) matters here. Each record comes back with `null` in the columns of the source it is missing from. The Subscriber Key has to come from whichever side has it. Select just `nov.SubscriberKey`, and every contact who joined in December gets an empty key. If the target Data Extension uses it as the Primary Key, that fails the whole run (see [Cannot Insert a NULL Value](/docs/salesforce/marketing-cloud-engagement/sql/sql-errors.mdx#cannot-insert-a-null-value)).
+Each record comes back with `null` in the columns of the source it is missing from, and the Subscriber Key has to come from whichever side has it. The [`COALESCE`](/docs/salesforce/marketing-cloud-engagement/sql/sql-null-functions.mdx#coalesce) matters here. Select just `nov.SubscriberKey`, and every contact who joined in December gets an empty key. If the target Data Extension uses it as the Primary Key, that fails the whole run (see [Cannot Insert a NULL Value](/docs/salesforce/marketing-cloud-engagement/sql/sql-errors.mdx#cannot-insert-a-null-value)).
 
 You can get the same Subscriber Keys as with a `LEFT EXCLUDING JOIN` from [`EXCEPT`](#except). But the join gives you more control. It matches on the `ON` clause alone and lets you select any column of the first source. `EXCEPT` compares every column you select - both queries need the same ones.
 
@@ -495,7 +495,7 @@ SELECT
 FROM FebruaryEventParticipantsSegment AS feb
 ```
 
-Keep in mind that you will see the duplicates only if the target Data Extension doesn't have Primary Key defined on the duplicated value. Otherwise, the data action decides. Overwrite keeps one of the rows for each key, while Append fails the whole run with a [duplicate key error](/docs/salesforce/marketing-cloud-engagement/sql/sql-errors.mdx#violation-of-primary-key-constraint). Update keeps one row for a key the target already holds and fails on a new one.
+Keep in mind that you will see the duplicates only if the target Data Extension doesn't have Primary Key defined on the duplicated value. Otherwise, the data action decides. Overwrite keeps one of the rows for each key, but Append fails the whole run with a [duplicate key error](/docs/salesforce/marketing-cloud-engagement/sql/sql-errors.mdx#violation-of-primary-key-constraint). Update keeps one row for a key the target already holds and fails on a new one.
 
 :::
 

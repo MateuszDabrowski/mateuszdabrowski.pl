@@ -21,7 +21,11 @@ MobilePush Data Views work the same way as the [System Data Views](docs/salesfor
 
 Below you can find the MobilePush Data Views. The SMS channel ones are in the [Mobile Connect Data Views article](docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views.mdx), and the [Email Studio](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx#subscriber-data-views), [Journey Builder](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx#journey-data-views) and [Automation Studio](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx#automation-data-views) ones in the [System Data Views article](docs/salesforce/marketing-cloud-engagement/config/system-data-views.mdx).
 
-MobilePush has only two Data Views and none for engagement, so the diagram also shows the data you will join them with: the [Push Send Log](#push-send-log), the [MobilePush Detail Extract](#mobilepush-detail-extract) and the Journey Data Views. **The Device ID connects push data to [`_PushAddress`](#_pushaddress)**, because MobilePush assigns its data to the device, not the Contact. The Journey Data Views hold no push IDs, so you can reach them only by the [message name](#journey-builder).
+MobilePush has only two Data Views and none for engagement. The diagram also shows the data you will join them with (the [Push Send Log](#push-send-log), the [MobilePush Detail Extract](#mobilepush-detail-extract) and the Journey Data Views).
+
+**The Device ID connects push data to [`_PushAddress`](#_pushaddress)**, because MobilePush assigns its data to the device, not the Contact.
+
+The Journey Data Views hold no push IDs, and you can reach them only by the [message name](#journey-builder).
 
 <Diagram
     name="article-image-sfmc-mobilepush-data-views"
@@ -50,9 +54,19 @@ There is also a more detailed [System Tables relationship diagram](https://dbdia
 
 ## Devices and Contacts
 
-MobilePush data is assigned to a device, not to a Contact. Every app installation registers its own device with a unique Device ID. It means one Contact can have several of them - a phone, a tablet, or the same phone after reinstalling the app or a factory reset. It also works the other way around. A device moves to another Contact if the app sets a different Contact Key, for example after a family member logs in on the same phone. And old devices stay for good. Salesforce doesn't let you delete them and doesn't clean up inactive ones on its own.
+MobilePush data is assigned to a device, not to a Contact. Every app installation registers its own device with a unique Device ID. It means one Contact can have several of them - a phone, a tablet, or the same phone after reinstalling the app or a factory reset.
 
-Until the app sets a Contact Key, the SDK registers the device under a GUID-formatted one. Once the app sends the real key, the device moves to that Contact, and the GUID one stays behind without any channel address. Setting a key never renames a Contact either. It links the device to an existing Contact or creates a new one. An app that sends ten different keys from one device creates ten Contacts. Salesforce covers all of it in [its MobilePush key behaviors article](https://help.salesforce.com/s/articleView?id=000388835&type=1), and my [Contact Deletion](docs/salesforce/marketing-cloud-engagement/config/contact-deletion.mdx#contactless-contacts) article shows how to clean up the contactless leftovers. Just never delete a Contact that still has a MobilePush device - it blocks that device from push until the user reinstalls the app.
+A device moves to another Contact if the app sets a different Contact Key, for example after a family member logs in on the same phone. So it also works the other way around.
+
+Salesforce doesn't let you delete old devices and doesn't clean up inactive ones on its own. They stay for good.
+
+Until the app sets a Contact Key, the SDK registers the device under a GUID-formatted one. Once the app sends the real key, the device moves to that Contact, and the GUID one stays behind without any channel address.
+
+Setting a key never renames a Contact either. It links the device to an existing Contact or creates a new one. An app that sends ten different keys from one device creates ten Contacts.
+
+Salesforce covers all of it in [its MobilePush key behaviors article](https://help.salesforce.com/s/articleView?id=000388835&type=1), and my [Contact Deletion](docs/salesforce/marketing-cloud-engagement/config/contact-deletion.mdx#contactless-contacts) article shows how to clean up the contactless leftovers.
+
+Just never delete a Contact that still has a MobilePush device - it blocks that device from push until the user reinstalls the app.
 
 Keep it in mind when you count your push audience. Rows in [`_PushAddress`](#_pushaddress) are devices. To get people, count distinct Contacts with at least one opted-in and active device:
 
@@ -68,11 +82,17 @@ WHERE
 GROUP BY pushAddress._APID
 ```
 
-The same device logic is also why [your send counts](https://help.salesforce.com/s/articleView?id=005336059&type=1) rarely match the number of Contacts in your audience. :product[MCE] sends a push notification to every opted-in device of each Contact for the target app. Inbox and In-App messages are different. The app downloads them by itself, so they reach opted-out devices too. [Salesforce's overview of message types](https://help.salesforce.com/s/articleView?id=000392250&type=1) adds one more difference - Inbox messages belong to the device, but In-App ones follow the Contact and show only once per Contact.
+The same device logic is also why [your send counts](https://help.salesforce.com/s/articleView?id=005336059&type=1) rarely match the number of Contacts in your audience. :product[MCE] sends a push notification to every opted-in device of each Contact for the target app.
+
+The app downloads Inbox and In-App messages by itself, and they reach opted-out devices too. [Salesforce's overview of message types](https://help.salesforce.com/s/articleView?id=000392250&type=1) adds one more difference. Inbox messages belong to the device, but In-App ones follow the Contact and show only once per Contact.
 
 ## MobilePush Data Views
 
-MobilePush is the odd one out. Salesforce does not document a single Data View for it - the official list stops at Email, Journeys, Automations, MobileConnect SMS and GroupConnect LINE. Two undocumented Data Views still hold the push contact data: `_PushAddress` and `_PushTag`. Just like [`_MobileAddress`](docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views.mdx#_mobileaddress), :product[MCE] fills and uses them under the hood. You can query them, but there is no guarantee about their fields or how long they will be around. Salesforce says it openly - [its FAQ on MobilePush data](https://help.salesforce.com/s/articleView?id=005232874&type=1) calls `_PushAddress` unsupported and sends you to community resources instead. Yet it is the only way to get MobilePush Demographics into an automation. The supported alternative, a MobilePush Filtered List, can only be exported by hand, and without the push tokens.
+Salesforce does not document a single Data View for MobilePush - the official list stops at Email, Journeys, Automations, MobileConnect SMS and GroupConnect LINE. MobilePush is the odd one out.
+
+Two undocumented Data Views still hold the push contact data: `_PushAddress` and `_PushTag`. Just like [`_MobileAddress`](docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views.mdx#_mobileaddress), :product[MCE] fills and uses them under the hood. You can query them, but there is no guarantee about their fields or how long they will be around.
+
+Salesforce says it openly - [its FAQ on MobilePush data](https://help.salesforce.com/s/articleView?id=005232874&type=1) calls `_PushAddress` unsupported and sends you to community resources instead. Yet it is the only way to get MobilePush Demographics into an automation. The supported alternative, a MobilePush Filtered List, can only be exported by hand, and without the push tokens.
 
 There is no Data View for push sends, opens or deliveries at all. For engagement data, jump to [Push Send and Engagement Data](#push-send-and-engagement-data) below.
 
@@ -80,9 +100,11 @@ There is no Data View for push sends, opens or deliveries at all. For engagement
 
 `_PushAddress` Data View stores one row per registered device. It is also the backend for the MobilePush Demographics attribute set that you can see in the MobilePush Data attribute group of Contact Builder's Data Designer.
 
-Unlike the tracking Data Views, it shows only the current state of each device. If a user opts out and back in, you will find the dates of the latest opt-in and opt-out, but not the full history. If you need it, copy `_PushAddress` to your own Data Extension with a scheduled Automation. Salesforce describes the same logic in [a knowledge article on MobilePush statuses](https://help.salesforce.com/s/articleView?id=005314329&type=1) - whichever of the two dates is newer tells you the current status.
+Unlike the tracking Data Views, it shows only the current state of each device. If a user opts out and back in, you will find the dates of the latest opt-in and opt-out, but not the full history. Salesforce describes the same logic in [a knowledge article on MobilePush statuses](https://help.salesforce.com/s/articleView?id=005314329&type=1) - whichever of the two dates is newer tells you the current status.
 
-Salesforce does not document its fields. The list below comes from the community diagrams linked in [Data Views Basics](#data-views-basics), [an excellent Salesforce Stack Exchange answer by Adam Spriggs](https://salesforce.stackexchange.com/questions/174179/attributes-in-pushaddress-and-pushtag-data-views), and my checks against a live account with the query below.
+If you need the full history, copy `_PushAddress` to your own Data Extension with a scheduled Automation.
+
+The field list below comes from the community diagrams linked in [Data Views Basics](#data-views-basics), [an excellent Salesforce Stack Exchange answer by Adam Spriggs](https://salesforce.stackexchange.com/questions/174179/attributes-in-pushaddress-and-pushtag-data-views), and my checks against a live account with the query below. Salesforce does not document its fields.
 
 <Tabs
     defaultValue='fields'
@@ -165,7 +187,9 @@ Value | Meaning
 12 | Mobile Opt-In
 13 | DeviceRegistration
 
-The values come from [a Salesforce Stack Exchange answer](https://salesforce.stackexchange.com/questions/431007/values-for-optoutmethodid-in-pushaddress-data-view-in-sfmc). Every device in the account I checked opted in through DeviceRegistration (`13`).
+The values come from [a Salesforce Stack Exchange answer](https://salesforce.stackexchange.com/questions/431007/values-for-optoutmethodid-in-pushaddress-data-view-in-sfmc).
+
+Every device in the account I checked opted in through DeviceRegistration (`13`).
 
 </details>
 
@@ -203,7 +227,11 @@ Value | Meaning
 17 | Missing or Invalid Device Token
 18 | GlobalStop
 
-The values come from [a Salesforce Stack Exchange answer](https://salesforce.stackexchange.com/questions/431007/values-for-optoutmethodid-in-pushaddress-data-view-in-sfmc). The opt-outs in the account I checked were either User Disabled Push (`16`) or Missing or Invalid Device Token (`17`). ServiceFeedback (`13`) is the third one you will meet. Salesforce uses it for uninstalled apps and long inactivity.
+The values come from [a Salesforce Stack Exchange answer](https://salesforce.stackexchange.com/questions/431007/values-for-optoutmethodid-in-pushaddress-data-view-in-sfmc).
+
+The opt-outs in the account I checked were either User Disabled Push (`16`) or Missing or Invalid Device Token (`17`).
+
+ServiceFeedback (`13`) is the third one you will meet. Salesforce uses it for uninstalled apps and long inactivity.
 
 </details>
 
@@ -215,7 +243,9 @@ Value | Meaning
 1 | Active (default)
 2 | Inactive
 
-`_Status` is the Status you see in the MobilePush Demographics of a Contact. According to [Salesforce](https://help.salesforce.com/s/articleView?id=005314329&type=1), Inactive devices are excluded from all sends regardless of their opt-in status. A device usually becomes Inactive only when an administrator sets it with [an import](https://help.salesforce.com/s/articleView?id=000387254&type=1) - it is the only status an import can change. The numbers are the ones I saw in a live account, where the only Inactive device was also the only one last modified by a user.
+`_Status` is the Status you see in the MobilePush Demographics of a Contact. According to [Salesforce](https://help.salesforce.com/s/articleView?id=005314329&type=1), Inactive devices are excluded from all sends regardless of their opt-in status.
+
+A device usually becomes Inactive only when an administrator sets it with [an import](https://help.salesforce.com/s/articleView?id=000387254&type=1) - it is the only status an import can change. The numbers are the ones I saw in a live account, where the only Inactive device was also the only one last modified by a user.
 
 </details>
 
@@ -282,14 +312,18 @@ When working with `_PushAddress` Data View:
 4. Don't treat every opt-out as the user's decision. :product[MCE] opts the device out on its own once it goes inactive - no app opens, no delivery receipts and no sync calls. The same happens after three failed sends in a row or when Apple or Google reject the push token. Once the app updates or registers again, the device is opted back in. Such opt-outs usually come with `_OptOutMethodID` `13` (ServiceFeedback). Salesforce ties it to an uninstalled app or a long period of inactivity. But don't expect it right after an uninstall. The timing depends on Apple and Google, and :product[MCE] never learns about the uninstall itself.
 5. Don't be surprised to see an opt-out date on opted-in devices. A device that registers before the user allows notifications starts as opted out with `_OptOutMethodID` `16` (User Disabled Push). A few minutes later it switches to opted in, and the row keeps both dates. If there is no opt-in date at all, the user never allowed notifications.
 6. Keep an eye on `_OptOutMethodID` `17` (Missing or Invalid Device Token). Salesforce links it to SDK implementation or push configuration errors, mostly during development. A sudden wave of them across many devices usually means an expired APNs certificate or a wrong FCM key.
-7. If you ever need to import MobilePush Contacts, [Salesforce recommends](https://help.salesforce.com/s/articleView?id=000387254&type=1) building the source file with a query on `_PushAddress`. The import needs the Contact Key, Platform, Device ID and System Token. A stale `_SystemToken` overwrites the current one and makes the device unsendable. Imports also treat every record as opted in, so filter out the opted-out devices first.
+7. If you ever need to import MobilePush Contacts, [Salesforce recommends](https://help.salesforce.com/s/articleView?id=000387254&type=1) building the source file with a query on `_PushAddress`. The import needs the Contact Key, Platform, Device ID and System Token. A stale `_SystemToken` overwrites the current one and makes the device unsendable. Imports also treat every record as opted in. Filter out the opted-out devices first.
 8. `_SystemToken` changes every time Apple or Google rotate it. That makes it useless as a device identifier. Use `_DeviceID` instead.
 
 ---
 
 ### _PushTag
 
-`_PushTag` Data View stores the tags your app sets on a device through the MobilePush SDK - simple text labels, for example interests the user picked in the app settings. Next to your own tags, you will find the ones the SDK adds by itself, such as `ALL`, the platform name (`Android`) and `DEBUG` on test builds. Each row is a single tag on a single device. Just like with `_PushAddress`, Salesforce does not document its fields, and the list below comes from [Adam Spriggs' answer on Salesforce Stack Exchange](https://salesforce.stackexchange.com/questions/174179/attributes-in-pushaddress-and-pushtag-data-views) as well.
+`_PushTag` Data View stores the tags your app sets on a device through the MobilePush SDK - simple text labels, for example interests the user picked in the app settings. Each row is a single tag on a single device.
+
+Next to your own tags, you will find the ones the SDK adds by itself, like `ALL`, the platform name (`Android`) and `DEBUG` on test builds.
+
+Just like with `_PushAddress`, Salesforce does not document its fields, and the list below comes from [Adam Spriggs' answer on Salesforce Stack Exchange](https://salesforce.stackexchange.com/questions/174179/attributes-in-pushaddress-and-pushtag-data-views) as well.
 
 <Tabs
     defaultValue='fields'
@@ -341,15 +375,21 @@ Without a Data View for push sends, opens or deliveries, you have to reach for o
 
 ### Analytics Builder Reports
 
-For a quick look without any SQL, Reports offer three MobilePush reports: Push Account Summary, Push Message Detail (with individual send status) and Push Message Summary. Inbox messages show up in Push Message Detail only after a device downloads them. A fresh Inbox campaign will look smaller there than it really is. Push Message Summary, on the other hand, counts every tap on an Inbox message as a new open. If users come back to the same message, [its Inbox Open % can go above 100%](https://help.salesforce.com/s/articleView?id=005386407&type=1). For anything beyond a quick look, Salesforce itself [recommends the Detail Extract](https://help.salesforce.com/s/articleView?id=005134946&type=1) described below - the Analytics Builder reports tend to time out on large data.
+For a quick look without any SQL, Reports offer three MobilePush reports (Push Account Summary, Push Message Detail with individual send status, and Push Message Summary). Inbox messages show up in Push Message Detail only after a device downloads them. A fresh Inbox campaign will look smaller there than it really is.
 
-The Sends tab in MobilePush has its own traps. [All its numbers count devices](https://help.salesforce.com/s/articleView?id=005336059&type=1), Sendable Audience leaves out opted-out devices, and Failed includes messages that broke on AMPscript before the send. Inbox messages count differently there. Sendable Audience shows the devices that can download the message, but Failed most likely counts only the push that comes with it - the alert of an Inbox + Alert send or the silent push that updates the iOS badge. The Inbox message itself stays available to those devices, and the downloads can end up higher than Delivered.
+Push Message Summary, on the other hand, counts every tap on an Inbox message as a new open. If users come back to the same message, [its Inbox Open % can go above 100%](https://help.salesforce.com/s/articleView?id=005386407&type=1).
+
+For anything beyond a quick look, Salesforce itself [recommends the Detail Extract](https://help.salesforce.com/s/articleView?id=005134946&type=1) described below - the Analytics Builder reports tend to time out on large data.
+
+The Sends tab in MobilePush has its own traps. [All its numbers count devices](https://help.salesforce.com/s/articleView?id=005336059&type=1), Sendable Audience leaves out opted-out devices, and Failed includes messages that broke on AMPscript before the send.
+
+Sendable Audience shows the devices that can download an Inbox message, but Failed most likely counts only the push that comes with it - the alert of an Inbox + Alert send or the silent push that updates the iOS badge. The Inbox message itself stays available to those devices, and the downloads can end up higher than Delivered. So Inbox messages count differently there.
 
 ### Push Send Log
 
-The closest thing to a Data View is the Push Send Log - a [Feature on Demand](docs/salesforce/marketing-cloud-engagement/config/features-on-demand.mdx) that writes a row for every push notification and inbox message you send. Ask for both of its parts - the PushSendLog template and the backend Business Rule that fills it. Without the rule, the log stays empty. Then create a Data Extension from the template in Contact Builder and keep it non-sendable.
+The closest thing to a Data View is the Push Send Log - a [Feature on Demand](docs/salesforce/marketing-cloud-engagement/config/features-on-demand.mdx) that writes a row for every push notification and inbox message you send.
 
-The template comes with these fields:
+Ask for both of its parts - the PushSendLog template and the backend Business Rule that fills it. Without the rule, the log stays empty. Then create a Data Extension from the template in Contact Builder and keep it non-sendable.
 
 Name | Description
 -- | --
@@ -363,21 +403,43 @@ LogDate | Date the row was written
 
 The names come from the template itself and differ slightly from Salesforce's documentation, which lists `PushTriggeredSendRequest`, `DeviceID` and `AppID`. SQL ignores the case, but `PushTriggeredSendRequestID` needs its full name.
 
-The log writes one row per device, so a Contact with two devices gets two rows. In my Journey Builder test, two entries sent together into one journey version shared the `PushJobID`, but each got its own `PushTriggeredSendRequestID`.
+The log writes one row per device, and a Contact with two devices gets two rows.
 
-You can also add your own fields to log more. If a field name matches a Contact attribute or a field of the sending Data Extension, :product[MCE] writes its value at send time. In Journey Builder, the entry Data Extension counts as the sending one. Its fields land in the log even if the message doesn't use them. A few fields also fill from the send itself - `AppName`, `Platform` (as in `Android OS`) and `SystemToken`, the last one per device. Other names from the MobilePush Detail Extract, like `MessageName`, `MessageContent` or `RequestId`, stay empty. The same goes for `JourneyName` and `JourneyVersion`.
+In my Journey Builder test, two entries sent together into one journey version shared the `PushJobID`, but each got its own `PushTriggeredSendRequestID`.
 
-The email Send Log works the same way, so my [Enhanced Send Log](docs/salesforce/marketing-cloud-engagement/config/enhanced-send-log.mdx) article has ideas worth trying here, especially the [Custom Send Log](docs/salesforce/marketing-cloud-engagement/config/enhanced-send-log.mdx#custom-send-log) part on choosing extra fields. From there, you can query the Push Send Log like any other Data Extension.
+You can also add your own fields to log more. If a field name matches a Contact attribute or a field of the sending Data Extension, :product[MCE] writes its value at send time.
+
+In Journey Builder, the entry Data Extension counts as the sending one, and its fields land in the log even if the message doesn't use them.
+
+A few fields also fill from the send itself - `AppName`, `Platform` (as in `Android OS`) and `SystemToken`, the last one per device. Other names from the MobilePush Detail Extract, like `MessageName`, `MessageContent` or `RequestId`, stay empty. The same goes for `JourneyName` and `JourneyVersion`.
+
+The email Send Log works the same way. My [Enhanced Send Log](docs/salesforce/marketing-cloud-engagement/config/enhanced-send-log.mdx) article has ideas worth trying here, especially the [Custom Send Log](docs/salesforce/marketing-cloud-engagement/config/enhanced-send-log.mdx#custom-send-log) part on choosing extra fields.
+
+From there, you can query the Push Send Log like any other Data Extension.
 
 ### MobilePush Detail Extract
 
-If you need tracking data in bulk, use the **MobilePush Detail Extract Report** type of the Data Extract activity in Automation Studio. It creates a ZIP file with MobilePush tracking data that you then move with a File Transfer activity. You can narrow it down by app, campaign, message and platform. It counts only unique opens. Its `MessageOpened` field gives one open per device, but the MobilePush screen counts every single open - [the two numbers rarely match](https://help.salesforce.com/s/articleView?id=005131481&type=1). The report is not enabled by default. If you don't see the type in your account, open a support case for your MID.
+If you need tracking data in bulk, use the **MobilePush Detail Extract Report** type of the Data Extract activity in Automation Studio. It creates a ZIP file with MobilePush tracking data that you then move with a File Transfer activity. You can narrow it down by app, campaign, message and platform.
 
-For a regular feed, put the Data Extract and a File Transfer (Move a File From Safehouse) into one scheduled Automation, with exactly the same file naming pattern in both. Check the File Transfer's destination as well. The default ExactTarget Enhanced FTP location can be of the Import Directory type. It puts the ZIP in the Import folder instead of Export. [Salesforce's walkthrough](https://help.salesforce.com/s/articleView?id=005239066&type=1) covers every step. Use a Rolling Range of at least a week, because opens arrive late. The SDK sends them in batches when the app goes to the background, and after a failed upload only at the next launch. That means [engagement data can lag by days](https://help.salesforce.com/s/articleView?id=005134946&type=1).
+Its `MessageOpened` field gives one open per device (it counts only unique opens), but the MobilePush screen counts every single open - [the two numbers rarely match](https://help.salesforce.com/s/articleView?id=005131481&type=1). If you don't see the type in your account, open a support case for your MID (the report is not enabled by default).
 
-If you want all push tracking to live in :product[MCE] (where you can query it like a Data View), extend that Automation to bring the data back. After the Data Extract and the Move a File From Safehouse transfer, add a second File Transfer with the Manage File action to unzip the file. Then add an Import File activity that loads the CSV into a Data Extension. Your file naming pattern names only the ZIP, but the CSV inside comes as `MobilePushDetailExtractReport.csv` - use that name in the Import activity. The unzipped file [lands in the Import folder](https://help.salesforce.com/s/articleView?id=mktg.mc_as_file_management_with_the_file_transfer_activity.htm&type=5), exactly where the Import activity looks for it. Schedule it, for example, monthly with a Rolling Range that reaches a week further back than the previous run. Late opens then update rows you already have. For that, give the Data Extension a primary key on `PushJobId`, `RequestId` and `DeviceId` (together they identify each row) and import with Add and Update. Also leave Apply Time Zone unchecked in the Data Extract. That way `DateTimeSend` stays in CST like the Data Views and the Push Send Log.
+For a regular feed, put the Data Extract and a File Transfer (Move a File From Safehouse) into one scheduled Automation, with exactly the same file naming pattern in both. The default ExactTarget Enhanced FTP location can be of the Import Directory type, and then it puts the ZIP in the Import folder instead of Export. Check the File Transfer's destination as well.
 
-Keep an eye on the size. Every push to every device adds a row, and a monthly feed grows fast. **All of it counts towards your [Data Extension Storage](docs/salesforce/marketing-cloud-engagement/config/licence-limits.mdx#data-extension-storage) licence limit**. Import only the columns you need - `SystemToken`, `MessageContent` and the two media URLs take most of each row. Then set a Data Retention Policy that keeps only the months you query. Smaller Data Extensions also keep your queries clear of the 30-minute Query Activity timeout.
+[Salesforce's walkthrough](https://help.salesforce.com/s/articleView?id=005239066&type=1) covers every step.
+
+Use a Rolling Range of at least a week, because opens arrive late. The SDK sends them in batches when the app goes to the background, and after a failed upload only at the next launch. That means [engagement data can lag by days](https://help.salesforce.com/s/articleView?id=005134946&type=1).
+
+If you want all push tracking to live in :product[MCE] (where you can query it like a Data View), extend that Automation to bring the data back. After the Data Extract and the Move a File From Safehouse transfer, add a second File Transfer with the Manage File action to unzip the file. Then add an Import File activity that loads the CSV into a Data Extension.
+
+Your file naming pattern names only the ZIP, but the CSV inside comes as `MobilePushDetailExtractReport.csv` - use that name in the Import activity. The unzipped file [lands in the Import folder](https://help.salesforce.com/s/articleView?id=mktg.mc_as_file_management_with_the_file_transfer_activity.htm&type=5), exactly where the Import activity looks for it.
+
+Schedule it, for example, monthly with a Rolling Range that reaches a week further back than the previous run. Late opens then update rows you already have. For that, give the Data Extension a primary key on `PushJobId`, `RequestId` and `DeviceId` (together they identify each row) and import with Add and Update.
+
+Also leave Apply Time Zone unchecked in the Data Extract. That way `DateTimeSend` stays in CST like the Data Views and the Push Send Log.
+
+Every push to every device adds a row, and a monthly feed grows fast. **All of it counts towards your [Data Extension Storage](docs/salesforce/marketing-cloud-engagement/config/licence-limits.mdx#data-extension-storage) licence limit**. Keep an eye on the size.
+
+Import only the columns you need. `SystemToken`, `MessageContent` and the two media URLs take most of each row. Then set a Data Retention Policy that keeps only the months you query. Smaller Data Extensions also keep your queries clear of the 30-minute Query Activity timeout.
 
 Once imported, the extract also connects with the [Push Send Log](#push-send-log). Its `PushJobId` matches the log's `PushJobID`, and its `RequestId` matches `PushTriggeredSendRequestID`. Together with the Device ID, they match each logged send with its tracking row:
 
@@ -429,9 +491,13 @@ WHERE journeyActivity.ActivityType = 'PUSHNOTIFICATIONACTIVITY'
 
 That is where the IDs end. For emails, `JourneyActivityObjectID` matches `TriggererSendDefinitionObjectID` in the send Data Views, but for push activities it holds only an empty GUID (`00000000-0000-0000-0000-000000000000`). Neither the Push Send Log nor the MobilePush Detail Extract holds a journey or activity ID either.
 
-You can still use the name. `ActivityName` holds the name of the push message, the same one you see in the MobilePush message list. That holds until you give the activity a name of its own (Salesforce [documents it for SMS](https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_message_tracking.htm&type=5)). The extract has it too - [Salesforce fills its `MessageName` column](https://help.salesforce.com/s/articleView?id=000395722&type=1) with the name of the push message in Journey Builder. Versions share that name unless you rename the message. However, every journey version sends its own copy of the message, with its own `MessageID` in the extract. MobilePush lists each copy as an Outbound message with the Interaction send method.
+`ActivityName` holds the name of the push message (the same one you see in the MobilePush message list), and you can still use it. That holds until you give the activity a name of its own (Salesforce [documents it for SMS](https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_message_tracking.htm&type=5)).
 
-To find the `MessageID` of a copy without the extract, open it in MobilePush and decode the ID from its summary. It is Base64, the same format Salesforce [documents for SMS messages](https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_message_tracking.htm&type=5): `MTIzOjExNDow` decodes to `123:114:0`, and the first value is the `MessageID`.
+The extract has it too - [Salesforce fills its `MessageName` column](https://help.salesforce.com/s/articleView?id=000395722&type=1) with the name of the push message in Journey Builder. Versions share that name unless you rename the message.
+
+However, every journey version sends its own copy of the message, with its own `MessageID` in the extract. MobilePush lists each copy as an Outbound message with the Interaction send method.
+
+To find the `MessageID` of a copy without the extract, open it in MobilePush and decode the ID from its summary. It is Base64, the same format Salesforce [documents for SMS messages](https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_message_tracking.htm&type=5). `MTIzOjExNDow` decodes to `123:114:0`, and the first value is the `MessageID`.
 
 Matching the names in SQL gives you the journey behind each copy in the extract. But it can't tell the versions apart. A name reused in several journeys matches all of them, and a renamed activity matches none. Check the results before you rely on them:
 
@@ -452,14 +518,26 @@ If you need the journey in the Push Send Log itself, use the entry Data Extensio
 
 ### Data 360
 
-If your :product[MCE] is connected to :product[Data 360], you can get push engagement without the extract. The MobilePush starter data bundle of the :product[Marketing Cloud Engagement] connector creates a set of data streams for each Business Unit. They bring the push engagement events (sends, opens, displays, undelivers, and geofence entries and exits), Einstein Engagement Scores for push, the app contact points and the push templates.
+If your :product[MCE] is connected to :product[Data 360], you can get push engagement without the extract.
 
-Salesforce [maps them to the data model for you](https://help.salesforce.com/s/articleView?id=data.c360_a_starter_data_bundles.htm&type=5). Each event lands as a row in the [Device Application Engagement](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-mce-engagement.html) object, linked to the Individual through the Subscriber Key and to the device through its app contact point. From there, you can segment on push engagement or build calculated insights on it, with no Data Extract, FTP or File Transfer in between.
+The MobilePush starter data bundle of the :product[Marketing Cloud Engagement] connector creates a set of data streams for each Business Unit. They bring the push engagement events (sends, opens, displays, undelivers, and geofence entries and exits), Einstein Engagement Scores for push, the app contact points and the push templates.
+
+Salesforce [maps them to the data model for you](https://help.salesforce.com/s/articleView?id=data.c360_a_starter_data_bundles.htm&type=5). Each event lands as a row in the [Device Application Engagement](https://developer.salesforce.com/docs/data/data-cloud-dmo-mapping/guide/c360dm-mce-engagement.html) object, linked to the Individual through the Subscriber Key and to the device through its app contact point.
+
+From there, you can segment on push engagement or build calculated insights on it, with no Data Extract, FTP or File Transfer in between.
 
 ### Event Notification Service
 
-Finally, the Event Notification Service (ENS) sends push events straight to your own system, with no file to pull. You register an HTTPS endpoint (a callback) through [its REST API](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/ens-get-started.html) and subscribe it to the event types you need. For push, that means [sends, failed sends, bounces and opens](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/mobilepush_events.html). Then come Inbox opens, delivery receipts, installs, inactive devices, clicks on push images and buttons, and the in-app message events. The first four cover every send method (MobilePush, Journey Builder, API-triggered sends and the Transactional Messaging API). If you need only some, filter the subscription on `sendMethod`. The send and open events carry the Device ID, Contact Key, App ID, Request ID and the MID of the Business Unit. Unlike the extract and the Push Send Log, the open, failed send and delivery receipt events also name the journey, its version and the activity that sent them.
+Finally, the Event Notification Service (ENS) sends push events straight to your own system, with no file to pull. You register an HTTPS endpoint (a callback) through [its REST API](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/ens-get-started.html) and subscribe it to the event types you need.
+
+For push, that means [sends, failed sends, bounces and opens](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/mobilepush_events.html). Then come Inbox opens, delivery receipts, installs, inactive devices, clicks on push images and buttons, and the in-app message events. The first four cover every send method (MobilePush, Journey Builder, API-triggered sends and the Transactional Messaging API). If you need only some, filter the subscription on `sendMethod`.
+
+The send and open events carry the Device ID, Contact Key, App ID, Request ID and the MID of the Business Unit. Unlike the extract and the Push Send Log, the open, failed send and delivery receipt events also name the journey, its version and the activity that sent them.
 
 Install, inactive device and push delivery events also need [turning on per app](https://help.salesforce.com/s/articleView?id=mktg.mc_mobilepush_events.htm&type=5) in Setup, under MobilePush Administration, and push delivery events require SDK 9.0 or later.
 
-Push opens still originate in the SDK, and you should expect the same delay as in the Detail Extract. The difference is the missing date range - an open that comes in a week after the send still reaches you as its own event. But the receiving end is yours. Deduplicate on the event's `compositeId`, because ENS delivers each event [at least once](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/ens-get-started.html). Your endpoint has [three seconds to reply](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/ens-retries-suspensions.html) with a 2xx status - at high volume, put a queue in front of your processing. If the endpoint fails, ENS keeps retrying for up to seven days and then drops the events. Events generated while a subscription is paused never arrive. There is no replay either. Keep the Detail Extract running to fill those gaps.
+Push opens still originate in the SDK, and you should expect the same delay as in the Detail Extract. The difference is the missing date range - an open that comes in a week after the send still reaches you as its own event.
+
+But the receiving end is yours to run. Deduplicate on the event's `compositeId`, because ENS delivers each event [at least once](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/ens-get-started.html). Your endpoint has [three seconds to reply](https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/ens-retries-suspensions.html) with a 2xx status - at high volume, put a queue in front of your processing.
+
+If the endpoint fails, ENS keeps retrying for up to seven days and then drops the events. Events generated while a subscription is paused never arrive. There is no replay either. Keep the Detail Extract running to fill those gaps.
