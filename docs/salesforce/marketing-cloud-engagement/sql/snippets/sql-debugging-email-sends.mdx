@@ -156,8 +156,24 @@ Check whether an ErrorCode column value is filled for the send and subscriber yo
 
 If there is no trace of the send in System Data Views and Send Log, it means that :product[MCE] was not able to attempt sending. There are few possible reasons for that. Let's start with potential subscriber issues by searching for problematic Contact in Email Studio All Subscribers.
 
-- __There is no subscriber__ » The most probable reason is subscriber block by :product[MCE] [List Detective](https://help.salesforce.com/s/articleView?id=000335444&type=1) that protects your lists from nasty emails. What frequently trips people is that it scrubs various group addresses like `admin@`, `info@` and [more](https://www.cameronrobert.com.au/sfmc/email-usernames-blocked-by-salesforce-marketing-cloud/).
+- __There is no subscriber__ » The most probable reason is subscriber block by :product[MCE] [List Detective](https://help.salesforce.com/s/articleView?id=000335444&type=1) that protects your lists from nasty emails. What frequently trips people is that it scrubs various group addresses like `admin@`, `info@` and [more](https://www.cameronrobert.com.au/sfmc/email-usernames-blocked-by-salesforce-marketing-cloud/). There is a way around it - see the note below.
 - __Subscriber Status is Unsubscribed or Held__ » Contact is not eligible for receiving the email. Should they want to get it - push them through the official subscription process to stay compliant.
+
+:::note You Should Know
+
+Before you start, make sure that the contact opted in. The check below creates a real subscriber if the address is not blocked.
+
+To confirm that List Detective is the culprit, try to add the address manually in Email Studio » Subscribers » All Subscribers » Create. If it is blocked, you will see the `Your SPAM filter does not allow this email address and cannot be added.` error.
+
+You can get around a confirmed block with an [Allow entry](https://help.salesforce.com/s/articleView?id=005468004&type=1). Should you? If it's only about a single contact, ask for a different email address first. An Allow entry affects more than that one person:
+
+- It works for all Business Units, not only the one you are sending from.
+- A username entry works for all domains. Allow `info` to reach one contact, and you let in `info@` addresses from other companies as well.
+- Group addresses are often harvested from websites. Without an opt-in, they can hurt your deliverability.
+
+If you do add it, remember to republish your Triggered Sends and Journey Builder emails - the change applies only to new send jobs.
+
+:::
 
 If you are sending through Journey Builder and in the Journey configuration selected to use Email Address from the Entry Source instead of Contacts, be sure to also check whether the Email Address field in the Data Extension selected for Entry stores correct email for that subscriber.
 
