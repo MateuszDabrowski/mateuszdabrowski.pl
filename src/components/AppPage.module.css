@@ -87,6 +87,23 @@ html[data-theme='dark'] .closing {
   opacity: 0.75;
 }
 
+/* The version and its date, the last line of the first screen (LiveVersion in AppPage.jsx): a
+   second row of .devices, closer to the first than the first is to the note, as the two belong
+   together. It leads to the releases but does not say so until the pointer or the keyboard's
+   focus is on it: the click matters little, and an underline was one more thing to look at
+   beside the App Store button (the author, 15 December 2026). On hover it takes the site's link
+   look, in the dark theme's version, as the first screen is dark in both themes. */
+.version {
+  --md-link-marker: rgba(246, 179, 85, 0.35);
+  --md-link-marker-rest: 0%;
+  --md-link-underline: transparent;
+  margin-top: 0.35rem;
+}
+
+.version a:is(:hover, :focus-visible) {
+  --md-link-underline: var(--ifm-color-secondary);
+}
+
 /* ---- A picture per theme (themed in AppPage.jsx) ---- */
 
 .onlyDark,

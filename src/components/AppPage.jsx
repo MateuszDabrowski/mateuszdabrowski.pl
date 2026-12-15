@@ -2,10 +2,9 @@
  * AppPage.jsx
  *
  * The app-page layout piloted on the Diagramforce page (src/pages/diagramforce.mdx)
- * and used by the SQL Studio page since 30 November 2026: a first screen with the
- * product picture beside the name and the button, and feature rows with their
- * picture beside a short text. Since 5 December 2026 the Strum page is the one
- * app page left on the older stacked layout of src/pages/styles.module.css.
+ * and used by all six app pages since December 2026: a first screen with the product
+ * picture beside the name and the button, feature rows with their picture beside a
+ * short text, the app's recent releases and, for a store app, its folded privacy policy.
  *
  * Both components take their text as children, written in the page as plain
  * tags and markdown, and their picture as src and alt. plugins/llms-txt reads
@@ -22,11 +21,15 @@
  * 800px reading width (src/css/custom.css), and hides the table of contents.
  */
 /* eslint-disable import/no-unresolved */
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
+import Link from '@docusaurus/Link';
+import Details from '@theme/Details';
+import faq from '@site/src/pages/styles.module.css';
 import ZoomImage from './ZoomImage';
 import Diagram from './Diagram';
-import BaseDeviceIcons from './DeviceIcons';
+import BaseDeviceIcons, { DeviceIcon, deviceRow } from './DeviceIcons';
+import { ReleaseRows, releasesOf } from './WhatsNewFeed';
 import styles from './AppPage.module.css';
 import { typeIcons, VIEW_BOX } from '@site/src/data/diagramforceTypeIcons';
 
@@ -168,6 +171,99 @@ export function CardPicture({ src, alt, version, themed = false }) {
  */
 export function DeviceIcons({ className, ...props }) {
     return <BaseDeviceIcons className={clsx(styles.devices, className)} {...props} />;
+}
+
+/**
+ * The app's newest release and its date, as the last line of the first screen. The releases
+ * themselves start nine to twelve screens further down, so without this line nothing a visitor
+ * sees first says that the app is kept up (the author chose the place under the device icons,
+ * 15 December 2026). It names the release in src/data/whatsNew.mjs, major and minor only, so a
+ * patch does not change it, and the list it leads to has that release at its top. The line is
+ * built as the device row above it, so the two share their icon size, gap, text size and centre
+ * line.
+ *
+ * @param {string} app - The app's title in src/data/apps.js.
+ * @return {JSX.Element} The line.
+ */
+export function LiveVersion({ app }) {
+    const [latest] = releasesOf(app, 1);
+    if (!latest) throw new Error(`LiveVersion: no release of "${app}" in src/data/whatsNew.mjs`);
+    return (
+        <p className={clsx(deviceRow.devices, styles.devices, styles.version)}>
+            <DeviceIcon name="Version" />
+            <span className={deviceRow.deviceNote}><Link to="#releases">{latest.label}</Link></span>
+        </p>
+    );
+}
+
+/**
+ * An app's releases, for its page, so the page shows that the app is kept up. The page
+ * writes the heading ("## Recent releases {#releases}") and this the list under it: each
+ * release with its date, summary and notes, and without the app's intro, which the page
+ * already is. The newest two show, and each press of the button under them shows five more
+ * (the author, 14 December 2026). The releases come from src/data/whatsNew.mjs, the list behind
+ * the homepage, the What's new page and the feeds, so a new release is written once.
+ * plugins/llms-txt writes the same list into the page's Markdown copy.
+ *
+ * @param {string} app - The app's title in src/data/apps.js.
+ * @param {number} [open] - How many releases show before the button, the newest first.
+ * @return {JSX.Element} The list.
+ */
+export function RecentReleases({ app, open = 2 }) {
+    const rows = releasesOf(app);
+    if (!rows.length) throw new Error(`RecentReleases: no release of "${app}" in src/data/whatsNew.mjs`);
+    return <ReleaseRows rows={rows} open={open} />;
+}
+
+/**
+ * The body of an app's privacy policy, folded into a box like the FAQ's (the author, 15 December
+ * 2026: it was 18 to 31% of the page, and few visitors come for it). The page keeps the policy's
+ * heading, date and first paragraph above the box, as that paragraph is the policy in short.
+ *
+ * A link to the policy opens it: the App Store listings and Soar's Settings lead to
+ * #privacy-policy, and so does "On this page". A link to a heading inside the policy opens it too
+ * and scrolls to that heading. This holds on arrival, on a click on the page, and on a second
+ * click after the reader has folded the box again. The text is in the page's HTML either way, and
+ * plugins/llms-txt keeps it in the Markdown copy, as it keeps a component's children.
+ *
+ * @param {string} [anchor] - The id of the policy's heading.
+ * @param {React.ReactNode} children - The policy after its first paragraph.
+ * @return {JSX.Element} The box.
+ */
+export function FoldedPolicy({ anchor = 'privacy-policy', children }) {
+    const box = useRef(null);
+    // The theme's Details takes open as its starting state only, so opening it means a new one.
+    const [opened, setOpened] = useState(0);
+    useEffect(() => {
+        const leadsHere = () => {
+            const id = decodeURIComponent(window.location.hash.slice(1));
+            const target = id && document.getElementById(id);
+            return target && (id === anchor || box.current?.contains(target));
+        };
+        const open = () => { if (leadsHere()) setOpened((count) => count + 1); };
+        // The same link again changes no address, so the browser sends no hashchange for it.
+        const again = (event) => {
+            const link = event.target.closest?.('a[href*="#"]');
+            if (link && link.href === window.location.href) open();
+        };
+        open();
+        window.addEventListener('hashchange', open);
+        document.addEventListener('click', again);
+        return () => {
+            window.removeEventListener('hashchange', open);
+            document.removeEventListener('click', again);
+        };
+    }, [anchor]);
+    useEffect(() => {
+        if (opened) document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
+    }, [opened]);
+    return (
+        <div ref={box}>
+            <Details key={opened} open={opened > 0} className={faq.faqDetails} summary={<summary>Read the full privacy policy</summary>}>
+                {children}
+            </Details>
+        </div>
+    );
 }
 
 /**

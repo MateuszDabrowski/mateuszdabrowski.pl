@@ -14,6 +14,8 @@ import React from 'react';
 import clsx from 'clsx';
 import styles from './DeviceIcons.module.css';
 
+export { styles as deviceRow };
+
 // Outline drawings of the devices, on a 24 x 24 grid. Plain shapes drawn for this site.
 // Redrawn on 5 December 2026 at the author's word, as the first set had the iPhone and the iPad
 // as two upright rectangles and the Mac's screen narrower than its base. Now each has a shape
@@ -35,7 +37,34 @@ const DEVICES = {
     'iPad': { x: 1.25, w: 21.5, shape: <><rect x="2" y="4.5" width="20" height="15" rx="2.5" /><path d="M10 16.5h4" /></> },
     'Mac': { x: 1.25, w: 21.5, shape: <path d="M4 15.5V6a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 6v9.5M2 20h20l-2-4.5H4L2 20Z" /> },
     'Apple Watch': { x: 6.25, w: 11.5, shape: <><rect x="7" y="6.5" width="10" height="11" rx="3" /><path d="M9.2 6.5 9.8 3h4.4l.6 3.5M9.2 17.5 9.8 21h4.4l.6-3.5" /></> },
+    // Where the two web tools run (15 December 2026): a browser window for Diagramforce, and a
+    // cloud for SQL Studio, which runs inside Marketing Cloud Engagement. Both are as wide as the Mac.
+    'Web': { x: 1.25, w: 21.5, shape: <><rect x="2" y="4.5" width="20" height="15" rx="2.5" /><path d="M2 9h20M5.25 6.75h.01M7.75 6.75h.01" /></> },
+    'Marketing Cloud Engagement': { x: 1.25, w: 21.5, shape: <path d="M6.75 19a4.75 4.75 0 0 1-.6-9.46 6.25 6.25 0 0 1 12.02 1.2A4.2 4.2 0 0 1 17.8 19H6.75Z" /> },
+    // Not a device: the tag of the version line under the devices (LiveVersion in AppPage.jsx). As
+    // tall as the Mac's drawing (at 18 the author found it too big) and in a box as tight as the
+    // devices', so its text stands as far from it as "OS 26 or later" does from the last device.
+    // Under a lone Mac the text therefore starts 4.5 px left of the Mac's.
+    'Version': { x: 1.25, w: 17, shape: <><path d="M2 11.4V5.63A1.29 1.29 0 0 1 3.29 4.34h5.77a1.72 1.72 0 0 1 1.21.52l6.72 6.72a1.72 1.72 0 0 1 0 2.41l-5.34 5.34a1.72 1.72 0 0 1-2.41 0L2.52 12.61A1.72 1.72 0 0 1 2 11.4Z" /><circle cx="6.1" cy="8.43" r="1.1" /></> },
 };
+
+/**
+ * One drawing, as tall as size and as wide as it was drawn.
+ *
+ * @param {string} name - A key of DEVICES.
+ * @param {number} [size] - Its height in rem.
+ * @param {boolean} [titled] - Names the device on hover.
+ * @return {JSX.Element} The icon, hidden from screen readers.
+ */
+export function DeviceIcon({ name, size = 1.5, titled = false }) {
+    const drawing = DEVICES[name];
+    if (!drawing) throw new Error(`DeviceIcons: no drawing for "${name}" in src/components/DeviceIcons.jsx`);
+    return (
+        <span className={styles.deviceIcon} title={titled ? name : undefined} aria-hidden="true">
+            <svg viewBox={`${drawing.x} 0 ${drawing.w} 24`} style={{ width: `${(drawing.w / 24) * size}rem`, height: `${size}rem` }}>{drawing.shape}</svg>
+        </span>
+    );
+}
 
 /**
  * The row of icons. It sets no margin, colour or alignment of its own: the place that shows it
@@ -52,15 +81,7 @@ const DEVICES = {
 export default function DeviceIcons({ devices, note, size = 1.5, className, style, children }) {
     return (
         <p className={clsx(styles.devices, className)} style={style}>
-            {devices.map((device) => {
-                const drawing = DEVICES[device];
-                if (!drawing) throw new Error(`DeviceIcons: no drawing for "${device}" in src/components/DeviceIcons.jsx`);
-                return (
-                    <span key={device} className={styles.deviceIcon} title={device} aria-hidden="true">
-                        <svg viewBox={`${drawing.x} 0 ${drawing.w} 24`} style={{ width: `${(drawing.w / 24) * size}rem`, height: `${size}rem` }}>{drawing.shape}</svg>
-                    </span>
-                );
-            })}
+            {devices.map((device) => <DeviceIcon key={device} name={device} size={size} titled />)}
             {note && <span className={styles.deviceNote} aria-hidden="true">{note}</span>}
             <span className={styles.srOnly}>{children}</span>
         </p>

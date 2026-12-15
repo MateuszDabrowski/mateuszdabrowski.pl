@@ -5,16 +5,19 @@
  * and each format needs a dozen elements. What a feed reader shows for an
  * entry is its title, its date and its description, with a link to its url.
  * The What's new page shows the same four things in the same order, so that
- * page is the preview of the feed.
+ * page is the preview of the feed. It leaves out each app's older releases,
+ * which the feed carries.
  *
  * The link, twice. A reader opens an entry's url from its title or its own
  * button, which is easy to miss, so each entry also carries a body: the
- * description, then a line that links to the url ("Read the full article").
- * RSS has it in content:encoded and Atom in content. An app's body puts the
- * part from "New:" in a paragraph of its own, as the page's row does. The
- * plain description and summary stay one piece of text, for readers that list
- * entries without a body. The page needs no link line, as a row's title is
- * the link there.
+ * row's lines, then a line that links to the url ("Read the full article").
+ * RSS has it in content:encoded and Atom in content. An app's lines are what
+ * the app is and, from "New:", what the release brought, as the page's row
+ * shows them. Its body adds the release notes as a list, which no row on the
+ * homepage or the What's new page shows: a feed entry is read without the
+ * site around it. The plain description and summary stay one piece of text,
+ * for readers that list entries without a body. The page needs no link
+ * line, as a row's title is the link there.
  *
  * Dates. An entry has a day and no time. The feeds give it noon UTC, so no
  * reader in any time zone shows it on the day before or after. The feed's own
@@ -35,24 +38,22 @@ const noon = (date) => new Date(`${date}T12:00:00Z`);
 /** What the link under an entry's text says, by the kind of page it opens. */
 const LINK_TEXT = { Doc: 'Read the full article', App: 'Open the app page' };
 
-/**
- * A description as one or two lines. An app's text says what the app is, then
- * " New: " and what the release brought, and the What's new page shows the
- * second part on its own line (splitNews in src/components/WhatsNewFeed.jsx).
- * The body does the same, so a reader sees the release on a line of its own.
- * Text without " New: " stays whole.
- */
-const lines = (description) => {
-    const at = description.indexOf(' New: ');
-    return at < 0 ? [description] : [description.slice(0, at), description.slice(at + 1)];
-};
+/** A note's pieces as HTML: its text, and its links with their full address. */
+const noteHtml = (note, absolute) => note
+    .map((piece) => (typeof piece === 'string' ? xml(piece) : `<a href="${xml(absolute(piece.to))}">${xml(piece.text)}</a>`))
+    .join('');
 
-/** An entry's body as HTML: its description, then the link to its page. */
-const body = (item) => `${lines(item.description).map((line) => `<p>${xml(line)}</p>`).join('')}<p><a href="${xml(item.link)}">${xml(LINK_TEXT[item.kind] ?? 'Read more')}</a></p>`;
+/** An entry's body as HTML: its lines, an app's release notes, then the link to its page. */
+const body = (item, absolute) => [
+    ...(item.lines ?? [item.description]).map((line) => `<p>${xml(line)}</p>`),
+    item.notes?.length ? `<ul>${item.notes.map((note) => `<li>${noteHtml(note, absolute)}</li>`).join('')}</ul>` : '',
+    `<p><a href="${xml(item.link)}">${xml(LINK_TEXT[item.kind] ?? 'Read more')}</a></p>`,
+].join('');
 
 /**
- * @param {Array} entries - feedEntries() of src/data/whatsNew.mjs: newest first,
- *   each with id, date, kind, title, url and description.
+ * @param {Array} entries - The rows of src/data/whatsNew.mjs: newest first,
+ *   each with id, date, kind, title, url, description and lines, and an app's
+ *   with its notes.
  * @param {object} site - siteUrl, pagePath (the What's new page), rssPath,
  *   atomPath, title, description, author { name, url }, language.
  * @return {{ rss: string, atom: string }} The two documents.
@@ -87,7 +88,7 @@ function buildFeeds(entries, site) {
             `<pubDate>${item.when.toUTCString()}</pubDate>`,
             `<category>${xml(item.kind)}</category>`,
             `<description>${xml(item.description)}</description>`,
-            `<content:encoded>${xml(body(item))}</content:encoded>`,
+            `<content:encoded>${xml(body(item, absolute))}</content:encoded>`,
             '</item>',
         ].join('\n')),
         '</channel>',
@@ -114,7 +115,7 @@ function buildFeeds(entries, site) {
             `<updated>${item.when.toISOString()}</updated>`,
             `<category term="${xml(item.kind)}"/>`,
             `<summary>${xml(item.description)}</summary>`,
-            `<content type="html">${xml(body(item))}</content>`,
+            `<content type="html">${xml(body(item, absolute))}</content>`,
             '</entry>',
         ].join('\n')),
         '</feed>',

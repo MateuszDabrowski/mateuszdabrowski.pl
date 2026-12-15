@@ -14,7 +14,8 @@
  * clean code blocks, which the HTML lacks. Each MDX component becomes
  * plain markdown: Tabs become one bold label per tab followed by its content,
  * Image becomes a markdown image, Button a link, SidebarDocList a list of
- * links read from the same sidebar, admonitions a quote. Unknown
+ * links read from the same sidebar, RecentReleases an app's last releases
+ * read from src/data/whatsNew.mjs, admonitions a quote. Unknown
  * components keep their children and lose the wrapper.
  *
  * The app pages are written in HTML tags more than in markdown, so the plain
@@ -37,6 +38,7 @@ const {
 } = require('@docusaurus/utils');
 
 const { transformProductNames } = require('../product-names');
+const { loadAppReleases, ukDate } = require('../whats-new-feed/releases');
 
 const PLUGIN_NAME = 'llms-txt';
 const DOCS_PLUGIN = 'docusaurus-plugin-content-docs';
@@ -477,6 +479,29 @@ async function convertDoc(doc, ctx) {
                 if (second) pictures.push(paragraph([{ type: 'image', url: resolveUrl(second), alt: stringAttribute(node, 'alt2') || '' }]));
                 return [...blocks, ...pictures];
             }
+            case 'LiveVersion': {
+                // src/components/AppPage.jsx: the app's newest release and its date.
+                const latest = ctx.releases.find((row) => row.app === stringAttribute(node, 'app'));
+                return latest ? place([text(`${latest.label}.`)]) : [];
+            }
+            case 'RecentReleases': {
+                // src/components/AppPage.jsx: the app's releases, each a heading with its date, the
+                // summary and the notes. The page opens the newest two, and the copy lists them all.
+                const app = stringAttribute(node, 'app');
+                const inlineOf = (pieces) => pieces.map((piece) => (typeof piece === 'string'
+                    ? text(piece)
+                    : { type: 'link', url: resolveUrl(piece.to), children: [text(piece.text)] }));
+                return ctx.releases.filter((row) => row.app === app).flatMap((row) => [
+                    { type: 'heading', depth: 3, children: [text(`${row.title}, released ${ukDate(row.date)}`)] },
+                    paragraph(inlineOf(row.change)),
+                    ...(row.notes.length ? [{
+                        type: 'list',
+                        ordered: false,
+                        spread: false,
+                        children: row.notes.map((note) => ({ type: 'listItem', spread: false, children: [paragraph(inlineOf(note))] })),
+                    }] : []),
+                ]);
+            }
             case 'CardPicture': {
                 // src/components/AppPage.jsx: a picture at the top of a card, with no text of its own.
                 const url = imageSource(node);
@@ -637,7 +662,8 @@ module.exports = function llmsTxtPlugin(context, options) {
                 doc.permalink,
             ]));
             const diagramLinks = await loadDiagramLinks(context.siteDir);
-            const ctx = { siteDir: context.siteDir, siteUrl, sourceToPermalink, diagramLinks, ...libraries };
+            const releases = await loadAppReleases(context.siteDir);
+            const ctx = { siteDir: context.siteDir, siteUrl, sourceToPermalink, diagramLinks, releases, ...libraries };
 
             const htmlOnlyPaths = htmlOnly.map(pagePath);
             const withCopy = docs.filter((doc) => !htmlOnlyPaths.includes(pagePath(doc.permalink)));

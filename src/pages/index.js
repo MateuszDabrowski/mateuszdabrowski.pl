@@ -12,7 +12,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import { PageMetadata } from '@docusaurus/theme-common';
 import { popularDocs as highlightedArticles } from '@site/src/data/popularDocs';
 import { apps } from '@site/src/data/apps';
-import { FeedRows, whatsNewEntries } from '@site/src/components/WhatsNewFeed';
+import { FeedRows, newestPerApp, whatsNewEntries } from '@site/src/components/WhatsNewFeed';
 import { AppRow, AppCarousel } from '@site/src/components/AppShowcase';
 
 import styles from './styles.module.css';
@@ -309,8 +309,9 @@ function HomeTopics({ topics }) {
  * their day has passed; the newest released items fill the remaining rows.
  * Both run newest first, so the whole list reads in one date order. The row budget is fixed so the panel
  * keeps its height next to the about panel whether or not an event is on.
- * Apps ship far more often than docs, so released apps get at most maxApps
- * rows and docs fill the rest. Older app releases still show in the Apps section.
+ * Apps ship far more often than docs, so each app shows its newest release
+ * only, apps get at most maxApps rows and docs fill the rest. An app's every
+ * release is on its own page.
  *
  * @param {Array} items - Released entries with date, kind, title, url, description.
  * @param {Array} upcoming - Event entries with date, title, place, url, description.
@@ -330,9 +331,9 @@ function WhatsNew({ items, upcoming = [], limit = 6, maxApps = 2 }) {
         .filter((event) => event.date >= today)
         .sort((a, b) => b.date.localeCompare(a.date))
         .map((event) => ({ ...event, kind: 'Event' }));
+    // The newest release of each app, and no more than maxApps of them.
     let appRows = 0;
-    const released = [...items]
-        .sort((a, b) => b.date.localeCompare(a.date))
+    const released = newestPerApp([...items].sort((a, b) => b.date.localeCompare(a.date)))
         .filter((item) => item.kind !== 'App' || appRows++ < maxApps);
     const rows = [...events, ...released].slice(0, limit);
     return (

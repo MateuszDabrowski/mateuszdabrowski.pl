@@ -12,6 +12,7 @@ import React from 'react';
 import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { apps } from '@site/src/data/apps';
+import { releasesOf } from '@site/src/components/WhatsNewFeed';
 import { PERSON_ID, PERSON_NAME, PROFILE_URL } from '@site/src/data/person';
 
 const AUTHOR = { '@type': 'Person', '@id': PERSON_ID, name: PERSON_NAME, url: PROFILE_URL };
@@ -62,6 +63,8 @@ export function SiteJsonLd({ description }) {
  * States App Store's, in USD, as an Offer holds one price in one currency.
  * extra adds or replaces fields where an app is not a store app (SQL Studio
  * runs in a browser, inside Marketing Cloud Engagement).
+ * softwareVersion and dateModified are the app's newest release, as the
+ * first screen of its page shows it (LiveVersion in AppPage.jsx).
  */
 export function AppJsonLd({ title, type = 'SoftwareApplication', extra = {} }) {
   const { siteConfig } = useDocusaurusContext();
@@ -74,6 +77,7 @@ export function AppJsonLd({ title, type = 'SoftwareApplication', extra = {} }) {
   const free = app.badge === 'FREE';
   const price = free ? '0' : app.price;
   const sameAs = [app.appStoreUrl, app.githubUrl].filter(Boolean);
+  const [latest] = releasesOf(app.title, 1);
   return (
     <JsonLd
       data={{
@@ -93,6 +97,8 @@ export function AppJsonLd({ title, type = 'SoftwareApplication', extra = {} }) {
         sameAs: sameAs.length ? sameAs : undefined,
         inLanguage: 'en',
         featureList: app.features,
+        softwareVersion: latest?.version,
+        dateModified: latest?.date,
         isAccessibleForFree: free || undefined,
         offers: price ? { '@type': 'Offer', price, priceCurrency: 'USD', url: app.appStoreUrl } : undefined,
         author: AUTHOR,

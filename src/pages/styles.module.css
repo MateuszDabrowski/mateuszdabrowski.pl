@@ -313,6 +313,40 @@ html[data-theme='dark'] .panel {
   margin: 0.15rem 0 0;
 }
 
+/* An app page's releases (ReleaseRows in src/components/WhatsNewFeed.jsx):
+   the title is a heading there, and the release notes a list under the summary. */
+.feedItem h3.feedTitle {
+  margin: 0;
+  line-height: var(--ifm-heading-line-height);
+}
+
+.releaseNotes {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.releaseNotes li + li {
+  margin-top: 0.25rem;
+}
+
+/* A row's grid display would win over the hidden attribute. */
+.feedItem[hidden] {
+  display: none;
+}
+
+/* "Show all releases" under the newest two: the homepage's "See all" link, as a button,
+   centred under the list like the section title above it. */
+.releasesToggle {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-link-text);
+  font: inherit;
+  cursor: pointer;
+}
+
 @media (max-width: 996px) {
   .panelCol {
     margin-bottom: 2rem;
@@ -1209,7 +1243,8 @@ html[data-theme='dark'] .appCarouselEdgeEnd {
    the text keeps its colour: blue text on an amber marker read as two
    signals at once. */
 .toolGithubLink > span,
-.cardLink > span {
+.cardLink > span,
+.releasesToggle > span {
   background: linear-gradient(var(--md-link-marker), var(--md-link-marker)) no-repeat 0 100% / 100% var(--md-link-marker-rest);
   text-decoration: underline;
   text-decoration-color: var(--md-link-underline);
@@ -1219,7 +1254,8 @@ html[data-theme='dark'] .appCarouselEdgeEnd {
 }
 
 .toolGithubLink:hover > span,
-.cardLink:hover > span {
+.cardLink:hover > span,
+.releasesToggle:hover > span {
   background-size: 100% 100%;
 }
 

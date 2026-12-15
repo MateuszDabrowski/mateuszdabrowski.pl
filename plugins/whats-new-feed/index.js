@@ -7,15 +7,24 @@
  *   from the article and its text from the article's lead (its <LeadText>,
  *   the line under the title), so every article row reads the way its
  *   article opens. A draft gets no row.
- * - An app keeps the row of its newest release only.
+ * - An app entry is one major or minor release. Its row takes what the app
+ *   is from src/data/apps.js and what the release brought from the entry
+ *   (releases.js has the details). Every release is a row. The feeds list all
+ *   but the ones marked history, the What's new page and the homepage the
+ *   newest of each app (newestPerApp in WhatsNewFeed.jsx), and an app's page
+ *   all of them, the newest two open (RecentReleases in AppPage.jsx).
  * - Rows are sorted newest first, and each gets an id made of its date and
  *   title ("2026-11-21-shelf-1-2"). The id is the row's anchor on the What's
  *   new page and the item's id in the feeds, so it must not change once the
  *   feed is on: a feed reader would show the row as new again.
+ * - Each row carries lines, the text under its title: an article's lead, or
+ *   an app's intro and its release from "New:". The pages and the feeds show
+ *   the same lines.
  * The rows go to a generated file the site imports
  * (src/components/WhatsNewFeed.jsx), and the feeds are written from the same
  * rows. So the What's new page (/whats-new/) is the preview of the feeds:
- * same rows, same order, same title, date, text and link.
+ * same order, same title, date, text and link, with each app's older
+ * releases left out of the page.
  *
  * publish: false (the default)  No feed is public. The build writes no feed
  *     file and no page's <head> names one.
@@ -30,11 +39,11 @@
  * Options: publish, title, description, author { name, url }, pagePath.
  */
 const fs = require('fs/promises');
-const { existsSync, statSync } = require('fs');
+const { existsSync } = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
 
 const { buildFeeds } = require('./feeds');
+const { APPS_FILE, rowId, loadData, appRow } = require('./releases');
 
 const PLUGIN_NAME = 'whats-new-feed';
 const DOCS_PLUGIN = 'docusaurus-plugin-content-docs';
@@ -68,20 +77,20 @@ module.exports = function whatsNewFeedPlugin(context, options) {
         docsPluginId = 'default',
     } = options;
     const listFile = path.join(context.siteDir, dataFile);
+    const appsFile = path.join(context.siteDir, APPS_FILE);
     // The rows of the last load: the feeds are written from them after the build.
     let rows = [];
 
     return {
         name: PLUGIN_NAME,
 
-        // A change to the list reloads the rows on the dev server.
+        // A change to the list, or to an app's pitch, reloads the rows on the dev server.
         getPathsToWatch() {
-            return [listFile];
+            return [listFile, appsFile];
         },
 
         async allContentLoaded({ allContent, actions }) {
-            // A new address for every saved version, or Node hands back the list it loaded first.
-            const { whatsNew } = await import(`${pathToFileURL(listFile).href}?saved=${statSync(listFile).mtimeMs}`);
+            const { whatsNew, apps } = await loadData(context.siteDir, dataFile);
             const versions = allContent[DOCS_PLUGIN]?.[docsPluginId]?.loadedVersions ?? [];
             const byPath = new Map(versions.flatMap((version) => version.docs).map((doc) => [bare(doc.permalink), doc]));
 
@@ -91,10 +100,7 @@ module.exports = function whatsNewFeedPlugin(context, options) {
                     throw new Error(`[${PLUGIN_NAME}] An entry of ${dataFile} has no date as YYYY-MM-DD: ${JSON.stringify(entry)}`);
                 }
                 if (!entry.doc) {
-                    if (!entry.title || !entry.url || !entry.description) {
-                        throw new Error(`[${PLUGIN_NAME}] An app entry of ${dataFile} needs title, url and description: ${JSON.stringify(entry)}`);
-                    }
-                    found.push({ date: entry.date, kind: entry.kind ?? 'App', title: entry.title, url: entry.url, description: entry.description });
+                    found.push(appRow(entry, apps, dataFile));
                     continue;
                 }
                 const wanted = bare(`/${String(entry.doc).replace(/^\/+/, '')}`);
@@ -111,24 +117,21 @@ module.exports = function whatsNewFeedPlugin(context, options) {
                 // The dev server loads a draft with draft: false, so the frontmatter decides.
                 if (doc.draft || doc.unlisted || doc.frontMatter.draft === true) continue;
                 const source = await fs.readFile(path.join(context.siteDir, doc.source.replace(/^@site\//, '')), 'utf8');
+                const description = leadOf(source) ?? doc.description ?? '';
                 found.push({
+                    id: rowId(entry.date, doc.title),
                     date: entry.date,
                     kind: 'Doc',
                     title: doc.title,
                     url: pagePath(doc.permalink),
-                    description: leadOf(source) ?? doc.description ?? '',
+                    description,
+                    lines: [description],
                 });
             }
 
-            const apps = new Set();
-            rows = found
-                .sort((first, second) => second.date.localeCompare(first.date))
-                // Newest first by now, so the first row of an app is its newest release.
-                .filter((row) => row.kind !== 'App' || (!apps.has(row.url) && apps.add(row.url)))
-                .map((row) => ({
-                    ...row,
-                    id: `${row.date}-${row.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
-                }));
+            rows = found.sort((first, second) => second.date.localeCompare(first.date));
+            const twice = rows.find((row, at) => rows.findIndex((other) => other.id === row.id) !== at);
+            if (twice) throw new Error(`[${PLUGIN_NAME}] Two entries of ${dataFile} make the same row: ${twice.id}`);
 
             await actions.createData('entries.json', JSON.stringify(rows));
             // What the pages need to know about the feeds: whether to link to them, where
@@ -148,7 +151,8 @@ module.exports = function whatsNewFeedPlugin(context, options) {
 
         async postBuild({ outDir }) {
             if (!publish) return;
-            const { rss, atom } = buildFeeds(rows, {
+            // A release written in as history is for its app's page only.
+            const { rss, atom } = buildFeeds(rows.filter((row) => !row.history), {
                 siteUrl: context.siteConfig.url.replace(/\/+$/, ''),
                 pagePath: listPath,
                 rssPath: RSS_PATH,
