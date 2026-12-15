@@ -14,7 +14,7 @@ import clsx from 'clsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, TypeIcon, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, TypeIcon, DeviceIcons, LiveVersion, RecentReleases, appPage as app } from '/src/components/AppPage.jsx';
 import pageLinks from '/src/data/diagramforcePageLinks.js';
 import Diagram from '/src/components/Diagram.jsx';
 
@@ -84,6 +84,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <p className={app.heroNote}>Free and open source.</p>
 
+<DeviceIcons devices={['Web']} note="Web">For the web, in your browser.</DeviceIcons>
+
+<LiveVersion app="Diagramforce" />
+
 </Hero>
 
 <div className={app.points}>
@@ -113,6 +117,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <a href="#draw-by-hand">Drawing by hand</a>
   <a href="#claude-plugin">Claude plugin and LLM Spec</a>
   <a href="#comparison">How it compares</a>
+  <a href="#releases">Recent releases</a>
   <a href="#faq">FAQ</a>
 </nav>
 
@@ -510,6 +515,18 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <li><strong>Pick draw.io</strong> if you need a free, general editor inside the tools your team already uses, like Confluence, Jira, Google Drive or VS Code.</li>
   <li><strong>Pick Lucidchart</strong> if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.</li>
 </ul>
+
+</div>
+
+<div className={app.sectionTitle}>
+
+## Recent releases {#releases}
+
+</div>
+
+<div className={app.narrow}>
+
+<RecentReleases app="Diagramforce" />
 
 </div>
 

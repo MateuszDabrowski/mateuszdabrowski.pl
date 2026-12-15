@@ -13,7 +13,7 @@ import clsx from 'clsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, DeviceIcons, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentReleases, appPage as app } from '/src/components/AppPage.jsx';
 
 {/* The app-page layout of the Diagramforce, SQL Studio and Slot pages (src/components/AppPage.jsx),
     taken over on 5 December 2026: the picture and the App Store button on the first screen, three
@@ -94,6 +94,8 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
     alone. The sentence inside is not shown. Screen readers and the Markdown copy read it. */}
 <DeviceIcons devices={['iPhone', 'iPhone Duo', 'iPad', 'Mac', 'Apple Watch']} note="OS 26 or later">For iPhone, iPhone Duo, iPad, Mac and Apple Watch, on iOS, iPadOS, macOS and watchOS 26 or later.</DeviceIcons>
 
+<LiveVersion app="Shelf" />
+
 </Hero>
 
 <div className={app.points}>
@@ -123,6 +125,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
   <a href="#widgets">Widgets</a>
   <a href="#watch">Apple Watch</a>
   <a href="#iphone-ipad">iPhone, iPad and iPhone Duo</a>
+  <a href="#releases">Recent releases</a>
   <a href="#faq">FAQ</a>
   <a href="#support">Support</a>
   <a href="#privacy-policy">Privacy policy</a>
@@ -376,6 +379,18 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 <div className={app.sectionTitle}>
 
+## Recent releases {#releases}
+
+</div>
+
+<div className={app.narrow}>
+
+<RecentReleases app="Shelf" />
+
+</div>
+
+<div className={app.sectionTitle}>
+
 ## Frequently asked questions {#faq}
 
 </div>
@@ -494,7 +509,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 </div>
 
 {/* The App Store listing links here: keep the #privacy-policy anchor. The policy text is
-    unchanged from the earlier page, its date included. */}
+    unchanged from the earlier page, with its date written the UK way since 15 December 2026. */}
 <div className={app.sectionTitle}>
 
 ## Privacy Policy {#privacy-policy}
@@ -503,9 +518,11 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 <div className={app.narrow}>
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: December 5, 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 5 December 2026</p>
 
 <p>Shelf is built by Mateusz Dąbrowski. This policy explains what the Shelf app does with your data. It is short because there is not much to say: Shelf sends nothing to me, and what it keeps, it encrypts on your device first.</p>
+
+<FoldedPolicy>
 
 ### Nothing reaches me
 
@@ -581,6 +598,8 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 ### Contact
 
 <p>Questions about this policy or about Shelf's data handling: **<Email user="shelf_support" />**.</p>
+
+</FoldedPolicy>
 
 </div>
 

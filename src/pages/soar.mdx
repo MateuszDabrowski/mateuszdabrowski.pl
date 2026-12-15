@@ -13,7 +13,7 @@ import clsx from 'clsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, DeviceIcons, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentReleases, appPage as app } from '/src/components/AppPage.jsx';
 
 {/* The app-page layout of the Shelf page (src/components/AppPage.jsx), taken over on 5 December
     2026: the picture and the App Store button on the first screen, three points, who it is for,
@@ -106,6 +106,8 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 {/* The sentence inside is not shown. Screen readers and the Markdown copy read it. */}
 <DeviceIcons devices={['iPhone', 'Apple Watch']} note="OS 26 or later">For iPhone and Apple Watch, on iOS and watchOS 26 or later.</DeviceIcons>
 
+<LiveVersion app="Soar" />
+
 </Hero>
 
 {/* The three points follow the store's first three screenshots: the plan, the test, the pause. */}
@@ -135,6 +137,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
   <a href="#progress">Levels and progress</a>
   <a href="#watch">Apple Watch</a>
   <a href="#your-training-stays-yours">Privacy and Apple Health</a>
+  <a href="#releases">Recent releases</a>
   <a href="#support">Support</a>
   <a href="#faq">FAQ</a>
   <a href="#privacy-policy">Privacy policy</a>
@@ -336,6 +339,18 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
   </div>
 </div>
 
+<div className={app.sectionTitle}>
+
+## Recent releases {#releases}
+
+</div>
+
+<div className={app.narrow}>
+
+<RecentReleases app="Soar" />
+
+</div>
+
 {/* The App Store listing and the app's Settings link here: keep the #support anchor. The text,
     the FAQ and the bug note are the earlier page's, unchanged. The FAQ stays under Support, as
     the app's "Help & FAQ" opens #support. */}
@@ -473,6 +488,8 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 
 <p>Soar is built by Mateusz Dąbrowski. This policy explains what the Soar app for iPhone and Apple Watch does with your data. It is short because Soar sends nothing to me.</p>
 
+<FoldedPolicy>
+
 ### Nothing reaches me
 
 <p>I operate no servers for Soar. There is no account to create, no sign-in, and no way for your data to reach me. Soar contains <strong>no analytics, no telemetry, no crash reporting, no advertising identifiers and no third-party SDKs of any kind</strong> - it is built entirely against Apple's own frameworks. Its only network traffic is Apple's iCloud sync, described below.</p>
@@ -529,6 +546,8 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 ### Contact
 
 <p>Questions about this policy or about Soar's data handling: **<Email user="soar_support" />**.</p>
+
+</FoldedPolicy>
 
 </div>
 

@@ -14,7 +14,7 @@ import clsx from 'clsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, CardPicture, DeviceIcons, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, CardPicture, DeviceIcons, FoldedPolicy, LiveVersion, RecentReleases, appPage as app } from '/src/components/AppPage.jsx';
 
 {/* The app-page layout of the Diagramforce and SQL Studio pages (src/components/AppPage.jsx),
     taken over on 30 November 2026: the picture and the App Store button on the first screen,
@@ -99,6 +99,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
     price alone. The sentence inside is not shown. Screen readers and the Markdown copy read it. */}
 <DeviceIcons devices={['Mac']} note="macOS 26 or later">For Mac, with macOS 26 or later.</DeviceIcons>
 
+<LiveVersion app="Slot" />
+
 </Hero>
 
 <div className={app.points}>
@@ -128,6 +130,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <a href="#menu-bar">Menu bar</a>
   <a href="#notes">Notes and favourite files</a>
   <a href="#comparison">How it compares</a>
+  <a href="#releases">Recent releases</a>
   <a href="#faq">FAQ</a>
   <a href="#support">Support</a>
   <a href="#privacy-policy">Privacy policy</a>
@@ -488,6 +491,18 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <div className={app.sectionTitle}>
 
+## Recent releases {#releases}
+
+</div>
+
+<div className={app.narrow}>
+
+<RecentReleases app="Slot" />
+
+</div>
+
+<div className={app.sectionTitle}>
+
 ## Frequently asked questions {#faq}
 
 </div>
@@ -647,6 +662,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <p>Slot is built by Mateusz Dąbrowski. This policy explains what the Slot app does with your data. The short version: Slot sends nothing to me, and it keeps every account apart from every other one. The longer version matters, because Slot is a container for accounts you already have with Google and Microsoft, and a lot of what happens inside it is between you and them.</p>
 
+<FoldedPolicy>
+
 ### What Slot is, and whose policy applies
 
 <p>Slot puts each of your Google and Microsoft accounts in its own window, with its own storage. When you use Gmail, Google Calendar, Drive, Meet, Outlook, Teams or any other surface inside Slot, you are using that company's own web application. Their code runs, their servers are contacted, and their privacy policies govern it - exactly as they would in a browser tab.</p>
@@ -751,6 +768,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 ### Contact
 
 <p>Questions about this policy or about Slot's data handling: **<Email user="slot_feedback" />**.</p>
+
+</FoldedPolicy>
 
 </div>
 

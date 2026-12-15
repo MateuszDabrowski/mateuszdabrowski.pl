@@ -15,7 +15,7 @@ import { Email } from '/src/components/Email.jsx';
 import { DownloadFile } from '/src/components/DownloadFile.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, DeviceIcons, LiveVersion, RecentReleases, appPage as app } from '/src/components/AppPage.jsx';
 
 {/* The app-page layout of the Diagramforce page (src/components/AppPage.jsx), taken over
     on 30 November 2026: the picture and the buttons on the first screen, a short "is it
@@ -87,6 +87,10 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 <p className={app.heroNote}>Free and open source.</p>
 
+<DeviceIcons devices={['Marketing Cloud Engagement']} note="Marketing Cloud Engagement">Runs inside Marketing Cloud Engagement, in your own account.</DeviceIcons>
+
+<LiveVersion app="SQL Studio" />
+
 </Hero>
 
 <div className={app.points}>
@@ -115,6 +119,7 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <a href="#save-to-de">Saving to a Data Extension</a>
   <a href="#claude-skill">Claude plugin</a>
   <a href="#sql-studio-or-query-studio-2">How it compares</a>
+  <a href="#releases">Recent releases</a>
   <a href="#faq">FAQ</a>
   <a href="#deployment-guide">Deployment guide</a>
 </nav>
@@ -400,6 +405,18 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <li><strong>Pick SQL Studio</strong> if you want the power and an admin can deploy it, or if your security team will not add Query Studio 2's four IP addresses to the login allowlist.</li>
   <li><strong>Pick Query Studio 2</strong> if you want an install of a few clicks that you can then forget about.</li>
 </ul>
+
+</div>
+
+<div className={app.sectionTitle}>
+
+## Recent releases {#releases}
+
+</div>
+
+<div className={app.narrow}>
+
+<RecentReleases app="SQL Studio" />
 
 </div>
 

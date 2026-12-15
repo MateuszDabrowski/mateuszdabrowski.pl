@@ -14,6 +14,10 @@
  * iconUrl the icon beside it. Diagramforce and SQL Studio have no icons of
  * their own yet and share the MD mark; replace it here once they do.
  *
+ * pitch also opens the app's rows on What's new and in the feeds, and is the
+ * app's description in the structured data, so it says what the app's own
+ * page leads with (its title and meta description).
+ *
  * schemaCategory is the app's category in the words schema.org lists for
  * applications, for the structured data only. The store apps take the one
  * Apple's own App Store page gives them.
@@ -84,7 +88,7 @@ export const apps = [
         title: 'SQL Studio',
         iconUrl: 'img/apps/diagramforce-icon.webp',
         label: 'MCE SQL editor in your own account',
-        pitch: 'A free, open-source SQL editor for Marketing Cloud Engagement - a Cloud Page App that runs inside your own account and uses your MCE login.',
+        pitch: 'A free, open-source alternative to Query Studio for Marketing Cloud Engagement, running inside your own account with your MCE login.',
         category: 'Productivity',
         schemaCategory: 'DeveloperApplication',
         url: '/sql-studio/',
@@ -108,7 +112,7 @@ export const apps = [
         title: 'Slot',
         iconUrl: 'img/apple/slot/Slot_light.webp',
         label: 'Your inboxes in one app',
-        pitch: 'All your Google and Microsoft accounts side by side in one Mac window, with no signing in and out.',
+        pitch: 'A Gmail and Outlook desktop app for Mac, for one or more Google and Microsoft accounts.',
         category: 'Productivity',
         schemaCategory: 'BusinessApplication',
         url: '/slot/',
@@ -147,7 +151,7 @@ export const apps = [
             'A tap on iPhone and iPad, a global shortcut on the Mac or a Home Screen widget, and a reader on Apple Watch',
             'Vouchers, passes and tickets as QR codes or barcodes, ready to scan at the till or the gate',
             'The stuff near you comes first, and an arrival reminder shows the door code when you get there',
-            'Shelf knows what you paste (a phone number, an email, an address), so you can call it, write to it or open it in your map app',
+            'Shelf knows what you paste (a link, an email, an address), and one tap opens the page, starts the email or shows the place in your map app',
             'Hidden values stay masked until you peek, and clear themselves from the clipboard 60 seconds after a copy',
             'Encrypted with AES-256-GCM on your device before it syncs through your own iCloud',
         ],
@@ -170,7 +174,7 @@ export const apps = [
         layout: 'card',
         features: [
             'Tap any beat to set the frets, pick chords from a grid and build your own strum patterns',
-            'Write the details that make a tab sound right: hammer-ons, slides, grace notes, accents, swing and 1st and 2nd endings',
+            'Write the details that make a tab sound right, like hammer-ons, slides, grace notes, accents, swing and 1st and 2nd endings',
             'Set a capo, and the tab keeps the frets you hold',
             'A metronome that scrolls the tab as you play and ramps up the tempo, and a Practice Hub that loops the passage you are learning',
             'A built-in tuner, custom tunings and songs synced through iCloud, on iPhone, iPad, Mac and iPhone Duo',

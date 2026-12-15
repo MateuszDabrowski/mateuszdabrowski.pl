@@ -13,7 +13,7 @@ import clsx from 'clsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, DeviceIcons, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentReleases, appPage as app } from '/src/components/AppPage.jsx';
 
 {/* The app-page layout of the Shelf and Soar pages (src/components/AppPage.jsx), taken over on
     5 December 2026: the picture and the App Store button on the first screen, three points, who
@@ -113,6 +113,8 @@ export const DUO = { radius: '5.9% / 8.4%' };
     on Apple Silicon only (App Review notes in Resources/AppStoreListing.md). */}
 <DeviceIcons devices={['iPhone', 'iPhone Duo', 'iPad', 'Mac']} note="OS 26 or later">For iPhone, iPhone Duo, iPad and Mac with Apple Silicon, on iOS, iPadOS and macOS 26 or later.</DeviceIcons>
 
+<LiveVersion app="Strum" />
+
 </Hero>
 
 {/* The three points take their titles from the app's slogan, "Write. Tune. Play.", and the rows
@@ -144,6 +146,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
   <a href="#library">Library and devices</a>
   <a href="#capo">Capo and tunings</a>
   <a href="#claude-plugin">Claude plugin</a>
+  <a href="#releases">Recent releases</a>
   <a href="#faq">FAQ</a>
   <a href="#support">Support</a>
   <a href="#privacy-policy">Privacy policy</a>
@@ -412,6 +415,18 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 <div className={app.sectionTitle}>
 
+## Recent releases {#releases}
+
+</div>
+
+<div className={app.narrow}>
+
+<RecentReleases app="Strum" />
+
+</div>
+
+<div className={app.sectionTitle}>
+
 ## Frequently asked questions {#faq}
 
 </div>
@@ -538,7 +553,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
 </div>
 
 {/* The App Store listing links here: keep the #privacy-policy anchor. The policy text is
-    unchanged from the earlier page, its date included. */}
+    unchanged from the earlier page, with its date written the UK way since 15 December 2026. */}
 <div className={app.sectionTitle}>
 
 ## Privacy Policy {#privacy-policy}
@@ -547,9 +562,11 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 <div className={app.narrow}>
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: November 18, 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 18 November 2026</p>
 
 <p>Strum is built by Mateusz Dąbrowski. This policy explains what the Strum app does with your data. It is short because Strum sends nothing to me.</p>
+
+<FoldedPolicy>
 
 ### Nothing reaches me
 
@@ -609,6 +626,8 @@ export const DUO = { radius: '5.9% / 8.4%' };
 ### Contact
 
 <p>Questions about this policy or about Strum's data handling: **<Email user="strum_support" />**.</p>
+
+</FoldedPolicy>
 
 </div>
 
