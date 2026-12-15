@@ -2550,7 +2550,7 @@ Fortunately, it does support (selected) functions. Learn more about them in MCE 
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Tell the SQL query FROM where you need the data
@@ -2621,7 +2621,9 @@ SELECT
 FROM Ent.Contact_Salesforce
 ```
 
-Remember that account permissions restrictions may apply. In the parent Business Unit itself, the prefix has nothing to reach, and the syntax check stops it with ["The 'Ent.' prefix can only be used to query data in a parent account from a child account."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#ent-prefix-only-from-a-child-account)
+Remember that account permissions restrictions may apply.
+
+If you use the prefix in the parent Business Unit itself, there is nothing for it to reach, and the syntax check stops the query with ["The 'Ent.' prefix can only be used to query data in a parent account from a child account."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#ent-prefix-only-from-a-child-account)
 
 > **Note: You Should Know**
 >
@@ -8276,7 +8278,7 @@ Without either, five habits rule out many of them:
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-email-sends/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Make finding problems with email delivery in MCE great again. SQL Studio to the rescue.
@@ -8420,8 +8422,22 @@ Check whether an ErrorCode column value is filled for the send and subscriber yo
 
 If there is no trace of the send in System Data Views and Send Log, it means that MCE was not able to attempt sending. There are few possible reasons for that. Let's start with potential subscriber issues by searching for problematic Contact in Email Studio All Subscribers.
 
-- **There is no subscriber** » The most probable reason is subscriber block by MCE [List Detective](https://help.salesforce.com/s/articleView?id=000335444\&type=1) that protects your lists from nasty emails. What frequently trips people is that it scrubs various group addresses like `admin@`, `info@` and [more](https://www.cameronrobert.com.au/sfmc/email-usernames-blocked-by-salesforce-marketing-cloud/).
+- **There is no subscriber** » The most probable reason is subscriber block by MCE [List Detective](https://help.salesforce.com/s/articleView?id=000335444\&type=1) that protects your lists from nasty emails. What frequently trips people is that it scrubs various group addresses like `admin@`, `info@` and [more](https://www.cameronrobert.com.au/sfmc/email-usernames-blocked-by-salesforce-marketing-cloud/). There is a way around it - see the note below.
 - **Subscriber Status is Unsubscribed or Held** » Contact is not eligible for receiving the email. Should they want to get it - push them through the official subscription process to stay compliant.
+
+> **Note: You Should Know**
+>
+> Before you start, make sure that the contact opted in. The check below creates a real subscriber if the address is not blocked.
+>
+> To confirm that List Detective is the culprit, try to add the address manually in Email Studio » Subscribers » All Subscribers » Create. If it is blocked, you will see the `Your SPAM filter does not allow this email address and cannot be added.` error.
+>
+> You can get around a confirmed block with an [Allow entry](https://help.salesforce.com/s/articleView?id=005468004\&type=1). Should you? If it's only about a single contact, ask for a different email address first. An Allow entry affects more than that one person:
+>
+> - It works for all Business Units, not only the one you are sending from.
+> - A username entry works for all domains. Allow `info` to reach one contact, and you let in `info@` addresses from other companies as well.
+> - Group addresses are often harvested from websites. Without an opt-in, they can hurt your deliverability.
+>
+> If you do add it, remember to republish your Triggered Sends and Journey Builder emails - the change applies only to new send jobs.
 
 If you are sending through Journey Builder and in the Journey configuration selected to use Email Address from the Entry Source instead of Contacts, be sure to also check whether the Email Address field in the Data Extension selected for Entry stores correct email for that subscriber.
 
@@ -8456,7 +8472,7 @@ Diagram: the six debugging steps as one flowchart, with the check at each step a
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-value-length/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-25  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Problem with recommended Data Extension total field length
@@ -8477,7 +8493,7 @@ Once you build your standard Data Extension with those optimisations in mind, it
 >
 > I'm mentioning the Marketing Cloud Connect Synchronized Data Extensions, but you can also leverage it for FTP-based data uploads. The solution will require additional intermediate Data Extension with generous field lengths in place of Marketing Cloud Connect Synchronized Data Extension. Rest will be the same.
 
-All good, until one of the values exceeds the maximum length you set for its field. The Automation fails, and only the Action Log of its Query Activity names the field, with ["String or binary data would be truncated"](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#string-or-binary-data-would-be-truncated). Miss it, and you can go on a long crusade to find the culprit. What now?
+All good, until one of the values exceeds the maximum length you set for its field. The Automation fails with ["String or binary data would be truncated"](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#string-or-binary-data-would-be-truncated), and only the Action Log of its Query Activity names the field. Miss it, and you can go on a long crusade to find the culprit. What now?
 
 ## Short Term Solution
 
@@ -18150,7 +18166,7 @@ It's built - and priced - for high-volume senders where deliverability is a reve
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/features-on-demand/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Discover the Salesforce Marketing Cloud Engagement's Features On Demand and unlock platform potential.
@@ -18208,25 +18224,25 @@ I always wanted to have a full list of those features but could never find it. S
 
 ## Email Studio Features
 
-| Feature Name                               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Documentation                                                                                                       | Type |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---- |
-| CAN-SPAM Compliance Check                  | MCE by default requires you to be compliant with US CAN-SPAM regulation by enforcing Commercial / Transactional split of messages and requiring specific data to be available in the email footer. If you are sending to non-US recipients, you can ask to switch off that requirement                                                                                                                                                                         | [CAN-SPAM Compliance](https://help.salesforce.com/articleView?id=sf.mc_es_can_spam_requirements.htm\&type=5)        | Free |
-| Email Send Log                             | Allows you to log send-time data about your emails. Requires two features: Send Log Data Extension Template and Business Rule on the backend of MCE to populate Data Extension based on this template. If your Send Log doesn't work, you probably miss the Business Rule (it can be set to Blank, \_AUTO or ENT.\_AUTO depending on whether you want Send Log to ignore errors, capture Business Unit sends or all Account sends respectively). Ask for both. | [Send Logging in Email Studio](https://help.salesforce.com/articleView?id=sf.mc_es_send_logging.htm\&type=5)        | Free |
-| Auto-Suppression List                      | Allows you to suppress Contacts from receiving any Emails from the whole instance or specific classification and Business Unit. No need to attach to each send as with standard Suppression Lists.                                                                                                                                                                                                                                                             | [Auto-Suppression Lists](https://help.salesforce.com/articleView?id=sf.mc_es_auto_suppresion_lists.htm\&type=5)     | Free |
-| Exclusion Scripts                          | Allows you to define custom exclusion logic evaluated at send time using AMPScript. If possible, use segmentation, suppression and auto-suppression lists due to performance reasons, but in some cases, Exclusion Script might be the only way. There is also a matching feature for Journey Builder Emails. Ask for both.                                                                                                                                    | [Email Studio Exclusion Scripts](https://help.salesforce.com/articleView?id=000339899\&type=1\&mode=1)              | Free |
-| Custom List Detective                      | Allows you to block sending and subscribing all contacts with specified Email Address username (for example `admin@`) or domain (for example `@competitor.com`). Custom rules are applied for all current and future Business Units.                                                                                                                                                                                                                           | [Custom List Detective](https://help.salesforce.com/articleView?id=000316767\&type=1\&mode=1)                       | Free |
-| Custom List Detective Allowlist            | On top of Custom List Detective you can also ask Support to add specific usernames or domains to Allowlist. Might be useful, as this setting will overwrite the standard List Detective.                                                                                                                                                                                                                                                                       | [Custom List Detective](https://help.salesforce.com/articleView?id=000316767\&type=1\&mode=1)                       | Free |
-| Email Attachments                          | Allows you to send emails with attachments.                                                                                                                                                                                                                                                                                                                                                                                                                    | [Email Attachments](https://help.salesforce.com/articleView?id=sf.mc_es_email_attachments.htm\&type=5)              | Paid |
-| Preserve Reply Attachments                 | Forwards attachments added to the reply email via RMM's auto-forwarding.                                                                                                                                                                                                                                                                                                                                                                                       | [Reply Mail Management](https://help.salesforce.com/articleView?id=sf.mc_es_reply_mail_management.htm\&type=5)      | Free |
-| Enhanced Sender Profile                    | Allows you to personalise the From Name and From Address per each Subscriber using AMPScript.                                                                                                                                                                                                                                                                                                                                                                  | [Personalised Sender Profile](https://help.salesforce.com/articleView?id=sf.mc_es_sender_profile.htm\&type=5)       | ?    |
-| Email Archiving                            | Allows you to save a copy of your Emails of particular Send Classification to Enhanced FTP                                                                                                                                                                                                                                                                                                                                                                     | [Email Archiving](https://help.salesforce.com/articleView?id=sf.mc_es_email_archiving.htm\&type=5)                  | Paid |
-| Email Send Throttle                        | Allows you to control both the maximum amount of messages pushed in a given timeframe, as well as the hours when the sends occur.                                                                                                                                                                                                                                                                                                                              | [Send Throttle](https://help.salesforce.com/articleView?id=sf.mc_es_send_throttle.htm\&type=5)                      | Free |
-| CC and BCC for Email                       | Allows you to use CC and BCC in your Emails. You can even use personalisation strings for it (f.e. `%%AccountOwnerEmail%%`). Watch out for unsubscription rules!                                                                                                                                                                                                                                                                                               | [Select Audience](https://help.salesforce.com/articleView?id=sf.mc_es_select_audience.htm\&type=5)                  | Free |
-| Additional Email Attributes                | Allows you to use custom email attributes to use for personalisation. Perfect for tracking links. You can ask Support to enable more than default 5.                                                                                                                                                                                                                                                                                                           | [Additional Email Attributes](https://help.salesforce.com/articleView?id=000353527\&language=en_US\&mode=1\&type=1) | Free |
-| Microsites                                 | Allows you to access a Classic view from the Email Studio - Content and create Microsites. As it is a legacy feature that is being sunset, you will need a strong business use case to get it.                                                                                                                                                                                                                                                                 | N/A                                                                                                                 | Free |
-| Custom Preference Center Links             | MCE has a set of personalisation strings for preference management: `%%subscription_center_url%%`, `%%profile_center_url%%`, `%%unsub_center_url%%`. By default they link to the respective out-of-the-box pages, but support can redirect them to any other URL on request                                                                                                                                                                                    | N/A                                                                                                                 | Free |
-| Custom List-Unsubscribe Header Link        | MCE automatically unsubscribes your contacts from the list assigned to the email when List Unsubscribe is triggered. Support can redirect it to any other URL (like Preference Center or custom Cloud Page handler).                                                                                                                                                                                                                                           | N/A                                                                                                                 | Free |
-| Custom Transactional Email Header & Footer | You can ask Salesforce Support to update your transactional emails header and footer                                                                                                                                                                                                                                                                                                                                                                           | N/A                                                                                                                 | Free |
+| Feature Name                               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Documentation                                                                                                       | Type |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---- |
+| CAN-SPAM Compliance Check                  | MCE by default requires you to be compliant with US CAN-SPAM regulation by enforcing Commercial / Transactional split of messages and requiring specific data to be available in the email footer. If you are sending to non-US recipients, you can ask to switch off that requirement                                                                                                                                                                                                                                                                                                       | [CAN-SPAM Compliance](https://help.salesforce.com/articleView?id=sf.mc_es_can_spam_requirements.htm\&type=5)        | Free |
+| Email Send Log                             | Allows you to log send-time data about your emails. Requires two features: Send Log Data Extension Template and Business Rule on the backend of MCE to populate Data Extension based on this template. If your Send Log doesn't work, you probably miss the Business Rule (it can be set to Blank, \_AUTO or ENT.\_AUTO depending on whether you want Send Log to ignore errors, capture Business Unit sends or all Account sends respectively). Ask for both.                                                                                                                               | [Send Logging in Email Studio](https://help.salesforce.com/articleView?id=sf.mc_es_send_logging.htm\&type=5)        | Free |
+| Auto-Suppression List                      | Allows you to suppress Contacts from receiving any Emails from the whole instance or specific classification and Business Unit. No need to attach to each send as with standard Suppression Lists.                                                                                                                                                                                                                                                                                                                                                                                           | [Auto-Suppression Lists](https://help.salesforce.com/articleView?id=sf.mc_es_auto_suppresion_lists.htm\&type=5)     | Free |
+| Exclusion Scripts                          | Allows you to define custom exclusion logic evaluated at send time using AMPScript. If possible, use segmentation, suppression and auto-suppression lists due to performance reasons, but in some cases, Exclusion Script might be the only way. There is also a matching feature for Journey Builder Emails. Ask for both.                                                                                                                                                                                                                                                                  | [Email Studio Exclusion Scripts](https://help.salesforce.com/articleView?id=000339899\&type=1\&mode=1)              | Free |
+| Custom List Detective                      | \[**Self-Service**] Allows you to block sending and subscribing all contacts with specified Email Address username (for example `admin`) or domain (for example `competitor.com`). Custom rules are applied for all current and future Business Units. You can add a Deny entry yourself in Email Studio » Admin » Account Settings » List Detective. The new page is rolling out in stages (as of December 2026). Until it reaches your account, you might still need Support. Watch out - a Deny entry also unsubscribes all matching subscribers, and deleting it won't resubscribe them. | [List Detective Allow and Deny Entries](https://help.salesforce.com/s/articleView?id=005468004\&type=1)             | Free |
+| Custom List Detective Allowlist            | \[**Self-Service**] Allows you to override the standard List Detective for a specific username or domain. You can add an Allow entry yourself on the new List Detective page, or ask Support if your account doesn't have it yet. The entry has to be exact (wildcards `%` and `_` work only in Deny entries). Watch out - a username entry works for all domains. Allow `info` to reach one contact, and you let in `info@` addresses from other companies as well. An allowed username will still be blocked if you have a Deny entry for its domain.                                      | [List Detective Allow and Deny Entries](https://help.salesforce.com/s/articleView?id=005468004\&type=1)             | Free |
+| Email Attachments                          | Allows you to send emails with attachments.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | [Email Attachments](https://help.salesforce.com/articleView?id=sf.mc_es_email_attachments.htm\&type=5)              | Paid |
+| Preserve Reply Attachments                 | Forwards attachments added to the reply email via RMM's auto-forwarding.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | [Reply Mail Management](https://help.salesforce.com/articleView?id=sf.mc_es_reply_mail_management.htm\&type=5)      | Free |
+| Enhanced Sender Profile                    | Allows you to personalise the From Name and From Address per each Subscriber using AMPScript.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | [Personalised Sender Profile](https://help.salesforce.com/articleView?id=sf.mc_es_sender_profile.htm\&type=5)       | ?    |
+| Email Archiving                            | Allows you to save a copy of your Emails of particular Send Classification to Enhanced FTP                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | [Email Archiving](https://help.salesforce.com/articleView?id=sf.mc_es_email_archiving.htm\&type=5)                  | Paid |
+| Email Send Throttle                        | Allows you to control both the maximum amount of messages pushed in a given timeframe, as well as the hours when the sends occur.                                                                                                                                                                                                                                                                                                                                                                                                                                                            | [Send Throttle](https://help.salesforce.com/articleView?id=sf.mc_es_send_throttle.htm\&type=5)                      | Free |
+| CC and BCC for Email                       | Allows you to use CC and BCC in your Emails. You can even use personalisation strings for it (f.e. `%%AccountOwnerEmail%%`). Watch out for unsubscription rules!                                                                                                                                                                                                                                                                                                                                                                                                                             | [Select Audience](https://help.salesforce.com/articleView?id=sf.mc_es_select_audience.htm\&type=5)                  | Free |
+| Additional Email Attributes                | Allows you to use custom email attributes to use for personalisation. Perfect for tracking links. You can ask Support to enable more than default 5.                                                                                                                                                                                                                                                                                                                                                                                                                                         | [Additional Email Attributes](https://help.salesforce.com/articleView?id=000353527\&language=en_US\&mode=1\&type=1) | Free |
+| Microsites                                 | Allows you to access a Classic view from the Email Studio - Content and create Microsites. As it is a legacy feature that is being sunset, you will need a strong business use case to get it.                                                                                                                                                                                                                                                                                                                                                                                               | N/A                                                                                                                 | Free |
+| Custom Preference Center Links             | MCE has a set of personalisation strings for preference management: `%%subscription_center_url%%`, `%%profile_center_url%%`, `%%unsub_center_url%%`. By default they link to the respective out-of-the-box pages, but support can redirect them to any other URL on request                                                                                                                                                                                                                                                                                                                  | N/A                                                                                                                 | Free |
+| Custom List-Unsubscribe Header Link        | MCE automatically unsubscribes your contacts from the list assigned to the email when List Unsubscribe is triggered. Support can redirect it to any other URL (like Preference Center or custom Cloud Page handler).                                                                                                                                                                                                                                                                                                                                                                         | N/A                                                                                                                 | Free |
+| Custom Transactional Email Header & Footer | You can ask Salesforce Support to update your transactional emails header and footer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | N/A                                                                                                                 | Free |
 
 ## Mobile Studio Features
 
@@ -24117,14 +24133,20 @@ What next? Take the code, implement on a landing page, build an urgency fueled s
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/what-is-the-difference-between-sf-marketing-clouds/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-11  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## What is SFMC?
 
-SFMC means Salesforce Marketing Cloud. But Salesforce sells three marketing automation platforms with Marketing Cloud in the name (Engagement, Account Engagement and the new Marketing Cloud). SFMC originally meant the biggest of them, Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), which Salesforce bought as ExactTarget in 2013. Job posts and community threads still use the shortcut mostly for it. Salesforce, however, has started to use it for the new kid on the block, Marketing Cloud Next, which it has called just Marketing Cloud since Dreamforce 2026.
+SFMC means Salesforce Marketing Cloud. But Salesforce sells three marketing automation platforms with Marketing Cloud in the name (Engagement, Account Engagement and the new Marketing Cloud).
 
-So when a Salesforce page or an AI answer says SFMC or Marketing Cloud, check what it builds on - Data Extensions, Journey Builder and Automation Studio mean MCE (Marketing Cloud Engagement), while Data 360, Flows and Data Graphs mean MCN (Marketing Cloud Next). Every SQL and SSJS article on this site is about MCE.
+SFMC originally meant the biggest of them, Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), bought by Salesforce as ExactTarget in 2013. Job posts and community threads still use the shortcut mostly for it.
+
+Salesforce, however, has started to use SFMC for the new kid on the block, Marketing Cloud Next. It has called that product just Marketing Cloud since Dreamforce 2026.
+
+So when a Salesforce page or an AI answer says SFMC or Marketing Cloud, check what it builds on. If it builds on Data Extensions, Journey Builder and Automation Studio, it is MCE (Marketing Cloud Engagement). Data 360, Flows and Data Graphs mean MCN (Marketing Cloud Next).
+
+Every SQL and SSJS article on this site is about MCE.
 
 ## Salesforce Marketing Landscape
 
@@ -24210,11 +24232,39 @@ The newest of the three products, Marketing Cloud Next, is a fresh take on Marke
 
 Official marketing puts the entry-level **Growth Edition** as a tool for small businesses, while **Advanced Edition** targets larger, multi-brand organisations. Either way, an Enterprise (or higher) Salesforce CRM licence is a prerequisite just to get started - already a stretch for a product pitched at small businesses. It is not a standalone Marketing Automation platform like Marketing Cloud Engagement, but rather a complementary product for Salesforce CRM.
 
-Don't let the SMB marketing fool you though. The prerequisites alone (Enterprise CRM, Data 360 and [the credits it consumes](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#what-marketing-cloud-next-bills-in-data-360)) cost more than a small business with basic needs should spend on marketing automation. So who is it for? **Businesses that already run Data 360 for other reasons and need everyday marketing on the same data.** If your sales, service or analytics teams already unify customers there, Marketing Cloud segments and personalises on that model directly, without a connector, a second copy of the data or a second platform to maintain. By everyday marketing I mean newsletters, nurture and follow-up flows for one brand, on email and SMS, personalised from a handful of fields.
+Don't let the SMB marketing fool you though. The prerequisites alone (Enterprise CRM, Data 360 and [the credits it consumes](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#what-marketing-cloud-next-bills-in-data-360)) cost more than a small business with basic needs should spend on marketing automation.
 
-Why only everyday? Because the platform still breaks on the complex cases that MCE handles routinely. Workspaces share all or nothing. You can't pick a single email or folder, so the target workspaces see your drafts as well. Sharing also covers one hop only: if workspace A shares with B and B shares with C, content from A reaches C only when A shares with C directly. Once you [relate a workspace to a Business Unit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/), it shares only within that unit, and you can't undo the relation. Without a Salesforce Personalization licence, the org, or each Business Unit, personalises from one profile data graph at a time, and SMS and WhatsApp read only that default one. A graph also stops at 25 objects and 200 fields, and it keeps at most 1,000 related records under each parent record, so a customer with 3,000 orders appears with 1,000 of them. The default is 100, picked by record ID rather than by date unless you set a sort order, and the graph drops the rest without an error. Multi-brand programmes with shared content and personalisation over a large data model meet all of these limits at once.
+So who is it for? **Businesses that already run Data 360 for other reasons and need everyday marketing on the same data.**
 
-What it is not built for is real-time marketing, despite the **Real-Time Segments** headline. Most of the platform runs on a batch cadence: standard segments publish every 12-24 hours, data graphs refresh on a schedule between 30 minutes and once a day (or within minutes in streaming mode), and flows triggered by automation events start within about 15 minutes of the event. Real-time segments do exist, but you get 35 per org, each limited to one engagement DMO and one streaming event with no exclusions, and their events bill on the same Sub-Second Real-Time meter as Salesforce Personalization. Fast sends are possible through on-demand flows called over the API. However, each call must include the person's Individual ID from Data 360, so your source system has to know that ID for every customer it messages. The rest of the data arrives with the call, so Data 360 adds little to these sends, and the Transactional Messaging API in MCE is the more mature option for the same job.
+If your sales, service or analytics teams already unify customers there, Marketing Cloud segments and personalises on that model directly. You don't need a connector or a second copy of the data, and there is no second platform to maintain.
+
+By everyday marketing I mean newsletters, nurture and follow-up flows for one brand, on email and SMS, personalised from a handful of fields.
+
+Why only everyday? Because the platform still breaks on the complex cases that MCE handles routinely.
+
+Share a workspace, and the workspaces you share it with see all its content, your drafts included. You can't pick a single email or folder. Workspaces share all or nothing.
+
+When workspace A shares with B and B shares with C, content from A reaches C only if A shares with C directly. Sharing covers one hop only.
+
+Once you [relate a workspace to a Business Unit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/), it shares only within that unit, and you can't undo the relation.
+
+Without a Salesforce Personalization licence, the org, or each Business Unit, personalises from one profile data graph at a time, and SMS and WhatsApp read only that default one.
+
+A graph also stops at 25 objects and 200 fields, and it keeps at most 1,000 related records under each parent record. For example, a customer with 3,000 orders appears with 1,000 of them. The default is 100, picked by record ID rather than by date unless you set a sort order, and the graph drops the rest without an error.
+
+Multi-brand programmes with shared content and personalisation over a large data model meet all of these limits at once.
+
+What it is not built for is real-time marketing, despite the **Real-Time Segments** headline. Most of the platform runs on a batch cadence:
+
+- Standard segments publish every 12-24 hours.
+- Data graphs refresh on a schedule between 30 minutes and once a day (or within minutes in streaming mode).
+- Flows triggered by automation events start within about 15 minutes of the event.
+
+Real-time segments do exist, but you get 35 per org, each limited to one engagement DMO and one streaming event with no exclusions. Their events also bill on the same Sub-Second Real-Time meter as Salesforce Personalization.
+
+Fast sends are possible through on-demand flows called over the API. However, each call must include the person's Individual ID from Data 360. Your source system has to know that ID for every customer it messages.
+
+The rest of the data arrives with the call anyway. That leaves Data 360 little to add to these sends, and the Transactional Messaging API in MCE is the more mature option for the same job.
 
 Marketing Cloud focuses on a drag-and-drop interface, rich segmentation with Data 360 and automated marketing operations with Agentforce for Marketing that can automatically create briefs, emails and customer journeys in Flows. It's rapidly closing feature gaps - AMPscript support, a native data store (Marketing Objects), Business Units, and dedicated IPs all shipped for the first time between Spring and Summer '26. It's heavily developed and rapidly catching up to Marketing Cloud Account Engagement with B2B focused features, but still not a perfect match and not even close in terms of stability.
 
@@ -24362,7 +24412,7 @@ If you are looking for a Marketing Automation Platform and the Salesforce offeri
 
 - If you need a complex and highly customisable solution, go for **Marketing Cloud Engagement**.
 - If you use Salesforce CRM and need something simpler, B2B focused, with good support and maturity, go for **Marketing Cloud Account Engagement**.
-- If you are a Salesforce CRM user already running Data 360 and want everyday marketing on the same unified data (one brand, campaigns that can wait minutes to hours for fresh data), go for the new **Marketing Cloud** - don't be misled by its Growth Edition's small-business marketing or its real-time headline. Its fit is the data you already have in Data 360.
+- If you are a Salesforce CRM user already running Data 360 and want everyday marketing on the same unified data (one brand, campaigns that can wait minutes to hours for fresh data), go for the new **Marketing Cloud** - don't be misled by its Growth Edition's small-business marketing or its real-time headline.
 
 > **Note: You Should Know**
 >
@@ -24639,7 +24689,7 @@ Instead of asking others about their vouchers, try the methods above to get your
 
 Source: https://mateuszdabrowski.pl/docs/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 All things Salesforce Marketing. Code and Config across Engagement, Personalization, Next and Data 360.
@@ -24817,7 +24867,7 @@ Here you can find all my Salesforce IdeaExchange contributions by solution. Let'
 
 ## FAQ
 
-Answers to the questions I hear most, from the difference between the Marketing Clouds to certification vouchers, are in the [FAQ](https://mateuszdabrowski.pl/sites/category/faq/).
+The [FAQ](https://mateuszdabrowski.pl/sites/category/faq/) answers the questions I hear most, like the difference between the Marketing Clouds or how to get certification vouchers.
 
 ## Changes
 
@@ -24843,6 +24893,10 @@ Diagramforce is a free, open-source diagram editor for Salesforce architects, co
 [View on GitHub](https://github.com/MateuszDabrowski/diagramforce)
 
 Free and open source.
+
+For the web, in your browser.
+
+Version 1.30 (9 Dec 2026).
 
 ![A Salesforce Flow open in Diagramforce: Loop, Get Records, Decision, Assignment and Wait elements joined by their outcomes, with the Flow shapes on the right](https://mateuszdabrowski.pl/img/apps/diagramforce/hero.webp)
 
@@ -25038,6 +25092,257 @@ Diagram: free with no account, import from a Salesforce org and real-time co-edi
 - **Pick draw\.io** if you need a free, general editor inside the tools your team already uses, like Confluence, Jira, Google Drive or VS Code.
 - **Pick Lucidchart** if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.
 
+## Recent releases
+
+### Diagramforce 1.30, released 9 December 2026
+
+Draws Data 360 semantic models and their metrics, lets you plan a Gantt chart in days instead of dates, and shows Venns for UNION, INTERSECT and EXCEPT. The release also brings over a dozen smaller improvements and fixes.
+
+- Draw a semantic model as a data model, or trace each metric back to the fields it uses.
+- Plan a Gantt chart in Day 1, Week 1 or Month 1 when the project has no start date yet.
+- Paste a query that combines tables with [UNION, INTERSECT or EXCEPT](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/#union), and the Venn draws one circle for each table.
+
+### Diagramforce 1.29, released 4 December 2026
+
+Lets you comment on any diagram, draws a timeline of when a new Data 360 record is usable, and imports Agentforce agents, SQL queries and Data 360 calculated insights. Its menus are reworked too.
+
+- Right-click a shape or a line and choose Add comment. View > All Comments takes you through every thread.
+- The Data 360 timeline shows, hour by hour, when a new record is ready to use in your org.
+- Each Agentforce agent you pick becomes a map of its topics and the actions they run.
+
+### Diagramforce 1.28, released 30 November 2026
+
+Draws your Salesforce objects, Data 360 data model objects, batch data transforms or context definitions from one paste, and lets you embed any diagram in Notion, Confluence, SharePoint or your own site. The Claude plugin installs from its own marketplace.
+
+- Paste one query result, and your Salesforce objects become a data model with their keys, their top 25 fields or all of them.
+- Share gives you an embed code for a read-only view, and a diagram you share from Google Drive can stay up to date wherever it is embedded.
+- To install the plugin, add the marketplace [MateuszDabrowski/claude](https://github.com/MateuszDabrowski/claude) in Claude and install Diagramforce.
+
+### Diagramforce 1.27, released 9 November 2026
+
+Draws Venn diagrams that show which rows a SQL join returns and makes complex diagrams easier to read. The Claude skill got enhancements worth updating to.
+
+- Add a Venn diagram and light up the rows a [SQL join](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/) returns.
+- Line labels move to a clear spot on their own, and Auto Layout puts the most connected object in the middle of a data model.
+- Diagrams Claude draws come out tidier, and Salesforce Flows convert with fewer gaps.
+
+### Diagramforce 1.26, released 16 October 2026
+
+Draws lines that are easier to follow, tidies more of a diagram with Auto Layout and maps fields through any data pipeline.
+
+- Lines leaving one shape share a path and split near their targets, and lines of different colours never run on top of each other.
+- Shapes with no lines line up in a grid beside the rest.
+- A reminder tells you when a diagram lives only in this browser, which can clear it after a few weeks.
+
+### Diagramforce 1.25, released 10 October 2026
+
+Draws Flows with the new steps of Salesforce's Winter '27 release, and turns your role hierarchy into an org chart.
+
+- The Claude skill saves a diagram as an image for you.
+- Export the steps of a Flow to a spreadsheet.
+- Load can replace the diagram you have open.
+
+### Diagramforce 1.24, released 23 September 2026
+
+Opens inside the [Slot](https://mateuszdabrowski.pl/slot/) Mac app and from Google Drive, shows a diagram full screen and lists a data model's relationships as a table.
+
+- Right-click a Diagramforce file in Google Drive to open it.
+- View > Present, or Ctrl+Enter (⌘Enter on a Mac), shows one diagram full screen.
+- The Claude skill checks its diagrams more carefully before it hands them over.
+
+### Diagramforce 1.23, released 24 August 2026
+
+Lines up the lanes of a process diagram in one click and keeps a frame at the size you give it.
+
+- Right-click a container and choose Match Container Height to give every lane the same top and height.
+- Resize a frame yourself and it keeps that size, until you turn Auto size on again.
+- Rename a tab from its menu.
+
+### Diagramforce 1.22, released 2 August 2026
+
+Draws your own org's Salesforce objects, Data 360 mappings, data graphs and Flows.
+
+- Name the objects, and the Claude skill reads them from your org and drafts the data model.
+- A Data 360 mapping shows every field on its way from the data stream to the data model object.
+- Drop a diagram file anywhere on the window to open it.
+
+### Diagramforce 1.21, released 26 July 2026
+
+Diagramforce moves to diagramforce.com, turns a real Salesforce Flow into a diagram and gets a free Claude skill.
+
+- The old address redirects, shared links keep working, and diagrams saved in your browser come across with one click.
+- Drop a Flow file into Load, and it becomes a diagram in your browser, with nothing uploaded.
+- The Claude skill builds a diagram for you, or rebuilds one from a screenshot.
+
+### Diagramforce 1.20, released 19 July 2026
+
+Gives Salesforce Flows a diagram type of their own, and adds seven official templates and ready-made objects.
+
+- Flow lines show what they are, like a decision's outcome or an error path in red.
+- Templates cover [Marketing Cloud Engagement Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/), Marketing Cloud Next mappings and a Data 360 contact mapping.
+- Fields show their labels first, and View > API Names shows the API names.
+
+### Diagramforce 1.19, released 30 June 2026
+
+Starts a diagram from a template, compares two versions of a diagram and copies a table as Markdown.
+
+- Compare a diagram with another tab or an older Drive version, with what was added, changed and removed in colour.
+- Copy as Markdown puts a table on your clipboard for Confluence, Jira, Notion or GitHub.
+- Double-click a data object to edit its fields in a table.
+
+### Diagramforce 1.18, released 27 June 2026
+
+Plans projects on a full Gantt chart, adds new shapes and copies your selection as a picture.
+
+- Drag a Gantt bar to reschedule it, and link tasks with arrows.
+- Table, Legend and Pill shapes work in every diagram type.
+- Right-click a selection or use the copy shortcut, then paste the picture anywhere.
+
+### Diagramforce 1.17, released 21 June 2026
+
+Saves your diagrams to your own Google Drive if you want, and has a refreshed look.
+
+- Connect your Drive to save every diagram and open it on any device.
+- Share a diagram as a view-only or editable link, and go back to an earlier version.
+- Everything still runs in your browser, and nothing leaves it unless you connect your Drive.
+
+### Diagramforce 1.16, released 11 June 2026
+
+Sorts your tabs into named, coloured groups and lets you edit fields in a table.
+
+- Drag tabs in and out of groups, and export or import a whole group as one file.
+- A data model's Table view lists every field and exports it to CSV.
+- Edit names, types, keys and lengths in the table, and undo it all in one step.
+- Hover over a line or its label to highlight both.
+
+### Diagramforce 1.15, released 7 June 2026
+
+Maps Data 360 data from source to activation with a new Data Mapping diagram.
+
+- Lay out each step from source through data lake and data model objects to activations, with the type of every field mapping.
+- Turn a data model into a data mapping in one click, and select a field to trace its whole path.
+- Edit fields in a table, and import or export them as CSV.
+- A guided tour helps on the first visit, and you can move around the canvas with the keyboard.
+
+### Diagramforce 1.14, released 1 June 2026
+
+Rotates text, Line shapes and annotations, and puts a caption on a Line shape.
+
+- Type an angle, or turn a shape by 90 degrees with one click.
+- Drop a shape just outside a container's edge, and it still lands inside, with an outline showing where.
+- An annotation's text stays level however you turn its bracket.
+
+### Diagramforce 1.13, released 30 May 2026
+
+Saves your own templates and backs up all your work to one file.
+
+- Save any group of shapes and lines as a named template, and drag it back from the stencil.
+- Export your open tabs, saved diagrams and templates to one backup file.
+- Importing a backup skips exact copies and renames clashes, so nothing is overwritten.
+- Diagramforce reminds you from time to time to export a backup.
+
+### Diagramforce 1.12, released 25 May 2026
+
+Formats text in labels and draws crowded lines more clearly.
+
+- Use bold, italic, strikethrough and code in labels, notes and annotations, and in exports too.
+- Where two lines cross without joining, a small bridge shows they are separate.
+- Save up to 12 colours as swatches under every colour picker.
+- Install Diagramforce as an app and use it fully offline.
+
+### Diagramforce 1.11, released 8 May 2026
+
+Works offline after your first visit, and containers grow and shrink to fit what is inside them.
+
+- A shape stays inside its container when you turn it into another kind of shape.
+- Distributed Connectors spreads lines that meet at one point along the edge.
+- Shift-click selects several shapes.
+- Diagrams saved in your browser now keep for 90 days, up from 30.
+
+### Diagramforce 1.10, released 3 May 2026
+
+Builds RACI charts into org charts and lets you add your own details to person cards.
+
+- A Task shape holds a task and the people and teams who work on it.
+- Person and team cards carry R, A, C and I badges, and tags.
+- Add your own label and value rows to a person card, in the order you want.
+- Mark a card as vacant for an open position.
+
+### Diagramforce 1.9, released 3 May 2026
+
+Lets you add pictures to any diagram.
+
+- Drop an Image shape and pick a PNG, JPEG, WebP or GIF file of up to 10 MB.
+- Large pictures shrink on their own, so saves and exports stay small.
+- Replace a picture in place, and give it a border and rounded corners.
+
+### Diagramforce 1.8, released 24 April 2026
+
+Lays out sequence diagrams in one click, closes several tabs at once and takes a diagram pasted as text.
+
+- Paste a diagram's JSON or a Mermaid diagram straight into Load, with no file to save first.
+- Save a diagram as a WebP picture, with or without a transparent background.
+- Share links are shorter, and a broken link explains what went wrong.
+
+### Diagramforce 1.7, released 20 April 2026
+
+Lets you add clickable links to a diagram and works better on touch screens.
+
+- A Link shape shows a label and opens its address in a new tab.
+- Double-click a line's label to edit it in place.
+- On a touch screen, a long press opens the menu for the selected shape or drags a shape from the stencil.
+
+### Diagramforce 1.6, released 20 April 2026
+
+Draws sequence diagrams, which show how systems talk to each other, message by message.
+
+- Participants come in colours for generic, Salesforce, API and external systems, each with a lifeline.
+- Add activation bars, and frames for loops, alternatives, options, breaks and parallel steps.
+- A reply drawn back to the sender turns into a dashed line on its own.
+- Mermaid import reads sequence diagrams too.
+
+### Diagramforce 1.5, released 19 April 2026
+
+Copies a shape together with its lines, and can show only the key fields of a data model.
+
+- Clone with Connectors copies a shape with its lines, attached to the same neighbours or left loose.
+- Duplicating a selection also copies the lines between the selected shapes.
+- Show Key Fields Only shrinks each object to its primary and foreign keys.
+
+### Diagramforce 1.4, released 16 April 2026
+
+Edits labels right on the canvas, animates lines and exports animated GIFs.
+
+- Double-click any label to edit it in place, over up to four lines.
+- Turn on Animate Connectors, and the export becomes a GIF of the moving lines.
+- A Line shape draws solid, dashed, dotted or broken lines in any colour and thickness.
+- A link to Diagramforce shows a preview picture when you paste it into a chat or a post.
+
+### Diagramforce 1.3, released 15 April 2026
+
+Imports Mermaid diagrams, in beta, and lays out process diagrams more cleanly.
+
+- Mermaid flowcharts and state diagrams become process diagrams, and entity-relationship diagrams become data models.
+- Auto Layout puts each step closer to the steps it leads to, with fewer crossing lines.
+- Start, intermediate and end events each get their own colour.
+
+### Diagramforce 1.2, released 11 April 2026
+
+Works on phones and tablets, and tells you when a diagram was saved in an older version.
+
+- The phone layout has a menu button, a compact toolbar and touch-friendly placing of shapes.
+- After a big update, Diagramforce tells you why your last session was reset.
+- A public description of the diagram format lets an AI assistant draft a diagram for you to import.
+
+### Diagramforce 1.0, released 7 April 2026
+
+Diagramforce is out: a free diagramming tool for Salesforce that runs in your browser, with no account and no server.
+
+- Draw architecture diagrams with more than 1,700 Salesforce icons, data models with relationship lines, and process diagrams.
+- Draw org charts, and plan projects on a Gantt chart with tasks, milestones and dependencies.
+- Work on several diagrams at once in tabs, in a light or dark theme.
+- Save diagrams in your browser, export them as a picture, or share one with a link.
+
 ## Frequently asked questions
 
 **Is Diagramforce free, also at work?**
@@ -25122,6 +25427,8 @@ Shelf is a copy and paste wallet for iPhone, iPad, Mac and Apple Watch. The smal
 One purchase. No subscription, ever.
 
 For iPhone, iPhone Duo, iPad, Mac and Apple Watch, on iOS, iPadOS, macOS and watchOS 26 or later.
+
+Version 1.2 (21 Nov 2026).
 
 ![Shelf's main window on the Mac: folders in the sidebar, and the list with a coffee voucher under Expiring, then a company IBAN, an alarm code shown as a hidden value and a brand colour with its swatch, each pinned, then a promo code, a tax ID, an office door code, a parking gate code and a gym pass](https://mateuszdabrowski.pl/img/apple/shelf/page/hero.webp)
 
@@ -25259,6 +25566,31 @@ Labels, values and places are encrypted with AES-256-GCM on your device, and onl
 
 Your stuff is yours, in a format you can leave with. Import a CSV to get started in one go, and export everything as CSV whenever you like, from Settings on your iPhone, iPad or Mac. Delete something and it is gone from every device; delete the app and nothing of it stays behind on any server, because there is none. No account to create, and no subscription standing between you and your own data.
 
+## Recent releases
+
+### Shelf 1.2, released 21 November 2026
+
+Gathers the stuff that runs out within three days in an Expiring section, has a shorter long-press menu and supports iPhone Duo. Arrival reminders also show the door code in their title.
+
+- The Expiring section sits at the top of the list on iPhone and iPad, and at the top of the menu bar panel and the main window on the Mac.
+- Copy, Share and Edit are one row of buttons in the long-press menu, and the Mac's right-click menu puts Show Code first.
+- On an unfolded iPhone Duo, folders show next to your stuff, and a code opens beside the list.
+
+### Shelf 1.1, released 19 November 2026
+
+Shows vouchers, tickets and loyalty cards as QR codes or barcodes, reminds you before stuff expires and puts the stuff near you first.
+
+- Scan a code with the camera, read it from a screenshot or a photo, or type its number. Apple Watch shows it full screen.
+- Save where stuff belongs, like the door a code opens, and turn on a reminder that shows the code when you arrive.
+- On the Mac, ⇧⌘V saves what you just copied, and codes, expiry dates and places work there too.
+
+### Shelf 1.0, released 9 September 2026
+
+Shelf is out on the App Store for iPhone, iPad, Mac and Apple Watch.
+
+- Keep the text you retype often, like door codes, addresses, IBANs, prompts and code, and copy it with one tap.
+- Every value is encrypted on your device before it syncs through your own iCloud.
+
 ## Frequently asked questions
 
 **What can I keep in Shelf?**
@@ -25323,7 +25655,7 @@ Need help, found a bug, or want to suggest a feature? Email **shelf_support \[at
 
 ## Privacy Policy
 
-Last updated: December 5, 2026
+Last updated: 5 December 2026
 
 Shelf is built by Mateusz Dąbrowski. This policy explains what the Shelf app does with your data. It is short because there is not much to say: Shelf sends nothing to me, and what it keeps, it encrypts on your device first.
 
@@ -25419,6 +25751,8 @@ Slot is a desktop app for everyone who works with one or more Google and Microso
 One purchase. No subscription, ever.
 
 For Mac, with macOS 26 or later.
+
+Version 1.8 (11 Dec 2026).
 
 ![Slot's main window on a Gmail inbox with the agenda open beside the account rail: today's meetings of three accounts in their colours and the countdown to the next one. The rail shows unread counts, a New marker and a signed-out account](https://mateuszdabrowski.pl/img/apple/slot/page/hero.webp)
 
@@ -25582,6 +25916,79 @@ Mailplane, the app I used before Slot, and Smails, the closest one you can buy t
 - **Pick Slot** if you want meeting countdowns and call controls beside your mail, or more than Gmail, Outlook and Calendar, like Drive, Teams and OneDrive.
 - **Pick Smails** if you also work on Windows, or need a single account for free.
 - **Keep Mailplane** if you already own a Mailplane 4 licence and don't need more features.
+
+## Recent releases
+
+### Slot 1.8, released 11 December 2026
+
+Offers to format Markdown pasted into emails and messages, alerts you on the rail and with a notification about new Google Chat messages, automatically tags new favourites, and supports pinch to zoom on all apps.
+
+- Press ⌘V on Markdown from an AI tool or a notes app, and Slot asks whether to paste it as headings, lists and tables. Edit > Paste Markdown as Formatted Text (⌃⌘V) does it at once.
+- When a Bluetooth microphone does not start in a Teams call, Slot offers to rejoin with another one.
+- Pasting text in another font or size asks first too, so it can match the rest of your message.
+
+### Slot 1.7, released 28 October 2026
+
+Opens a meeting or document link from another app as the right account, through Services or ⌘⇧O, and frees the memory of idle tabs. [Diagramforce](https://mateuszdabrowski.pl/diagramforce/)'s Google Drive file picker also works inside Slot on macOS 27.2.
+
+- The menu bar keeps a meeting for five minutes after it starts, so you can still join with one click.
+- A microphone that does not start turns its icon amber, with a Rejoin button to fix it.
+- Tabs you have not looked at for an hour close on their own, and Free Memory on an account's menu closes its pages until you open it again.
+
+### Slot 1.6, released 22 September 2026
+
+Lets you draw over the page you share, hides your name and picture from the audience with one switch, and adds [Diagramforce](https://mateuszdabrowski.pl/diagramforce/) as a tab for Google accounts.
+
+- Draw with a pen, a highlighter, boxes, arrows and numbered markers for the people watching your share.
+- Each account remembers the tab you used, and Slot Notes open on the note you last had open in that account.
+- Right-click the Calendar tab for its Day, Week, Month or Schedule view.
+
+### Slot 1.5, released 13 September 2026
+
+Shows each meeting in the time zones you work with, and its details when you hover over it.
+
+- Pick the time zones you track in Settings > Time, for one account or for all of them.
+- Right-click the Google Drive tab to start a blank document, spreadsheet or presentation in that account.
+- A find box searches the text of the page you are on.
+
+### Slot 1.4, released 4 September 2026
+
+Shows today's date, your next meeting and the state of your microphone and camera in the menu bar.
+
+- In the hour before a meeting, the menu bar counts down to it. Click it for the agenda.
+- Right-click it to mute your microphone or camera, or to open a favourite.
+- A timer counts up, or down to the end of your meeting.
+
+### Slot 1.3, released 31 August 2026
+
+Keeps notes per account, hides the windows you choose while you share your screen, and mutes your microphone and camera from any screen.
+
+- Keep up to four notes, shared by all your accounts or kept for one.
+- While you share your screen, hide the main window, show one account only or hide every window.
+- ⌃⌘M mutes your microphone and ⌃⌘E your camera.
+
+### Slot 1.2, released 27 August 2026
+
+Keeps favourite files from every account in one list, opens a meeting in the account it was sent to, and lets you mark days you are away.
+
+- Keep any Drive, Docs or Office file in one list, with your own names and tags.
+- A Teams meeting sent to your Google account, or a Meet link sent to Outlook, opens in Slot in the account you read it in.
+- Mark a day or a week as limited availability or travel, and repeat it every week or every few weeks.
+
+### Slot 1.1, released 24 August 2026
+
+Gives you quick notes and an agenda for today, tomorrow or the whole month, one click from any window.
+
+- Three tabs hold your to-dos, meeting notes and personal notes, and they stay on your Mac.
+- Click empty time in the day view to create a meeting in the account you pick.
+
+### Slot 1.0, released 19 August 2026
+
+Slot is out on the Mac App Store.
+
+- Add your Gmail and Outlook accounts, each kept apart, with unread counts and notifications that name the sender.
+- One agenda shows today's meetings from every account on one timeline.
+- Going back to an account you used in the last hour is instant.
 
 ## Frequently asked questions
 
@@ -25785,6 +26192,8 @@ One purchase. No subscription, ever.
 
 For iPhone and Apple Watch, on iOS and watchOS 26 or later.
 
+Version 1.0 (11 Nov 2026).
+
 ![Soar on iPhone and Apple Watch: Today with the push-up re-test, pull-ups, dips and lunges to do, plank on its last set and squats done, beside the watch on that last plank set at 127 seconds in green, with a minimum of 36 seconds and Expert at 131](https://mateuszdabrowski.pl/img/apple/soar/page/hero.webp)
 
 Just start
@@ -25898,6 +26307,16 @@ Your workouts are stored on your iPhone and Apple Watch and synced through your 
 ### Apple Health, If You Want It
 
 Saving to Apple Health is a choice during setup and a switch in Settings. With it on, every exercise you finish becomes a workout in Health with its sets and an estimated calorie count. Soar reads your body weight only to make that estimate, and reads your workouts so it never saves one your Apple Watch already saved. Nothing from Health is copied anywhere else.
+
+## Recent releases
+
+### Soar 1.0, released 11 November 2026
+
+Soar is out on the App Store, with six exercises to pick from (push-ups, pull-ups, dips, squats, lunges and plank). All you have to do is start.
+
+- Start on knee push-ups, inverted rows or bench dips until you can do the full ones.
+- Every two weeks a workout becomes a one-set test, and Soar plans the next two weeks from your result.
+- Train from your Apple Watch, with a rep counter and a rest timer on your wrist, and save workouts to Apple Health if you want.
 
 ## Support
 
@@ -26044,6 +26463,10 @@ SQL Studio is a free, open-source SQL editor for Marketing Cloud Engagement (MCE
 [View on GitHub](https://github.com/MateuszDabrowski/sqlstudio)
 
 Free and open source.
+
+Runs inside Marketing Cloud Engagement, in your own account.
+
+Version 1.5 (15 Nov 2026).
 
 ![SQL Studio in Marketing Cloud Engagement, running the email sends debugging query from my SQL snippets, with its results below and the Data Views, Data Extensions and Snippets on the right](https://mateuszdabrowski.pl/img/apps/sql-studio/hero.webp)
 
@@ -26197,6 +26620,56 @@ Query Studio made a comeback on 9 October 2026, when Salesforce Labs put Query S
 
 - **Pick SQL Studio** if you want the power and an admin can deploy it, or if your security team will not add Query Studio 2's four IP addresses to the login allowlist.
 - **Pick Query Studio 2** if you want an install of a few clicks that you can then forget about.
+
+## Recent releases
+
+### SQL Studio 1.5, released 15 November 2026
+
+Shows which rows a JOIN returns in a Venn and which dates a condition keeps on a timeline, and documents your query for you in rich text and Markdown. It also runs significantly faster across the board.
+
+- Hover over a [JOIN](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/) to see its Venn.
+- Document turns your query into a write-up ready for Confluence, Jira or Markdown.
+- To update, paste the new Frontend, Backend and Cloud Page.
+
+### SQL Studio 1.4, released 16 October 2026
+
+Opens your query in [Diagramforce](https://mateuszdabrowski.pl/diagramforce/) as a data model or as lineage, and its checks are tested on a real Marketing Cloud Engagement account.
+
+- 24 new checks warn you about queries that would fail, before you run them.
+- Saving a query with an error asks first, so an automation does not fail on it later.
+- Only names and expressions from your query go to Diagramforce, never a row of your data.
+
+### SQL Studio 1.3, released 13 October 2026
+
+Saves into a Data Extension you already have, keeps several queries in one tab and catches more mistakes before you click Run.
+
+- Save to DE can add to its rows, update them or replace them.
+- Most of the new checks come with a one-click fix.
+- Select one query in a tab, and Run runs only that one.
+
+### SQL Studio 1.2, released 9 October 2026
+
+Saves your results to a new Data Extension, writes a whole join for you and shares snippets with your team.
+
+- Save to DE creates the Data Extension with your own login and moves the rows into it.
+- Join to the query, in the sidebar, writes a table's whole join into your query.
+- Snippets keep named pieces of SQL for everyone in your Business Unit.
+
+### SQL Studio 1.1, released 5 October 2026
+
+Works in child Business Units, shows your Data Extensions in their folders and suggests the joins you need.
+
+- In a child Business Unit, the sidebar lists the parent's shared and synchronized Data Extensions.
+- Data Extensions sit in the same folders as in Contact Builder.
+- Hover over a Data Extension to see its description and what it sends by.
+
+### SQL Studio 1.0, released 29 September 2026
+
+SQL Studio is out, free and open source, and runs inside your own Marketing Cloud Engagement account.
+
+- Four query tabs, each with its own results, kept in your browser.
+- Validate uses Marketing Cloud Engagement's own check, so what passes here passes in Automation Studio.
+- Export every row to CSV, or save the query as a Query Activity.
 
 ## Frequently asked questions
 
@@ -26437,6 +26910,8 @@ One purchase. No subscription, ever.
 
 For iPhone, iPhone Duo, iPad and Mac with Apple Silicon, on iOS, iPadOS and macOS 26 or later.
 
+Version 1.12 (19 Nov 2026).
+
 ![Strum on iPad and iPhone in the light appearance: Greensleeves in Read mode on the iPad, with pills for 96 BPM, Capo 2, the Freestyle pattern, ukulele and gCEA tuning in 3/4, the chord boxes for Am, C, E and G, and the verse as staff, chords, tab, strum arrows and lyrics, beside the iPhone's library with Now learning, Favourites and the Ukulele club and Campfire folders](https://mateuszdabrowski.pl/img/apple/strum/page/hero.webp)
 
 Write
@@ -26586,6 +27061,116 @@ Export any song as a clean PDF or image to print and share. You can also send th
 
 An AI assistant can write a Strum file for you too - Claude with the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin), and any other assistant from the [LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/) (it describes the whole format in one document).
 
+## Recent releases
+
+### Strum 1.12, released 19 November 2026
+
+Lets you write grace notes, swing, accents, staccato and 1st and 2nd endings, and set a tempo for each section. It also has a layout made for iPhone Duo.
+
+- Swing a whole song or one section, from the Feel button beside the strum pattern.
+- A bracket marks 1st and 2nd endings above the bars, and playback skips each ending on the pass it does not play.
+- On an unfolded iPhone Duo, the library sits beside the song, as on iPad.
+- Choose which rows show in one song, such as the lyrics where the words matter.
+
+### Strum 1.11, released 11 November 2026
+
+Knows dozens more chords for ukulele, baritone and guitar.
+
+- Sixths and add9 chords cover all twelve roots, on ukulele, baritone and guitar.
+- Minors, 7ths and major 7ths cover the sharp and flat roots too, like C♯m and E♭maj7.
+- Ukuleles also get power chords and richer shapes, like maj9, m9 and m11.
+
+### Strum 1.10, released 25 October 2026
+
+Lets you enter a song beat by beat, open .strum files from anywhere, sort your library and copy a song into another tuning.
+
+- Next saves the beat and opens the next one, and on the song's last beat a + adds a measure.
+- A song sent by Mail, Messages or AirDrop, or saved in Files, opens in Strum.
+- Sort each folder by title, artist or last edit, or drag songs into your own order, such as a gig's setlist.
+
+### Strum 1.9, released 4 October 2026
+
+Carries a note over the barline, updates your songs when you edit a custom chord, and lets you edit beats with VoiceOver.
+
+- A note that rings to the end of a bar carries on into the next one, when you play the song and on the staff.
+- Tap a song in a custom chord's Used in list to open it.
+- Deleting a folder asks first, and says how many songs it would move to Deleted.
+
+### Strum 1.8, released 3 August 2026
+
+Plays a song with a capo at its real pitch and lets you set the tuner's concert pitch.
+
+- With a capo, the tab keeps showing the frets you hold, and the chords keep their usual names.
+- Pick the tuner's reference pitch, like 442 Hz for an ensemble or 415 Hz for a baroque group.
+- The baritone ukulele gets the six chords it was missing.
+
+### Strum 1.7, released 28 July 2026
+
+Plays your songs on real recorded instruments, and adds an electric guitar and two more guitar tunings.
+
+- The ukulele you hear was recorded for Strum, note by note, on a real instrument.
+- Guitars get E♭ Standard and Drop C tunings.
+- Make a custom tuning while you start a new song.
+
+### Strum 1.6, released 27 June 2026
+
+Lets you make your own tunings, adds Drop D for guitar and has a redesigned Settings.
+
+- Create a tuning with any notes, and tune each string by ear with the microphone.
+- Drop D comes with its own set of 37 chords.
+- A song you share carries its custom tunings with it.
+
+### Strum 1.5, released 26 June 2026
+
+Sounds more like a real player, lets you rearrange beats by dragging them and opens the links in your song notes.
+
+- Down strums carry the accent, up strums are lighter, and each strum sweeps across the strings as a hand does.
+- Rearrange lets you drag beats around a measure, a section or the whole song.
+- Links in a song's notes, like a YouTube lesson, open with a tap.
+- A muted strum, the chuck, now has a sound of its own, so a pattern keeps its backbeat.
+
+### Strum 1.4, released 29 May 2026
+
+Marks hammer-ons, pull-offs, slides, vibrato and harmonics, shows the whole chord on the staff and lets you pick the metronome's sound.
+
+- Mark each string on its own in the beat editor.
+- Halve or double the metronome's tempo with one tap.
+- View options set the zoom and what shows, separately on each of your devices.
+- The screen stays awake while the metronome or the tuner runs.
+
+### Strum 1.3, released 28 May 2026
+
+Trains your rhythm by muting bars for you, and adds a chord library and a steadier tuner.
+
+- Rhythm training plays a few bars and mutes the next ones, so you keep the time yourself.
+- Look up a chord, tune up or start the metronome from the library, without opening a song.
+- The tuner ignores background noise, and its needle moves only when a note holds steady.
+
+### Strum 1.2, released 12 May 2026
+
+Sets the tempo as you tap it, ties a note that crosses a beat, and shares your own chords between high-G and low-G ukuleles.
+
+- The baritone ukulele gets sus, diminished and augmented chords from A to G.
+- Start a custom chord from any chord in the library, picked from its diagram.
+- Notes fade out as they do on a real instrument.
+
+### Strum 1.1, released 11 May 2026
+
+Opens with a guided tour, lets you reorder beats and fill a whole measure at once, and adds the baritone ukulele.
+
+- Choose the instrument, tuning and time signature when you start a song, and keep your notes with it.
+- Write rests and muted strings, shorten a bar for a pickup, and count 6/8 as 1 2 3 4 5 6.
+- Every tuning has majors, minors and 7ths from A to G in its chord library.
+- Duplicate a song, give your folders a colour and empty the Trash with one button.
+
+### Strum 1.0, released 6 May 2026
+
+Strum is out on the App Store, for writing ukulele and guitar tabs on iPad, iPhone and Mac.
+
+- Write a song with staff, chords, tab, strum and lyrics rows, and turn each one on or off.
+- Name the sections of a song, repeat them and pick strum patterns from a library.
+- Tune up with the built-in tuner, play the song back with a metronome, and sync it to your other devices through iCloud.
+
 ## Frequently asked questions
 
 **Does Strum work for both ukulele and guitar?**
@@ -26655,7 +27240,7 @@ Need help, found a bug, or want to suggest a feature? Email **strum_support \[at
 
 ## Privacy Policy
 
-Last updated: November 18, 2026
+Last updated: 18 November 2026
 
 Strum is built by Mateusz Dąbrowski. This policy explains what the Strum app does with your data. It is short because Strum sends nothing to me.
 

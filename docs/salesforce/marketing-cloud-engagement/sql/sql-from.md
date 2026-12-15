@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-from/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-11-30  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 Tell the SQL query FROM where you need the data
@@ -75,7 +75,9 @@ SELECT
 FROM Ent.Contact_Salesforce
 ```
 
-Remember that account permissions restrictions may apply. In the parent Business Unit itself, the prefix has nothing to reach, and the syntax check stops it with ["The 'Ent.' prefix can only be used to query data in a parent account from a child account."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#ent-prefix-only-from-a-child-account)
+Remember that account permissions restrictions may apply.
+
+If you use the prefix in the parent Business Unit itself, there is nothing for it to reach, and the syntax check stops the query with ["The 'Ent.' prefix can only be used to query data in a parent account from a child account."](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/#ent-prefix-only-from-a-child-account)
 
 > **Note: You Should Know**
 >

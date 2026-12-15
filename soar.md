@@ -18,6 +18,8 @@ One purchase. No subscription, ever.
 
 For iPhone and Apple Watch, on iOS and watchOS 26 or later.
 
+Version 1.0 (11 Nov 2026).
+
 ![Soar on iPhone and Apple Watch: Today with the push-up re-test, pull-ups, dips and lunges to do, plank on its last set and squats done, beside the watch on that last plank set at 127 seconds in green, with a minimum of 36 seconds and Expert at 131](https://mateuszdabrowski.pl/img/apple/soar/page/hero.webp)
 
 Just start
@@ -131,6 +133,16 @@ Your workouts are stored on your iPhone and Apple Watch and synced through your 
 ### Apple Health, If You Want It
 
 Saving to Apple Health is a choice during setup and a switch in Settings. With it on, every exercise you finish becomes a workout in Health with its sets and an estimated calorie count. Soar reads your body weight only to make that estimate, and reads your workouts so it never saves one your Apple Watch already saved. Nothing from Health is copied anywhere else.
+
+## Recent releases
+
+### Soar 1.0, released 11 November 2026
+
+Soar is out on the App Store, with six exercises to pick from (push-ups, pull-ups, dips, squats, lunges and plank). All you have to do is start.
+
+- Start on knee push-ups, inverted rows or bench dips until you can do the full ones.
+- Every two weeks a workout becomes a one-set test, and Soar plans the next two weeks from your result.
+- Train from your Apple Watch, with a rep counter and a rest timer on your wrist, and save workouts to Apple Health if you want.
 
 ## Support
 

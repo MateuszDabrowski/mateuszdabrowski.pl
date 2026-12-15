@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-09  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 All things Salesforce Marketing. Code and Config across Engagement, Personalization, Next and Data 360.
@@ -182,7 +182,7 @@ Here you can find all my Salesforce IdeaExchange contributions by solution. Let'
 
 ## FAQ
 
-Answers to the questions I hear most, from the difference between the Marketing Clouds to certification vouchers, are in the [FAQ](https://mateuszdabrowski.pl/sites/category/faq/).
+The [FAQ](https://mateuszdabrowski.pl/sites/category/faq/) answers the questions I hear most, like the difference between the Marketing Clouds or how to get certification vouchers.
 
 ## Changes
 

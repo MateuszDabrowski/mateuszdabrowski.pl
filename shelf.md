@@ -18,6 +18,8 @@ One purchase. No subscription, ever.
 
 For iPhone, iPhone Duo, iPad, Mac and Apple Watch, on iOS, iPadOS, macOS and watchOS 26 or later.
 
+Version 1.2 (21 Nov 2026).
+
 ![Shelf's main window on the Mac: folders in the sidebar, and the list with a coffee voucher under Expiring, then a company IBAN, an alarm code shown as a hidden value and a brand colour with its swatch, each pinned, then a promo code, a tax ID, an office door code, a parking gate code and a gym pass](https://mateuszdabrowski.pl/img/apple/shelf/page/hero.webp)
 
 One tap to copy
@@ -154,6 +156,31 @@ Labels, values and places are encrypted with AES-256-GCM on your device, and onl
 
 Your stuff is yours, in a format you can leave with. Import a CSV to get started in one go, and export everything as CSV whenever you like, from Settings on your iPhone, iPad or Mac. Delete something and it is gone from every device; delete the app and nothing of it stays behind on any server, because there is none. No account to create, and no subscription standing between you and your own data.
 
+## Recent releases
+
+### Shelf 1.2, released 21 November 2026
+
+Gathers the stuff that runs out within three days in an Expiring section, has a shorter long-press menu and supports iPhone Duo. Arrival reminders also show the door code in their title.
+
+- The Expiring section sits at the top of the list on iPhone and iPad, and at the top of the menu bar panel and the main window on the Mac.
+- Copy, Share and Edit are one row of buttons in the long-press menu, and the Mac's right-click menu puts Show Code first.
+- On an unfolded iPhone Duo, folders show next to your stuff, and a code opens beside the list.
+
+### Shelf 1.1, released 19 November 2026
+
+Shows vouchers, tickets and loyalty cards as QR codes or barcodes, reminds you before stuff expires and puts the stuff near you first.
+
+- Scan a code with the camera, read it from a screenshot or a photo, or type its number. Apple Watch shows it full screen.
+- Save where stuff belongs, like the door a code opens, and turn on a reminder that shows the code when you arrive.
+- On the Mac, ⇧⌘V saves what you just copied, and codes, expiry dates and places work there too.
+
+### Shelf 1.0, released 9 September 2026
+
+Shelf is out on the App Store for iPhone, iPad, Mac and Apple Watch.
+
+- Keep the text you retype often, like door codes, addresses, IBANs, prompts and code, and copy it with one tap.
+- Every value is encrypted on your device before it syncs through your own iCloud.
+
 ## Frequently asked questions
 
 **What can I keep in Shelf?**
@@ -218,7 +245,7 @@ Need help, found a bug, or want to suggest a feature? Email **shelf_support \[at
 
 ## Privacy Policy
 
-Last updated: December 5, 2026
+Last updated: 5 December 2026
 
 Shelf is built by Mateusz Dąbrowski. This policy explains what the Shelf app does with your data. It is short because there is not much to say: Shelf sends nothing to me, and what it keeps, it encrypts on your device first.
 

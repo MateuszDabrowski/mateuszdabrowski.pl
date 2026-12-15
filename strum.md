@@ -18,6 +18,8 @@ One purchase. No subscription, ever.
 
 For iPhone, iPhone Duo, iPad and Mac with Apple Silicon, on iOS, iPadOS and macOS 26 or later.
 
+Version 1.12 (19 Nov 2026).
+
 ![Strum on iPad and iPhone in the light appearance: Greensleeves in Read mode on the iPad, with pills for 96 BPM, Capo 2, the Freestyle pattern, ukulele and gCEA tuning in 3/4, the chord boxes for Am, C, E and G, and the verse as staff, chords, tab, strum arrows and lyrics, beside the iPhone's library with Now learning, Favourites and the Ukulele club and Campfire folders](https://mateuszdabrowski.pl/img/apple/strum/page/hero.webp)
 
 Write
@@ -167,6 +169,116 @@ Export any song as a clean PDF or image to print and share. You can also send th
 
 An AI assistant can write a Strum file for you too - Claude with the [Strum plugin](https://mateuszdabrowski.pl/strum/#claude-plugin), and any other assistant from the [LLM Spec](https://mateuszdabrowski.pl/strum/llm-spec/) (it describes the whole format in one document).
 
+## Recent releases
+
+### Strum 1.12, released 19 November 2026
+
+Lets you write grace notes, swing, accents, staccato and 1st and 2nd endings, and set a tempo for each section. It also has a layout made for iPhone Duo.
+
+- Swing a whole song or one section, from the Feel button beside the strum pattern.
+- A bracket marks 1st and 2nd endings above the bars, and playback skips each ending on the pass it does not play.
+- On an unfolded iPhone Duo, the library sits beside the song, as on iPad.
+- Choose which rows show in one song, such as the lyrics where the words matter.
+
+### Strum 1.11, released 11 November 2026
+
+Knows dozens more chords for ukulele, baritone and guitar.
+
+- Sixths and add9 chords cover all twelve roots, on ukulele, baritone and guitar.
+- Minors, 7ths and major 7ths cover the sharp and flat roots too, like C♯m and E♭maj7.
+- Ukuleles also get power chords and richer shapes, like maj9, m9 and m11.
+
+### Strum 1.10, released 25 October 2026
+
+Lets you enter a song beat by beat, open .strum files from anywhere, sort your library and copy a song into another tuning.
+
+- Next saves the beat and opens the next one, and on the song's last beat a + adds a measure.
+- A song sent by Mail, Messages or AirDrop, or saved in Files, opens in Strum.
+- Sort each folder by title, artist or last edit, or drag songs into your own order, such as a gig's setlist.
+
+### Strum 1.9, released 4 October 2026
+
+Carries a note over the barline, updates your songs when you edit a custom chord, and lets you edit beats with VoiceOver.
+
+- A note that rings to the end of a bar carries on into the next one, when you play the song and on the staff.
+- Tap a song in a custom chord's Used in list to open it.
+- Deleting a folder asks first, and says how many songs it would move to Deleted.
+
+### Strum 1.8, released 3 August 2026
+
+Plays a song with a capo at its real pitch and lets you set the tuner's concert pitch.
+
+- With a capo, the tab keeps showing the frets you hold, and the chords keep their usual names.
+- Pick the tuner's reference pitch, like 442 Hz for an ensemble or 415 Hz for a baroque group.
+- The baritone ukulele gets the six chords it was missing.
+
+### Strum 1.7, released 28 July 2026
+
+Plays your songs on real recorded instruments, and adds an electric guitar and two more guitar tunings.
+
+- The ukulele you hear was recorded for Strum, note by note, on a real instrument.
+- Guitars get E♭ Standard and Drop C tunings.
+- Make a custom tuning while you start a new song.
+
+### Strum 1.6, released 27 June 2026
+
+Lets you make your own tunings, adds Drop D for guitar and has a redesigned Settings.
+
+- Create a tuning with any notes, and tune each string by ear with the microphone.
+- Drop D comes with its own set of 37 chords.
+- A song you share carries its custom tunings with it.
+
+### Strum 1.5, released 26 June 2026
+
+Sounds more like a real player, lets you rearrange beats by dragging them and opens the links in your song notes.
+
+- Down strums carry the accent, up strums are lighter, and each strum sweeps across the strings as a hand does.
+- Rearrange lets you drag beats around a measure, a section or the whole song.
+- Links in a song's notes, like a YouTube lesson, open with a tap.
+- A muted strum, the chuck, now has a sound of its own, so a pattern keeps its backbeat.
+
+### Strum 1.4, released 29 May 2026
+
+Marks hammer-ons, pull-offs, slides, vibrato and harmonics, shows the whole chord on the staff and lets you pick the metronome's sound.
+
+- Mark each string on its own in the beat editor.
+- Halve or double the metronome's tempo with one tap.
+- View options set the zoom and what shows, separately on each of your devices.
+- The screen stays awake while the metronome or the tuner runs.
+
+### Strum 1.3, released 28 May 2026
+
+Trains your rhythm by muting bars for you, and adds a chord library and a steadier tuner.
+
+- Rhythm training plays a few bars and mutes the next ones, so you keep the time yourself.
+- Look up a chord, tune up or start the metronome from the library, without opening a song.
+- The tuner ignores background noise, and its needle moves only when a note holds steady.
+
+### Strum 1.2, released 12 May 2026
+
+Sets the tempo as you tap it, ties a note that crosses a beat, and shares your own chords between high-G and low-G ukuleles.
+
+- The baritone ukulele gets sus, diminished and augmented chords from A to G.
+- Start a custom chord from any chord in the library, picked from its diagram.
+- Notes fade out as they do on a real instrument.
+
+### Strum 1.1, released 11 May 2026
+
+Opens with a guided tour, lets you reorder beats and fill a whole measure at once, and adds the baritone ukulele.
+
+- Choose the instrument, tuning and time signature when you start a song, and keep your notes with it.
+- Write rests and muted strings, shorten a bar for a pickup, and count 6/8 as 1 2 3 4 5 6.
+- Every tuning has majors, minors and 7ths from A to G in its chord library.
+- Duplicate a song, give your folders a colour and empty the Trash with one button.
+
+### Strum 1.0, released 6 May 2026
+
+Strum is out on the App Store, for writing ukulele and guitar tabs on iPad, iPhone and Mac.
+
+- Write a song with staff, chords, tab, strum and lyrics rows, and turn each one on or off.
+- Name the sections of a song, repeat them and pick strum patterns from a library.
+- Tune up with the built-in tuner, play the song back with a metronome, and sync it to your other devices through iCloud.
+
 ## Frequently asked questions
 
 **Does Strum work for both ukulele and guitar?**
@@ -236,7 +348,7 @@ Need help, found a bug, or want to suggest a feature? Email **strum_support \[at
 
 ## Privacy Policy
 
-Last updated: November 18, 2026
+Last updated: 18 November 2026
 
 Strum is built by Mateusz Dąbrowski. This policy explains what the Strum app does with your data. It is short because Strum sends nothing to me.
 

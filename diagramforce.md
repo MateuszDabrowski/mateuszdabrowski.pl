@@ -17,6 +17,10 @@ Diagramforce is a free, open-source diagram editor for Salesforce architects, co
 
 Free and open source.
 
+For the web, in your browser.
+
+Version 1.30 (9 Dec 2026).
+
 ![A Salesforce Flow open in Diagramforce: Loop, Get Records, Decision, Assignment and Wait elements joined by their outcomes, with the Flow shapes on the right](https://mateuszdabrowski.pl/img/apps/diagramforce/hero.webp)
 
 Eight diagram types
@@ -210,6 +214,257 @@ Diagram: free with no account, import from a Salesforce org and real-time co-edi
 - **Pick Diagramforce** if your diagrams are about Salesforce. It draws Flows, objects, Agentforce agents and Data 360 mappings from your org's metadata, and it is free with no account.
 - **Pick draw\.io** if you need a free, general editor inside the tools your team already uses, like Confluence, Jira, Google Drive or VS Code.
 - **Pick Lucidchart** if your company wants one managed diagramming suite, with real-time co-editing, single sign-on and its Salesforce integration on the Enterprise plan.
+
+## Recent releases
+
+### Diagramforce 1.30, released 9 December 2026
+
+Draws Data 360 semantic models and their metrics, lets you plan a Gantt chart in days instead of dates, and shows Venns for UNION, INTERSECT and EXCEPT. The release also brings over a dozen smaller improvements and fixes.
+
+- Draw a semantic model as a data model, or trace each metric back to the fields it uses.
+- Plan a Gantt chart in Day 1, Week 1 or Month 1 when the project has no start date yet.
+- Paste a query that combines tables with [UNION, INTERSECT or EXCEPT](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/#union), and the Venn draws one circle for each table.
+
+### Diagramforce 1.29, released 4 December 2026
+
+Lets you comment on any diagram, draws a timeline of when a new Data 360 record is usable, and imports Agentforce agents, SQL queries and Data 360 calculated insights. Its menus are reworked too.
+
+- Right-click a shape or a line and choose Add comment. View > All Comments takes you through every thread.
+- The Data 360 timeline shows, hour by hour, when a new record is ready to use in your org.
+- Each Agentforce agent you pick becomes a map of its topics and the actions they run.
+
+### Diagramforce 1.28, released 30 November 2026
+
+Draws your Salesforce objects, Data 360 data model objects, batch data transforms or context definitions from one paste, and lets you embed any diagram in Notion, Confluence, SharePoint or your own site. The Claude plugin installs from its own marketplace.
+
+- Paste one query result, and your Salesforce objects become a data model with their keys, their top 25 fields or all of them.
+- Share gives you an embed code for a read-only view, and a diagram you share from Google Drive can stay up to date wherever it is embedded.
+- To install the plugin, add the marketplace [MateuszDabrowski/claude](https://github.com/MateuszDabrowski/claude) in Claude and install Diagramforce.
+
+### Diagramforce 1.27, released 9 November 2026
+
+Draws Venn diagrams that show which rows a SQL join returns and makes complex diagrams easier to read. The Claude skill got enhancements worth updating to.
+
+- Add a Venn diagram and light up the rows a [SQL join](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/) returns.
+- Line labels move to a clear spot on their own, and Auto Layout puts the most connected object in the middle of a data model.
+- Diagrams Claude draws come out tidier, and Salesforce Flows convert with fewer gaps.
+
+### Diagramforce 1.26, released 16 October 2026
+
+Draws lines that are easier to follow, tidies more of a diagram with Auto Layout and maps fields through any data pipeline.
+
+- Lines leaving one shape share a path and split near their targets, and lines of different colours never run on top of each other.
+- Shapes with no lines line up in a grid beside the rest.
+- A reminder tells you when a diagram lives only in this browser, which can clear it after a few weeks.
+
+### Diagramforce 1.25, released 10 October 2026
+
+Draws Flows with the new steps of Salesforce's Winter '27 release, and turns your role hierarchy into an org chart.
+
+- The Claude skill saves a diagram as an image for you.
+- Export the steps of a Flow to a spreadsheet.
+- Load can replace the diagram you have open.
+
+### Diagramforce 1.24, released 23 September 2026
+
+Opens inside the [Slot](https://mateuszdabrowski.pl/slot/) Mac app and from Google Drive, shows a diagram full screen and lists a data model's relationships as a table.
+
+- Right-click a Diagramforce file in Google Drive to open it.
+- View > Present, or Ctrl+Enter (⌘Enter on a Mac), shows one diagram full screen.
+- The Claude skill checks its diagrams more carefully before it hands them over.
+
+### Diagramforce 1.23, released 24 August 2026
+
+Lines up the lanes of a process diagram in one click and keeps a frame at the size you give it.
+
+- Right-click a container and choose Match Container Height to give every lane the same top and height.
+- Resize a frame yourself and it keeps that size, until you turn Auto size on again.
+- Rename a tab from its menu.
+
+### Diagramforce 1.22, released 2 August 2026
+
+Draws your own org's Salesforce objects, Data 360 mappings, data graphs and Flows.
+
+- Name the objects, and the Claude skill reads them from your org and drafts the data model.
+- A Data 360 mapping shows every field on its way from the data stream to the data model object.
+- Drop a diagram file anywhere on the window to open it.
+
+### Diagramforce 1.21, released 26 July 2026
+
+Diagramforce moves to diagramforce.com, turns a real Salesforce Flow into a diagram and gets a free Claude skill.
+
+- The old address redirects, shared links keep working, and diagrams saved in your browser come across with one click.
+- Drop a Flow file into Load, and it becomes a diagram in your browser, with nothing uploaded.
+- The Claude skill builds a diagram for you, or rebuilds one from a screenshot.
+
+### Diagramforce 1.20, released 19 July 2026
+
+Gives Salesforce Flows a diagram type of their own, and adds seven official templates and ready-made objects.
+
+- Flow lines show what they are, like a decision's outcome or an error path in red.
+- Templates cover [Marketing Cloud Engagement Data Views](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/), Marketing Cloud Next mappings and a Data 360 contact mapping.
+- Fields show their labels first, and View > API Names shows the API names.
+
+### Diagramforce 1.19, released 30 June 2026
+
+Starts a diagram from a template, compares two versions of a diagram and copies a table as Markdown.
+
+- Compare a diagram with another tab or an older Drive version, with what was added, changed and removed in colour.
+- Copy as Markdown puts a table on your clipboard for Confluence, Jira, Notion or GitHub.
+- Double-click a data object to edit its fields in a table.
+
+### Diagramforce 1.18, released 27 June 2026
+
+Plans projects on a full Gantt chart, adds new shapes and copies your selection as a picture.
+
+- Drag a Gantt bar to reschedule it, and link tasks with arrows.
+- Table, Legend and Pill shapes work in every diagram type.
+- Right-click a selection or use the copy shortcut, then paste the picture anywhere.
+
+### Diagramforce 1.17, released 21 June 2026
+
+Saves your diagrams to your own Google Drive if you want, and has a refreshed look.
+
+- Connect your Drive to save every diagram and open it on any device.
+- Share a diagram as a view-only or editable link, and go back to an earlier version.
+- Everything still runs in your browser, and nothing leaves it unless you connect your Drive.
+
+### Diagramforce 1.16, released 11 June 2026
+
+Sorts your tabs into named, coloured groups and lets you edit fields in a table.
+
+- Drag tabs in and out of groups, and export or import a whole group as one file.
+- A data model's Table view lists every field and exports it to CSV.
+- Edit names, types, keys and lengths in the table, and undo it all in one step.
+- Hover over a line or its label to highlight both.
+
+### Diagramforce 1.15, released 7 June 2026
+
+Maps Data 360 data from source to activation with a new Data Mapping diagram.
+
+- Lay out each step from source through data lake and data model objects to activations, with the type of every field mapping.
+- Turn a data model into a data mapping in one click, and select a field to trace its whole path.
+- Edit fields in a table, and import or export them as CSV.
+- A guided tour helps on the first visit, and you can move around the canvas with the keyboard.
+
+### Diagramforce 1.14, released 1 June 2026
+
+Rotates text, Line shapes and annotations, and puts a caption on a Line shape.
+
+- Type an angle, or turn a shape by 90 degrees with one click.
+- Drop a shape just outside a container's edge, and it still lands inside, with an outline showing where.
+- An annotation's text stays level however you turn its bracket.
+
+### Diagramforce 1.13, released 30 May 2026
+
+Saves your own templates and backs up all your work to one file.
+
+- Save any group of shapes and lines as a named template, and drag it back from the stencil.
+- Export your open tabs, saved diagrams and templates to one backup file.
+- Importing a backup skips exact copies and renames clashes, so nothing is overwritten.
+- Diagramforce reminds you from time to time to export a backup.
+
+### Diagramforce 1.12, released 25 May 2026
+
+Formats text in labels and draws crowded lines more clearly.
+
+- Use bold, italic, strikethrough and code in labels, notes and annotations, and in exports too.
+- Where two lines cross without joining, a small bridge shows they are separate.
+- Save up to 12 colours as swatches under every colour picker.
+- Install Diagramforce as an app and use it fully offline.
+
+### Diagramforce 1.11, released 8 May 2026
+
+Works offline after your first visit, and containers grow and shrink to fit what is inside them.
+
+- A shape stays inside its container when you turn it into another kind of shape.
+- Distributed Connectors spreads lines that meet at one point along the edge.
+- Shift-click selects several shapes.
+- Diagrams saved in your browser now keep for 90 days, up from 30.
+
+### Diagramforce 1.10, released 3 May 2026
+
+Builds RACI charts into org charts and lets you add your own details to person cards.
+
+- A Task shape holds a task and the people and teams who work on it.
+- Person and team cards carry R, A, C and I badges, and tags.
+- Add your own label and value rows to a person card, in the order you want.
+- Mark a card as vacant for an open position.
+
+### Diagramforce 1.9, released 3 May 2026
+
+Lets you add pictures to any diagram.
+
+- Drop an Image shape and pick a PNG, JPEG, WebP or GIF file of up to 10 MB.
+- Large pictures shrink on their own, so saves and exports stay small.
+- Replace a picture in place, and give it a border and rounded corners.
+
+### Diagramforce 1.8, released 24 April 2026
+
+Lays out sequence diagrams in one click, closes several tabs at once and takes a diagram pasted as text.
+
+- Paste a diagram's JSON or a Mermaid diagram straight into Load, with no file to save first.
+- Save a diagram as a WebP picture, with or without a transparent background.
+- Share links are shorter, and a broken link explains what went wrong.
+
+### Diagramforce 1.7, released 20 April 2026
+
+Lets you add clickable links to a diagram and works better on touch screens.
+
+- A Link shape shows a label and opens its address in a new tab.
+- Double-click a line's label to edit it in place.
+- On a touch screen, a long press opens the menu for the selected shape or drags a shape from the stencil.
+
+### Diagramforce 1.6, released 20 April 2026
+
+Draws sequence diagrams, which show how systems talk to each other, message by message.
+
+- Participants come in colours for generic, Salesforce, API and external systems, each with a lifeline.
+- Add activation bars, and frames for loops, alternatives, options, breaks and parallel steps.
+- A reply drawn back to the sender turns into a dashed line on its own.
+- Mermaid import reads sequence diagrams too.
+
+### Diagramforce 1.5, released 19 April 2026
+
+Copies a shape together with its lines, and can show only the key fields of a data model.
+
+- Clone with Connectors copies a shape with its lines, attached to the same neighbours or left loose.
+- Duplicating a selection also copies the lines between the selected shapes.
+- Show Key Fields Only shrinks each object to its primary and foreign keys.
+
+### Diagramforce 1.4, released 16 April 2026
+
+Edits labels right on the canvas, animates lines and exports animated GIFs.
+
+- Double-click any label to edit it in place, over up to four lines.
+- Turn on Animate Connectors, and the export becomes a GIF of the moving lines.
+- A Line shape draws solid, dashed, dotted or broken lines in any colour and thickness.
+- A link to Diagramforce shows a preview picture when you paste it into a chat or a post.
+
+### Diagramforce 1.3, released 15 April 2026
+
+Imports Mermaid diagrams, in beta, and lays out process diagrams more cleanly.
+
+- Mermaid flowcharts and state diagrams become process diagrams, and entity-relationship diagrams become data models.
+- Auto Layout puts each step closer to the steps it leads to, with fewer crossing lines.
+- Start, intermediate and end events each get their own colour.
+
+### Diagramforce 1.2, released 11 April 2026
+
+Works on phones and tablets, and tells you when a diagram was saved in an older version.
+
+- The phone layout has a menu button, a compact toolbar and touch-friendly placing of shapes.
+- After a big update, Diagramforce tells you why your last session was reset.
+- A public description of the diagram format lets an AI assistant draft a diagram for you to import.
+
+### Diagramforce 1.0, released 7 April 2026
+
+Diagramforce is out: a free diagramming tool for Salesforce that runs in your browser, with no account and no server.
+
+- Draw architecture diagrams with more than 1,700 Salesforce icons, data models with relationship lines, and process diagrams.
+- Draw org charts, and plan projects on a Gantt chart with tasks, milestones and dependencies.
+- Work on several diagrams at once in tabs, in a light or dark theme.
+- Save diagrams in your browser, export them as a picture, or share one with a link.
 
 ## Frequently asked questions
 

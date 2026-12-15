@@ -4,14 +4,20 @@
 
 Source: https://mateuszdabrowski.pl/sites/faq/salesforce/what-is-the-difference-between-sf-marketing-clouds/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-11  
+Last updated: 2026-12-15  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## What is SFMC?
 
-SFMC means Salesforce Marketing Cloud. But Salesforce sells three marketing automation platforms with Marketing Cloud in the name (Engagement, Account Engagement and the new Marketing Cloud). SFMC originally meant the biggest of them, Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), which Salesforce bought as ExactTarget in 2013. Job posts and community threads still use the shortcut mostly for it. Salesforce, however, has started to use it for the new kid on the block, Marketing Cloud Next, which it has called just Marketing Cloud since Dreamforce 2026.
+SFMC means Salesforce Marketing Cloud. But Salesforce sells three marketing automation platforms with Marketing Cloud in the name (Engagement, Account Engagement and the new Marketing Cloud).
 
-So when a Salesforce page or an AI answer says SFMC or Marketing Cloud, check what it builds on - Data Extensions, Journey Builder and Automation Studio mean MCE (Marketing Cloud Engagement), while Data 360, Flows and Data Graphs mean MCN (Marketing Cloud Next). Every SQL and SSJS article on this site is about MCE.
+SFMC originally meant the biggest of them, Marketing Cloud Engagement (formerly Salesforce Marketing Cloud), bought by Salesforce as ExactTarget in 2013. Job posts and community threads still use the shortcut mostly for it.
+
+Salesforce, however, has started to use SFMC for the new kid on the block, Marketing Cloud Next. It has called that product just Marketing Cloud since Dreamforce 2026.
+
+So when a Salesforce page or an AI answer says SFMC or Marketing Cloud, check what it builds on. If it builds on Data Extensions, Journey Builder and Automation Studio, it is MCE (Marketing Cloud Engagement). Data 360, Flows and Data Graphs mean MCN (Marketing Cloud Next).
+
+Every SQL and SSJS article on this site is about MCE.
 
 ## Salesforce Marketing Landscape
 
@@ -97,11 +103,39 @@ The newest of the three products, Marketing Cloud Next, is a fresh take on Marke
 
 Official marketing puts the entry-level **Growth Edition** as a tool for small businesses, while **Advanced Edition** targets larger, multi-brand organisations. Either way, an Enterprise (or higher) Salesforce CRM licence is a prerequisite just to get started - already a stretch for a product pitched at small businesses. It is not a standalone Marketing Automation platform like Marketing Cloud Engagement, but rather a complementary product for Salesforce CRM.
 
-Don't let the SMB marketing fool you though. The prerequisites alone (Enterprise CRM, Data 360 and [the credits it consumes](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#what-marketing-cloud-next-bills-in-data-360)) cost more than a small business with basic needs should spend on marketing automation. So who is it for? **Businesses that already run Data 360 for other reasons and need everyday marketing on the same data.** If your sales, service or analytics teams already unify customers there, Marketing Cloud segments and personalises on that model directly, without a connector, a second copy of the data or a second platform to maintain. By everyday marketing I mean newsletters, nurture and follow-up flows for one brand, on email and SMS, personalised from a handful of fields.
+Don't let the SMB marketing fool you though. The prerequisites alone (Enterprise CRM, Data 360 and [the credits it consumes](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#what-marketing-cloud-next-bills-in-data-360)) cost more than a small business with basic needs should spend on marketing automation.
 
-Why only everyday? Because the platform still breaks on the complex cases that MCE handles routinely. Workspaces share all or nothing. You can't pick a single email or folder, so the target workspaces see your drafts as well. Sharing also covers one hop only: if workspace A shares with B and B shares with C, content from A reaches C only when A shares with C directly. Once you [relate a workspace to a Business Unit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/), it shares only within that unit, and you can't undo the relation. Without a Salesforce Personalization licence, the org, or each Business Unit, personalises from one profile data graph at a time, and SMS and WhatsApp read only that default one. A graph also stops at 25 objects and 200 fields, and it keeps at most 1,000 related records under each parent record, so a customer with 3,000 orders appears with 1,000 of them. The default is 100, picked by record ID rather than by date unless you set a sort order, and the graph drops the rest without an error. Multi-brand programmes with shared content and personalisation over a large data model meet all of these limits at once.
+So who is it for? **Businesses that already run Data 360 for other reasons and need everyday marketing on the same data.**
 
-What it is not built for is real-time marketing, despite the **Real-Time Segments** headline. Most of the platform runs on a batch cadence: standard segments publish every 12-24 hours, data graphs refresh on a schedule between 30 minutes and once a day (or within minutes in streaming mode), and flows triggered by automation events start within about 15 minutes of the event. Real-time segments do exist, but you get 35 per org, each limited to one engagement DMO and one streaming event with no exclusions, and their events bill on the same Sub-Second Real-Time meter as Salesforce Personalization. Fast sends are possible through on-demand flows called over the API. However, each call must include the person's Individual ID from Data 360, so your source system has to know that ID for every customer it messages. The rest of the data arrives with the call, so Data 360 adds little to these sends, and the Transactional Messaging API in MCE is the more mature option for the same job.
+If your sales, service or analytics teams already unify customers there, Marketing Cloud segments and personalises on that model directly. You don't need a connector or a second copy of the data, and there is no second platform to maintain.
+
+By everyday marketing I mean newsletters, nurture and follow-up flows for one brand, on email and SMS, personalised from a handful of fields.
+
+Why only everyday? Because the platform still breaks on the complex cases that MCE handles routinely.
+
+Share a workspace, and the workspaces you share it with see all its content, your drafts included. You can't pick a single email or folder. Workspaces share all or nothing.
+
+When workspace A shares with B and B shares with C, content from A reaches C only if A shares with C directly. Sharing covers one hop only.
+
+Once you [relate a workspace to a Business Unit](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud/config/business-units/), it shares only within that unit, and you can't undo the relation.
+
+Without a Salesforce Personalization licence, the org, or each Business Unit, personalises from one profile data graph at a time, and SMS and WhatsApp read only that default one.
+
+A graph also stops at 25 objects and 200 fields, and it keeps at most 1,000 related records under each parent record. For example, a customer with 3,000 orders appears with 1,000 of them. The default is 100, picked by record ID rather than by date unless you set a sort order, and the graph drops the rest without an error.
+
+Multi-brand programmes with shared content and personalisation over a large data model meet all of these limits at once.
+
+What it is not built for is real-time marketing, despite the **Real-Time Segments** headline. Most of the platform runs on a batch cadence:
+
+- Standard segments publish every 12-24 hours.
+- Data graphs refresh on a schedule between 30 minutes and once a day (or within minutes in streaming mode).
+- Flows triggered by automation events start within about 15 minutes of the event.
+
+Real-time segments do exist, but you get 35 per org, each limited to one engagement DMO and one streaming event with no exclusions. Their events also bill on the same Sub-Second Real-Time meter as Salesforce Personalization.
+
+Fast sends are possible through on-demand flows called over the API. However, each call must include the person's Individual ID from Data 360. Your source system has to know that ID for every customer it messages.
+
+The rest of the data arrives with the call anyway. That leaves Data 360 little to add to these sends, and the Transactional Messaging API in MCE is the more mature option for the same job.
 
 Marketing Cloud focuses on a drag-and-drop interface, rich segmentation with Data 360 and automated marketing operations with Agentforce for Marketing that can automatically create briefs, emails and customer journeys in Flows. It's rapidly closing feature gaps - AMPscript support, a native data store (Marketing Objects), Business Units, and dedicated IPs all shipped for the first time between Spring and Summer '26. It's heavily developed and rapidly catching up to Marketing Cloud Account Engagement with B2B focused features, but still not a perfect match and not even close in terms of stability.
 
@@ -249,7 +283,7 @@ If you are looking for a Marketing Automation Platform and the Salesforce offeri
 
 - If you need a complex and highly customisable solution, go for **Marketing Cloud Engagement**.
 - If you use Salesforce CRM and need something simpler, B2B focused, with good support and maturity, go for **Marketing Cloud Account Engagement**.
-- If you are a Salesforce CRM user already running Data 360 and want everyday marketing on the same unified data (one brand, campaigns that can wait minutes to hours for fresh data), go for the new **Marketing Cloud** - don't be misled by its Growth Edition's small-business marketing or its real-time headline. Its fit is the data you already have in Data 360.
+- If you are a Salesforce CRM user already running Data 360 and want everyday marketing on the same unified data (one brand, campaigns that can wait minutes to hours for fresh data), go for the new **Marketing Cloud** - don't be misled by its Growth Edition's small-business marketing or its real-time headline.
 
 > **Note: You Should Know**
 >

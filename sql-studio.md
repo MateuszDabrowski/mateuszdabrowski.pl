@@ -17,6 +17,10 @@ SQL Studio is a free, open-source SQL editor for Marketing Cloud Engagement (MCE
 
 Free and open source.
 
+Runs inside Marketing Cloud Engagement, in your own account.
+
+Version 1.5 (15 Nov 2026).
+
 ![SQL Studio in Marketing Cloud Engagement, running the email sends debugging query from my SQL snippets, with its results below and the Data Views, Data Extensions and Snippets on the right](https://mateuszdabrowski.pl/img/apps/sql-studio/hero.webp)
 
 Understand
@@ -169,6 +173,56 @@ Query Studio made a comeback on 9 October 2026, when Salesforce Labs put Query S
 
 - **Pick SQL Studio** if you want the power and an admin can deploy it, or if your security team will not add Query Studio 2's four IP addresses to the login allowlist.
 - **Pick Query Studio 2** if you want an install of a few clicks that you can then forget about.
+
+## Recent releases
+
+### SQL Studio 1.5, released 15 November 2026
+
+Shows which rows a JOIN returns in a Venn and which dates a condition keeps on a timeline, and documents your query for you in rich text and Markdown. It also runs significantly faster across the board.
+
+- Hover over a [JOIN](https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/sql-join/) to see its Venn.
+- Document turns your query into a write-up ready for Confluence, Jira or Markdown.
+- To update, paste the new Frontend, Backend and Cloud Page.
+
+### SQL Studio 1.4, released 16 October 2026
+
+Opens your query in [Diagramforce](https://mateuszdabrowski.pl/diagramforce/) as a data model or as lineage, and its checks are tested on a real Marketing Cloud Engagement account.
+
+- 24 new checks warn you about queries that would fail, before you run them.
+- Saving a query with an error asks first, so an automation does not fail on it later.
+- Only names and expressions from your query go to Diagramforce, never a row of your data.
+
+### SQL Studio 1.3, released 13 October 2026
+
+Saves into a Data Extension you already have, keeps several queries in one tab and catches more mistakes before you click Run.
+
+- Save to DE can add to its rows, update them or replace them.
+- Most of the new checks come with a one-click fix.
+- Select one query in a tab, and Run runs only that one.
+
+### SQL Studio 1.2, released 9 October 2026
+
+Saves your results to a new Data Extension, writes a whole join for you and shares snippets with your team.
+
+- Save to DE creates the Data Extension with your own login and moves the rows into it.
+- Join to the query, in the sidebar, writes a table's whole join into your query.
+- Snippets keep named pieces of SQL for everyone in your Business Unit.
+
+### SQL Studio 1.1, released 5 October 2026
+
+Works in child Business Units, shows your Data Extensions in their folders and suggests the joins you need.
+
+- In a child Business Unit, the sidebar lists the parent's shared and synchronized Data Extensions.
+- Data Extensions sit in the same folders as in Contact Builder.
+- Hover over a Data Extension to see its description and what it sends by.
+
+### SQL Studio 1.0, released 29 September 2026
+
+SQL Studio is out, free and open source, and runs inside your own Marketing Cloud Engagement account.
+
+- Four query tabs, each with its own results, kept in your browser.
+- Validate uses Marketing Cloud Engagement's own check, so what passes here passes in Automation Studio.
+- Export every row to CSV, or save the query as a Query Activity.
 
 ## Frequently asked questions
 

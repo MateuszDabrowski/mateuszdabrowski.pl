@@ -18,6 +18,8 @@ One purchase. No subscription, ever.
 
 For Mac, with macOS 26 or later.
 
+Version 1.8 (11 Dec 2026).
+
 ![Slot's main window on a Gmail inbox with the agenda open beside the account rail: today's meetings of three accounts in their colours and the countdown to the next one. The rail shows unread counts, a New marker and a signed-out account](https://mateuszdabrowski.pl/img/apple/slot/page/hero.webp)
 
 Your mail as a Mac app
@@ -180,6 +182,79 @@ Mailplane, the app I used before Slot, and Smails, the closest one you can buy t
 - **Pick Slot** if you want meeting countdowns and call controls beside your mail, or more than Gmail, Outlook and Calendar, like Drive, Teams and OneDrive.
 - **Pick Smails** if you also work on Windows, or need a single account for free.
 - **Keep Mailplane** if you already own a Mailplane 4 licence and don't need more features.
+
+## Recent releases
+
+### Slot 1.8, released 11 December 2026
+
+Offers to format Markdown pasted into emails and messages, alerts you on the rail and with a notification about new Google Chat messages, automatically tags new favourites, and supports pinch to zoom on all apps.
+
+- Press ⌘V on Markdown from an AI tool or a notes app, and Slot asks whether to paste it as headings, lists and tables. Edit > Paste Markdown as Formatted Text (⌃⌘V) does it at once.
+- When a Bluetooth microphone does not start in a Teams call, Slot offers to rejoin with another one.
+- Pasting text in another font or size asks first too, so it can match the rest of your message.
+
+### Slot 1.7, released 28 October 2026
+
+Opens a meeting or document link from another app as the right account, through Services or ⌘⇧O, and frees the memory of idle tabs. [Diagramforce](https://mateuszdabrowski.pl/diagramforce/)'s Google Drive file picker also works inside Slot on macOS 27.2.
+
+- The menu bar keeps a meeting for five minutes after it starts, so you can still join with one click.
+- A microphone that does not start turns its icon amber, with a Rejoin button to fix it.
+- Tabs you have not looked at for an hour close on their own, and Free Memory on an account's menu closes its pages until you open it again.
+
+### Slot 1.6, released 22 September 2026
+
+Lets you draw over the page you share, hides your name and picture from the audience with one switch, and adds [Diagramforce](https://mateuszdabrowski.pl/diagramforce/) as a tab for Google accounts.
+
+- Draw with a pen, a highlighter, boxes, arrows and numbered markers for the people watching your share.
+- Each account remembers the tab you used, and Slot Notes open on the note you last had open in that account.
+- Right-click the Calendar tab for its Day, Week, Month or Schedule view.
+
+### Slot 1.5, released 13 September 2026
+
+Shows each meeting in the time zones you work with, and its details when you hover over it.
+
+- Pick the time zones you track in Settings > Time, for one account or for all of them.
+- Right-click the Google Drive tab to start a blank document, spreadsheet or presentation in that account.
+- A find box searches the text of the page you are on.
+
+### Slot 1.4, released 4 September 2026
+
+Shows today's date, your next meeting and the state of your microphone and camera in the menu bar.
+
+- In the hour before a meeting, the menu bar counts down to it. Click it for the agenda.
+- Right-click it to mute your microphone or camera, or to open a favourite.
+- A timer counts up, or down to the end of your meeting.
+
+### Slot 1.3, released 31 August 2026
+
+Keeps notes per account, hides the windows you choose while you share your screen, and mutes your microphone and camera from any screen.
+
+- Keep up to four notes, shared by all your accounts or kept for one.
+- While you share your screen, hide the main window, show one account only or hide every window.
+- ⌃⌘M mutes your microphone and ⌃⌘E your camera.
+
+### Slot 1.2, released 27 August 2026
+
+Keeps favourite files from every account in one list, opens a meeting in the account it was sent to, and lets you mark days you are away.
+
+- Keep any Drive, Docs or Office file in one list, with your own names and tags.
+- A Teams meeting sent to your Google account, or a Meet link sent to Outlook, opens in Slot in the account you read it in.
+- Mark a day or a week as limited availability or travel, and repeat it every week or every few weeks.
+
+### Slot 1.1, released 24 August 2026
+
+Gives you quick notes and an agenda for today, tomorrow or the whole month, one click from any window.
+
+- Three tabs hold your to-dos, meeting notes and personal notes, and they stay on your Mac.
+- Click empty time in the day view to create a meeting in the account you pick.
+
+### Slot 1.0, released 19 August 2026
+
+Slot is out on the Mac App Store.
+
+- Add your Gmail and Outlook accounts, each kept apart, with unread counts and notifications that name the sender.
+- One agenda shows today's meetings from every account on one timeline.
+- Going back to an account you used in the last hour is instant.
 
 ## Frequently asked questions
 
