@@ -259,10 +259,8 @@ html[data-theme='dark'] .panel {
 
 /* Tags are wires, buttons are fills: a tag is an outline pill with coloured
    text, so the only solid shapes in a brand colour are the things to click.
-   As fills, the tags had the buttons' own blue on the light theme. The one
-   exception is a tag that sits on a screenshot (.platformChips), which needs
-   its fill to be read. The outline is an inset shadow, so the pill keeps its
-   size. */
+   As fills, the tags had the buttons' own blue on the light theme. The
+   outline is an inset shadow, so the pill keeps its size. */
 .feedKind {
   display: inline-block;
   padding: 2px 12px;
@@ -296,8 +294,7 @@ html[data-theme='dark'] .panel {
 /* High-contrast modes drop box-shadows, and a wire tag would lose its edge. */
 @media (forced-colors: active) {
   .feedKind,
-  .titleBadge,
-  .platformChip {
+  .titleBadge {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }
@@ -855,19 +852,6 @@ html[data-theme='dark'] .appRow {
   min-height: 40px;
 }
 
-/* On a screenshot a wire tag cannot be read, so these keep the fill. */
-.platformChips .platformChip {
-  background: var(--ifm-color-primary);
-  box-shadow: none;
-  color: #ffffff;
-}
-
-.platformChipsInline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 /* The GitHub mark and the button or store badge, as one unit that never wraps
    apart. */
 .appRowAct {
@@ -908,13 +892,8 @@ html[data-theme='dark'] .appRow {
   opacity: 0.6;
 }
 
-.platformChipsInline .platformChip {
-  margin-right: 0;
-  padding: 2px 10px;
-}
-
-/* The page link keeps its line; when space runs out, the chips and the
-   button wrap on the right instead. */
+/* The page link keeps its line. When space runs out, the platform and the
+   button wrap on the right. */
 .appRowFooter > div:first-child {
   flex-shrink: 0;
   white-space: nowrap;
@@ -951,29 +930,6 @@ html[data-theme='dark'] .appRow {
   color: var(--ifm-color-emphasis-700);
 }
 
-.platformChips {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  margin: 0;
-}
-
-.platformChip {
-  display: inline-block;
-  padding: 2px 12px;
-  margin-right: 6px;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  /* No uppercase: the platforms keep their own spelling (macOS, iPadOS,
-     watchOS), which reads faster than IPADOS and WATCHOS. */
-  letter-spacing: 0.02em;
-}
-
 /* An app as a stacked card in the App Store carousel under the full-width
    tool rows: image on top, story below, the row's footer grammar kept. */
 .appCard {
@@ -997,26 +953,33 @@ html[data-theme='dark'] .appCard {
   aspect-ratio: 16 / 10;
 }
 
-/* The platform chips of a card, above its footer (AppCard). The chips take
-   the free space above them, so they and the footer sit at the bottom of
-   every card, level from card to card. They align right, over the App
-   Store badge they belong to, as where the app runs. Shelf's four fit on one line in the
-   263 px the card body leaves at a 1280 px window. */
+/* Where a card's app runs and its version, above the footer (AppCard). It takes
+   the free space above it, so it and the footer sit at the bottom of every
+   card, level from card to card. It aligns right, over the App Store badge it
+   belongs to. */
 .appCardPlatforms {
   justify-content: flex-end;
   margin-top: auto;
   padding-top: 1rem;
 }
 
-/* A store app's devices as icons (DeviceIcons.jsx), on a card and beside the store badge on the
-   Apps page: in the chips' colour, at the bottom of the card where the chips were. */
+/* Where an app runs, as icons (DeviceIcons.jsx), and its version after them, on a card and
+   beside the button of a row. */
 .cardDevices {
   margin-bottom: 0;
   color: var(--ifm-color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-.appCardPlatforms .platformChip {
-  padding: 2px 7px;
+/* The version is grey and light, not in the icons' colour: bold and blue, it read as a link. */
+.cardVersion {
+  color: var(--md-meta-text);
+  font-weight: 400;
+}
+
+.cardPlatform + .cardVersion {
+  margin-left: 0.75rem;
 }
 
 .appCardFooter {
@@ -1196,11 +1159,6 @@ html[data-theme='dark'] .appCarouselEdgeEnd {
   }
   .appCarouselSlide {
     flex-basis: 85%;
-  }
-  .appCardImage .platformChip {
-    padding: 2px 7px;
-    margin-right: 4px;
-    font-size: 0.65rem;
   }
 }
 

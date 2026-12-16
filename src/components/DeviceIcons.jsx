@@ -41,10 +41,9 @@ const DEVICES = {
     // cloud for SQL Studio, which runs inside Marketing Cloud Engagement. Both are as wide as the Mac.
     'Web': { x: 1.25, w: 21.5, shape: <><rect x="2" y="4.5" width="20" height="15" rx="2.5" /><path d="M2 9h20M5.25 6.75h.01M7.75 6.75h.01" /></> },
     'Marketing Cloud Engagement': { x: 1.25, w: 21.5, shape: <path d="M6.75 19a4.75 4.75 0 0 1-.6-9.46 6.25 6.25 0 0 1 12.02 1.2A4.2 4.2 0 0 1 17.8 19H6.75Z" /> },
-    // Not a device: the tag of the version line under the devices (LiveVersion in AppPage.jsx). As
+    // Not a device: the tag of the version after the devices (LiveVersion in AppPage.jsx). As
     // tall as the Mac's drawing (at 18 the author found it too big) and in a box as tight as the
-    // devices', so its text stands as far from it as "OS 26 or later" does from the last device.
-    // Under a lone Mac the text therefore starts 4.5 px left of the Mac's.
+    // devices', so its text stands as far from it as "OS 26+" does from the last device.
     'Version': { x: 1.25, w: 17, shape: <><path d="M2 11.4V5.63A1.29 1.29 0 0 1 3.29 4.34h5.77a1.72 1.72 0 0 1 1.21.52l6.72 6.72a1.72 1.72 0 0 1 0 2.41l-5.34 5.34a1.72 1.72 0 0 1-2.41 0L2.52 12.61A1.72 1.72 0 0 1 2 11.4Z" /><circle cx="6.1" cy="8.43" r="1.1" /></> },
 };
 
@@ -71,7 +70,8 @@ export function DeviceIcon({ name, size = 1.5, titled = false }) {
  * passes those through className.
  *
  * @param {string[]} devices - Keys of DEVICES, in the order shown.
- * @param {string} [note] - A short text after the icons, such as the oldest system the app takes.
+ * @param {React.ReactNode} [note] - A short text after the icons, such as the oldest system the app takes
+ *     (an app page) or the app's version (a card).
  * @param {number} [size] - The icons' height in rem. The 24 grid units of a drawing's height map to it.
  * @param {string} [className] - The placing: margin, colour, alignment.
  * @param {object} [style] - Inline style, for a one-off place.

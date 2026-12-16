@@ -174,13 +174,13 @@ export function DeviceIcons({ className, ...props }) {
 }
 
 /**
- * The app's newest release and its date, as the last line of the first screen. The releases
+ * The app's newest release and its date, at the end of the first screen. The releases
  * themselves start nine to twelve screens further down, so without this line nothing a visitor
- * sees first says that the app is kept up (the author chose the place under the device icons,
+ * sees first says that the app is kept up (the author chose the place by the device icons,
  * 15 December 2026). It names the release in src/data/whatsNew.mjs, major and minor only, so a
- * patch does not change it, and the list it leads to has that release at its top. The line is
- * built as the device row above it, so the two share their icon size, gap, text size and centre
- * line.
+ * patch does not change it, and the list it leads to has that release at its top. It is built as
+ * the devices before it and shares their row where there is room, so the two have one icon size,
+ * gap, text size and centre line.
  *
  * @param {string} app - The app's title in src/data/apps.js.
  * @return {JSX.Element} The line.

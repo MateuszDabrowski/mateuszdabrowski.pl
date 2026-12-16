@@ -79,25 +79,38 @@ html[data-theme='dark'] .closing {
   opacity: 0.75;
 }
 
-/* The devices an App Store app runs on, as icons under the note (DeviceIcons in AppPage.jsx).
-   DeviceIcons.module.css draws them. This places them on the first screen. */
-.devices {
-  margin: 0.75rem 0 0;
+/* Where the app runs, as icons under the note (DeviceIcons in AppPage.jsx), and the app's version
+   after it (LiveVersion), which takes the same class. DeviceIcons.module.css draws both. They
+   share one row where the column has room for it, which all six apps have from 1100px up, and
+   wrap onto two otherwise (the author, 16 December 2026: as two rows, their texts started at
+   different points). The margin above is the same for both, so wrapped rows stand as far from
+   each other as the first stands from the note. .heroText is there to win over the flex display
+   of DeviceIcons.module.css, whatever the order of the two files. */
+.heroText .devices {
+  display: inline-flex;
+  margin: 0.75rem 1.75rem 0 0;
   font-size: 0.85rem;
   opacity: 0.75;
+  vertical-align: top;
 }
 
-/* The version and its date, the last line of the first screen (LiveVersion in AppPage.jsx): a
-   second row of .devices, closer to the first than the first is to the note, as the two belong
-   together. It leads to the releases but does not say so until the pointer or the keyboard's
-   focus is on it: the click matters little, and an underline was one more thing to look at
-   beside the App Store button (the author, 15 December 2026). On hover it takes the site's link
-   look, in the dark theme's version, as the first screen is dark in both themes. */
-.version {
+/* The version leads to the releases but does not say so until the pointer or the keyboard's focus
+   is on it: the click matters little, and an underline was one more thing to look at beside the
+   App Store button (the author, 15 December 2026). On hover it takes the site's link look, in the
+   dark theme's version, as the first screen is dark in both themes. */
+.heroText .version {
   --md-link-marker: rgba(246, 179, 85, 0.35);
   --md-link-marker-rest: 0%;
   --md-link-underline: transparent;
-  margin-top: 0.35rem;
+  margin-right: 0;
+}
+
+/* On a phone each has a row of its own on every app's page, as only the shortest pair would fit. */
+@media (max-width: 576px) {
+  .heroText .devices {
+    display: flex;
+    margin-right: 0;
+  }
 }
 
 .version a:is(:hover, :focus-visible) {
@@ -592,7 +605,7 @@ html[data-theme='light'] .closing h2 {
   }
 
   .heroActions,
-  .devices {
+  .heroText .devices {
     justify-content: center;
   }
 
