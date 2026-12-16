@@ -27,7 +27,7 @@ import Link from '@docusaurus/Link';
 import Details from '@theme/Details';
 import faq from '@site/src/pages/styles.module.css';
 import ZoomImage from './ZoomImage';
-import Diagram from './Diagram';
+import Diagram from './DiagramFigure';
 import BaseDeviceIcons, { DeviceIcon, deviceRow } from './DeviceIcons';
 import { ReleaseRows, releasesOf } from './WhatsNewFeed';
 import styles from './AppPage.module.css';
@@ -97,7 +97,7 @@ export function AppHero({ src, alt, version, themed = false, bare = false, child
  * @param {boolean} [themed] - A -light file exists for the light theme.
  * @param {boolean} [reverse] - Picture on the left.
  * @param {string} [diagram] - In place of src, a Diagramforce diagram shown as in the
- *     articles (Diagram.jsx): its path without -light.webp or -dark.webp. The figure
+ *     articles (DiagramFigure.jsx): its path without -light.webp or -dark.webp. The figure
  *     carries the caption and the "Open in Diagramforce" button.
  * @param {number} [width] - The diagram's width in px, as drawn at 1x.
  * @param {number} [height] - The diagram's height in px, as drawn at 1x.

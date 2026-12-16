@@ -87,6 +87,36 @@ function webpackCachePerGeneratedDir(context) {
     };
 }
 
+// Two data files are read by many pages: the "Open in Diagramforce" links
+// (src/data/diagramforceLinks.js, every article with a diagram) and the
+// What's new rows (the homepage, the Apps page, What's new and the app pages).
+// Docusaurus moves a module into a shared file only when half of all pages use
+// it, so each page's own file carried a full copy: 26 copies of the links
+// (58 KB compressed each) and 9 of the rows (15 KB each) in December 2026, and
+// a desktop browser prefetched the app pages' copies from the Apps menu on
+// every page. Here each data file gets one file of its own, which a browser
+// fetches once and keeps.
+function sharedDataChunks() {
+    const shared = (name, test) => ({ name, test, chunks: 'all', enforce: true, priority: 45 });
+    return {
+        name: 'shared-data-chunks',
+        configureWebpack(config, isServer) {
+            // The server build is one file and has no chunks to share.
+            if (isServer) return {};
+            return {
+                optimization: {
+                    splitChunks: {
+                        cacheGroups: {
+                            diagramLinks: shared('diagram-links', /[\\/]src[\\/]data[\\/]diagramforceLinks\.js$/),
+                            whatsNewRows: shared('whats-new-rows', /[\\/]whats-new-feed[\\/]default[\\/]entries\.json$/),
+                        },
+                    },
+                },
+            };
+        },
+    };
+}
+
 module.exports = {
     title: 'Mateusz Dąbrowski',
     tagline: 'Automate Marketing Automation',
@@ -529,6 +559,7 @@ module.exports = {
     ],
     plugins: [
         webpackCachePerGeneratedDir,
+        sharedDataChunks,
         [
             '@docusaurus/plugin-content-docs',
             {
