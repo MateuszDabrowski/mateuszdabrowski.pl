@@ -1,6 +1,6 @@
 # Diagramforce - Free Salesforce Diagramming Tool for Architects
 
-> Diagramforce is a free, open-source diagram editor for Salesforce architects. Draw architecture, data models, Data 360 mappings, Flows, processes, sequence diagrams, org charts and Gantt charts in your browser, with no account.
+> Diagramforce is a free diagram editor for Salesforce architects. Draw architecture, data models, Data 360 mappings and Flows in your browser, with no account.
 
 Source: https://mateuszdabrowski.pl/diagramforce/  
 Author: Mateusz Dąbrowski  

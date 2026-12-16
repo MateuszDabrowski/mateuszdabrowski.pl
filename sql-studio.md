@@ -1,6 +1,6 @@
 # SQL Studio - Better Query Studio Alternative for Marketing Cloud
 
-> The free, open-source SQL editor for Marketing Cloud Engagement, and an alternative to Query Studio 2 that runs inside your own account. Write, run, save and document SQL, with no result ever leaving it.
+> SQL Studio is a free, open-source SQL editor for Marketing Cloud Engagement, and an alternative to Query Studio 2 that runs inside your own account.
 
 Source: https://mateuszdabrowski.pl/sql-studio/  
 Author: Mateusz Dąbrowski  
