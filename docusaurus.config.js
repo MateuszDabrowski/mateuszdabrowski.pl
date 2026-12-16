@@ -887,7 +887,7 @@ module.exports = {
                     /* Tools pages restructure */
                     {
                         from: ['/sites/tools/salesforce/diagramforce/', '/sites/apps/salesforce/diagramforce/'],
-                        to: 'https://diagramforce.com/',
+                        to: '/diagramforce/',
                     },
                     {
                         from: ['/sites/tools/salesforce/clockforce/', '/sites/apps/salesforce/clockforce/', '/sites/tools/salesforce/mce-world-clock/'],
@@ -1020,12 +1020,6 @@ module.exports = {
                 htmlOnly: ['/sites/about-me/', '/sites/newsletter/', '/apps/'],
                 optional: ['/sites/my-toolset/', '/sites/newsletter/', '/sites/privacy/', '/sites/licence/'],
                 links: [
-                    {
-                        section: 'Apps',
-                        title: 'Diagramforce',
-                        url: 'https://diagramforce.com',
-                        description: 'Free browser-based diagramming tool for Salesforce architects: architecture diagrams, data models, process flows and org charts with Salesforce icons.',
-                    },
                     {
                         section: 'Apps',
                         title: 'Strum file format for LLMs',
