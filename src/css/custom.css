@@ -786,6 +786,12 @@ html[data-theme='dark'] article header>h1 {
   .markdown>ol {
     font-size: 20px;
   }
+
+  /* Infima leaves h4 at 16px and h5 at 14px, under the text they introduce. */
+  .markdown>h4,
+  .markdown>h5 {
+    font-size: 20px;
+  }
 }
 
 .markdown>h1,
@@ -794,6 +800,18 @@ html[data-theme='dark'] article header>h1 {
 .markdown>h4,
 .markdown>h5 {
   color: var(--ifm-color-secondary);
+}
+
+/* An h5 is as large as the h4 above it, so its colour sets the two apart. Below 768px it
+   also needs the size of the text, which is 16px there, as h4 already is. */
+.markdown>h5 {
+  color: var(--ifm-font-color-base);
+}
+
+@media only screen and (max-width: 767px) {
+  .markdown>h5 {
+    font-size: 16px;
+  }
 }
 
 /* Tabs, built the way Diagramforce builds its document tabs, so the two
