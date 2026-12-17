@@ -1127,6 +1127,23 @@ html[data-theme='dark'] .DocSearch {
   --docsearch-hit-highlight-color: var(--ifm-color-primary);
 }
 
+/* DocSearch 4 fills the selected hit with --docsearch-hit-highlight-color and draws its
+   matches, icon and arrow in --docsearch-highlight-color. Both are the site's red, so the
+   matched words vanished on the selected row. It also stopped reading
+   --docsearch-hit-active-color and kept the normal text colour there, which is dark on the
+   blue row of the light theme. So the whole selected row takes the active colour, and the
+   underline still marks a match. The extra .DocSearch outranks DocSearch's own rules,
+   which have the same selectors and load later. */
+.DocSearch .DocSearch-Hit[aria-selected=true] .DocSearch-Hit-title,
+.DocSearch .DocSearch-Hit[aria-selected=true] .DocSearch-Hit-text,
+.DocSearch .DocSearch-Hit[aria-selected=true] .DocSearch-Hit-path,
+.DocSearch .DocSearch-Hit[aria-selected=true] .DocSearch-Hit-Tree,
+.DocSearch .DocSearch-Hit[aria-selected=true] .DocSearch-Hit-icon,
+.DocSearch .DocSearch-Hit[aria-selected=true] .DocSearch-Hit-action,
+.DocSearch .DocSearch-Hit[aria-selected=true] mark {
+  color: var(--docsearch-hit-active-color);
+}
+
 /* Search page hit icons: the three icons the Cmd+K modal uses for a page, a
    heading and a text match, drawn in each theme's label colour. Images cannot
    take currentColor, so update these if the primary or secondary text colour
