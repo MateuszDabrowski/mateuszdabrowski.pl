@@ -69,6 +69,18 @@
  */
 export const whatsNew = [
     {
+        date: 'RELEASE-DAY',
+        kind: 'App',
+        app: 'Shelf',
+        version: '1.3',
+        summary: 'Shelf now keeps deleted stuff in Recently Deleted for 30 days, can delete stuff the day after its last day, and opens a code from Control Center, the Lock Screen or the Action button.',
+        notes: [
+            'Restore deleted stuff, or delete it for good, from Settings › Data on iPhone and iPad, and from the File menu or Settings › Data on the Mac.',
+            'Switch on Delete After Last Day under Expiry when you edit stuff. Shelf deletes it the day after its last day, never on the day itself, and it waits in Recently Deleted.',
+            'Add the Show Code control, pick a voucher or a pass, and one press opens its code full screen, ready for the scanner.',
+        ],
+    },
+    {
         date: '2026-12-11',
         kind: 'App',
         app: 'Slot',

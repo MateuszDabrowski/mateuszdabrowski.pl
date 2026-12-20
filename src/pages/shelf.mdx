@@ -271,6 +271,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
   <li>Reads a code from a screenshot or a photo - you do not have to type it</li>
   <li>Scans a code, or any text you tap, with the camera on iPhone and iPad</li>
   <li>Picks the kind of barcode too when you tap the number printed on a card</li>
+  <li>Opens one code with one press from Control Center, and on iPhone from the Lock Screen or the Action button</li>
   <li>Marks a code it can't draw (a DataMatrix ticket, for example) as not supported the moment you scan it - you know to keep the original</li>
   <li>Does all of it on your device, and keeps no image</li>
 </ul>
@@ -288,7 +289,8 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
   <li>Shows the door code itself in an arrival reminder, on the Lock Screen and on your Apple Watch</li>
   <li>Takes a place from where you stand, from the map or from a saved address</li>
   <li>Lists stuff under Expiring from three days before its last day, soonest first, and can remind you the morning before</li>
-  <li>Moves expired stuff to an Expired group at the end of the list, where it stays until you delete it</li>
+  <li>Moves expired stuff to an Expired group at the end of the list</li>
+  <li>Deletes stuff the day after its last day if you switch on Delete After Last Day for it, never on the day itself</li>
   <li>Never shows a hidden value in a reminder, and encrypts places like everything else</li>
 </ul>
 
@@ -372,7 +374,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### Yours to Keep
 
-<p>Your stuff is yours, in a format you can leave with. Import a CSV to get started in one go, and export everything as CSV whenever you like, from Settings on your iPhone, iPad or Mac. Delete something and it is gone from every device; delete the app and nothing of it stays behind on any server, because there is none. No account to create, and no subscription standing between you and your own data.</p>
+<p>Your stuff is yours, in a format you can leave with. Import a CSV to get started in one go, and export everything as CSV whenever you like, from Settings on your iPhone, iPad or Mac. Delete something, and it waits in Recently Deleted on every device for 30 days, in case you change your mind. Delete the app, and nothing of it stays behind on any server, because there is none. No account to create, and no subscription standing between you and your own data.</p>
 
   </div>
 </div>
@@ -535,7 +537,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <ul>
   <li><strong>The names, values and places of your stuff</strong> are encrypted on your device with AES-256-GCM before they are saved or synced. Only ciphertext is ever stored, on the device or in iCloud.</li>
   <li><strong>The encryption key</strong> is generated on your device and kept in your iCloud Keychain, which Apple encrypts end to end. It is never sent anywhere else, and it is not readable by Apple or by me.</li>
-  <li><strong>Folder names and icons, each item's type, expiry date and code format, whether it is hidden or pinned, whether its reminders are on, how often you have used it, and your sort order</strong> are synced through iCloud with Apple's transport encryption but are not separately encrypted by Shelf. Folders need readable names to be navigated, and the type decides which action a row offers. These are visible to Apple as record metadata.</li>
+  <li><strong>Folder names and icons, each item's type, expiry date and code format, whether it is hidden or pinned, whether its reminders and Delete After Last Day are on, when you deleted it, how often you have used it, and your sort order</strong> are synced through iCloud with Apple's transport encryption but are not separately encrypted by Shelf. Folders need readable names to be navigated, and the type decides which action a row offers. These are visible to Apple as record metadata.</li>
   <li><strong>Device-local settings</strong> - appearance, the global shortcut, App Lock, whether widgets are enabled, per-device folder visibility - stay on the device that set them.</li>
 </ul>
 
@@ -585,7 +587,9 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### Deleting your data
 
-<p>Delete an item or a folder in Shelf and it is removed from the device and from your iCloud database on every synced device. Deleting the app removes its local data; what is in iCloud can be removed under Settings › Apple Account › iCloud › Manage Storage › Shelf. The encryption key in your iCloud Keychain can be removed from Shelf's Settings › Security, which makes any remaining ciphertext permanently unreadable.</p>
+<p>Delete an item in Shelf and it moves to Recently Deleted on every synced device. It stays there for 30 days, its name, value and place still encrypted, on your devices and in your iCloud database. Then Shelf deletes it for good. Delete Now and Delete All in Recently Deleted remove it at once. An item you set to Delete After Last Day moves to Recently Deleted the day after its last day. Delete a folder and it is removed at once from the device and from your iCloud database. The items in it stay.</p>
+
+<p>Deleting the app removes its local data. What is in iCloud can be removed under Settings › Apple Account › iCloud › Manage Storage › Shelf. The encryption key in your iCloud Keychain can be removed from Shelf's Settings › Security, which makes any remaining ciphertext permanently unreadable.</p>
 
 ### Children's privacy
 
