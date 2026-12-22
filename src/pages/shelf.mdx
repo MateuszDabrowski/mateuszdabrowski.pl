@@ -35,8 +35,9 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentRele
     copies `static/` verbatim, so each release ships new bytes under a URL that has not changed,
     and CDNs go on serving the old picture. Bump this with the app's version. The pictures are
     the Shelf project's site set of 5 December 2026 (Screenshots/site/ there, with a pictures.md
-    that gave the alt texts), captured on its build 85, which is 1.2.1 with one colour fix. The
-    types picture was retaken on 22 December 2026 without its address row. Its resized copies get
+    that gave the alt texts), captured on its build 85, which was then 1.2.1 with one colour fix.
+    The types picture was retaken on 22 December 2026 without its address row, on build 85 as
+    1.3.0. Its resized copies get
     new names from their content, so ASSETS did not change for it. */}
 export const ASSETS = '1.2.1';
 
@@ -427,7 +428,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <details className={styles.faqDetails}>
   <summary>How secure is my stuff?</summary>
 
-  The names, values and places of your stuff are encrypted on your device with AES-256-GCM before they are saved or synced. The key is kept in your iCloud Keychain, which Apple encrypts end to end, so only devices signed into your Apple Account can read your data. Folder names, icons, the type of each item, expiry dates and code formats are not separately encrypted, so folders can be navigated before anything is unlocked.
+  The names, values and places of your stuff are encrypted on your device with AES-256-GCM before they are saved or synced. The key is kept in your iCloud Keychain, which Apple encrypts end to end, so only devices signed into your Apple Account can read your data. Folder names, icons, the type of each item, expiry dates and code formats are not separately encrypted, so folders can be navigated before anything is unlocked. The privacy policy below lists everything else Shelf syncs without its own encryption.
 
 </details>
 
@@ -515,8 +516,10 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 {/* The App Store listing links here: keep the #privacy-policy anchor. The policy text is
     the earlier page's, with its date written the UK way since 15 December 2026. Corrected on
-    22 December 2026: folder visibility moved from the device-local list to the synced metadata,
-    and that list gained each item's folder, creation date and last use. */}
+    22 December 2026: folder visibility moved from the device-local list to the synced list, and
+    the synced list gained each folder's order and creation date and each item's folder, creation
+    date and last use. "Usage data" left the list of what Shelf does not store, since it keeps
+    use counts in your own iCloud. */}
 <div className={app.sectionTitle}>
 
 ## Privacy Policy {#privacy-policy}
@@ -542,13 +545,13 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <ul>
   <li><strong>The names, values and places of your stuff</strong> are encrypted on your device with AES-256-GCM before they are saved or synced. Only ciphertext is ever stored, on the device or in iCloud.</li>
   <li><strong>The encryption key</strong> is generated on your device and kept in your iCloud Keychain, which Apple encrypts end to end. It is never sent anywhere else, and it is not readable by Apple or by me.</li>
-  <li><strong>Folder names and icons, where each folder shows (Mac, iPhone and iPad, Apple Watch), each item's folder, type, expiry date and code format, whether it is hidden or pinned, whether its reminders are on, when you added it, how often you have used it and when you last did, and your sort order</strong> are synced through iCloud with Apple's transport encryption but are not separately encrypted by Shelf. Folders need readable names to be navigated, and the type decides which action a row offers. These are visible to Apple as record metadata.</li>
+  <li><strong>Folder names, icons, order and creation dates, where each folder shows (Mac, iPhone and iPad, Apple Watch), each item's folder, type, expiry date and code format, whether it is hidden or pinned, whether its reminders are on, when you added it, how often you have used it and when you last did, and your sort order</strong> are synced through iCloud with Apple's transport encryption but are not separately encrypted by Shelf. Folders need readable names to be navigated, and the type decides which action a row offers. These are visible to Apple as record metadata.</li>
   <li><strong>Device-local settings</strong> - appearance, the global shortcut, App Lock, whether widgets are enabled - stay on the device that set them.</li>
 </ul>
 
 ### Data Shelf does not collect
 
-<p>Shelf does <strong>not</strong> collect, transmit or store any of the following: personal information, account credentials, analytics or usage data, crash reports, advertising identifiers, your location, camera images, contacts, photos, or your browsing. Shelf uses your location on your device only, as described under Location below. The App Privacy label on the App Store is "Data Not Collected", and this policy is why.</p>
+<p>Shelf does <strong>not</strong> collect, transmit or store any of the following: personal information, account credentials, analytics, crash reports, advertising identifiers, your location, camera images, contacts, photos, or your browsing. Shelf uses your location on your device only, as described under Location below. How often you use an item, and when you last did, is kept only on your devices and in your private iCloud database, to sort your stuff. The App Privacy label on the App Store is "Data Not Collected", and this policy is why.</p>
 
 ### The clipboard
 
