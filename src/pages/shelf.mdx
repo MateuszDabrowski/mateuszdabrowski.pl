@@ -380,7 +380,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### Yours to Keep
 
-<p>Your stuff is yours, in a format you can leave with. Import a CSV to get started in one go, and export everything as CSV whenever you like, from Settings on your iPhone, iPad or Mac. Delete something and it is gone from every device. Delete the app, and its data leaves that device. The copy in your iCloud stays until you remove it in Settings. No account to create, and no subscription standing between you and your own data.</p>
+<p>Your stuff is yours, in a format you can leave with. Import a CSV to get started in one go, and export everything as CSV whenever you like, from Settings on your iPhone, iPad or Mac. Delete something and it is gone from every device. Delete the app from iPhone or iPad, and its data leaves that device. The copy in your iCloud stays until you remove it in Settings. No account to create, and no subscription standing between you and your own data.</p>
 
   </div>
 </div>
@@ -438,14 +438,14 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <details className={styles.faqDetails}>
   <summary>Does Shelf read my clipboard?</summary>
 
-  Only when you ask it to. Shelf writes to the clipboard when you tap a row, a Copy button, a widget or a reminder, or run Copy Stuff from Shortcuts or Siri, and it looks at text only when you paste it into the add form to guess its type. On the Mac, Save Clipboard reads it when you click the button or press Shift-Command-V. Shelf has no clipboard observer and never reads the clipboard in the background.
+  Only when you ask it to. Shelf writes to the clipboard when you tap a row, a Copy button, a widget or a reminder, or run Copy Stuff from Shortcuts, and it looks at text only when you paste it into the add form to guess its type. On the Mac, Save Clipboard reads it when you click the button or press Shift-Command-V. Shelf has no clipboard observer and never reads the clipboard in the background.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>When does Shelf use my location?</summary>
 
-  Only for places, and only after you allow it. Saving your current location takes one reading. With access, Shelf reads your location while it is open on screen, to list the stuff near you first, and stops when you leave it. Arrival reminders are watched by iOS itself, so Shelf does not run in the background for them, and it never asks for Always access. Your location never reaches me. If you save it as a place, it syncs encrypted. When Shelf shows a map, Apple Maps receives the area on screen, which can be where you are.
+  Only for places, and only after you allow it. Saving your current location reads it for a few seconds, 20 at most, and keeps one reading. With access, Shelf reads your location while it is open on screen, to list the stuff near you first, and stops when you leave it. Arrival reminders are watched by iOS itself, so Shelf does not run in the background for them, and it never asks for Always access. Your location never reaches me. If you save it as a place, it syncs encrypted. When Shelf shows a map, Apple Maps receives the area on screen, which can be where you are.
 
 </details>
 
@@ -546,7 +546,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### What Shelf stores, and how
 
-<p>Everything you put into Shelf is saved on your device and, if you are signed into iCloud, in <strong>your private iCloud database</strong> through Apple's CloudKit. It belongs to your Apple Account and the devices signed into it. I cannot see it. In that database, Apple can read only the details listed below as not separately encrypted by Shelf.</p>
+<p>Everything you put into Shelf is saved on your device and, if you are signed into iCloud, in <strong>your private iCloud database</strong> through Apple's CloudKit. It belongs to your Apple Account and the devices signed into it. I cannot see it. In that database, Apple can read the details listed below as not separately encrypted by Shelf, and a few technical markers, such as whether a field is encrypted.</p>
 
 <ul>
   <li><strong>The names, values and places of your stuff</strong> are encrypted on your device with AES-256-GCM before they are saved or synced. Only ciphertext is saved in Shelf's database and in iCloud. Reminders are the exception: iOS keeps their text, and the coordinates for an arrival reminder, on your device and outside Shelf's encryption, as described under Notifications.</li>
@@ -557,11 +557,11 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### Data Shelf does not collect
 
-<p>Shelf does <strong>not</strong> collect, transmit or store any of the following: personal information, account credentials, analytics, crash reports, advertising identifiers, your location (unless you save it as a place, described under Location), camera images, contacts, photos, or your browsing. What you choose to save in Shelf is stored as described above. Shelf uses your location only as described under Location below. How often you use an item, and when you last did, is kept only on your devices and in your private iCloud database, to sort your stuff. On iPhone and iPad, Shelf also counts the copies you make in the app. It keeps the date of the first one, and the date and app version of its last rating request, on that device only, to decide when to ask for an App Store rating. The App Privacy label on the App Store is "Data Not Collected", and this policy is why.</p>
+<p>Shelf does <strong>not</strong> collect, transmit or store any of the following: personal information, account credentials, analytics, crash reports, advertising identifiers, your location (except as described under Location), camera images, contacts, photos, or your browsing. What you choose to save in Shelf is stored as described above. Shelf uses your location only as described under Location below. How often you use an item, and when you last did, is kept only on your devices and in your private iCloud database, to sort your stuff. On iPhone and iPad, Shelf also counts the copies you make in the app. It keeps the date of the first one, and the date and app version of its last rating request, on that device only, to decide when to ask for an App Store rating. The App Privacy label on the App Store is "Data Not Collected", and this policy is why.</p>
 
 ### The clipboard
 
-<p>Copying to the clipboard is what Shelf is for. A value is written there only when you ask: when you tap a row, a Copy button, a widget or a reminder, choose a row on the Mac, or run Copy Stuff from Shortcuts or Siri. Shelf reads text only from what you paste into its own add form, to guess the item's type, and on the Mac when you choose Save Clipboard as Stuff, to fill in a new item. It has no clipboard observer and never reads the clipboard in the background. When you copy a value you marked hidden, Shelf tags it so clipboard managers skip it and clears it from the clipboard after 60 seconds.</p>
+<p>Copying to the clipboard is what Shelf is for. A value is written there only when you ask: when you tap a row, a Copy button, a widget or a reminder, choose a row on the Mac, or run Copy Stuff from Shortcuts. Shelf reads text only from what you paste into its own add form, to guess the item's type, and on the Mac when you choose Save Clipboard as Stuff, to fill in a new item. It has no clipboard observer and never reads the clipboard in the background. When you copy a value you marked hidden, Shelf clears it from the clipboard after 60 seconds. On the Mac, Shelf also tags it so clipboard managers skip it. On iPhone and iPad, it stays on that device's clipboard only.</p>
 
 <p>Tapping an action such as Call, Send Email or Open Link hands that value to the app or website that does it, and its privacy policy applies from there. Opening an address is described under Location.</p>
 
@@ -570,21 +570,21 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <p>On iPhone and iPad you can save where a piece of stuff belongs, such as a door code at its door or a voucher at its shop. Shelf can then show the stuff near you and remind you when you arrive. All of it is optional, and Shelf asks for your location only when you first use one of these features, never when it opens.</p>
 
 <ul>
-  <li><strong>Saving your current location, and Near Me,</strong> show Apple's location prompt the first time. You can choose Allow Once, which lets Shelf use your location only until you close it. Saving a place takes one location reading and stops.</li>
-  <li><strong>Near Me</strong>, once you allow location and while you have stuff with a place, reads your location while Shelf is open on screen, to list stuff near you first. It stops when you leave Shelf, and keeps only the last reading in memory, for up to two minutes, so Near Me is in place if you come straight back. Near Me never saves your location or sends it anywhere.</li>
-  <li><strong>On Apple Watch</strong>, Shelf can list stuff near you first. It asks for the watch's location only when you tap Show Nearby First. With access, it reads your location while Shelf is open on your watch and stops when you lower your wrist, keeping only the last reading in memory for up to two minutes. Your location stays on your watch.</li>
+  <li><strong>Saving your current location, and Near Me,</strong> show Apple's location prompt the first time. You can choose Allow Once, which lets Shelf use your location only until you close it. Saving a place reads your location for a few seconds, 20 at most, keeps one reading and stops.</li>
+  <li><strong>Near Me</strong>, once you allow location and while you have stuff with a place, reads your location while Shelf is open on screen, to list stuff near you first. It stops when you leave Shelf, and keeps the last reading in memory until you come back or Shelf closes, and uses it only within two minutes, so Near Me is in place if you come straight back. Near Me never saves your location or sends it anywhere.</li>
+  <li><strong>On Apple Watch</strong>, Shelf can list stuff near you first. It asks for the watch's location only when you tap Show Nearby First. With access, it reads your location while Shelf is open on your watch and stops when you lower your wrist, keeping the last reading in memory until you come back or Shelf closes, and using it only within two minutes. Your location stays on your watch.</li>
   <li><strong>Arrival reminders</strong> need location access While Using the App, with Precise Location on. iOS watches the places you choose and shows the reminder. Shelf does not track you, does not run in the background for this, and never asks for Always access.</li>
-  <li><strong>Choosing a place on a map</strong> (iPhone, iPad and Mac) needs no location permission. The map, the text you search for and an address you look up go to Apple Maps. If you have allowed location, the map opens where you are, so Apple Maps receives that area. An item with a place also shows a small map from Apple Maps when you edit it. Apple's privacy policy covers that. Nothing goes to me.</li>
-  <li><strong>Opening a place</strong> in your map app sends that app the place's coordinates when you tap it, and nothing else: no name, no value. The map app's own privacy policy applies from there.</li>
+  <li><strong>Choosing a place on a map</strong> (iPhone, iPad and Mac) needs no location permission. The map, the text you search for and an address you look up go to Apple Maps. On iPhone and iPad, if you have allowed location and the item has no place yet, the map opens where you are, so Apple Maps receives that area. An item with a place also shows a small map from Apple Maps when you edit it. Apple's privacy policy covers that. Nothing goes to me.</li>
+  <li><strong>Opening a place</strong> in your map app sends that app the place's coordinates when you tap it, and nothing else: no name, no value. If you chose Google Maps, the Mac opens the place in your browser, and so do iPhone and iPad without the Google Maps app. The map app's or website's own privacy policy applies from there.</li>
   <li><strong>Opening an address</strong> you saved as a value hands that address to your map app on iPhone, iPad and Mac. If you chose Google Maps, the Mac opens it in your browser, and so do iPhone and iPad without the Google Maps app. On Apple Watch, Shelf sends the address to Apple Maps to find it, then opens it in the watch's Maps app.</li>
-  <li><strong>A saved place</strong> is encrypted on your device, like a value, before it is saved or synced. It never reaches me, and it reaches a map app only when you open it there.</li>
+  <li><strong>A saved place</strong> is encrypted on your device, like a value, before it is saved or synced. It never reaches me. Apple Maps receives the area around it when Shelf shows it on a map, and your map app receives its coordinates only when you open it there.</li>
 </ul>
 
 ### Notifications
 
 <p>Shelf asks to send notifications only when you turn on an expiry or arrival reminder. iOS schedules the reminders on your device. A reminder shows the item's name only when the item isn't hidden and App Lock is off.</p>
 
-<p>With Show Values in Reminders on, which is the default, such a reminder also shows the item's value when it is short, up to 64 characters, so a door code is there when you arrive. Your device keeps that text with the scheduled reminder until it is delivered and cleared, together with the place's coordinates for an arrival reminder, which iOS needs to notice your arrival, and shows it on the Lock Screen and Apple Watch as your notification settings allow. To keep values out of reminders, turn the switch off, mark the item hidden, or turn on App Lock. A longer value shows when you touch and hold the reminder: Shelf decrypts it on your device at that moment, only while your iPhone is unlocked, never for hidden items and never with App Lock on. Tapping a reminder opens the item in Shelf and copies its value, except for hidden items.</p>
+<p>With Show Values in Reminders on, which is the default, such a reminder also shows the item's value when it is short, up to 64 characters, so a door code is there when you arrive. Your device keeps that text with the scheduled reminder. An expiry reminder keeps it until it is delivered and cleared. An arrival reminder repeats, so iOS keeps its text and the place's coordinates until you turn the reminder off, remove the place or delete the item. Reminders show on the Lock Screen and Apple Watch as your notification settings allow. To keep values out of reminders, turn the switch off, mark the item hidden, or turn on App Lock. A longer value shows when you touch and hold the reminder: Shelf decrypts it on your device at that moment, only while your iPhone is unlocked, never for hidden items and never with App Lock on. Tapping a reminder opens the item in Shelf and copies its value, except for hidden items.</p>
 
 ### Scannable codes
 
@@ -600,11 +600,11 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### iCloud
 
-<p>Sync uses your own iCloud account and Apple's infrastructure; Apple's privacy policy governs it: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Without an iCloud account, or if you sign out, Shelf keeps working with the data on the device and stops syncing. You can turn iCloud off for Shelf alone in your device's iCloud settings.</p>
+<p>Sync uses your own iCloud account and Apple's infrastructure; Apple's privacy policy governs it: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Without an iCloud account, Shelf keeps your stuff on the device and does not sync. If you sign out while Shelf is open, it asks you to reopen it. You can turn iCloud off for Shelf alone in your device's iCloud settings.</p>
 
 ### Deleting your data
 
-<p>Delete an item or a folder in Shelf and it is removed from the device and from your iCloud database on every synced device. Deleting the app removes its local data; what is in iCloud can be removed under Settings › Apple Account › iCloud › Manage Storage › Shelf. Reset Encryption Data, in Shelf's Settings, deletes your stuff and folders on all your devices and in iCloud and replaces the encryption key, which makes any remaining ciphertext permanently unreadable.</p>
+<p>Delete an item or a folder in Shelf and it is removed from the device and from your iCloud database on every synced device. Deleting the app on iPhone or iPad removes its local data. On a Mac, macOS can leave Shelf's encrypted database in your Library folder. What is in iCloud can be removed under Settings › your name › iCloud › Storage (or Manage Account Storage) › Shelf, or on a Mac under System Settings › your name › iCloud › Manage › Shelf. Reset Encryption Data, in Shelf's Settings, deletes your stuff and folders on all your devices and in iCloud and replaces the encryption key, which makes any remaining ciphertext permanently unreadable.</p>
 
 ### Children's privacy
 
