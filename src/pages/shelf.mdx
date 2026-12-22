@@ -375,7 +375,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### Encrypted Before It Leaves Your Hands
 
-<p>Labels, values and places are encrypted with AES-256-GCM on your device, and only ciphertext is saved in Shelf's database or synced. The key lives in your iCloud Keychain, end-to-end encrypted by Apple - never readable by Apple, and never by me. Sync runs through your private iCloud database. There is no Shelf server, no analytics, no telemetry, no crash reporting and no third-party code. Works fully offline, and sync resumes when iCloud does. The <a href="#privacy-policy">privacy policy</a> below has the details.</p>
+<p>Labels, values and places are encrypted with AES-256-GCM on your device, and only their ciphertext is saved in Shelf's database or synced. The key lives in your iCloud Keychain, end-to-end encrypted by Apple - never readable by Apple, and never by me. Sync runs through your private iCloud database. There is no Shelf server, no analytics, no telemetry, no crash reporting and no third-party code. Works fully offline, and sync resumes when iCloud does. The <a href="#privacy-policy">privacy policy</a> below has the details.</p>
 
   </div>
   <div className={app.box}>
@@ -454,7 +454,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <details className={styles.faqDetails}>
   <summary>Can I use Shelf without iCloud?</summary>
 
-  Yes. Without an iCloud account Shelf keeps everything on the device and simply does not sync. Sign in later and syncing starts on its own.
+  Yes. Without an iCloud account Shelf keeps everything on the device and simply does not sync. Sign in later, reopen Shelf, and syncing starts.
 
 </details>
 
@@ -551,7 +551,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <p>Everything you put into Shelf is saved on your device and, if you are signed into iCloud, in <strong>your private iCloud database</strong> through Apple's CloudKit. It belongs to your Apple Account and the devices signed into it. I cannot see it. In that database, Apple can read the details listed below as not separately encrypted by Shelf, and a few technical markers, such as whether a field is encrypted.</p>
 
 <ul>
-  <li><strong>The names, values and places of your stuff</strong> are encrypted on your device with AES-256-GCM before they are saved or synced. Only ciphertext is saved in Shelf's database and in iCloud. Reminders are the exception: iOS keeps their text, and the coordinates for an arrival reminder, on your device and outside Shelf's encryption, as described under Notifications.</li>
+  <li><strong>The names, values and places of your stuff</strong> are encrypted on your device with AES-256-GCM before they are saved or synced. Only their ciphertext is saved in Shelf's database and in iCloud. Reminders are the exception: iOS keeps their text, and the coordinates for an arrival reminder, on your device and outside Shelf's encryption, as described under Notifications.</li>
   <li><strong>The encryption key</strong> is generated on your device and kept in your iCloud Keychain, which Apple encrypts end to end. It is never sent anywhere else, and it is not readable by Apple or by me.</li>
   <li><strong>Folder names, icons, order and creation dates, where each folder shows (Mac, iPhone and iPad, Apple Watch), each item's folder, position, type, expiry date and code format, whether it is hidden or pinned, whether its reminders and Delete After Last Day are on, when you added it, when you deleted it, how often you have used it and when you last did, and your sort order</strong> are synced through iCloud with Apple's transport encryption but are not separately encrypted by Shelf. Folders need readable names to be navigated, and the type decides which action a row offers. These are visible to Apple as record metadata.</li>
   <li><strong>Device-local settings</strong> - appearance, the global shortcut, App Lock, whether widgets are enabled - stay on the device that set them.</li>
@@ -586,7 +586,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 <p>Shelf asks to send notifications only when you turn on an expiry or arrival reminder. iOS schedules the reminders on your device. A reminder shows the item's name only when the item isn't hidden and App Lock is off.</p>
 
-<p>With Show Values in Reminders on, which is the default, such a reminder also shows the item's value when it is short, up to 64 characters, so a door code is there when you arrive. Your device keeps that text with the scheduled reminder. An expiry reminder keeps it until it is delivered and cleared. An arrival reminder repeats, so iOS keeps its text and the place's coordinates until you turn the reminder off, remove the place or delete the item. Reminders show on the Lock Screen and Apple Watch as your notification settings allow. To keep values out of reminders, turn the switch off, mark the item hidden, or turn on App Lock. A longer value shows when you touch and hold the reminder: Shelf decrypts it on your device at that moment, only while your iPhone is unlocked, never for hidden items and never with App Lock on. Tapping a reminder opens the item in Shelf and copies its value, except for hidden items.</p>
+<p>With Show Values in Reminders on, which is the default, such a reminder also shows the item's value when it is short, up to 64 characters, so a door code is there when you arrive. Your device keeps that text with the scheduled reminder. An expiry reminder keeps it until it is delivered and cleared. An arrival reminder repeats, so iOS keeps its text and the place's coordinates until you turn the reminder off, remove the place or delete the item. If you do that on another device, your iPhone or iPad keeps them until you next open Shelf there. Reminders show on the Lock Screen and Apple Watch as your notification settings allow. To keep values out of reminders, turn the switch off, mark the item hidden, or turn on App Lock. A longer value shows when you touch and hold the reminder: Shelf decrypts it on your device at that moment, only while your iPhone is unlocked, never for hidden items and never with App Lock on. Tapping a reminder opens the item in Shelf and copies its value, except for hidden items.</p>
 
 ### Scannable codes
 
