@@ -101,7 +101,7 @@ Pick your poison (and pay for it).
 The rate card adds a few rules of its own:
 
 - **Monthly volume tiers.** Each usage type moves down the tiers on its own counter, so heavy segmentation doesn't make your queries cheaper. The counters reset on the first day of each month, and sandboxes have no tiers (they bill a flat 80% of Base).
-- **Free batch ingestion and live zero-copy federation.** Flex has no line for batch ingestion, from Salesforce orgs <u>and</u> from external sources, <u>and</u> none for [zero-copy federation](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm&type=5). Streaming ingestion bills, and so do the transforms and queries that read federated data. An accelerated source bills as well - every refresh of its cache counts the rows it loads (budget them as Prep, at 40 credits per million). Sharing data out bills too, at 60 credits per million rows.
+- **Free batch ingestion and live zero-copy federation.** Flex has no line for batch ingestion, from Salesforce orgs <u>and</u> from external sources, <u>and</u> none for [zero-copy federation](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm&type=5). Streaming ingestion bills, and so do the transforms and queries that read federated data. For the refresh of an accelerated cache, even Salesforce doesn't know whether it is free or billed, so I treat it as billed until proven otherwise (as Prep, at 40 credits per million rows). Sharing data out bills too, at 60 credits per million rows.
 - **One Real-Time Pipeline line.** Every profile event, engagement event and API call in the real-time layer bills at 250,000 credits per million once a real-time data graph uses it. That's what drives the cost of :product[Salesforce Personalization]{bare} on web and mobile - every decision [reads the real-time profile](https://help.salesforce.com/s/articleView?id=mktg.persnl_personalization_point_real_time_profile_data_graphs.htm&type=5), and that read costs more than the decision itself. Each real-time data graph counts its events on its own. An event that feeds two graphs bills twice.
 - **One pool with other products.** Flex Credits also pay for Agentforce actions, Personalization decisioning and [Slackbot actions](https://help.salesforce.com/s/articleView?id=slack.slack_billable_usage_types.htm&type=5) (once your Slack plan's included allowance runs out). An agent rollout and your data processing draw on the same credits.
 
@@ -158,7 +158,7 @@ Segments, calculated insights and batch transforms have [hard limits](https://he
 
 Streaming insights aren't limited at all (they bill the Streaming Pipeline), and a real-time segment keeps billing the Real-Time Pipeline for the events it processes. The batch activation cap is the only soft limit, and Help doesn't say what happens above it.
 
-For segments, Free covers the Segmentation line only. A segment also [runs queries](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_segmentation.htm&type=5) (the member count in the editor, every preview, and the query that builds each publish), and those bill with or without the add-on.
+For segments, Free covers the Segmentation line only. A segment also [runs queries](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_segmentation.htm&type=5) (the member count in the editor and every preview), and those bill with or without the add-on.
 
 Identity resolution rulesets get no number in the Profiles limits table. That leaves the general :product[Data 360] limit of [5 rulesets per primary DMO per data space](https://help.salesforce.com/s/articleView?id=data.c360_a_limits_and_guidelines.htm&type=5), a hard one.
 
@@ -436,7 +436,7 @@ Identity resolution | Identity resolution | 100,000 | 75,000 | __Free__, but eve
 Calculated insights | Batch calculated insights | 15 | 40 | __Free__, within the [insight limit](#data-360-profiles-billing-and-limits)
 Streaming insights | Streaming calculated insights | 800 | 3,500 | 3,500
 Segments | Segmentation | 20 | 50 | __Free__, within the [segment limit](#data-360-profiles-billing-and-limits)
-Segment member counts, previews and publish queries | Queries | 2 | 3 | 3
+Segment member counts and previews | Queries | 2 | 3 | 3
 Data graph full refresh | Transforms | 400 | 40 | __Free__, not counted toward the [transform limit](#data-360-profiles-billing-and-limits)
 Data graph read at send time or in a decision split | Queries | 2 | 3 | 3
 Get Records on a DMO in a flow | Queries | 2 | 3 | 3
