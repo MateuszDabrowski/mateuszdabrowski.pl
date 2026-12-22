@@ -77,7 +77,8 @@ export const whatsNew = [
         notes: [
             'Restore deleted stuff, or delete it for good, from Settings › Data on iPhone and iPad, and from the File menu or Settings › Data on the Mac.',
             'Switch on Delete After Last Day under Expiry when you edit stuff. Shelf deletes it the day after its last day, never on the day itself, and it waits in Recently Deleted.',
-            'Add the Show Code control, pick a voucher or a pass, and one press opens its code full screen, ready for the scanner.',
+            'Add the Show Code control, pick a voucher or a pass, and one press opens its code, ready for the scanner.',
+            'On iPad, a code or a value opens beside the list, as on an unfolded iPhone Duo.',
         ],
     },
     {
