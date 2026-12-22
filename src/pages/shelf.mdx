@@ -211,7 +211,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
     code, link, phone, email, as the App Store description lists them), and an earlier draft
     wrongly said "each type has its own action". Its examples open with a voucher's code and a
     door code's place, at the author's word: the two things the pictures show most. */}
-<Feature themed {...PHONE} src="/img/apple/shelf/page/types.webp" alt="An iPhone list with one row of each type, each with its type icon: a booking link, a prompt, an invoice address, an IBAN, a date, a code snippet, a passport number shown as a hidden value and a colour with its swatch">
+<Feature themed {...PHONE} src="/img/apple/shelf/page/types.webp" alt="An iPhone list with seven rows, each of a different type: a booking link, a prompt, an IBAN, a date, a code snippet, a passport number shown as a hidden value and a colour with its swatch">
 
 ### Snippets, numbers and addresses, recognised as you paste them {#types}
 
@@ -232,12 +232,12 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 ### Search, pins and folders for everything you saved {#find}
 
-<p>How long do you scroll through old chats for a booking code? Shelf searches as you type, across every folder. Pin the stuff you use most, and it sits above the rest.</p>
+<p>How long do you scroll through old chats for a booking code? Shelf searches names and values as you type. Pin the stuff you use most, and it sits above the rest.</p>
 
 <ul>
   <li>Sorts by most used, most recent or your own order</li>
   <li>Gives every folder one of 460+ icons</li>
-  <li>Shows or hides each folder per device - Work stays off your personal iPhone</li>
+  <li>Shows or hides each folder on Mac, on iPhone and iPad, and on Apple Watch - Work can show on the Mac only</li>
 </ul>
 
 </Feature>
@@ -452,7 +452,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <details className={styles.faqDetails}>
   <summary>Why isn't a folder I made on my Mac showing up on my iPhone?</summary>
 
-  Folders can be shown or hidden per device. Open the folder's settings and check that "Visible on iOS" is on. If it is, make sure both devices are signed into the same Apple Account, then check the sync status in Shelf's Settings.
+  Each folder has a Visible on setting with three buttons: Mac, iPhone and iPad, and Watch. A folder hidden on iPhone and iPad is hidden on all of them. Open the folder's settings and check that the iPhone and iPad button is on. If it is, make sure both devices are signed into the same Apple Account, then check the sync status in Shelf's Settings.
 
 </details>
 
@@ -520,7 +520,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 <div className={app.narrow}>
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 5 December 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 22 December 2026</p>
 
 <p>Shelf is built by Mateusz Dąbrowski. This policy explains what the Shelf app does with your data. It is short because there is not much to say: Shelf sends nothing to me, and what it keeps, it encrypts on your device first.</p>
 
@@ -537,8 +537,8 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <ul>
   <li><strong>The names, values and places of your stuff</strong> are encrypted on your device with AES-256-GCM before they are saved or synced. Only ciphertext is ever stored, on the device or in iCloud.</li>
   <li><strong>The encryption key</strong> is generated on your device and kept in your iCloud Keychain, which Apple encrypts end to end. It is never sent anywhere else, and it is not readable by Apple or by me.</li>
-  <li><strong>Folder names and icons, each item's type, expiry date and code format, whether it is hidden or pinned, whether its reminders and Delete After Last Day are on, when you deleted it, how often you have used it, and your sort order</strong> are synced through iCloud with Apple's transport encryption but are not separately encrypted by Shelf. Folders need readable names to be navigated, and the type decides which action a row offers. These are visible to Apple as record metadata.</li>
-  <li><strong>Device-local settings</strong> - appearance, the global shortcut, App Lock, whether widgets are enabled, per-device folder visibility - stay on the device that set them.</li>
+  <li><strong>Folder names and icons, where each folder shows (Mac, iPhone and iPad, Apple Watch), each item's type, expiry date and code format, whether it is hidden or pinned, whether its reminders and Delete After Last Day are on, when you deleted it, how often you have used it, and your sort order</strong> are synced through iCloud with Apple's transport encryption but are not separately encrypted by Shelf. Folders need readable names to be navigated, and the type decides which action a row offers. These are visible to Apple as record metadata.</li>
+  <li><strong>Device-local settings</strong> - appearance, the global shortcut, App Lock, whether widgets are enabled - stay on the device that set them.</li>
 </ul>
 
 ### Data Shelf does not collect
