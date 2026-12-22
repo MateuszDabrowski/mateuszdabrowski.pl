@@ -212,12 +212,12 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 
 ### Every workout planned for you, from the exercises you pick {#plan}
 
-<p>Pick the bodyweight exercises you want during setup, and Soar plans every day from them (which exercises, how many sets and how many reps). Open the app, and Today has it ready. On a rest day, Today says so and tells you when the next training day is.</p>
+<p>Pick the bodyweight exercises you want, and Soar plans every day from them - which exercises, how many sets and how many reps. Open the app, and today's workout is ready. If it's a rest day, Soar tells you that too.</p>
 
 <ul>
-  <li>Plans the ones you pick from six exercises (push-ups, pull-ups, dips, squats, lunges and plank)</li>
-  <li>Shows what each exercise needs, and whether your picks balance your upper body against your legs and core</li>
-  <li>Offers two schedules and suggests the one that fits your picks. The 3-Day Push trains everything in three sessions a week, and Daily Micro-Workouts in six shorter ones</li>
+  <li>Plans push-ups, pull-ups, dips, squats, lunges and plank - all six, or only the ones you like</li>
+  <li>Shows what equipment each exercise needs, and if your picks are balanced</li>
+  <li>Trains everything three days a week (the 3-Day Push) or a little six days a week (Daily Micro-Workouts), and suggests the one that fits your picks</li>
   <li>Reminds you at the time you train, and stays quiet on rest days</li>
   <li>Lets you change your exercises and your schedule whenever you like</li>
 </ul>
@@ -227,19 +227,18 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 {/* Row 2: The workout. The rest is 90 seconds (Documentation/functions/workout-session.md). The
     phone's vibrations and the plank's 5 seconds to get into position are 1.0.1's. Hero is the
     top level (Tier.apex), whose sessions have no AMRAP set, and an AMRAP moves a level only when
-    every working set hit its target (functions/conventions-and-scope.md), hence the two
-    qualifiers, from the grounding pass of 5 December 2026. */}
+    every working set hit its target (functions/conventions-and-scope.md). The row said both until
+    22 December 2026. The author found that too detailed for this page, hence "can". */}
 <Feature reverse themed {...PHONE} src="/img/apple/soar/page/workout.webp" alt="A Dips workout in Soar at Advanced - sets 1 and 2 logged at 7 and 6 reps, the rest timer at 71 of 90 seconds, and three sets to go, the last an AMRAP where 19 reps moves Dips up to Expert">
 
 ### Sets, reps and a rest timer, so you just follow the numbers {#workout}
 
-<p>Each set shows how many reps to do, or how many seconds to hold the plank, and each workout asks a little more than the last. Miss a set, and Soar repeats that workout next time. You move on once you have hit every set.</p>
+<p>Each set shows how many reps to do, or how long to hold the plank. Each workout asks a little more than the last, and if you miss a set, you get the same workout again.</p>
 
 <ul>
-  <li>Makes the last set an AMRAP, as many reps as possible, on every level below Hero - a good day gets you more training out of the same workout</li>
-  <li>Moves you up a level on the spot when your AMRAP reaches it and you hit every other set</li>
-  <li>Counts down 90 seconds of rest between sets, and vibrates the phone when it is over (you feel it with the phone on the floor)</li>
-  <li>Times your plank, with 5 seconds to get into position and a vibration when your hold starts, when you beat your number and when you reach the next level</li>
+  <li>Ends with as many reps as you can do (an AMRAP set) - on a good day it can take you straight to the next level</li>
+  <li>Counts down your rest, and vibrates when it's over (you feel it even with the phone on the floor)</li>
+  <li>Times your plank, and vibrates when you beat your number, so you don't have to look at the phone</li>
 </ul>
 
 </Feature>
@@ -250,30 +249,30 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 
 ### A test every two weeks plans your next two {#tests}
 
-<p>Your first workout of each exercise is a test - one set of as many good reps as you can do, or the longest plank you can hold. Soar plans the next two weeks from that number. Then the exercise comes up as a test again, and the next two weeks start from your new result.</p>
+<p>Your first workout of each exercise is a test - one set of as many good reps as you can do, or the longest plank you can hold. Two or fifty, that's where your plan starts. Every two weeks you test again, and Soar plans the next two from your new number.</p>
 
 <ul>
   <li>Keeps up with you whether you improve fast, slowly or not at all</li>
   <li>Offers knee push-ups, inverted rows or bench dips when you can't do a single push-up, pull-up or dip yet</li>
-  <li>Tests you on the full exercise once you can do 15 of the easier one, and one good rep there moves you over</li>
+  <li>Lets you try the full exercise once you can do 15 of the easier one - one good rep, and you're in</li>
   <li>Shows the level your result puts you on, and what the next one takes</li>
 </ul>
 
 </Feature>
 
-{/* Row 4: The pause and missed days. The day counts are SkippedDayHandler's
-    (Documentation/functions/progression-engine.md) and the FAQ's. */}
+{/* Row 4: The pause and missed days. What happens after a break depends on the days since
+    the last workout (SkippedDayHandler, Documentation/functions/progression-engine.md). The day
+    counts are left out here and in the FAQ as too detailed (author, 22 December 2026). */}
 <Feature reverse themed {...PHONE} src="/img/apple/soar/page/pause.webp" alt="Soar's Today screen with the Pause today sheet open over it, a switch for each of five exercises and a Pause 5 exercises button">
 
 ### Injured or sick? Pause, and the plan waits for you {#pause}
 
-<p>When you are ill or something hurts, you should rest, and Soar lets you do it without losing your place. Pause everything when you have the flu, or only the push-ups when your wrist hurts.</p>
+<p>When you are ill or something hurts, you should rest. Pause everything when you have the flu, or only the push-ups when your wrist hurts.</p>
 
 <ul>
-  <li>Counts a paused exercise as neither a hit nor a miss</li>
-  <li>Keeps your streak through a day you pause completely</li>
-  <li>Carries on from your last real workout when you are back</li>
-  <li>Adjusts on its own when you miss days without pausing. It repeats your last workout from four days after it, steps back three workouts from eight, and tests you again after two weeks</li>
+  <li>Keeps your streak through a paused day</li>
+  <li>Doesn't count a paused exercise as missed</li>
+  <li>Works out where to pick up when you're back</li>
 </ul>
 
 </Feature>
@@ -311,7 +310,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 <ul>
   <li>Logs each set with the rep counter or the Digital Crown, and times your plank</li>
   <li>Counts down the rest between sets and between exercises, and taps your wrist when it is over</li>
-  <li>Shows on your last set what the next level takes, once you hit every other set, and turns green when you reach it</li>
+  <li>Turns green when your last set takes you to the next level</li>
   <li>Shows how much of today is done on a complication</li>
   <li>With Apple Health on, runs each exercise as a workout with your heart rate (it counts toward your Activity rings)</li>
 </ul>
@@ -334,7 +333,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 
 ### Apple Health, If You Want It
 
-<p>Saving to Apple Health is a choice during setup and a switch in Settings. With it on, every exercise you finish becomes a workout in Health with its sets and an estimated calorie count. Soar reads your body weight only to make that estimate, and reads your workouts so it never saves one your Apple Watch already saved. Nothing from Health is copied anywhere else.</p>
+<p>Turn it on during setup or later in Settings, and every exercise you finish becomes its own workout in Health, with its duration and a calorie estimate. Soar reads your weight for that estimate, and your workouts so that nothing gets saved twice. Nothing from Health is copied anywhere else.</p>
 
   </div>
 </div>
@@ -411,7 +410,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 <details className={styles.faqDetails}>
   <summary>What happens if I miss a few days?</summary>
 
-  If your last session was up to three days ago, the plan carries on as usual. Four to seven days after it, Soar repeats your last workout, and eight to fourteen days after it, Soar steps back three workouts. After two weeks your next session is a test, and it sets the numbers from where you are now. If you are ill or injured, pause the day on Today instead - it counts as neither a hit nor a miss.
+  Nothing bad. After two or three days off, the plan carries on as usual. After a longer break, Soar goes back a workout or a few, or starts with a new test, so you don't jump in where you were at your best. If you are ill or injured, pause the day on Today - it won't count as missed, and your streak carries on.
 
 </details>
 

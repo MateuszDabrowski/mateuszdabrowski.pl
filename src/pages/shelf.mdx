@@ -219,9 +219,9 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
     door code's place, at the author's word: the two things the pictures show most. */}
 <Feature themed {...PHONE} src="/img/apple/shelf/page/types.webp" alt="An iPhone list with seven rows, each of a different type: a booking link, a prompt, an IBAN, a date, a code snippet, a passport number shown as a hidden value and a colour with its swatch">
 
-### Snippets, numbers and addresses, recognised as you paste them {#types}
+### Links, numbers and snippets, recognised as you paste them {#types}
 
-<p>Paste a value, and Shelf works out what it is (an email, a phone number, a link, an address, an IBAN, a date, a colour or code). Each row then shows its type's icon, and you can tell a code from an IBAN at a glance.</p>
+<p>Paste a value, and Shelf works out what it is (an email, a phone number, a link, an IBAN, a date, a colour or code). Each row then shows its type's icon, and you can tell a code from an IBAN at a glance.</p>
 
 <ul>
   <li>Highlights the syntax of code snippets, and shows hex, rgb and hsl values with a swatch of their colour</li>
@@ -273,12 +273,12 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <p>Show a voucher, a gym pass, a train ticket or a loyalty card as the code the till or the gate expects. Shelf draws it large and bright, ready for the scanner.</p>
 
 <ul>
-  <li>Draws a QR code, a barcode (Code 128, Code 39, Code 93, ITF, Codabar, MSI, EAN-13, EAN-8 or UPC-E), Aztec or PDF417</li>
+  <li>Draws QR codes, Aztec, PDF417 and the barcodes shops use (EAN, UPC-E, Code 128, Code 39 and more)</li>
   <li>Reads a code from a screenshot or a photo - you do not have to type it</li>
   <li>Scans a code, or any text you tap, with the camera on iPhone and iPad</li>
-  <li>Picks the kind of barcode too when you tap the number printed on a card</li>
+  <li>Works from the number printed on a card too</li>
   <li>Opens one code with one press from Control Center, and on iPhone from the Lock Screen or the Action button</li>
-  <li>Marks a code it can't draw (a DataMatrix ticket, for example) as not supported the moment you scan it - you know to keep the original</li>
+  <li>Tells you right away if it can't draw a code (a DataMatrix ticket, for example)</li>
   <li>Does all of it on your device, and keeps no image</li>
 </ul>
 
@@ -294,10 +294,10 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <ul>
   <li>Shows the door code itself in an arrival reminder, on the Lock Screen and on your Apple Watch</li>
   <li>Takes a place from where you stand, from the map or from a saved address</li>
-  <li>Lists stuff under Expiring from three days before its last day, soonest first, and can remind you the morning before</li>
-  <li>Moves expired stuff to an Expired group at the end of the list</li>
+  <li>Shows what expires in the next three days, and can remind you the morning before</li>
+  <li>Moves expired stuff to the end of the list</li>
   <li>Deletes stuff the day after its last day if you switch on Delete After Last Day for it, never on the day itself</li>
-  <li>Never shows a hidden value in a reminder, and encrypts places like names and values</li>
+  <li>Never shows a hidden value in a reminder</li>
 </ul>
 
 </Feature>
@@ -312,8 +312,8 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 <ul>
   <li>Shows a code as a small QR code or barcode, and opens it full screen in Shelf with a tap</li>
-  <li>Stays off until you switch widgets on in Settings, because they show your stuff outside the app and its lock</li>
-  <li>Keeps hidden values masked, and is redacted whole on a locked iPhone until you glance at it</li>
+  <li>Stays off until you switch widgets on in Settings</li>
+  <li>Hides your stuff while the iPhone is locked, and keeps hidden values masked</li>
 </ul>
 
 </Feature>
@@ -328,7 +328,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 <ul>
   <li>Browses and reads your stuff, filtered to the folders you choose</li>
-  <li>Draws QR codes and barcodes on the watch itself, and Aztec and PDF417 codes with your iPhone nearby</li>
+  <li>Shows QR codes and barcodes without your iPhone (Aztec and PDF417 need it nearby)</li>
 </ul>
 
 <p className={app.small}>Copying stays on iPhone, iPad and Mac, because watchOS has no clipboard for apps to write to.</p>
@@ -360,7 +360,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 <ul>
   <li>Opens a code or a value in the folders' place - the list stays next to it, and the next voucher is one tap away</li>
-  <li>Keeps the folder strip above the list when closed, with its buttons along the edge, in reach of the hand that holds that side</li>
+  <li>Puts its buttons along the edge when closed, in reach of your thumb</li>
 </ul>
 
   </div>
@@ -412,7 +412,7 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 <details className={styles.faqDetails}>
   <summary>What can I keep in Shelf?</summary>
 
-  The small things you keep retyping or showing, like door codes, addresses, IBANs, promo codes, the command or prompt you paste again and again, and vouchers, passes and tickets as QR codes or barcodes. Paste anything, and Shelf recognises what it is.
+  The small things you keep retyping or showing, like door codes, addresses, IBANs, promo codes, the command or prompt you paste again and again, and vouchers, passes and tickets as QR codes or barcodes. Paste a link, an email, a phone number or an IBAN, and Shelf knows what it is.
 
 </details>
 
