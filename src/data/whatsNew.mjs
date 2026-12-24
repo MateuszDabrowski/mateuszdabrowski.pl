@@ -69,7 +69,7 @@
  */
 export const whatsNew = [
     {
-        date: 'RELEASE-DAY',
+        date: '2026-12-24',
         kind: 'App',
         app: 'Shelf',
         version: '1.3',
