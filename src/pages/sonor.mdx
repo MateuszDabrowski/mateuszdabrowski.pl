@@ -44,6 +44,8 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, appPage as app } from '
     3. The App Store badge in place of each Coming soon label (first screen and closing band),
        and the Smart App Banner meta in Head.
     4. The privacy policy's date.
+    5. A "Created Sonor" entry in the About Me timeline (src/data/aboutMeEvents.js), like
+       Soar's and Strum's there, once Sonor is in the App Store (the author, 25 December 2026).
     Settled by the author on 21 December 2026: paid once, up front, as Strum, with no in-app
     purchase at launch; category Music (Utilities second), as Strum; age rating 4+, as Strum; no
     subscription, for good; no data collected. The launch price is confirmed: USD 3.99, as
@@ -174,11 +176,13 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 </div>
 
-{/* What Sonor is for, from the Sonor session's description. The Slot and SQL Studio pages open
-    this section with the author's own reason for building the app. Sonor's is not written down
-    anywhere I could read, so this paragraph states the product and waits for his. The FAQ
-    compares Sonor with a tuner in full. */}
+{/* The first paragraph is the author's own reason, in his own words (25 December 2026), as the
+    Slot and SQL Studio pages open this section. It says recorder, not flute: Sonor is not made
+    for the concert flute. The second says what Sonor is for, from the Sonor session's
+    description. The FAQ compares Sonor with a tuner in full. */}
 <div className={app.narrow}>
+
+<p>My daughter started to learn the recorder, and I wanted to learn with her. I got a dwójnica for the folk vibe I like, and a soprano recorder too, so she could teach me. That's why I built Sonor.</p>
 
 <p>On a fipple flute (a recorder, a whistle, a double flute like the dwójnica) the pitch follows your breath. Blow harder, and it goes up. A tuner shows where the note is right now. Sonor shows how it moved over the whole note, and how that changes from week to week.</p>
 
