@@ -5,6 +5,10 @@
  * Titles are plain strings: they double as image alt text, and a JSX fragment
  * there rendered as "[object Object]".
  *
+ * tags open with the app's field, then what it works with (the author,
+ * 22 December 2026: "first tag should be category"): Music, Fitness or
+ * Productivity for the store apps, Salesforce for the two free tools.
+ *
  * layout: 'row' is the full-width free web tool, 'card' the App Store apps that
  * sit side by side under it on the homepage. category groups the Apps page, and
  * pitch is the one-sentence subtitle it shows under each app's name. description
@@ -45,7 +49,8 @@
  * it, in one style: the app's screens on the site blue (#1D73C9), with
  * rounded corners and a navy shadow, and no text in the image. Slot shows its
  * Mac window, Strum its iPad, Shelf two iPhones and two Watches, Soar the
- * same mirrored. imageUrl stays the image of the app's own row elsewhere.
+ * same mirrored, Sonor three iPhones. imageUrl stays the image of the
+ * app's own row elsewhere.
  *
  * Slot's pictures come from the Slot project's Showcase capture since
  * 4 December 2026. imageUrl is its page's first picture. The card
@@ -71,7 +76,7 @@ export const apps = [
         githubUrl: 'https://github.com/MateuszDabrowski/diagramforce',
         imageUrl: 'img/article/index-image-tool-diagramforce.webp',
         description: 'A Salesforce diagram drawn by hand is out of date with the next release. Diagramforce draws your Flows, objects and Data 360 mappings from your org\'s metadata (in your browser, with no account), and its Claude plugin fetches that metadata for you.',
-        tags: ['Salesforce', 'Diagrams', 'Data 360', 'Claude'],
+        tags: ['Salesforce', 'Diagrams', 'Data 360', 'Claude Plugin'],
         platforms: ['Web'],
         cta: 'Open App',
         badge: 'FREE',
@@ -96,7 +101,7 @@ export const apps = [
         githubUrl: 'https://github.com/MateuszDabrowski/sqlstudio',
         imageUrl: 'img/apps/sql-studio/hero.webp',
         description: 'Everything you used Query Studio for: run a query into a temporary Data Extension, check the results below your SQL and save it as a Query Activity. And then some: four queries at once, a Venn for every JOIN, a timeline for every date condition and results saved to a new Data Extension.',
-        tags: ['MCE', 'SQL', 'Open Source'],
+        tags: ['Salesforce', 'SQL', 'Open Source'],
         platforms: ['MCE'],
         cta: 'Get App',
         badge: 'FREE',
@@ -121,7 +126,7 @@ export const apps = [
         imageUrl: 'img/apple/slot/page/hero.webp',
         cardImageUrl: 'img/apple/slot/page/home-card.webp',
         description: 'If you work across several Google and Microsoft accounts, Slot gives you one agenda for the day across all of them, notes that follow you from account to account and links that open in the right account.',
-        tags: ['Gmail', 'Outlook', 'Meet', 'Teams'],
+        tags: ['Productivity', 'Gmail', 'Outlook', 'Calendar'],
         platforms: ['macOS'],
         layout: 'card',
         features: [
@@ -144,7 +149,7 @@ export const apps = [
         imageUrl: 'img/apple/shelf/Shelf-Mac-Main.webp',
         cardImageUrl: 'img/apple/shelf/Shelf-HomeCard.webp',
         description: 'Door codes, IBANs and the command you paste every Monday usually sit scattered across old chats, notes and emails. Shelf keeps them together, and its search finds them as you type.',
-        tags: ['Snippets', 'Cards', 'QR', 'Clipboard'],
+        tags: ['Productivity', 'Snippets', 'Clipboard', 'QR Codes'],
         platforms: ['macOS', 'iPadOS', 'iOS', 'watchOS'],
         layout: 'card',
         features: [
@@ -169,7 +174,7 @@ export const apps = [
         imageUrl: 'img/apple/strum/Strum-Pad-Library.webp',
         cardImageUrl: 'img/apple/strum/Strum-HomeCard.webp',
         description: 'Strum shows staff, tab, chords and lyrics on one screen, plays the song back to check your timing, and ramps the tempo as you practise.',
-        tags: ['Ukulele', 'Guitar', 'Tabs'],
+        tags: ['Music', 'Ukulele', 'Guitar', 'Tabs'],
         platforms: ['macOS', 'iPadOS', 'iOS'],
         layout: 'card',
         features: [
@@ -193,7 +198,7 @@ export const apps = [
         imageUrl: 'img/apple/soar/Soar-Card.webp',
         cardImageUrl: 'img/apple/soar/Soar-HomeCard.webp',
         description: 'Soar is made for everyone who keeps meaning to start training and never does. Pick your exercises, and it plans every workout - you do the sets it shows. Every two weeks a workout becomes a one-set test, and Soar plans the next two weeks from your result.',
-        tags: ['Bodyweight', 'Workouts', 'Fitness'],
+        tags: ['Fitness', 'Bodyweight', 'Workout Plan'],
         platforms: ['iOS', 'watchOS'],
         layout: 'card',
         features: [
@@ -201,6 +206,33 @@ export const apps = [
             'Each workout asks a little more than the last, with an easier version to start on if you cannot do a push-up, pull-up or dip yet',
             'Nine levels for every exercise from Starter to Hero, a chart of every test and a calendar with your streak',
             'Today\'s workout on your Apple Watch, saved to Apple Health if you want it and synced through iCloud',
+        ],
+    },
+    // Sonor is not on the App Store yet (drafted 21 December 2026): no appStoreUrl, so both pages
+    // show Coming soon. It is paid once, up front, at a confirmed USD 3.99: add price: '3.99'
+    // here with appStoreUrl on launch day. The card is three light iPhone screens
+    // from the Sonor session's captures (the Practise tab with a held note, Progress and a dwójnica
+    // song in Read), made by the script named on the Sonor page.
+    {
+        title: 'Sonor',
+        iconUrl: 'img/apple/sonor/Sonor_light.webp',
+        label: 'Recorder breath trainer',
+        pitch: 'A breath trainer for the recorder, whistle and double flute that shows how steady you hold each note.',
+        category: 'Music',
+        schemaCategory: 'MultimediaApplication',
+        url: '/sonor/',
+        imageUrl: 'img/apple/sonor/page/hero.webp',
+        cardImageUrl: 'img/apple/sonor/Sonor-HomeCard.webp',
+        description: 'Hold a note, and Sonor draws its pitch as you play and measures how much it wobbled. It keeps your progress apart for every instrument and every player, suggests what to practise next, and has 18 starter songs for recorders, the whistle and the double flute.',
+        tags: ['Music', 'Recorder', 'Breath Training'],
+        platforms: ['iOS'],
+        layout: 'card',
+        features: [
+            'Works out which note you play, and draws its pitch live while you hold it',
+            'Steadiness, drift and wobble for every held note, and time to pitch for every attack',
+            'Progress for every note, and the notes to practise next',
+            'Separate progress for every instrument and every player, on one iPhone',
+            'Eight fingering charts for recorders, whistles and double flutes, and 18 starter songs',
         ],
     },
 ];

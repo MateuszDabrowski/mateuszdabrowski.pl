@@ -79,6 +79,20 @@ html[data-theme='dark'] .closing {
   opacity: 0.75;
 }
 
+/* A store app before its launch day stands where its App Store badge will go, as tall as the
+   badge, so the first screen and the closing band keep their height (the Sonor page, 21 December
+   2026). The homepage and the Apps page have their own (.comingSoon in src/pages/styles.module.css). */
+.comingSoon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
 /* Where the app runs, as icons under the note (DeviceIcons in AppPage.jsx), and the app's version
    after it (LiveVersion), which takes the same class. DeviceIcons.module.css draws both. They
    share one row where the column has room for it, which all six apps have from 1100px up, and

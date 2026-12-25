@@ -111,7 +111,7 @@ export function AppRow({ title, url, appUrl, ctaUrl, description, tags, platform
                         {showTags && (
                             <p className={styles.cardTags}>
                                 {tags.map((tag, idx) => (
-                                    <span key={idx}><span className={styles.hash}>#</span>{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
+                                    <React.Fragment key={idx}><span className={styles.tag}><span className={styles.hash}>#</span>{tag}</span>{idx < tags.length - 1 ? ' ' : ''}</React.Fragment>
                                 ))}
                             </p>
                         )}
@@ -197,7 +197,7 @@ export function AppCard({ title, url, description, tags, platforms, imageUrl, ca
                 </h3>
                 <p className={styles.cardTags}>
                     {tags.map((tag, idx) => (
-                        <span key={idx}><span className={styles.hash}>#</span>{tag}{idx < tags.length - 1 ? ' ' : ''}</span>
+                        <React.Fragment key={idx}><span className={styles.tag}><span className={styles.hash}>#</span>{tag}</span>{idx < tags.length - 1 ? ' ' : ''}</React.Fragment>
                     ))}
                 </p>
                 <p>{description}</p>

@@ -327,6 +327,10 @@ module.exports = {
                             label: 'Soar: Easy Bodyweight Workouts',
                             to: 'soar/',
                         },
+                        {
+                            label: 'Sonor: Recorder Breath Trainer',
+                            to: 'sonor/',
+                        },
                     ],
                 },
                 {
@@ -455,6 +459,10 @@ module.exports = {
                         {
                             label: 'Soar',
                             to: 'soar/',
+                        },
+                        {
+                            label: 'Sonor',
+                            to: 'sonor/',
                         },
                     ],
                 },
@@ -1010,7 +1018,7 @@ module.exports = {
             './plugins/llms-txt',
             {
                 title: 'Mateusz Dąbrowski',
-                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript), Marketing Cloud Personalization and Data 360 (formerly Data Cloud). Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect. Also the home of his apps: Diagramforce and SQL Studio, free and open-source tools for Salesforce work, and Slot, Shelf, Strum and Soar for Mac, iPhone, iPad and Apple Watch.',
+                summary: 'Documentation, code snippets and configuration guides for Salesforce Marketing Cloud Next, Marketing Cloud Engagement (SQL, SSJS, AMPScript), Marketing Cloud Personalization and Data 360 (formerly Data Cloud). Written by Mateusz Dąbrowski, a European Salesforce MVP and Marketing Cloud Architect. Also the home of his apps: Diagramforce and SQL Studio, free and open-source tools for Salesforce work, and Slot, Shelf, Strum, Soar and Sonor for Mac, iPhone, iPad and Apple Watch.',
                 details: [
                     'Each link below points to a markdown copy of the page. The HTML page has the same path with a trailing slash in place of ".md". All docs and app pages in one file: https://mateuszdabrowski.pl/llms-full.txt',
                     '',

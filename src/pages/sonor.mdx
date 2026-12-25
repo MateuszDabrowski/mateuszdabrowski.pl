@@ -1,0 +1,596 @@
+---
+title: Sonor - Recorder Breath Trainer for iPhone
+description: Sonor is a breath trainer for the recorder, whistle and double flute. It shows how steady you hold each note, on each instrument you play.
+keywords: [sonor, recorder breath trainer, recorder practice app, recorder breath control, breath support, long notes, recorder long tones, tin whistle app, double flute, dwójnica, fipple flute, pitch stability, iphone app, mateusz dąbrowski]
+slug: /sonor
+hide_table_of_contents: true
+wrapperClassName: app-page
+---
+
+import Head from '@docusaurus/Head';
+import React from 'react';
+import clsx from 'clsx';
+import { Email } from '/src/components/Email.jsx';
+import styles from './styles.module.css';
+import { AppJsonLd } from '/src/components/StructuredData.jsx';
+import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, appPage as app } from '/src/components/AppPage.jsx';
+
+{/* The app-page layout of the Strum, Shelf and Soar pages (src/components/AppPage.jsx), drafted
+    on 21 December 2026 before Sonor 1.0 is on the App Store: the picture and a Coming soon label
+    on the first screen, three points, who it is for, feature rows with the picture beside a short
+    text, the FAQ, Support and the privacy policy.
+    Every product fact comes from the Sonor session ("iOS flute training app"), checked against
+    Sonor's code at commit faa7e41 (build 131), and its answers of 21 December 2026. Sonor's
+    Resources/AppStoreListing.md is out of date and is not a source. Not true, though older texts
+    say so: an attack drill mode, a live rising or falling readout, quarter and year ranges and iPad
+    support. 1.0 ships with 18 starter songs (build 132): a new install has an empty songbook,
+    and Add starter songs adds the ones for the charts of the player's instruments. The medieval
+    double recorder and hand-made charts get none, so never write "for every instrument".
+    The goals (steadiness good under 10 cents, very good under 5, and time to pitch good under 250 ms,
+    very good under 100) are the app's own and partly estimates. Never call them a standard.
+    Sonor has been tried on soprano recorders and a dwójnica in D minor only, so the page says it
+    "has charts for" the other instruments, never that it was tested or works with them. The
+    visible line saying so was cut by the author on 23 December 2026.
+    The App Store listing and the app (Settings > About, from build 148) link to #support and
+    #privacy-policy: keep both anchors.
+
+    ON LAUNCH DAY:
+    1. appStoreUrl and price: '3.99' for Sonor in src/data/apps.js. The price goes into the
+       structured data only: no app page shows its figure.
+    2. Sonor 1.0 in src/data/whatsNew.mjs, then <LiveVersion app="Sonor" /> under DeviceIcons,
+       and the Recent releases section (## Recent releases {#releases} with
+       <RecentReleases app="Sonor" />) before the FAQ, with both imports, as on the Soar page.
+       Both components fail the build while Sonor has no release there.
+    3. The App Store badge in place of each Coming soon label (first screen and closing band),
+       and the Smart App Banner meta in Head.
+    4. The privacy policy's date.
+    Settled by the author on 21 December 2026: paid once, up front, as Strum, with no in-app
+    purchase at launch; category Music (Utilities second), as Strum; age rating 4+, as Strum; no
+    subscription, for good; no data collected. The launch price is confirmed: USD 3.99, as
+    Strum, added on launch day (step 1). */}
+
+{/* The release these screenshots belong to, appended to every screenshot URL below, as on the
+    other app pages: bump it with the app's version. The pictures are made by a script from the
+    Sonor session's raw captures (iPhone 18 Pro Max and iPhone Duo, mock players Me, Mia and Leo),
+    in static/img/apple/sonor/page/:
+    - build 152, 25 December 2026: charts, the eight fingering charts as tiles (in place of the
+      instrument form, which shows none of them since build 152);
+    - 25 December 2026: session (small tiles for the next session above the card), notes-grid (a
+      darker Focus line) and fingerings (grey Drone and Melody);
+    - build 148, 23 December 2026: songs (Twinkle, Twinkle, Little Star, a starter song, on a
+      German soprano recorder, each phrase on its own lines);
+    - build 143, 23 December 2026: songs-double (its new description);
+    - build 138, 22 December 2026: practise and practise-next, with the smaller Start and Stop
+      buttons;
+    - 22 December 2026: note (build 135), attacks, progress, duo/progress and instruments. The
+      held notes and attacks are the author's own playing, as the
+      earlier graphs were too synthetic for him;
+    - build 131, 21 December 2026: the rest.
+    The test songs of earlier captures may not appear on the site.
+    The script (sonor-site-pictures.py) and the shot list (sonor-site-shot-list.md) are in the
+    side-session notes of 21 December 2026, outside this repository. */}
+export const ASSETS = '1.0.0';
+
+export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
+export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
+
+{/* A whole iPhone screen in a row: no wider than 300px, with the screen's own corner, as on the
+    other app pages. Two side by side get 260px each. The unfolded iPhone Duo takes the corner of
+    the Strum page's Duo row. */}
+export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
+export const PHONE_PAIR = { maxWidth: 260, radius: '14% / 6.5%' };
+export const DUO = { radius: '5.9% / 8.4%' };
+
+<Head>
+  {/* The tab title without the site name, as on the other app pages. */}
+  <title>{'Sonor - Recorder Breath Trainer for iPhone'}</title>
+  <link rel="canonical" href="https://mateuszdabrowski.pl/sonor/" />
+  {/* The copy plugins/llms-txt writes for AI assistants. */}
+  <link rel="alternate" type="text/markdown" href="/sonor.md" />
+  {/* No Smart App Banner (apple-itunes-app) before launch: it needs the App Store app id. */}
+  <meta property="og:url" content="https://mateuszdabrowski.pl/sonor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sonor - Recorder Breath Trainer" />
+  <meta property="og:description" content="Sonor is a breath trainer for the recorder, whistle and double flute. It shows how steady you hold each note, on each instrument you play." />
+  <meta property="og:image" content="https://mateuszdabrowski.pl/img/og/og-image-sonor.png" />
+  <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-sonor.png" />
+</Head>
+
+{/* schema.org SoftwareApplication, from src/data/apps.js. No price and no version before launch. */}
+<AppJsonLd title="Sonor" />
+
+<div className="container">
+
+{/* First screen. The picture is the app as itself, as on the Soar page: two iPhone screens in the
+    dark appearance on a transparent ground, each cut to the screen's corner, framed to the two
+    screens. On the left a recorder being practised, on the right a double flute song, at the
+    author's word (22 December 2026): practise beside a held note's figures was "two very similar
+    screens". It is not themed: the first screen is a dark band in both themes. bare drops
+    the card's corner and shadow, which would draw a rectangle around the transparent ground. */}
+<Hero bare src="/img/apple/sonor/page/hero.webp" alt="Sonor on two iPhones in the dark appearance: on the left a recorder being practised, A5 held with a live trace of its pitch, on the right the Polish song Oj przeleciały białe łabędzie for a dwójnica, with the fingerings of the drone and the melody pipe and both parts in two colours">
+
+<img className={app.heroIcon} src="/img/apple/sonor/Sonor_light.webp" alt="Sonor app icon" width={72} height={72} style={{borderRadius: '22.37%'}} />
+
+<h1>Sonor</h1>
+
+{/* The store's name is "Sonor: Recorder Breath Trainer". The line under it names the three kinds
+    of instrument, as people search for them. */}
+<p className={app.heroTagline}>A breath trainer for the recorder, whistle and double flute</p>
+
+<p className={app.heroLead}>On a recorder, a whistle or a double flute, your fingers choose the note and your breath keeps it in tune. Sonor draws the pitch while you hold a note, measures how steady it stayed and keeps the result, for every instrument you play.</p>
+
+{/* Before launch: the label stands where the App Store badge goes. */}
+<p className={app.heroActions}>
+  <span className={app.comingSoon}>Coming soon to the App Store</span>
+</p>
+
+{/* The line of the other store apps' pages. Sonor is paid once, up front, with no in-app
+    purchase and no subscription (no StoreKit in the code). Its confirmed price, USD 3.99, goes
+    into the structured data on launch day, not on the page. */}
+<p className={app.heroNote}>One purchase. No subscription, ever.</p>
+
+{/* The sentence inside is not shown. Screen readers and the Markdown copy read it. iPhone only,
+    with layouts for the iPhone Duo open and closed (and for an iPhone turned sideways). */}
+<DeviceIcons devices={['iPhone', 'iPhone Duo']} note="iOS 26+">For iPhone and iPhone Duo, on iOS 26 or later.</DeviceIcons>
+
+</Hero>
+
+<div className={app.points}>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Just play</p>
+    <p>Tap Start and play long notes, short notes or both. Sonor works out which note you play - you never pick it first.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Pitch over time</p>
+    <p>A live trace of the pitch while you hold a note, and its steadiness in cents once it ends.</p>
+  </div>
+  <div className={app.point}>
+    <p className={app.pointTitle}>Kept per instrument</p>
+    <p>See which notes get steadier on each instrument you play, and which to practise next.</p>
+  </div>
+</div>
+
+{/* The page's contents, in its own order. The table of contents column is off on this layout. */}
+<nav className={app.jump} aria-label="On this page">
+  <p className={app.jumpTitle}>On this page</p>
+  <a href="#why-sonor">Who it is for</a>
+  <a href="#practise">Long notes</a>
+  <a href="#figures">Steadiness</a>
+  <a href="#attacks">Attacks</a>
+  <a href="#ways-to-practise">Ways to practise</a>
+  <a href="#progress">Progress</a>
+  <a href="#songs">Songs</a>
+  <a href="#instruments">Instruments</a>
+  <a href="#several-flutes">Several flutes and players</a>
+  <a href="#iphone-duo">iPhone Duo</a>
+  <a href="#support">Support</a>
+  <a href="#faq">FAQ</a>
+  <a href="#privacy-policy">Privacy policy</a>
+</nav>
+
+<div className={app.sectionTitle}>
+
+## Why Sonor
+
+</div>
+
+{/* What Sonor is for, from the Sonor session's description. The Slot and SQL Studio pages open
+    this section with the author's own reason for building the app. Sonor's is not written down
+    anywhere I could read, so this paragraph states the product and waits for his. The FAQ
+    compares Sonor with a tuner in full. */}
+<div className={app.narrow}>
+
+<p>On a fipple flute (a recorder, a whistle, a double flute like the dwójnica) the pitch follows your breath. Blow harder, and it goes up. A tuner shows where the note is right now. Sonor shows how it moved over the whole note, and how that changes from week to week.</p>
+
+</div>
+
+{/* The fit boxes. No other app is named, and no other system, as on the other app pages. A good
+    fit: who the rows below are for, with no sales points (the author, 22 December 2026). Look
+    elsewhere: where Sonor stops (not made for the concert flute, no audio recording, iPhone
+    only). */}
+<div className={app.pair}>
+  <div className={app.box}>
+    <p className={app.boxTitle}>A good fit if you</p>
+    <ul>
+      <li>play the recorder, the whistle or a double flute</li>
+      <li>play more than one flute, and want to follow each on its own</li>
+      <li>practise long notes and want to see how steady each one stayed</li>
+      <li>want to know which notes get steadier over the weeks, and which to practise next</li>
+      <li>share one iPhone with others who practise, each with their own history</li>
+    </ul>
+  </div>
+  <div className={app.box}>
+    <p className={app.boxTitle}>Look elsewhere if you</p>
+    <ul>
+      <li>play the concert flute (Sonor is not made for it)</li>
+      <li>want to record yourself and listen back (Sonor never records audio)</li>
+      <li>don't have an iPhone</li>
+    </ul>
+  </div>
+</div>
+
+<div className={app.sectionTitle}>
+
+## What's inside
+
+</div>
+
+{/* The rows follow a practice session: playing (1), the figures of a held note (2) and of the
+    attacks (3), what to practise (4), then progress (5), songs (6), fingering charts (7),
+    several flutes and players (8) and the iPhone Duo (9). Every row is themed: whole iPhone screens at 300px (two at 260px in a pair)
+    and the whole inner screen of the iPhone Duo, so the pictures follow the site's theme. */}
+
+{/* Row 1: Playing. The picture is the Practise tab with A5 held and its live trace. */}
+<Feature themed {...PHONE} src="/img/apple/sonor/page/practise.webp" alt="Sonor's Practise tab on an iPhone while A5 is held: the note's name, Holding, a live trace of its pitch for about 5 seconds that starts flat, goes 28 cents sharp and settles over about 2 seconds, the last note, G5 held for 10.2 seconds at a steadiness of 2.5 cents and 7.0 cents sharp, and the notes so far, G5 at 2.5, F5 at 2.8 and E5 at 2.7 cents, with Stop below">
+
+### Play long notes and watch their pitch as you hold them {#practise}
+
+<p>Tap Start and play long notes, short notes or both. Sonor names each note and draws its pitch while you hold it, in cents above or below the note.</p>
+
+<ul>
+  <li>Shows how steady your last note was while you play the next, and every note of the session so far</li>
+  <li>Learns where each note sits on your own instrument as you play</li>
+</ul>
+
+</Feature>
+
+{/* Row 2: The figures of a held note, beside the session card after Stop. Steadiness leaves a
+    slow slide to drift (the app's own help text in the pictures). A jump to the second register
+    (here, in the attacks row and behind "pressure" in Progress) was tested on a soprano
+    recorder's low C on 22 December 2026, build 134: Sonor counted all four. On 23 December 2026
+    a soprano recorder jumped four times without a pause on C5, D5 and E5, and build 147 caught
+    all four.
+    "In a longer session": Sonor compares the start and the end of a session from three held notes
+    on. The author wants no counting rules in sales text unless leaving them out would mislead
+    (via the App Store styling session, 23 December 2026). */}
+<Feature reverse themed {...PHONE_PAIR} src="/img/apple/sonor/page/note.webp" alt="The figures of one held note in Sonor: A5 held for 7.6 seconds, a steadiness of 2.8 cents rated Very good, under 5, the trace of its pitch over the whole note, sagging at the end, a drift of -1.5 cents per second rated Good, under 2, a spread of 21.4 cents, a largest wobble of 11.3 cents, settled after 1.3 seconds and a mean offset of 5.7 cents" src2="/img/apple/sonor/page/session.webp" alt2="Sonor's Practise tab after Stop: Free, Planned and Experiment as small tiles for the next session at the top, then the session card for 4 notes, E5, F5, G5 and A5, with 2.5 cents for the steadiest note, rated Very good, under 5, 4 notes held long enough to measure, 58 ms to pitch for a typical attack, rated Very good, under 100 ms, 0 of 4 flipped, and As steady at the end as at the start, about 2.8 cents, and the start of By note below">
+
+### Steadiness in cents for every note you hold {#figures}
+
+<p>When a held note ends, Sonor measures how it went. Steadiness is how much the pitch wobbled, in cents (a hundredth of a semitone), and lower is steadier. Under 10 cents is good, and under 5 is very good.</p>
+
+<ul>
+  <li>Shows the drift (a slow slide up or down), the spread and the largest wobble</li>
+  <li>Times how long the note took to settle, and how far from the note it sat on average</li>
+  <li>Tells you when a note flipped up to the second register</li>
+  <li>Sums up each session with your steadiest note and your typical time to pitch, and, in a longer session, tells you if you got steadier as you went</li>
+</ul>
+
+<p className={app.small}>The goals are Sonor's own and partly estimates, not a published standard.</p>
+
+</Feature>
+
+{/* Row 3: Attacks. The picture is the Attacks card with 5 attacks on B5 drawn over each other,
+    real playing, retaken on 22 December 2026. */}
+<Feature themed {...PHONE} src="/img/apple/sonor/page/attacks.webp" alt="Sonor's Attacks card for 5 attacks on B5: time to pitch 163 ms, rated Good, under 250 ms, most attacks took 163 to 186 ms, the attacks drawn over each other from their start to the note, a start of 91 cents flat, a landing spread of 16.2 cents and 0 of 5 flipped">
+
+### How fast each note reaches its pitch {#attacks}
+
+<p>Short notes show how you start a note. For every attack, Sonor measures how long the note took to reach its pitch, and draws the attacks over each other to show how alike they were. Under 250 ms is good, and under 100 ms is very good.</p>
+
+<ul>
+  <li>Shows the range most of your attacks took, like 163 to 186 ms</li>
+  <li>Shows how far below the note your attacks started, and how close together they landed</li>
+  <li>Counts the attacks that flipped up to the second register</li>
+</ul>
+
+</Feature>
+
+{/* Row 4: Ways to practise and Practise next. The picture shows Free practice, Planned
+    practice and Experiment, and Practise next for D5 and C5, which stands on the Practise tab
+    before Start. Revisit shows only on a double flute, when a way of playing it (melody alone,
+    drone alone, both) was played before but not in the last two weeks. */}
+<Feature reverse themed {...PHONE} src="/img/apple/sonor/page/practise-next.webp" alt="Sonor's ways to practise on an iPhone, Free practice chosen over Planned practice and Experiment, and Practise next: D5 at 5.0 cents, 2.5 cents steadier but slow to settle at 324 ms, C5 very good at 4.8 cents, and E5, A5 and G5 not played in the last two weeks">
+
+### Free practice, planned practice and what to practise next {#ways-to-practise}
+
+<p>Not sure what to play? Sonor looks at your last two weeks and tells you what to work on, like a D5 that got steadier but is still slow to settle. Then you pick how you practise.</p>
+
+<ul>
+  <li>Free practice, with any note you want</li>
+  <li>Planned practice, where Sonor proposes the notes, like ones that missed a goal lately or that you have not played yet</li>
+  <li>Experiment, for takes kept out of your progress</li>
+  <li>Revisit on a double flute, for a way of playing it you have left for a while (one pipe alone, or both together)</li>
+</ul>
+
+</Feature>
+
+{/* Row 5: Progress, two screens side by side: one note's steadiness chart and the All notes
+    grid, which look nothing alike at row size. */}
+<Feature themed {...PHONE_PAIR} src="/img/apple/sonor/page/progress.webp" alt="Sonor's Progress for D5 over a month: the steadiness of each day's takes, falling and always under the goal of 10 cents, marked Improving in green, the measures Steadiness, Consistency, Pressure and Sustain to switch between, and yesterday's takes below" src2="/img/apple/sonor/page/notes-grid.webp" alt2="Sonor's All notes grid on an iPhone: 3 notes better and 2 with too few days, Focus: Attack on D5 with a Practise button, and an arrow for C5, D5 and E5 under Steadiness, Consistency, Pressure, Sustain and Attack">
+
+### See which notes get steadier {#progress}
+
+<p>Sonor keeps your progress for each note, so you can see that D5 is steady while A5 still needs work. It charts steadiness, consistency, pressure, sustain and attack, for today, a week, a month, all time or the dates you pick.</p>
+
+<ul>
+  <li>Shows in the All notes grid which way each note is going, and names one thing to focus on</li>
+  <li>Opens a past session again, with its pitch traces</li>
+  <li>Shares a session as a PDF report or as a JSON file</li>
+</ul>
+
+</Feature>
+
+{/* Row 6: Songs. Twinkle, Twinkle, Little Star, a starter song, on a German soprano recorder. The
+    starter songs are the Sonor session's facts of build 132: 18 in the public domain, 11 for
+    recorders, 3 for the dwójnica (3 and 4 holes) and 4 for the whistle, tagged Easy, Medium and
+    Hard. A double flute with 6 holes and a drone gets the whistle's songs over a held low note.
+    Nobody has played the three dwójnica
+    songs' drone parts yet (21 December 2026): if one is dropped, the counts of 18 and 3 change
+    here, in the FAQ and in src/data/apps.js.
+    Two screens side by side, a recorder song (popular) and a dwójnica song (unique), at the
+    author's word (22 December 2026). The dwójnica song has not been played on a real flute yet,
+    so its picture may change. */}
+<Feature reverse themed {...PHONE_PAIR} src="/img/apple/sonor/page/songs.webp" alt="Twinkle, Twinkle, Little Star in Sonor's Read mode on an iPhone, for a German soprano recorder: the fingerings of C5 to A5 drawn as holes to cover at the top, and the tune below, each phrase as bars on the lines of its own notes" src2="/img/apple/sonor/page/songs-double.webp" alt2="The Polish song Oj przeleciały białe łabędzie in Sonor's Read mode for a dwójnica: the fingerings of the drone pipe's D5, E5 and F5 and of the melody pipe's D5 to A5 at the top, and both parts below as bars in two colours">
+
+### Songs with the fingering for every note {#songs}
+
+<p>Sonor comes with 18 starter songs, tagged Easy, Medium and Hard, for recorders, the whistle and the double flute. Add the ones for your instruments from the Songs tab, write your own tune as fingerings, or import one from Sonor's own song file. On a double flute, each pipe's part has a colour of its own.</p>
+
+<ul>
+  <li>Has recorder tunes like Twinkle, Twinkle, Little Star, Ode to Joy, Silent Night, Greensleeves and the Minuet in G, and Polish folk tunes from Oskar Kolberg's 19th-century collections for the dwójnica and the whistle</li>
+  <li>Plays a tune back as a plain tone, to let you hear how it goes</li>
+  <li>Keeps your songs in folders and with tags</li>
+</ul>
+
+<p className={app.small}>The starter songs are in the public domain, and each says where it comes from in its description. The drone parts of the double flute songs are written for Sonor.</p>
+
+</Feature>
+
+{/* Row 7: Instruments and fingerings. The eight charts are the Sonor session's list of build 133
+    (22 December 2026). Name no instrument beyond them, as a chart or as an example. Another fipple
+    flute takes a chart made by hand (the Custom tile).
+    The second picture is the page behind an instrument's Fingerings, with the eight charts as
+    tiles, so it shows the list below. It took the place of the instrument form on 25 December
+    2026 (build 152). */}
+<Feature themed {...PHONE_PAIR} src="/img/apple/sonor/page/fingerings.webp" alt="The fingering sheet of a dwójnica in Sonor: Notes and Pairs at the top, D5 on the drone and the melody pipe, a row of letters from All to A under it, and the full holes from D5 to A5, with half-holed and overblown notes below" src2="/img/apple/sonor/page/charts.webp" alt2="Choosing an instrument's fingerings in Sonor: eight charts as drawn tiles, soprano recorder in baroque and German with German chosen, alto and tenor recorder in baroque, whistle with 6 holes, double flute with 6 holes and a drone, double flute in a minor key with 3 and 4 holes, and medieval double recorder with 4 and 4 holes">
+
+### Fingering charts for recorders, whistles and double flutes {#instruments}
+
+<p>Sonor comes with eight fingering charts, and you can move any of them to another key. Tap a letter to see its notes in every octave, sharps and flats included. For another fipple flute, you make a chart by hand.</p>
+
+<ul>
+  <li>Soprano recorder in baroque and German fingering, and alto and tenor recorder in baroque</li>
+  <li>Whistle with 6 holes</li>
+  <li>Double flute with 6 holes and a drone, double flute in a minor key with 3 and 4 holes, and medieval double recorder in C</li>
+</ul>
+
+</Feature>
+
+{/* Row 8: Several flutes and several players, asked for by the author on 22 December 2026 ("I
+    miss information about per user / per instrument data ... so that user can easily train with
+    multiple instruments, which is frequent for flute players"). It takes in the earlier panel
+    Several Players on One iPhone. Every point is the Sonor session's, checked in the app. The
+    picture is Progress with its instrument menu open and Recorder ticked, retaken on 22 December
+    2026 as All instruments, the one choice that combines them, worked against the heading. */}
+<Feature reverse themed {...PHONE} src="/img/apple/sonor/page/instruments.webp" alt="Sonor's Progress for D5 over a month with its instrument menu open, Recorder ticked above Dwójnica, and the steadiness of the recorder's takes alone, day by day, falling and always under the goal of 10 cents, marked Improving">
+
+### Several flutes and players, each with their own progress {#several-flutes}
+
+<p>If you play more than one flute, Sonor keeps their practice apart. Choose the instrument above Start, and everything Sonor suggests is about that one.</p>
+
+<ul>
+  <li>Filters Progress to one instrument, and Songs to one fingering chart</li>
+  <li>Gives each instrument its own fingering chart, and learns where that instrument's notes sit</li>
+  <li>Shares your songs between flutes with the same fingerings</li>
+  <li>Keeps each player's history apart, on one iPhone</li>
+  <li>Lets an instrument or a song belong to everyone, or only to the players you pick</li>
+</ul>
+
+</Feature>
+
+{/* Row 9: The iPhone Duo. The picture is Progress on the unfolded Duo, the grid beside the chart.
+    The heading names no sideways iPhone, at the author's word (22 December 2026). */}
+<Feature reverse themed {...DUO} src="/img/apple/sonor/page/duo-progress.webp" alt="Sonor on an unfolded iPhone Duo: Progress with the All notes grid on the left, 3 notes better and Focus: Attack on D5, and the steadiness chart of D5 on the right">
+
+### Made for iPhone and iPhone Duo {#iphone-duo}
+
+<p>Sonor has its own layouts for the iPhone Duo, open and closed, and for an iPhone turned sideways. On an unfolded Duo, Progress shows the All notes grid beside the chart of the note you pick.</p>
+
+</Feature>
+
+{/* Privacy, as one panel. The players panel beside it became row 8 on 22 December 2026. */}
+<div className={app.box} style={{marginTop: '3rem'}}>
+
+### Your Practice Stays on Your iPhone
+
+<p>Sonor asks for one permission, the microphone, and uses it only while a session runs. The sound is analysed on your iPhone and dropped, never recorded. Your practice, instruments and songs are stored on the iPhone, and in its backups when you have those on. There is no account, no network connection, no analytics and no third-party code. The <a href="#privacy-policy">privacy policy</a> below has the details.</p>
+
+</div>
+
+{/* The App Store listing and the app link here: from build 148, Settings > About opens #support
+    as Help & FAQ and #privacy-policy as the privacy policy (the Sonor session, 23 December 2026).
+    The app cannot change them without an update: keep both anchors. The FAQ stands under
+    Support for that reason, as on the Soar page, whose app links the same way. Provide feedback
+    and Details for a report (a page with the text and Copy at its top right, build 148) are in
+    Settings (the gear), About tab. */}
+<div className={app.sectionTitle}>
+
+## Support {#support}
+
+</div>
+
+<div className={app.narrow}>
+
+<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="sonor_feedback" />**. In Sonor, **Provide feedback** (the gear, then **About**) opens that email for you in Mail, with your Sonor version, iPhone model and iOS version already in it. Nothing is sent until you tap Send in Mail. I read every email.</p>
+
+### Frequently asked questions {#faq}
+
+<details className={styles.faqDetails}>
+  <summary>Which instruments does Sonor work with?</summary>
+
+  Recorders, whistles and double flutes like the dwójnica. They have a fixed windway, and the pitch follows your breath. Sonor has eight built-in fingering charts for them, and you can make your own for another fipple flute.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Does it work with the concert flute?</summary>
+
+  No. On a concert flute your lips shape the pitch too, and a wobble is not the breath alone. Sonor's charts and the range it listens to are made for flutes with a fixed windway.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Is Sonor a tuner?</summary>
+
+  No. A tuner shows where a note is at this instant. Sonor draws the pitch over the whole note, measures how much it wobbled, and keeps the result for every note. Over the weeks, you see how each note changes.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Do I have to tell Sonor which note I play?</summary>
+
+  No. Tap Start and play, and Sonor works out which note it is. Once at least five steady takes of a note agree (within 20 cents of each other), it also knows where that note sits on your own instrument.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Does Sonor record me?</summary>
+
+  No. The microphone is on only while a session runs, with Sonor on screen. The sound is analysed on your iPhone and dropped. Of your notes, Sonor keeps the numbers and the pitch traces only. A session you forget to stop ends itself three minutes after the last sound.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Where do the goals come from?</summary>
+
+  They are Sonor's own. Steadiness is good under 10 cents and very good under 5, and time to pitch is good under 250 ms and very good under 100 ms. They are partly estimates, not a published standard.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Does Sonor come with songs?</summary>
+
+  Yes, 18 starter songs in the public domain (11 for recorders, 3 for a dwójnica with 3 and 4 holes and 4 for the whistle). A new install starts with an empty songbook. **Add starter songs**, in the empty Songs tab and in its menu, adds the ones written for the fingering charts of your instruments. A double flute with 6 holes and a drone gets the whistle's songs over a held low note. The medieval double recorder and charts you make yourself have none yet.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Can several people use Sonor on one iPhone?</summary>
+
+  Yes. Add a player for each of them, and each keeps their own history. An instrument or a song can belong to everyone, or only to the players you pick. The choice of player appears once there is a second one.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Which devices does Sonor run on, and is it a subscription?</summary>
+
+  iPhone, on iOS 26 or later, with layouts for the iPhone Duo open and closed and for an iPhone turned sideways. Sonor is in English. It is one purchase on the App Store, with no subscription, no ads and no account to create.
+
+</details>
+
+<details className={styles.faqDetails}>
+  <summary>Where is my data stored?</summary>
+
+  On your iPhone, and in its iCloud Backup or computer backup when you have those on. Sonor does not sync between devices, has no server and no account, and makes no network connection. See the [privacy policy](#privacy-policy) below.
+
+</details>
+
+:::note Reporting a bug
+**Useful details to include:**
+* A short description of what happened.
+* What you expected to happen.
+* The instrument and the note you were playing.
+* The Sonor version and build number (under the icon in **Settings → About**), your iPhone model and iOS version. **Provide feedback** adds them for you, and **Details for a report** shows them, with **Copy**.
+* A screenshot, if relevant.
+:::
+
+</div>
+
+{/* The closing band, under the FAQ and above the privacy policy, which is the page's appendix,
+    as on the Soar page. Before launch it says Coming soon in place of the App Store badge. */}
+<div className={clsx(app.closing, app.inPage)}>
+
+## Get Sonor {#get-sonor}
+
+<p className={app.heroActions}>
+  <span className={app.comingSoon}>Coming soon to the App Store</span>
+</p>
+
+<p>One purchase. No subscription, ever.</p>
+
+</div>
+
+{/* The App Store listing and the app's Settings link here: keep the #privacy-policy anchor.
+    Written on 21 December 2026 from the Sonor session's facts for 1.0, for the author's approval.
+    Its date is the day it goes live. */}
+<div className={app.sectionTitle}>
+
+## Privacy Policy {#privacy-policy}
+
+</div>
+
+<div className={app.narrow}>
+
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 25 December 2026</p>
+
+<p>Sonor is built by Mateusz Dąbrowski. This policy explains what the Sonor app for iPhone does with your data. It is short because Sonor sends nothing to me.</p>
+
+<FoldedPolicy>
+
+### Nothing reaches me
+
+<p>I operate no servers for Sonor. There is no account to create, no sign-in, and Sonor makes no network connection of its own. It contains <strong>no analytics, no telemetry, no crash reporting, no advertising and no third-party SDKs of any kind</strong>.</p>
+
+<p>If you turned on Share With App Developers in your iPhone's settings, Apple may send me anonymous crash reports. They come from Apple, not from Sonor.</p>
+
+### Microphone
+
+<p>The microphone is the only permission Sonor asks for. Sonor listens only while a practice session runs, with the app on screen, and a session you forget to stop ends itself three minutes after the last sound. The sound is analysed on your iPhone to find the note and its pitch, and then dropped. Sonor <strong>never records, saves or sends audio</strong>.</p>
+
+### What Sonor stores
+
+<p>Sonor stores the following on your iPhone:</p>
+
+<ul>
+  <li>The names you type, like the names of players, instruments, songs, folders and tags.</li>
+  <li>The numbers and the pitch traces of your practice, with the date and time of each take and the player and instrument it belongs to.</li>
+  <li>Your instruments and their fingering charts.</li>
+  <li>Your songs.</li>
+  <li>The app's settings.</li>
+</ul>
+
+<p>This data stays on your iPhone. Like other apps' data, it goes into your iPhone's iCloud Backup or computer backup when you have those on. Sonor does not sync it between devices, and I cannot see it.</p>
+
+### Sharing, importing and feedback
+
+<p>Your data leaves your iPhone only when you send it yourself. Sonor can share a session as a PDF report or a JSON file, through the share sheet, to the app or person you choose. Both hold the session's figures and pitch traces, the instrument's name and, once you have added players, the player's name. A song's menu has Copy as JSON, which puts the song on the clipboard.</p>
+
+<p>Import songs reads a song from a file you pick, or from the clipboard: once when you open it, or when you tap Paste, and iOS asks you first.</p>
+
+<p>Feedback in Sonor opens an email draft in Mail. The draft holds your Sonor version, your iPhone model, your iOS version, whether Sonor may use the microphone, and how many players, instruments, takes, sets of attacks and sessions you have, with whether Sonor could read its stored data. It holds no names and no takes. Nothing is sent until you send the email yourself, and you can read and change it first.</p>
+
+### Data Sonor does not collect
+
+<p>Sonor does <strong>not</strong> collect or transmit any of the following: personal information, audio recordings, analytics or usage data, crash reports, advertising identifiers, location, contacts or photos. The App Privacy label on the App Store is "Data Not Collected", and this policy is why.</p>
+
+### Deleting your data
+
+<p>You can delete any of it in Sonor, and there is no undo:</p>
+
+<ul>
+  <li>A session, a take or a set of attacks: swipe it in Progress, or tap Delete on its page.</li>
+  <li>A song: swipe it in Songs.</li>
+  <li>An instrument: swipe it in Settings → Instruments.</li>
+  <li>A player: swipe them in Settings → People. Their takes and attacks are deleted with them, and their songs and instruments pass to everyone. The last player cannot be deleted.</li>
+</ul>
+
+<p>Deleting Sonor from your iPhone deletes everything it stored there. Copies already in a backup of your iPhone stay in that backup.</p>
+
+### Children's privacy
+
+<p>Sonor is rated 4+ and collects no information from anyone, of any age.</p>
+
+### Changes to this policy
+
+<p>If the policy changes, I'll update the "Last updated" date above and post the new version at the same URL. Material changes will be called out in the app's release notes.</p>
+
+### Contact
+
+<p>Questions about this policy or about Sonor's data handling: **<Email user="sonor_feedback" />**.</p>
+
+</FoldedPolicy>
+
+</div>
+
+</div>

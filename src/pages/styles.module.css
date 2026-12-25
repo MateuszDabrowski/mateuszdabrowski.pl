@@ -624,6 +624,13 @@ html[data-theme='dark'] .searchBox {
   font-weight: 700;
 }
 
+/* One tag of an app card or row stays on one line: "#Double Flute" broke after "#Double" (the
+   two-word tags of 22 December 2026). The space between two tags stays outside, so the list
+   still wraps between them. */
+.tag {
+  white-space: nowrap;
+}
+
 /* The What's new page: the column of the site's standalone pages (the docs
    under /sites/ get the same 800px from the theme). */
 .whatsNewPage article {
@@ -928,6 +935,13 @@ html[data-theme='dark'] .appRow {
   font-weight: 700;
   text-align: right;
   color: var(--ifm-color-emphasis-700);
+}
+
+/* In a card it keeps its width, as the badge does: on a phone "Learn more" takes the footer's
+   whole width, and "Coming soon" broke onto two lines beside it (Sonor, 21 December 2026). */
+.appCardFooter .comingSoon {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* An app as a stacked card in the App Store carousel under the full-width

@@ -91,7 +91,8 @@ export function AppJsonLd({ title, type = 'SoftwareApplication', extra = {} }) {
         image: absolute(app.imageUrl),
         screenshot: absolute(app.imageUrl),
         applicationCategory: app.schemaCategory ?? app.category,
-        operatingSystem: app.appStoreUrl ? app.platforms.join(', ') : undefined,
+        // A store app (layout 'card') runs on its systems from launch day on, also before it.
+        operatingSystem: app.layout === 'card' ? app.platforms.join(', ') : undefined,
         installUrl: app.appStoreUrl,
         // The same app elsewhere: its App Store page and its repository.
         sameAs: sameAs.length ? sameAs : undefined,
@@ -131,14 +132,15 @@ export function AppsListJsonLd() {
           '@type': 'ListItem',
           position: idx + 1,
           item: {
-            '@type': app.appStoreUrl ? 'SoftwareApplication' : 'WebApplication',
+            '@type': app.layout === 'card' ? 'SoftwareApplication' : 'WebApplication',
             '@id': `${absolute(app.url)}#app`,
             name: app.title,
             description: app.pitch,
             url: absolute(app.url),
             applicationCategory: app.schemaCategory ?? app.category,
-            operatingSystem: app.appStoreUrl ? app.platforms.join(', ') : undefined,
-            offers: { '@type': 'Offer', price: app.badge === 'FREE' ? '0' : app.price, priceCurrency: 'USD' },
+            operatingSystem: app.layout === 'card' ? app.platforms.join(', ') : undefined,
+            // An app whose price is not set yet (Sonor before launch) gets no Offer: one without a price is invalid.
+            offers: app.badge === 'FREE' || app.price ? { '@type': 'Offer', price: app.badge === 'FREE' ? '0' : app.price, priceCurrency: 'USD' } : undefined,
           },
         })),
       }}
