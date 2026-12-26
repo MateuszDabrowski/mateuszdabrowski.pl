@@ -138,7 +138,7 @@ Drive's Starred list covers one account. Slot's favourites hold the documents of
 
 - Takes any Drive, Docs or Office file, and shows its type in its account's colour
 - Filters the list by account, type and tag
-- Gives a new favourite the tags you already use whose words are in its name: with #slot in use, "Slot Sheet" arrives tagged
+- Gives a new favourite the tags you already use whose words are in its name (with #slot in use, "Slot Sheet" arrives tagged)
 - Opens from the call window's bar and from the menu bar too
 
 Also in Slot
@@ -169,15 +169,15 @@ Mailplane, the app I used before Slot, and Smails, the closest one you can buy t
 
 |                          | Slot                                                                                                                                         | Smails                                                                        | Mailplane                                                                |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| On sale                  | Yes, on the Mac App Store                                                                                                                    | Yes                                                                           | No: Mailplane 4 is no longer sold, and Mailplane 5 has no release date   |
+| On sale                  | Yes, on the Mac App Store                                                                                                                    | Yes                                                                           | No. Mailplane 4 is no longer sold, and Mailplane 5 has no release date   |
 | Price                    | $2.99 once                                                                                                                                   | Free for one account, $9.99 once for unlimited accounts                       | Mailplane 5 is announced as a subscription                               |
 | Platforms                | Mac, macOS 26 or later                                                                                                                       | Mac, macOS 15 or later, and Windows                                           | Mac                                                                      |
 | Accounts                 | Google and Microsoft                                                                                                                         | Google and Microsoft                                                          | Google                                                                   |
-| Apps of each account     | Nineteen, such as Gmail, Calendar, Drive, Meet, Outlook, Teams and OneDrive, each on or off per account                                      | Gmail, Outlook and Google Calendar                                            | Gmail, Calendar and Contacts                                             |
+| Apps of each account     | Nineteen, like Gmail, Calendar, Drive, Meet, Outlook, Teams and OneDrive, each on or off per account                                         | Gmail, Outlook and Google Calendar                                            | Gmail, Calendar and Contacts                                             |
 | Unread and notifications | On the Dock and every account tile, with quiet hours per account                                                                             | Unread badges, a Dock count and native notifications, with a mute per account | Unread count in the menu bar, notifications with archive and quick reply |
 | Meet and Teams calls     | Run in a window of their own, with mute in every window and the menu bar, and a countdown to the next meeting                                | Open in your default browser                                                  | Open in your default browser                                             |
 | Links in your mail       | Open in the browser you choose for each account                                                                                              | Open in your default browser                                                  | Open in your default browser                                             |
-| Search across accounts   | No, on purpose: one search box would send the same words to every account, and a client's name would land in another client's search history | Across Gmail accounts                                                         | Across Gmail accounts                                                    |
+| Search across accounts   | No, on purpose. One search box would send the same words to every account, and a client's name would land in another client's search history | Across Gmail accounts                                                         | Across Gmail accounts                                                    |
 
 - **Pick Slot** if you want meeting countdowns and call controls beside your mail, or more than Gmail, Outlook and Calendar, like Drive, Teams and OneDrive.
 - **Pick Smails** if you also work on Windows, or need a single account for free.
@@ -256,7 +256,11 @@ Slot is out on the Mac App Store.
 - One agenda shows today's meetings from every account on one timeline.
 - Going back to an account you used in the last hour is instant.
 
-## Frequently asked questions
+## Support
+
+Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at] mateuszdabrowski.pl**. I read every email.
+
+### Frequently asked questions
 
 **Can I use Gmail and Outlook as a desktop app on a Mac?**
 
@@ -314,16 +318,6 @@ On macOS 27.2 and later, yes - the whole-Drive search and Add to Shared Drive in
 
 If it is not on this page, Slot does not do it yet. Write in - I read every email and weigh every request for the next release.
 
-## Get Slot
-
-[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6796483262)
-
-One purchase. No subscription, ever.
-
-## Support
-
-Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at] mateuszdabrowski.pl**. I read every email.
-
 > **Note: Reporting a bug**
 >
 > **Useful details to include:**
@@ -335,9 +329,15 @@ Need help, found a bug, or want to suggest a feature? Email **slot_feedback \[at
 > - Which provider the account is with, and whether it is personal or work.
 > - A screenshot, if relevant - with anything private cropped out.
 
+## Get Slot
+
+[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6796483262)
+
+One purchase. No subscription, ever.
+
 ## Privacy Policy
 
-Last updated: 11 December 2026
+Last updated: 25 December 2026
 
 Slot is built by Mateusz Dąbrowski. This policy explains what the Slot app does with your data. The short version: Slot sends nothing to me, and it keeps every account apart from every other one. The longer version matters, because Slot is a container for accounts you already have with Google and Microsoft, and a lot of what happens inside it is between you and them.
 
@@ -354,13 +354,15 @@ This policy covers the part that is mine: the app itself.
 
 I operate no servers for Slot. There is no account to create, no sign-in to Slot itself, and no way for your data to reach me. Slot contains **no analytics, no telemetry, no crash reporting, no advertising identifiers and no third-party SDKs of any kind** - it is built entirely against Apple's own frameworks and bundles no other company's code.
 
-The only way to send me anything is to choose **Send Feedback** in Settings, which opens a new message to slot_feedback \[at] mateuszdabrowski.pl in your mail app. You write it, you decide what is in it, and you send it.
+The only way to send me anything from Slot is to choose **Send Feedback** in Settings, which opens a new message to slot_feedback \[at] mateuszdabrowski.pl in your mail app. You write it, you decide what is in it, and you send it.
+
+If you turned on "Share with app developers" in your Mac's settings, Apple may send me anonymous crash reports. They come from Apple, not from Slot.
 
 ### Accounts are kept apart
 
 Every account gets its own isolated data store. Cookies, sessions and site data from one account are invisible to every other one - this is what lets a work and a personal Google account be signed in at the same time without either being aware of the other, and it is enforced by macOS, not by Slot being careful.
 
-Slot **never asks for, reads, stores or logs your password.** Signing in happens on your provider's own sign-in page, inside a web view, and Slot runs no script on it. Session cookies live inside the account's store, managed by the system; Slot does not read them except to send the Gmail unread request described below, and it never copies them anywhere. It does look at which sites an account's cookies and site data belong to - the site names, never what they hold. That is how a SharePoint link reaches the Microsoft account that uses that SharePoint, and how Slot warns you when removing an account would delete its Diagramforce diagrams.
+Slot **never asks for, reads, stores or logs your password.** Signing in happens on your provider's own sign-in page, inside a web view, and Slot runs no script on it. Session cookies live inside the account's store, managed by the system. Slot does not read them except to send the Gmail unread request described below, and it never copies them anywhere. It does look at which sites an account's cookies and site data belong to - the site names, never what they hold. That is how a SharePoint link reaches the Microsoft account that uses that SharePoint, and how Slot warns you when removing an account would delete its Diagramforce diagrams.
 
 ### What Slot keeps on your Mac
 
@@ -369,9 +371,9 @@ All of this stays on your Mac, in Slot's own container. None of it is uploaded a
 - **Your account list** - for each account: a name, any name you set yourself, the address the account reports, the colour you chose, which surfaces you enabled, which browser opens its links, your notification and quiet-hours settings, the calendar feed address if you added one, the last unread count Slot showed you, and the Google Chat count when you last looked at its Chat.
 - **Profile pictures** - the picture shown on the account rail, cached as a file.
 - **App settings** - appearance, notification and sound preferences, meeting reminder lead times, whether the menu bar item and its countdown are shown, whether Slot asks for Touch ID on unlock, which add-ons are on and for which accounts, whether your name and picture show on Slot's own bars, the time zones each account tracks, whether Slot asks how to paste Markdown or formatted text, and the tab and note each account last had open.
-- **Your notes** - the notes in Slot's own note panel, up to four, with their formatting, saved as files. A note you made shared belongs to the app; a note you made per account is one file per account, deleted with that account. Nothing in them is sent anywhere.
+- **Your notes** - the notes in Slot's own note panel, up to four, with their formatting, saved as files. A note you made shared belongs to the app. A note you made per account is one file per account, deleted with that account. Nothing in them is sent anywhere.
 - **Your favourites** - the metadata of documents you chose to keep: each one's address, the name it had when you kept it, any name or tags you gave it, and which account it belongs to.
-- **Your availability** - the dates you marked in the month view as limited availability or as travel, and the repeating pattern if you set one. You type these into Slot yourself; they are read from no calendar and belong to no account.
+- **Your availability** - the dates you marked in the month view as limited availability or as travel, and the repeating pattern if you set one. You type these into Slot yourself. They are read from no calendar and belong to no account.
 - **Each account's website data** - cookies, local storage and caches, held by macOS in that account's isolated store.
 
 Attachments you download go to a folder you pick once through the system's own panel - Downloads by default. Addresses you copy go to the clipboard. Both are ordinary macOS behaviour and both are yours. Slot looks at what is on your clipboard only when you paste: to see whether it is Markdown, or formatted text in another font or size than your message, so it can ask how to paste it, and to convert it when you choose that. This happens on your Mac, nothing is kept, and your clipboard is left as it was. Both questions can be switched off in Settings.
@@ -385,9 +387,9 @@ Beyond the provider pages you are using, Slot makes exactly four kinds of reques
 - **Your calendar feed**, but only if you add an address, in Settings or from an account's menu on the rail - and then only to the address you added. Slot accepts `https` addresses only, sends no cookies and no sign-in, fetches it once to check it when you add it, and re-fetches at most every five minutes while it is open. If you have not added a feed, no such request is ever made.
 - **An attachment you asked to print**, from Gmail's own attachment hosts, only at the moment you press Command-P in Gmail's attachment viewer, using that account's own session. The file goes to the print panel and is then deleted - it is never saved to Downloads and never kept.
 
-With the Diagramforce add-on switched on for an account, that account's window also loads `diagramforce.com` - my own diagramming tool, a static page served by GitHub Pages, with no analytics and no server of its own. GitHub sees that request as it sees any visit to the site. Diagramforce keeps your diagrams in that account's Google Drive, through Google's own authorization page inside the tab; Slot holds no token for it, and the add-on is off until you switch it on.
+With the Diagramforce add-on switched on for an account, that account's window also loads `diagramforce.com` - my own diagramming tool, a static page served by GitHub Pages, with no analytics and no server of its own. GitHub sees that request as it sees any visit to the site. Diagramforce keeps your diagrams in that account's Google Drive, through Google's own authorisation page inside the tab. Slot holds no token for it, and the add-on is off until you switch it on.
 
-Two things are worth stating plainly. The calendar feed address is a secret in itself - anyone holding it can read that calendar - which is why Slot refuses to send it unencrypted and refuses an address with a password in it. And when you have chosen to open a document in an external browser, Slot adds your account's address to the link so the right account opens; that link then goes to the browser you picked, and to the provider.
+The calendar feed address is a secret in itself - anyone holding it can read that calendar - which is why Slot refuses to send it unencrypted and refuses an address with a password in it. When you have chosen to open a document in an external browser, Slot adds your account's address to the link so the right account opens. That link then goes to the browser you picked, and to the provider.
 
 ### What Slot reads from the pages it shows
 
@@ -398,7 +400,7 @@ Slot reads a small number of specific things out of provider pages so it can sho
 - Today's meeting times and titles from the Google Meet page - **only** if you switched on the Meet fallback, which exists for accounts whose administrator has disabled calendar feeds.
 - The address of the attachment Gmail is showing you, and **only** at the moment you press Command-P while its viewer is open. Slot looks at pictures and frames, never at text, and asks for one address so it can print that file instead of the mailbox behind it.
 - How many Google Chat messages are unread, from the label on Chat in Gmail's own left bar, in the account's Mail tab. Only the number, read each time Slot checks for mail. It shows a small mark on the account's tile and can raise an alert that says only that a Chat message arrived. Slot reads no sender and no message.
-- Where the text cursor stands in the page, and the font and size in use there, **only** at the moment you press Command-V with Markdown or formatted text on the clipboard. That is how the question about how to paste it opens at the cursor, and how Slot knows not to ask when the paste would already match your message. Slot reads a position, a height, a font name and a size, and whether the cursor is in the message or in a one-line field such as To or Subject, where it asks nothing. It reads none of the text around it.
+- Where the text cursor stands in the page, and the font and size in use there, **only** at the moment you press Command-V with Markdown or formatted text on the clipboard. That is how the question about how to paste it opens at the cursor, and how Slot knows not to ask when the paste would already match your message. Slot reads a position, a height, a font name and a size, and whether the cursor is in the message or in a one-line field like To or Subject, where it asks nothing. It reads none of the text around it.
 
 None of them reads a form field, a password, a cookie or a session token, and none reads the body of your mail. Nothing read this way is sent anywhere by Slot.
 
@@ -414,7 +416,7 @@ When Slot tells you about new mail, the notification carries the account name, t
 
 ### Camera and microphone
 
-Slot requests the camera and microphone only for video calls, and grants them only to Google Meet and Microsoft Teams. Any other page in any account is refused, by Slot, before macOS is asked. You are asked once per account and the answer is remembered; deny it and everything else keeps working.
+Slot requests the camera and microphone only for video calls, and grants them only to Google Meet and Microsoft Teams. Any other page in any account is refused, by Slot, before macOS is asked. You are asked once per account and the answer is remembered. Deny it, and everything else keeps working.
 
 Before it quits with a Google Meet window open after its meeting, Slot asks the system's web engine whether that window is playing sound or video, so that quitting never ends a call by surprise. It reads nothing from the page, and nothing from that check is kept or sent anywhere.
 

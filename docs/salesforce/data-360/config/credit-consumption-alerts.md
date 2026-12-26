@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-14  
+Last updated: 2026-12-22  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data 360 Credit Consumption
@@ -20,7 +20,7 @@ The monitoring is on you.
 Digital Wallet, the app that tracks every consumption-based product in your org (Data 360, Agentforce and more), gives you three ways to watch it:
 
 - The Consumption Cards homepage, with consumed and remaining credits per card
-- The Consumption Insights page, with usage per day and resource
+- The Consumption Insights page, with usage per day and usage type
 - The Consumption Threshold Alerts flow
 
 The first two help only when someone remembers to look at them. The third one sends you alerts on its own - the strongest tool for the job.
@@ -445,7 +445,7 @@ That is at least {!DaysAhead} days ahead of plan.
 In credits: {!Consumed} consumed, {!PlannedCredits} planned, {!Entitlement} in total
 
 What to do next:
-1. Open Digital Wallet, go to the Consumption Insights page of this card and look for the usage types and resources that grew.
+1. Open Digital Wallet, go to the Consumption Insights page of this card and look for the usage types that grew. View Consumption Insights by Tags on the home page shows the resources behind them.
 2. Check whether that growth was planned, for example a backfill or a new data stream.
 3. If it wasn't, pause or reschedule the resource behind it. If it was, update the remaining burn plan records with finance.
 
@@ -509,7 +509,7 @@ The [lower thresholds](https://mateuszdabrowski.pl/docs/salesforce/data-360/conf
 
 Catching it on the first day needs a stored history of daily consumption and a baseline to compare with. I don't find that worth building for most orgs.
 
-When the alert fires, finding what grew is up to you. The email's next steps send you to the Consumption Insights page of the card (it breaks consumption down by day, usage type and resource). Standard consumption tags already tell you which data stream, segment or insight burned the credits.
+When the alert fires, finding what grew is up to you. The email's next steps send you to the Consumption Insights page of the card (it breaks consumption down by day and usage type). For the resources, open View Consumption Insights by Tags, where standard consumption tags tell you which data stream, segment or insight burned the credits.
 
 > **Note: You Should Know**
 >

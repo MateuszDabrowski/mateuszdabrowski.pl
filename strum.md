@@ -101,7 +101,7 @@ Does the tab you wrote sound like the song? Press play and listen. The ukulele w
 - Plays the whole song or a single section
 - Scrolls the tab to the bar that is playing - read along with both hands on the instrument
 - Switches to a lighter built-in synth with one setting, kept per device (your iPhone and iPad can differ)
-- Lets you pick the metronome's click too: a recorded mechanical one or a clean digital one
+- Lets you pick the metronome's click too (a recorded mechanical one or a clean digital one)
 
 ![Greensleeves playing on an iPad: the playhead on bar 3, beat 3, under G, the beat counter lit on 3 and the play button showing its stop square, over the chord boxes and bars 1 to 4 with staff, tab, strum arrows and lyrics](https://mateuszdabrowski.pl/img/apple/strum/page/playback.webp)
 
@@ -178,7 +178,7 @@ Lets you write grace notes, swing, accents, staccato and 1st and 2nd endings, an
 - Swing a whole song or one section, from the Feel button beside the strum pattern.
 - A bracket marks 1st and 2nd endings above the bars, and playback skips each ending on the pass it does not play.
 - On an unfolded iPhone Duo, the library sits beside the song, as on iPad.
-- Choose which rows show in one song, such as the lyrics where the words matter.
+- Choose which rows show in one song, like the lyrics where the words matter.
 
 ### Strum 1.11, released 11 November 2026
 
@@ -194,7 +194,7 @@ Lets you enter a song beat by beat, open .strum files from anywhere, sort your l
 
 - Next saves the beat and opens the next one, and on the song's last beat a + adds a measure.
 - A song sent by Mail, Messages or AirDrop, or saved in Files, opens in Strum.
-- Sort each folder by title, artist or last edit, or drag songs into your own order, such as a gig's setlist.
+- Sort each folder by title, artist or last edit, or drag songs into your own order, like a gig's setlist.
 
 ### Strum 1.9, released 4 October 2026
 
@@ -279,7 +279,11 @@ Strum is out on the App Store, for writing ukulele and guitar tabs on iPad, iPho
 - Name the sections of a song, repeat them and pick strum patterns from a library.
 - Tune up with the built-in tuner, play the song back with a metronome, and sync it to your other devices through iCloud.
 
-## Frequently asked questions
+## Support
+
+Need help, found a bug, or want to suggest a feature? Email **strum_support \[at] mateuszdabrowski.pl**. Include your device model and OS version. It makes most issues quicker to diagnose. I read every email.
+
+### Frequently asked questions
 
 **Does Strum work for both ukulele and guitar?**
 
@@ -299,7 +303,7 @@ On your device, and synced to your private iCloud account. Nothing is stored on 
 
 **A song I made on iPad isn't showing up on iPhone.**
 
-Both devices need to be signed in to the same iCloud account, with iCloud Drive on. Open Strum's **Settings → About** tab. If it says "iCloud sync is off", iCloud isn't reachable: sign in to iCloud in the system Settings app and reopen Strum. Sync usually catches up within 30 seconds.
+Both devices need to be signed in to the same iCloud account, with iCloud Drive on. Open Strum's **Settings → About** tab. If it says "iCloud sync is off", iCloud isn't reachable. Sign in to iCloud in the system Settings app and reopen Strum. Sync usually catches up within 30 seconds.
 
 **A song is missing its grace notes, swing or endings on one of my devices.**
 
@@ -315,7 +319,7 @@ A song's tuner listens for the tuning the song was made with, which can't be cha
 
 **Can I print or share a song as PDF?**
 
-Yes. In a song, open the song menu (**⋯** at the top on iPad and Mac, **More → Song** on iPhone) and choose **Share**. In the library, long-press a song for the same **Share** menu. Then pick **Share as PDF**, **Share as PNG**, **Print**, or **Share as Strum file** (for sending to other Strum users). A PDF or PNG matches what you see on screen: toggle off the staff or lyrics in the app and they are gone from the export too. To export your whole library, use **Export all as PDFs** or **Export all as Strum files** in **Settings → General**, under Library.
+Yes. In a song, open the song menu (**⋯** at the top on iPad and Mac, **More → Song** on iPhone) and choose **Share**. In the library, long-press a song for the same **Share** menu. Then pick **Share as PDF**, **Share as PNG**, **Print**, or **Share as Strum file** (for sending to other Strum users). A PDF or PNG matches what you see on screen. Toggle off the staff or lyrics in the app, and they are gone from the export too. To export your whole library, use **Export all as PDFs** or **Export all as Strum files** in **Settings → General**, under Library.
 
 **Can I get a song in without typing it out?**
 
@@ -324,16 +328,6 @@ Three ways. Any `.strum` file someone sends you opens in Strum straight from Mai
 **Does Strum support \[feature X]?**
 
 Everything Strum does today is listed above. If the feature you need isn't there, write in. I read every email, and feature requests inform what ships next.
-
-## Get Strum
-
-[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6764788253)
-
-One purchase. No subscription, ever.
-
-## Support
-
-Need help, found a bug, or want to suggest a feature? Email **strum_support \[at] mateuszdabrowski.pl**. Include your device model and OS version. It makes most issues quicker to diagnose. I read every email.
 
 > **Note: Reporting a bug**
 >
@@ -344,17 +338,25 @@ Need help, found a bug, or want to suggest a feature? Email **strum_support \[at
 > - The Strum build number (visible in **Settings → About**).
 > - Your device and OS version.
 > - A screenshot, if relevant.
-> - For song-specific bugs: the song's `.strum` file (in the song menu, **Share → Share as Strum file**; on iPhone, the song menu is **More → Song**).
+> - For song-specific bugs: the song's `.strum` file (**Share → Share as Strum file** in the song menu, which is **More → Song** on iPhone).
+
+## Get Strum
+
+[![Download on the App Store](https://mateuszdabrowski.pl/img/apple/appstore.svg)](https://apps.apple.com/app/id6764788253)
+
+One purchase. No subscription, ever.
 
 ## Privacy Policy
 
-Last updated: 18 November 2026
+Last updated: 25 December 2026
 
 Strum is built by Mateusz Dąbrowski. This policy explains what the Strum app does with your data. It is short because Strum sends nothing to me.
 
 ### Nothing reaches me
 
 I operate no servers for Strum. There is no account to create, no sign-in, and no way for your data to reach me. Strum contains **no analytics, no telemetry, no crash reporting, no advertising identifiers and no third-party SDKs of any kind**, because it is built entirely against Apple's own frameworks. Its only network traffic is Apple's iCloud sync, described below. Beyond that, a song leaves your device only when you share it yourself as a Strum file, a PDF or a PNG.
+
+If you turned on Share With App Developers in your device's settings, Apple may send me anonymous crash reports. They come from Apple, not from Strum.
 
 ### Data Strum stores
 
@@ -393,7 +395,7 @@ Strum's sync uses your iCloud account. Apple's privacy policy governs how iCloud
 
 Songs you delete in Strum go to **Deleted** for 7 days, then are permanently removed from your iCloud private database. You can also empty Deleted yourself from the library.
 
-To remove all Strum data from iCloud at once: delete the app from each of your devices, then go to **Settings → \[Your Name] → iCloud → Manage Account Storage → Strum** on iOS, or **System Settings → Apple Account → iCloud → Manage → Strum** on macOS, and tap **Delete Data**.
+To remove all Strum data from iCloud at once, delete the app from each of your devices, then go to **Settings → \[Your Name] → iCloud → Manage Account Storage → Strum** on iOS, or **System Settings → Apple Account → iCloud → Manage → Strum** on macOS, and tap **Delete Data**.
 
 ### Children's privacy
 
