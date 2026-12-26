@@ -31,6 +31,12 @@ import styles from './styles.module.css';
 
 export const appId = (app) => app.title.toLowerCase().replace(/\s+/g, '-');
 
+{/* The apps in the order the page shows them. The image side alternates by this order, not by
+    the order in apps.js: there Soar stands between Strum and Sonor, so both Music rows had the
+    image on the left (the author, 27 December 2026). */}
+export const categories = ['Productivity', 'Music', 'Health & Fitness'];
+export const shownApps = categories.flatMap((category) => apps.filter((app) => app.category === category));
+
 {/* Two rows: the free Salesforce tools, then the App Store apps. */}
 export const AppLink = ({ app }) => (
     <a className="apps-hero__app" href={`#${appId(app)}`}>
@@ -95,12 +101,12 @@ export const AppLinks = () => (
     side alternating down the page. The App Store apps show their homepage card
     image (cardImageUrl): their screens on the site blue, which also sets them
     apart from the free web tools, whose rows keep their own screenshots. */}
-{['Productivity', 'Music', 'Health & Fitness'].map((category) => (
+{categories.map((category) => (
     <section key={category}>
         <h2 className={styles.sectionHeading}>{category}</h2>
         <div className="row">
             {apps.filter((app) => app.category === category).map((app) => (
-                <AppRow key={app.title} {...app} imageUrl={app.cardImageUrl ?? app.imageUrl} id={appId(app)} subtitle={app.pitch} highlights={app.features} fit="contain" showTags={false} reverse={apps.indexOf(app) % 2 === 1} />
+                <AppRow key={app.title} {...app} imageUrl={app.cardImageUrl ?? app.imageUrl} id={appId(app)} subtitle={app.pitch} highlights={app.features} fit="contain" showTags={false} reverse={shownApps.indexOf(app) % 2 === 1} />
             ))}
         </div>
     </section>
