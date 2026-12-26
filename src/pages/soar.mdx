@@ -32,12 +32,11 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentRele
 
 {/* The release these screenshots belong to, appended to every screenshot URL below. Docusaurus
     copies `static/` verbatim, so each release ships new bytes under a URL that has not changed,
-    and CDNs go on serving the old picture. Bump this with the app's version. The row pictures
-    are the Soar project's site set of 5 December 2026 (Resources/AppStore/site/ there, made by
-    `web.py --page`, with a pictures.md that gave the alt texts), captured on 1.0.1 in the dark
-    and the light appearance: static/img/apple/soar/page/. The first picture and the watch
-    screens are the 1.0 set's. */}
-export const ASSETS = '1.0.1';
+    and CDNs go on serving the old picture. Bump this with the app's version. The pictures were
+    replaced on 26 December 2026 with 1.1's (build 164), demo data only, in the dark and the light
+    appearance: from the Soar project's store captures (Resources/AppStore/raw there) and a few
+    taken for this page in the appearance the store set lacks. */}
+export const ASSETS = '1.1';
 
 export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
 export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
@@ -80,7 +79,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
     drew a rectangle around the transparent ground.
     It is not themed: the first screen is a dark band in both themes. Neither screen is in a
     row. The blue card (Soar-HomeCard.webp) stays on the homepage and the Apps page. */}
-<Hero bare src="/img/apple/soar/page/hero.webp" alt="Soar on iPhone and Apple Watch: Today with the push-up re-test, pull-ups, dips and lunges to do, plank on its last set and squats done, beside the watch on that last plank set at 127 seconds in green, with a minimum of 36 seconds and Expert at 131">
+<Hero bare src="/img/apple/soar/page/hero.webp" alt="Soar on iPhone and Apple Watch: Today with the push-up re-test, pull-ups, dips, lunges and plank to do and squats done, beside the watch on a plank set at 39 seconds in green, past its target of 37">
 
 <img className={app.heroIcon} src="/img/apple/soar/Soar_light.webp" alt="Soar app icon" width={72} height={72} style={{borderRadius: '22.37%'}} />
 
@@ -208,7 +207,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
     balance bar, out of sight. The schedule suggestion is the FAQ's (up to four exercises: the
     3-Day Push, five or six: Daily Micro-Workouts). The equipment and the balance bar are in the
     picture and its pictures.md line. */}
-<Feature themed {...PHONE} src="/img/apple/soar/page/pick.webp" alt="Soar's setup, choosing exercises: Push-ups and Pull-ups picked and Dips not, each tile with the equipment it needs and an easier start, and a balance bar that reads Upper 2, Lower and Core 2, Perfect">
+<Feature themed {...PHONE} src="/img/apple/soar/page/pick.webp" alt="Soar's setup, choosing from all six exercises on one screen: Push-ups, Pull-ups, Squats and Plank picked, each tile with the equipment it needs, an easier start for the upper body ones, and a balance bar that reads Upper body 2, Legs and core 2, Great balance">
 
 ### Every workout planned for you, from the exercises you pick {#plan}
 
@@ -229,7 +228,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
     top level (Tier.apex), whose sessions have no AMRAP set, and an AMRAP moves a level only when
     every working set hit its target (functions/conventions-and-scope.md). The row said both until
     22 December 2026. The author found that too detailed for this page, hence "can". */}
-<Feature reverse themed {...PHONE} src="/img/apple/soar/page/workout.webp" alt="A Dips workout in Soar at Advanced - sets 1 and 2 logged at 7 and 6 reps, the rest timer at 71 of 90 seconds, and three sets to go, the last an AMRAP where 19 reps moves Dips up to Expert">
+<Feature reverse themed {...PHONE} src="/img/apple/soar/page/workout.webp" alt="A Dips workout in Soar at Advanced - sets 1 and 2 logged at 7 and 6 reps, the rest timer counting down, set 3 up next with a target of 6 reps, and a last AMRAP set where 19 reps moves Dips up to Expert">
 
 ### Sets, reps and a rest timer, so you just follow the numbers {#workout}
 
@@ -263,7 +262,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 {/* Row 4: The pause and missed days. What happens after a break depends on the days since
     the last workout (SkippedDayHandler, Documentation/functions/progression-engine.md). The day
     counts are left out here and in the FAQ as too detailed (author, 22 December 2026). */}
-<Feature reverse themed {...PHONE} src="/img/apple/soar/page/pause.webp" alt="Soar's Today screen with the Pause today sheet open over it, a switch for each of five exercises and a Pause 5 exercises button">
+<Feature reverse themed {...PHONE} src="/img/apple/soar/page/pause.webp" alt="Soar's Today screen with the Pause today sheet open over it, five exercises ticked and a Pause 5 exercises button">
 
 ### Injured or sick? Pause, and the plan waits for you {#pause}
 
@@ -279,7 +278,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 
 {/* Row 5: Levels, the chart and the calendar. Two screens side by side: the ladder (with the
     chart under it) and the calendar, which look nothing alike at row size. */}
-<Feature themed {...PHONE_PAIR} src="/img/apple/soar/page/detail.webp" alt="The push-up ladder in Soar - Advanced current since 5 December, Expert next from 37 reps, and the levels below it ticked with the dates they were reached" src2="/img/apple/soar/page/calendar.webp" alt2="Soar's calendar for November 2026 - training days marked with dots, rest days with a moon, a longest streak of 13 days and 13 of 13 exercise days">
+<Feature themed {...PHONE_PAIR} src="/img/apple/soar/page/detail.webp" alt="The push-up ladder in Soar - Advanced current since 26 December, Expert next from 37 reps, and the levels below it ticked with the dates they were reached" src2="/img/apple/soar/page/calendar.webp" alt2="Soar's calendar for November 2026 - training days marked with dots, rest days with a moon, a longest streak of 13 days and 13 of 13 exercise days">
 
 ### Levels, medals and charts that show how far you have come {#progress}
 
@@ -301,7 +300,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
     He is fine with the two clocks and the two exercises. The Soar project's rest between
     exercises (watch-rest.webp) and the green screen at the band (watch-amrap-band.webp) are not
     used. */}
-<Feature reverse {...WATCH} src="/img/apple/soar/page/watch-set-rest.webp" alt="Soar on Apple Watch - Lunges at Intermediate, set 1 logged at 17 reps with Hit target, the rest timer at 60 seconds and Log Set 2 with a target of 17 reps" src2="/img/apple/soar/page/watch-amrap.webp" alt2="Soar on Apple Watch - the last Dips set, the AMRAP, at 14 reps on its way up, with a minimum of 6 and Expert at 19 reps">
+<Feature reverse {...WATCH} src="/img/apple/soar/page/watch-set-rest.webp" alt="Soar on Apple Watch - the rest between two sets of lunges as a large ring at 65 seconds, with the next set and its 17 reps under it and a Skip rest button" src2="/img/apple/soar/page/watch-amrap.webp" alt2="Soar on Apple Watch - the last Dips set, the AMRAP, at 14 reps on its way up, with a minimum of 6 and Expert at 19 reps">
 
 ### Bodyweight workouts on Apple Watch, with a rep counter and rest timer {#watch}
 
