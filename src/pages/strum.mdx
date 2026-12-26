@@ -17,11 +17,11 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentRele
 
 {/* The app-page layout of the Shelf and Soar pages (src/components/AppPage.jsx), taken over on
     5 December 2026: the picture and the App Store button on the first screen, three points, who
-    it is for, feature rows with the picture beside a short text, the FAQ, Support and the privacy
+    it is for, feature rows with the picture beside a short text, Support, the FAQ and the privacy
     policy. The page as it was before is commit 5eb505fea's.
     The App Store listing links to #support and #privacy-policy: keep both anchors. The app itself
-    links to neither (v1.12.0, and the 1.13 TestFlight build), so the FAQ stands above Support, as
-    on the Shelf page. The Support text, the FAQ, the bug note, the privacy policy and the Claude
+    links to neither in v1.12.0. Its "Help & FAQ" from 1.13 on opens #support, so the FAQ stands
+    under Support. The Support text, the FAQ, the bug note, the privacy policy and the Claude
     plugin section (#claude-plugin, 4 December 2026) are the earlier page's own words, moved by a
     script and compared.
     Every product fact is Strum 1.12.0's, the App Store version: the earlier page, the App Store
@@ -147,8 +147,8 @@ export const DUO = { radius: '5.9% / 8.4%' };
   <a href="#capo">Capo and tunings</a>
   <a href="#claude-plugin">Claude plugin</a>
   <a href="#releases">Recent releases</a>
-  <a href="#faq">FAQ</a>
   <a href="#support">Support</a>
+  <a href="#faq">FAQ</a>
   <a href="#privacy-policy">Privacy policy</a>
 </nav>
 
@@ -425,14 +425,22 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 </div>
 
+{/* The App Store listing links here: keep the #support anchor. The text is unchanged. The FAQ stands
+    under Support since 26 December 2026, as on the Soar page: the app's "Help & FAQ" opens
+    #support. */}
 <div className={app.sectionTitle}>
 
-## Frequently asked questions {#faq}
+## Support {#support}
 
 </div>
 
-{/* The questions and answers are the earlier page's, where they stood under Support. */}
 <div className={app.narrow}>
+
+<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="strum_support" />**. Include your device model and OS version. It makes most issues quicker to diagnose. I read every email.</p>
+
+{/* The questions and answers are the earlier page's, where they stood under Support. */}
+
+### Frequently asked questions {#faq}
 
 <details className={styles.faqDetails}>
   <summary>Does Strum work for both ukulele and guitar?</summary>
@@ -511,6 +519,16 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 </details>
 
+:::note Reporting a bug
+**Useful details to include:**
+* A short description of what happened.
+* What you expected to happen.
+* The Strum build number (visible in **Settings → About**).
+* Your device and OS version.
+* A screenshot, if relevant.
+* For song-specific bugs: the song's `.strum` file (in the song menu, **Share → Share as Strum file**; on iPhone, the song menu is **More → Song**).
+:::
+
 </div>
 
 {/* The closing band: the App Store button again, above Support, as on the Slot page. Support and
@@ -526,29 +544,6 @@ export const DUO = { radius: '5.9% / 8.4%' };
 </p>
 
 <p>One purchase. No subscription, ever.</p>
-
-</div>
-
-{/* The App Store listing links here: keep the #support anchor. The text is unchanged. */}
-<div className={app.sectionTitle}>
-
-## Support {#support}
-
-</div>
-
-<div className={app.narrow}>
-
-<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="strum_support" />**. Include your device model and OS version. It makes most issues quicker to diagnose. I read every email.</p>
-
-:::note Reporting a bug
-**Useful details to include:**
-* A short description of what happened.
-* What you expected to happen.
-* The Strum build number (visible in **Settings → About**).
-* Your device and OS version.
-* A screenshot, if relevant.
-* For song-specific bugs: the song's `.strum` file (in the song menu, **Share → Share as Strum file**; on iPhone, the song menu is **More → Song**).
-:::
 
 </div>
 

@@ -17,7 +17,7 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentRele
 
 {/* The app-page layout of the Diagramforce, SQL Studio and Slot pages (src/components/AppPage.jsx),
     taken over on 5 December 2026: the picture and the App Store button on the first screen, three
-    points, who it is for, feature rows with the picture beside a short text, the FAQ, Support and
+    points, who it is for, feature rows with the picture beside a short text, Support, the FAQ and
     the privacy policy. The page as it was before is commit 7e8048594's.
     The App Store listing links to #support and #privacy-policy: keep both anchors. The Support
     text, the FAQ and the privacy policy are the earlier page's own words, moved by a script and
@@ -132,8 +132,8 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
   <a href="#watch">Apple Watch</a>
   <a href="#iphone-ipad">iPhone, iPad and iPhone Duo</a>
   <a href="#releases">Recent releases</a>
-  <a href="#faq">FAQ</a>
   <a href="#support">Support</a>
+  <a href="#faq">FAQ</a>
   <a href="#privacy-policy">Privacy policy</a>
 </nav>
 
@@ -399,15 +399,23 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 </div>
 
+{/* The App Store listing links here: keep the #support anchor. The text is unchanged. The FAQ stands
+    under Support since 26 December 2026, as on the Soar page: the app's "Help & FAQ" opens
+    #support. */}
 <div className={app.sectionTitle}>
 
-## Frequently asked questions {#faq}
+## Support {#support}
 
 </div>
 
+<div className={app.narrow}>
+
+<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="shelf_support" />**. Include your device model and OS version - it makes most issues quicker to diagnose. I read every email.</p>
+
 {/* The questions and answers are the earlier page's, where they stood under Support. The
     missing-folder, clipboard, location and security answers were corrected on 22 December 2026. */}
-<div className={app.narrow}>
+
+### Frequently asked questions {#faq}
 
 <details className={styles.faqDetails}>
   <summary>What can I keep in Shelf?</summary>
@@ -479,6 +487,15 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 
 </details>
 
+:::note Reporting a bug
+**Useful details to include:**
+* A short description of what happened.
+* What you expected to happen.
+* The Shelf build number (visible in **Settings › About**).
+* Your device and its OS version.
+* A screenshot, if relevant - with anything private cropped out.
+:::
+
 </div>
 
 {/* The closing band: the App Store button again, above Support, as on the Slot page. Support and
@@ -494,28 +511,6 @@ export const PHONE = { maxWidth: 300, radius: '14% / 6.5%' };
 </p>
 
 <p>One purchase. No subscription, ever.</p>
-
-</div>
-
-{/* The App Store listing links here: keep the #support anchor. The text is unchanged. */}
-<div className={app.sectionTitle}>
-
-## Support {#support}
-
-</div>
-
-<div className={app.narrow}>
-
-<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="shelf_support" />**. Include your device model and OS version - it makes most issues quicker to diagnose. I read every email.</p>
-
-:::note Reporting a bug
-**Useful details to include:**
-* A short description of what happened.
-* What you expected to happen.
-* The Shelf build number (visible in **Settings › About**).
-* Your device and its OS version.
-* A screenshot, if relevant - with anything private cropped out.
-:::
 
 </div>
 

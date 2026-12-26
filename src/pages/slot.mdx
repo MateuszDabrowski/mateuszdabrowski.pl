@@ -18,8 +18,8 @@ import { AppHero, FeatureRow, CardPicture, DeviceIcons, FoldedPolicy, LiveVersio
 
 {/* The app-page layout of the Diagramforce and SQL Studio pages (src/components/AppPage.jsx),
     taken over on 30 November 2026: the picture and the App Store button on the first screen,
-    three points, who it is for, feature rows with the picture beside a short text, the FAQ,
-    Support and the privacy policy. The page as it was before is at
+    three points, who it is for, feature rows with the picture beside a short text, Support,
+    the FAQ and the privacy policy. The page as it was before is at
     .claude/reviews/slot.mdx.before-app-page-2026-11-30.
     The App Store listing links to #support and #privacy-policy: keep both anchors.
     The feature texts are the earlier page's own, cut into a lead and bullets.
@@ -131,8 +131,8 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
   <a href="#notes">Notes and favourite files</a>
   <a href="#comparison">How it compares</a>
   <a href="#releases">Recent releases</a>
-  <a href="#faq">FAQ</a>
   <a href="#support">Support</a>
+  <a href="#faq">FAQ</a>
   <a href="#privacy-policy">Privacy policy</a>
 </nav>
 
@@ -501,13 +501,20 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </div>
 
+{/* The App Store listing links here: keep the #support anchor. The FAQ stands
+    under Support since 26 December 2026, as on the Soar page: the app's "Help & FAQ" opens
+    #support. */}
 <div className={app.sectionTitle}>
 
-## Frequently asked questions {#faq}
+## Support {#support}
 
 </div>
 
 <div className={app.narrow}>
+
+<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="slot_feedback" />**. I read every email.</p>
+
+### Frequently asked questions {#faq}
 
 <details className={styles.faqDetails}>
   <summary>Can I use Gmail and Outlook as a desktop app on a Mac?</summary>
@@ -604,6 +611,16 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 
 </details>
 
+:::note Reporting a bug
+**Useful details to include:**
+* A short description of what happened.
+* What you expected to happen.
+* The Slot build number (visible in **Settings → About**).
+* Your macOS version.
+* Which provider the account is with, and whether it is personal or work.
+* A screenshot, if relevant - with anything private cropped out.
+:::
+
 </div>
 
 {/* The closing band: the App Store button again. It sits above Support since 3 December 2026.
@@ -620,29 +637,6 @@ export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
 </p>
 
 <p>One purchase. No subscription, ever.</p>
-
-</div>
-
-{/* The App Store listing links here: keep the #support anchor. */}
-<div className={app.sectionTitle}>
-
-## Support {#support}
-
-</div>
-
-<div className={app.narrow}>
-
-<p>Need help, found a bug, or want to suggest a feature? Email **<Email user="slot_feedback" />**. I read every email.</p>
-
-:::note Reporting a bug
-**Useful details to include:**
-* A short description of what happened.
-* What you expected to happen.
-* The Slot build number (visible in **Settings → About**).
-* Your macOS version.
-* Which provider the account is with, and whether it is personal or work.
-* A screenshot, if relevant - with anything private cropped out.
-:::
 
 </div>
 
