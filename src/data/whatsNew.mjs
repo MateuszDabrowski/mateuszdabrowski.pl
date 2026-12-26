@@ -152,7 +152,7 @@ export const whatsNew = [
             'Swing a whole song or one section, from the Feel button beside the strum pattern.',
             'A bracket marks 1st and 2nd endings above the bars, and playback skips each ending on the pass it does not play.',
             'On an unfolded iPhone Duo, the library sits beside the song, as on iPad.',
-            'Choose which rows show in one song, such as the lyrics where the words matter.',
+            'Choose which rows show in one song, like the lyrics where the words matter.',
         ],
     },
     {
@@ -240,7 +240,7 @@ export const whatsNew = [
         notes: [
             'Next saves the beat and opens the next one, and on the song\'s last beat a + adds a measure.',
             'A song sent by Mail, Messages or AirDrop, or saved in Files, opens in Strum.',
-            'Sort each folder by title, artist or last edit, or drag songs into your own order, such as a gig\'s setlist.',
+            'Sort each folder by title, artist or last edit, or drag songs into your own order, like a gig\'s setlist.',
         ],
     },
     { date: '2026-10-21', doc: '/docs/salesforce/marketing-cloud-engagement/sql/sql-errors/' },
