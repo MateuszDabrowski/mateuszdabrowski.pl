@@ -30,10 +30,6 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentRele
     Documentation/functions/claims-and-copy.md: it leads with ease, never promises a short
     workout and makes no health claims. */}
 
-{/* WHEN SOAR 1.1 IS IN THE APP STORE: the FAQ answer "Can I change my exercises or schedule later?"
-    names the sliders button at the top of Today. In 1.1 that's the gear at the top right, with the
-    trainings in Settings. The pictures show 1.1 already. */}
-
 {/* The release these screenshots belong to, appended to every screenshot URL below. Docusaurus
     copies `static/` verbatim, so each release ships new bytes under a URL that has not changed,
     and CDNs go on serving the old picture. Bump this with the app's version. The pictures were
@@ -107,7 +103,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 <p className={app.heroNote}>One purchase. No subscription, ever.</p>
 
 {/* The sentence inside is not shown. Screen readers and the Markdown copy read it. */}
-<DeviceIcons devices={['iPhone', 'Apple Watch']} note="OS 26+">For iPhone and Apple Watch, on iOS and watchOS 26 or later.</DeviceIcons>
+<DeviceIcons devices={['iPhone', 'iPhone Duo', 'Apple Watch']} note="OS 26+">For iPhone, iPhone Duo and Apple Watch, on iOS and watchOS 26 or later.</DeviceIcons>
 
 <LiveVersion app="Soar" />
 
@@ -324,6 +320,18 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 
 </Feature>
 
+{/* Row 7: iPhone Duo, unfolded and folded on its side in one picture, from the Soar project's store
+    captures (raw/duo/2-workout and 3-rest-side or 3-set-side). The heading is Shelf's, the words are
+    the App Store description's of 1.1. "On its side", never "tent": nobody has seen Soar in a tent
+    on a real Duo yet (the Soar project's ui/iphone-duo-stand-view.md). */}
+<Feature themed bare src="/img/apple/soar/page/duo.webp" alt="Soar on iPhone Duo - unfolded, with a Dips workout beside today's list, and folded on its side, with the workout in large numbers">
+
+### Made for iPhone Duo {#iphone-duo}
+
+<p>Unfold it, and your workout opens beside today's list. Fold it and turn it on its side, and your sets, your rest and the plank timer are big enough to read from the floor.</p>
+
+</Feature>
+
 {/* Privacy and Apple Health, as two panels. Both texts are the earlier page's own, plus the last
     sentence of the first, which links the policy as the Shelf page does. */}
 <div className={app.pair} style={{marginTop: '3rem'}}>
@@ -422,7 +430,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 <details className={styles.faqDetails}>
   <summary>Can I change my exercises or schedule later?</summary>
 
-  Yes. The sliders button at the top of Today adds or pauses exercises, and Settings has the schedule and the day your week starts.
+  Yes. Tap the gear at the top right. Under Training, you choose your exercises, your schedule and the day your week starts.
 
 </details>
 
@@ -451,7 +459,7 @@ export const WATCH = { maxWidth: 208, radius: '28px' };
 **Useful details to include:**
 * A short description of what happened.
 * What you expected to happen.
-* The Soar version and build number (visible at the top of **Settings**).
+* The Soar version and build number (in **Settings**, under About).
 * Your iPhone and Apple Watch models and their OS versions.
 * A screenshot, if relevant.
 :::

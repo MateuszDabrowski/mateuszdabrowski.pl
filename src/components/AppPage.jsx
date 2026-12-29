@@ -107,15 +107,16 @@ export function AppHero({ src, alt, version, themed = false, bare = false, child
  *     a phone or watch capture, which at the column's full width would be over a screen tall.
  * @param {string} [radius] - The picture's corner in place of the cards' 8px, for a capture
  *     that is a device's whole screen ('14% / 6.5%' for an iPhone, as the earlier app pages had it).
+ * @param {boolean} [bare] - No corner and no shadow, for a picture on a transparent ground, as the hero's.
  * @param {string} [src2] - A second picture, set beside the first: two watch screens that tell
  *     one story (the Shelf page). maxWidth and radius then apply to each of the two.
  * @param {string} [alt2] - What the second picture shows.
  * @param {React.ReactNode} children - Heading, text, bullets.
  * @return {JSX.Element} The row.
  */
-export function FeatureRow({ src, alt, version, themed = false, reverse = false, diagram, width, height, caption, link, maxWidth, radius, src2, alt2, children }) {
+export function FeatureRow({ src, alt, version, themed = false, bare = false, reverse = false, diagram, width, height, caption, link, maxWidth, radius, src2, alt2, children }) {
     const hasMedia = Boolean(diagram || src);
-    const imgStyle = radius ? { ...PICTURE, borderRadius: radius } : PICTURE;
+    const imgStyle = bare ? BARE_PICTURE : radius ? { ...PICTURE, borderRadius: radius } : PICTURE;
     return (
         <section className={clsx(styles.feature, reverse && styles.featureReverse, !hasMedia && styles.featureTextOnly)}>
             <div className={styles.featureText}>{children}</div>

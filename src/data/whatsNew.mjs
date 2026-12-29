@@ -69,6 +69,22 @@
  */
 export const whatsNew = [
     {
+        date: '2026-12-29',
+        kind: 'App',
+        app: 'Soar',
+        version: '1.1',
+        summary: 'Soar now makes full use of iPhone Duo, folded, unfolded and turned on its side. On every iPhone, your workout is easier to follow, and one button logs the set.',
+        notes: [
+            'Unfold your iPhone Duo to see your workout beside today\'s list.',
+            'Fold it and turn it on its side to read the numbers from the floor.',
+            'Open a finished test to see your level and your next medal.',
+            'Got a number wrong? Tap the day in the Calendar and fix it.',
+            'Export everything you\'ve logged from Settings.',
+            'Read your rest timer at a glance on Apple Watch.',
+            'Apple Health shows how long you actually trained.',
+        ],
+    },
+    {
         date: '2026-12-24',
         kind: 'App',
         app: 'Shelf',
