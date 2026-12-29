@@ -13,7 +13,7 @@ import clsx from 'clsx';
 import { Email } from '/src/components/Email.jsx';
 import styles from './styles.module.css';
 import { AppJsonLd } from '/src/components/StructuredData.jsx';
-import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, appPage as app } from '/src/components/AppPage.jsx';
+import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentReleases, appPage as app } from '/src/components/AppPage.jsx';
 
 {/* The app-page layout of the Strum, Shelf and Soar pages (src/components/AppPage.jsx), drafted
     on 21 December 2026 before Sonor 1.0 is on the App Store: the picture and a Coming soon label
@@ -34,20 +34,7 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, appPage as app } from '
     The App Store listing and the app (Settings > About, from build 148) link to #support and
     #privacy-policy: keep both anchors.
 
-    ON LAUNCH DAY:
-    1. appStoreUrl and price: '3.99' for Sonor in src/data/apps.js. The price goes into the
-       structured data only: no app page shows its figure.
-    2. Sonor 1.0 in src/data/whatsNew.mjs, then <LiveVersion app="Sonor" /> under DeviceIcons,
-       and the Recent releases section (## Recent releases {#releases} with
-       <RecentReleases app="Sonor" />) before the FAQ, with both imports, as on the Soar page.
-       Both components fail the build while Sonor has no release there.
-    3. The App Store badge in place of each Coming soon label (first screen and closing band),
-       and the Smart App Banner meta in Head.
-    4. The privacy policy's date.
-    5. A "Created Sonor" entry in the About Me timeline (src/data/aboutMeEvents.js), like
-       Soar's and Strum's there, once Sonor is in the App Store (the author, 25 December 2026).
-    6. In App Store Connect, publish the App Accessibility draft (Larger Text and Dark Interface).
-       It can't be published before the release.
+    Launched on 29 December 2026, with the App Store badge, the release and the price for search engines.
     Settled by the author on 21 December 2026: paid once, up front, as Strum, with no in-app
     purchase at launch; category Music (Utilities second), as Strum; age rating 4+, as Strum; no
     subscription, for good; no data collected. The launch price is confirmed: USD 3.99, as
@@ -91,7 +78,8 @@ export const DUO = { radius: '5.9% / 8.4%' };
   <link rel="canonical" href="https://mateuszdabrowski.pl/sonor/" />
   {/* The copy plugins/llms-txt writes for AI assistants. */}
   <link rel="alternate" type="text/markdown" href="/sonor.md" />
-  {/* No Smart App Banner (apple-itunes-app) before launch: it needs the App Store app id. */}
+  {/* Smart App Banner: Safari on iPhone and iPad offers the app above the page. */}
+  <meta name="apple-itunes-app" content="app-id=6843164456" />
   <meta property="og:url" content="https://mateuszdabrowski.pl/sonor/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Sonor - Recorder Breath Trainer" />
@@ -100,7 +88,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
   <meta name="twitter:image" content="https://mateuszdabrowski.pl/img/og/og-image-sonor.png" />
 </Head>
 
-{/* schema.org SoftwareApplication, from src/data/apps.js. No price and no version before launch. */}
+{/* schema.org SoftwareApplication, from src/data/apps.js. */}
 <AppJsonLd title="Sonor" />
 
 <div className="container">
@@ -123,9 +111,10 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 <p className={app.heroLead}>On a recorder, a whistle or a double flute, your fingers choose the note and your breath keeps it in tune. Sonor draws the pitch while you hold a note, measures how steady it stayed and keeps the result, for every instrument you play.</p>
 
-{/* Before launch: the label stands where the App Store badge goes. */}
 <p className={app.heroActions}>
-  <span className={app.comingSoon}>Coming soon to the App Store</span>
+  <a href="https://apps.apple.com/app/id6843164456" aria-label="Download Sonor on the App Store" style={{display: 'inline-block', lineHeight: 0}}>
+    <img src="/img/apple/appstore.svg" alt="Download on the App Store" height={48} style={{height: 48, width: 'auto'}} />
+  </a>
 </p>
 
 {/* The line of the other store apps' pages. Sonor is paid once, up front, with no in-app
@@ -136,6 +125,8 @@ export const DUO = { radius: '5.9% / 8.4%' };
 {/* The sentence inside is not shown. Screen readers and the Markdown copy read it. iPhone only,
     with layouts for the iPhone Duo open and closed (and for an iPhone turned sideways). */}
 <DeviceIcons devices={['iPhone', 'iPhone Duo']} note="iOS 26+">For iPhone and iPhone Duo, on iOS 26 or later.</DeviceIcons>
+
+<LiveVersion app="Sonor" />
 
 </Hero>
 
@@ -167,6 +158,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
   <a href="#instruments">Instruments</a>
   <a href="#several-flutes">Several flutes and players</a>
   <a href="#iphone-duo">iPhone Duo</a>
+  <a href="#releases">Recent releases</a>
   <a href="#support">Support</a>
   <a href="#faq">FAQ</a>
   <a href="#privacy-policy">Privacy policy</a>
@@ -405,6 +397,18 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 </div>
 
+<div className={app.sectionTitle}>
+
+## Recent releases {#releases}
+
+</div>
+
+<div className={app.narrow}>
+
+<RecentReleases app="Sonor" />
+
+</div>
+
 {/* The App Store listing and the app link here: from build 148, Settings > About opens #support
     as Help & FAQ and #privacy-policy as the privacy policy (the Sonor session, 23 December 2026).
     The app cannot change them without an update: keep both anchors. The FAQ stands under
@@ -505,13 +509,15 @@ export const DUO = { radius: '5.9% / 8.4%' };
 </div>
 
 {/* The closing band, under the FAQ and above the privacy policy, which is the page's appendix,
-    as on the Soar page. Before launch it says Coming soon in place of the App Store badge. */}
+    as on the Soar page. */}
 <div className={clsx(app.closing, app.inPage)}>
 
 ## Get Sonor {#get-sonor}
 
 <p className={app.heroActions}>
-  <span className={app.comingSoon}>Coming soon to the App Store</span>
+  <a href="https://apps.apple.com/app/id6843164456" aria-label="Download Sonor on the App Store" style={{display: 'inline-block', lineHeight: 0}}>
+    <img src="/img/apple/appstore.svg" alt="Download on the App Store" height={48} style={{height: 48, width: 'auto'}} />
+  </a>
 </p>
 
 <p>One purchase. No subscription, ever.</p>
@@ -529,7 +535,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 <div className={app.narrow}>
 
-<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 25 December 2026</p>
+<p style={{fontStyle: 'italic', color: 'var(--ifm-color-emphasis-700)'}}>Last updated: 29 December 2026</p>
 
 <p>Sonor is built by Mateusz Dąbrowski. This policy explains what the Sonor app for iPhone does with your data. It is short because Sonor sends nothing to me.</p>
 

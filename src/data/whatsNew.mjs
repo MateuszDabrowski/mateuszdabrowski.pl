@@ -71,6 +71,18 @@ export const whatsNew = [
     {
         date: '2026-12-29',
         kind: 'App',
+        app: 'Sonor',
+        version: '1.0',
+        summary: 'Sonor is out on the App Store for iPhone. Play your recorder, whistle or double flute, see how steady each note is, and know what to practise next.',
+        notes: [
+            'Play long notes, short notes or both. Sonor names each note and draws its pitch while you hold it.',
+            'Every note gets its own chart, so you can see which ones get steadier over the weeks.',
+            'Starter songs for recorder, whistle and double flute show the holes to cover above the notes.',
+        ],
+    },
+    {
+        date: '2026-12-29',
+        kind: 'App',
         app: 'Soar',
         version: '1.1',
         summary: 'Soar now makes full use of iPhone Duo, folded, unfolded and turned on its side. On every iPhone, your workout is easier to follow, and one button logs the set.',

@@ -221,6 +221,8 @@ export const apps = [
         category: 'Music',
         schemaCategory: 'MultimediaApplication',
         url: '/sonor/',
+        appStoreUrl: 'https://apps.apple.com/app/id6843164456',
+        price: '3.99',
         imageUrl: 'img/apple/sonor/page/hero.webp',
         cardImageUrl: 'img/apple/sonor/Sonor-HomeCard.webp',
         description: 'Hold a note, and Sonor draws its pitch as you play and measures how much it wobbled. It keeps your progress apart for every instrument and every player, suggests what to practise next, and has 18 starter songs for recorders, the whistle and the double flute.',

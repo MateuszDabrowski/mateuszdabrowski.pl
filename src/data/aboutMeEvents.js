@@ -256,6 +256,17 @@ export const timelineEvents = [
     // ──────────────────────────────────────────────────────────
   // Personal projects
   // ────────────────────────────────────────────────────────────
+  {
+    id: "sonor",
+    type: "period",
+    title: "Created Sonor - Recorder Breath Trainer for iPhone",
+    startDate: "2026-12",
+    endDate: "Present",
+    description: "Breath trainer for the recorder, whistle and double flute on iPhone. Hold a note and see its pitch as you play, how steady it was, and which notes get steadier over the weeks.",
+    url: "https://mateuszdabrowski.pl/sonor/",
+    icon: "Project",
+   technology: ["Custom App Development"],
+  },
      {
     id: "soar",
     type: "period",
