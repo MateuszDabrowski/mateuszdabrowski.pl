@@ -16,9 +16,9 @@ Soar is a bodyweight workout app for iPhone and Apple Watch, made for everyone w
 
 One purchase. No subscription, ever.
 
-For iPhone and Apple Watch, on iOS and watchOS 26 or later.
+For iPhone, iPhone Duo and Apple Watch, on iOS and watchOS 26 or later.
 
-Version 1.0 (11 Nov 2026).
+Version 1.1 (29 Dec 2026).
 
 ![Soar on iPhone and Apple Watch: Today with the push-up re-test, pull-ups, dips, lunges and plank to do and squats done, beside the watch on the last plank set at 127 seconds in green, just before Expert at 131](https://mateuszdabrowski.pl/img/apple/soar/page/hero.webp)
 
@@ -124,6 +124,12 @@ You set Soar up on your iPhone, and the Watch picks up your plan through iCloud.
 
 ![Soar on Apple Watch - the last Dips set, the AMRAP, at 14 reps on its way up, with a minimum of 6, Expert at 19 reps, and a hint to turn the Digital Crown to change the reps](https://mateuszdabrowski.pl/img/apple/soar/page/watch-amrap.webp)
 
+### Made for iPhone Duo
+
+Unfold it, and your workout opens beside today's list. Fold it and turn it on its side, and your sets, your rest and the plank timer are big enough to read from the floor.
+
+![Soar on iPhone Duo - unfolded, with a Dips workout beside today's list, and folded on its side, with the workout in large numbers](https://mateuszdabrowski.pl/img/apple/soar/page/duo.webp)
+
 ### Your Training Stays Yours
 
 Your workouts are stored on your iPhone and Apple Watch and synced through your private iCloud database, which only you can read. There is no Soar server, no analytics, no telemetry, no crash reporting and no third-party code, so nothing about your training reaches me. No account to create, and without iCloud the iPhone app keeps working with everything on the device. The [privacy policy](https://mateuszdabrowski.pl/soar/#privacy-policy) below has the details.
@@ -133,6 +139,18 @@ Your workouts are stored on your iPhone and Apple Watch and synced through your 
 Turn it on during setup or later in Settings, and every exercise you finish becomes its own workout in Health, with its duration and a calorie estimate. Soar reads your weight for that estimate, and your workouts so that nothing gets saved twice. Nothing from Health is copied anywhere else.
 
 ## Recent releases
+
+### Soar 1.1, released 29 December 2026
+
+Makes full use of iPhone Duo, folded, unfolded and turned on its side. On every iPhone, your workout is easier to follow, and one button logs the set.
+
+- Unfold your iPhone Duo to see your workout beside today's list.
+- Fold it and turn it on its side to read the numbers from the floor.
+- Open a finished test to see your level and your next medal.
+- Got a number wrong? Tap the day in the Calendar and fix it.
+- Export everything you've logged from Settings.
+- Read your rest timer at a glance on Apple Watch.
+- Apple Health shows how long you actually trained.
 
 ### Soar 1.0, released 11 November 2026
 
@@ -144,7 +162,7 @@ Soar is out on the App Store, with six exercises to pick from (push-ups, pull-up
 
 ## Support
 
-Need help, found a bug, or want to suggest a feature? Email **soar_support \[at] mateuszdabrowski.pl**. Include your iPhone and Apple Watch models and their OS versions - it makes most issues quicker to diagnose. I read every email.
+Need help, found a bug, or want to suggest a feature? Email **soar_feedback \[at] mateuszdabrowski.pl**. Include your iPhone and Apple Watch models and their OS versions - it makes most issues quicker to diagnose. I read every email.
 
 ### Frequently asked questions
 
@@ -178,7 +196,7 @@ Nothing bad. After two or three days off, the plan carries on as usual. After a 
 
 **Can I change my exercises or schedule later?**
 
-Yes. The sliders button at the top of Today adds or pauses exercises, and Settings has the schedule and the day your week starts.
+Yes. Tap the gear at the top right. Under Training, you choose your exercises, your schedule and the day your week starts.
 
 **Do I need an Apple Watch?**
 
@@ -198,7 +216,7 @@ No. Soar is a training plan. Stop if something hurts, warm up before a test, and
 >
 > - A short description of what happened.
 > - What you expected to happen.
-> - The Soar version and build number (visible at the top of **Settings**).
+> - The Soar version and build number (in **Settings**, under About).
 > - Your iPhone and Apple Watch models and their OS versions.
 > - A screenshot, if relevant.
 
@@ -267,4 +285,4 @@ If the policy changes, I'll update the "Last updated" date above and post the ne
 
 ### Contact
 
-Questions about this policy or about Soar's data handling: **soar_support \[at] mateuszdabrowski.pl**.
+Questions about this policy or about Soar's data handling: **soar_feedback \[at] mateuszdabrowski.pl**.

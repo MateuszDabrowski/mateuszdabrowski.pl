@@ -281,7 +281,7 @@ Strum is out on the App Store, for writing ukulele and guitar tabs on iPad, iPho
 
 ## Support
 
-Need help, found a bug, or want to suggest a feature? Email **strum_support \[at] mateuszdabrowski.pl**. Include your device model and OS version. It makes most issues quicker to diagnose. I read every email.
+Need help, found a bug, or want to suggest a feature? Email **strum_feedback \[at] mateuszdabrowski.pl**. Include your device model and OS version. It makes most issues quicker to diagnose. I read every email.
 
 ### Frequently asked questions
 
@@ -407,4 +407,4 @@ If the policy changes, I'll update the "Last updated" date above and post the ne
 
 ### Contact
 
-Questions about this policy or about Strum's data handling: **strum_support \[at] mateuszdabrowski.pl**.
+Questions about this policy or about Strum's data handling: **strum_feedback \[at] mateuszdabrowski.pl**.

@@ -128,8 +128,6 @@ Raise your wrist at the door, and the code is at the top of the list ;) Shelf on
 - Browses and reads your stuff, filtered to the folders you choose
 - Shows QR codes and barcodes without your iPhone (Aztec and PDF417 need it nearby)
 
-Copying stays on iPhone, iPad and Mac, because watchOS has no clipboard for apps to write to.
-
 ![Shelf on Apple Watch - Near Me at the top of the list, with the office door code first and a loyalty card under it](https://mateuszdabrowski.pl/img/apple/shelf/page/watch-list.webp)
 
 ![A QR code filling the Apple Watch screen](https://mateuszdabrowski.pl/img/apple/shelf/page/watch-code.webp)
@@ -194,7 +192,7 @@ Shelf is out on the App Store for iPhone, iPad, Mac and Apple Watch.
 
 ## Support
 
-Need help, found a bug, or want to suggest a feature? Email **shelf_support \[at] mateuszdabrowski.pl**. Include your device model and OS version - it makes most issues quicker to diagnose. I read every email.
+Need help, found a bug, or want to suggest a feature? Email **shelf_feedback \[at] mateuszdabrowski.pl**. Include your device model and OS version - it makes most issues quicker to diagnose. I read every email.
 
 ### Frequently asked questions
 
@@ -336,4 +334,4 @@ If the policy changes, I'll update the "Last updated" date above and post the ne
 
 ### Contact
 
-Questions about this policy or about Shelf's data handling: **shelf_support \[at] mateuszdabrowski.pl**.
+Questions about this policy or about Shelf's data handling: **shelf_feedback \[at] mateuszdabrowski.pl**.
