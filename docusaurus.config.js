@@ -531,6 +531,8 @@ module.exports = {
                     // :credits[...] markers: a credit figure with its cost on hover (plugins/credit-figures).
                     beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames, require('./plugins/credit-figures').remarkCreditFigures],
                     // Tables with four or more columns become one card per row on phones.
+                    // One closing line that credits Diagramforce, under an article with a <Diagram>.
+                    remarkPlugins: [require('./plugins/remark-diagram-credit')],
                     rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                     // Every page is by the same author: the date alone says what is new.
                     showLastUpdateAuthor: false,
@@ -578,6 +580,8 @@ module.exports = {
                 include: ['**/*.md', '**/*.mdx'],
                 sidebarPath: require.resolve('./sites/sitesSidebar.js'),
                 beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames, require('./plugins/credit-figures').remarkCreditFigures],
+                // One closing line that credits Diagramforce, under an article with a <Diagram>.
+                remarkPlugins: [require('./plugins/remark-diagram-credit')],
                 rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                 showLastUpdateAuthor: false,
                 showLastUpdateTime: true,
