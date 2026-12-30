@@ -8,7 +8,7 @@ const crypto = require('crypto');
 
 // The announcement bar. Its id is a hash of the message, so a new message shows
 // to everyone, and an edit to the message counts as a new one.
-const announcement = 'Free tools for Trailblazers: <a href="/sql-studio/" style="text-decoration: underline">SQL Studio</a> for MCE queries and <a href="https://diagramforce.com" style="text-decoration: underline">Diagramforce</a> for Salesforce diagrams, both with a Claude plugin ;)';
+const announcement = 'Looking for more Salesforce-related spam? Happy to help with my <a href="/sites/newsletter/" style="text-decoration: underline">Newsletter</a> ;)';
 const announcementId = `announcement-${crypto.createHash('sha1').update(announcement).digest('hex').slice(0, 8)}`;
 
 // Docusaurus remembers only the last announcement a visitor saw, so a message

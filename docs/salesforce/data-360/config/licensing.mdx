@@ -30,7 +30,7 @@ __:product[Data 360] licensing has up to three layers: a base licence, credits f
 
 The first one switches :product[Data 360] on, and it needs a Salesforce org on [Enterprise Edition or higher](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm&type=5). Help calls that licence Data Cloud Provisioning, and the pricing calculator lists it as a USD 0 SKU. Many orgs already have it through Salesforce Foundations, which [comes with Data 360](https://help.salesforce.com/s/articleView?id=xcloud.base_features.htm&type=5).
 
-However, one full identity resolution run over 3.3 million source profiles already uses up all 250,000 Flex Credits of the free allocation. It's fine for a proof of concept or an Agentforce pilot, but for a real implementation, you buy :product[Data 360] on its own or with a product that runs on it, like :product[Marketing Cloud Next]{bare}, :product[Agentforce 360]{bare} or :product[Tableau Next].
+However, one full identity resolution run over 3.3 million source profiles already uses up all :credits[250,000] Flex Credits of the free allocation. It's fine for a proof of concept or an Agentforce pilot, but for a real implementation, you buy :product[Data 360] on its own or with a product that runs on it, like :product[Marketing Cloud Next]{bare}, :product[Agentforce 360]{bare} or :product[Tableau Next].
 
 In the second layer, everything you do in :product[Data 360], from ingestion to segment publishes, burns credits from one of two consumption cards in Digital Wallet. Flex Credits is the newer card, and the only one Salesforce still publishes a price for. Data Services is the older card (the one you have if you bought credits before 24 February 2026), and it has [its own section below](#data-360-flex-credits-vs-data-services-credits).
 
@@ -38,14 +38,14 @@ The third layer, the Data 360 Profiles or Enterprise Profiles add-on, is optiona
 
 Layer | What You Buy | What You Get | List Price
 -- | -- | -- | --
-Base licence | Salesforce Foundations | The free Data Cloud Provisioning licence, with 250,000 Flex Credits and 1 TB of storage. Products built on :product[Data 360] bring it too | Free
-Base licence | Data 360 | The paid SKU from the pricing calculator, with the same functionality, 10 million Flex Credits and 5 TB of storage | USD 60,000 a year
+Base licence | Salesforce Foundations | The free Data Cloud Provisioning licence, with :credits[250,000] Flex Credits and 1 TB of storage. Products built on :product[Data 360] bring it too | Free
+Base licence | Data 360 | The paid SKU from the pricing calculator, with the same functionality, :credits[10 million] Flex Credits and 5 TB of storage | USD 60,000 a year
 Credits | Flex Credits | Shared pool of credits | USD 500 per 100,000 credits
 Credits | Data Services credits | Legacy Data 360-only credits | No longer published
 Pricing add-on | Data 360 Profiles | A price per billable profile, with count limits | USD 240 per 1,000 profiles a year, with 1 Flex Credit per profile
 Pricing add-on | Data 360 Enterprise Profiles | A price per billable profile, with higher count limits | USD 420 per 1,000 profiles a year, with 2 Flex Credits per profile
 
-The prices come from Salesforce's [Data 360 pricing page](https://www.salesforce.com/data/pricing/) and its [pricing calculator](https://www.salesforce.com/data/pricing/calculator/). A paid Data 360 SKU (also called Starter) costs USD 60,000 a year and already includes 10 million Flex Credits (worth USD 50,000).
+The prices come from Salesforce's [Data 360 pricing page](https://www.salesforce.com/data/pricing/) and its [pricing calculator](https://www.salesforce.com/data/pricing/calculator/). A paid Data 360 SKU (also called Starter) costs USD 60,000 a year and already includes :credits[10 million] Flex Credits (worth USD 50,000).
 
 While the two Profiles add-ons are the only ones that change how your processing bills, there are many other [add-on licences](https://help.salesforce.com/s/articleView?id=data.c360_a_dc_editions.htm&type=5) that you can use to extend your :product[Data 360] capabilities.
 
@@ -78,19 +78,19 @@ Everything in this article reflects the public sources as of 27 November 2026 (t
 
 __Every usage type has its own price in credits, and that price drops as your monthly volume grows.__
 
-Flex Credits bill by a formula: units of a usage type times its multiplier from the rate card. The card groups everything :product[Data 360] processes into 11 [usage types](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm&type=5), and you will meet seven of them most often.
+Flex Credits bill by a formula: [units of a usage type](/docs/salesforce/data-360/config/credit-consumption.mdx#what-bills-in-data-360) times its multiplier from the rate card. The card groups everything :product[Data 360] processes into 11 [usage types](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm&type=5), and you will meet seven of them most often.
 
 Usage Type | What It Covers | Base | Tier 2 | Tier 3 | Tier 4
 -- | -- | -- | -- | -- | --
-Prep | Batch transforms, batch calculated insights, data graph refreshes | 40 | 32 | 16 | 8
-Unification | Identity resolution | 75,000 | 60,000 | 30,000 | 15,000
-Segmentation | Segment publishes | 50 | 40 | 20 | 10
-Activation | Batch activations | 60 | 48 | 24 | 12
-Queries | Queries, segment previews, send-time reads | 3 | 2.4 | 1.2 | 0.6
-Streaming Pipeline | Streaming ingestion, transforms, insights and data actions | 3,500 | 2,800 | 1,400 | 700
-Real-Time Pipeline | Events and API calls on a real-time data graph | 250,000 | 200,000 | 100,000 | 50,000
+Prep | Batch transforms, batch calculated insights, data graph refreshes | :credits[40]{type=prep} | 32 | 16 | 8
+Unification | Identity resolution | :credits[75,000]{type=unification} | 60,000 | 30,000 | 15,000
+Segmentation | Segment publishes | :credits[50]{type=segmentation} | 40 | 20 | 10
+Activation | Batch activations | :credits[60]{type=activation} | 48 | 24 | 12
+Queries | Queries, segment previews, send-time reads | :credits[3]{type=queries} | 2.4 | 1.2 | 0.6
+Streaming Pipeline | Streaming ingestion, transforms, insights and data actions | :credits[3,500]{type=streaming} | 2,800 | 1,400 | 700
+Real-Time Pipeline | Events and API calls on a real-time data graph | :credits[250,000]{type=real-time} | 200,000 | 100,000 | 50,000
 
-*Credits per million rows (per million events and API calls for the Real-Time Pipeline). A usage type starts each calendar month at Base and moves to Tier 2 after 300,000 credits, Tier 3 after 1.5 million and Tier 4 after 12.5 million. Rate card updated on 15 December 2026.*
+*Credits per million rows (per million events and API calls for the Real-Time Pipeline). A usage type starts each calendar month at Base and moves to Tier 2 after :credits[300,000] credits, Tier 3 after :credits[1.5 million] and Tier 4 after :credits[12.5 million]. Rate card updated on 15 December 2026.*
 
 The choice of pipeline has the biggest impact on your costs. Take a million new customer records from loading to activation (ingestion, a transform, an insight, a segment and an activation). At list prices, that costs about USD 1 in batch and USD 70 streamed, and on a real-time data graph it is an eye-watering USD 1,250 before a single API call.
 
@@ -101,8 +101,8 @@ Pick your poison (and pay for it).
 The rate card adds a few rules of its own:
 
 - **Monthly volume tiers.** Each usage type moves down the tiers on its own counter, so heavy segmentation doesn't make your queries cheaper. The counters reset on the first day of each month, and sandboxes have no tiers (they bill a flat 80% of Base).
-- **Free batch ingestion and live zero-copy federation.** Flex has no line for batch ingestion, from Salesforce orgs <u>and</u> from external sources, <u>and</u> none for [zero-copy federation](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm&type=5). Streaming ingestion bills, and so do the transforms and queries that read federated data. For the refresh of an accelerated cache, even Salesforce doesn't know whether it is free or billed, so I treat it as billed until proven otherwise (as Prep, at 40 credits per million rows). Sharing data out bills too, at 60 credits per million rows.
-- **One Real-Time Pipeline line.** Every profile event, engagement event and API call in the real-time layer bills at 250,000 credits per million once a real-time data graph uses it. That's what drives the cost of :product[Salesforce Personalization]{bare} on web and mobile - every decision [reads the real-time profile](https://help.salesforce.com/s/articleView?id=mktg.persnl_personalization_point_real_time_profile_data_graphs.htm&type=5), and that read costs more than the decision itself. Each real-time data graph counts its events on its own. An event that feeds two graphs bills twice.
+- **Free batch ingestion and live zero-copy federation.** Flex has no line for batch ingestion, from Salesforce orgs <u>and</u> from external sources, <u>and</u> none for [zero-copy federation](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm&type=5). Streaming ingestion bills, and so do the transforms and queries that read federated data. For [the refresh of an accelerated cache](/docs/salesforce/data-360/config/credit-consumption.mdx#zero-copy-federation), even Salesforce doesn't know whether it is free or billed, so I treat it as billed until proven otherwise (as Prep, at :credits[40]{type=prep} credits per million rows). Sharing data out bills too, at :credits[60]{type=sharing-out} credits per million rows.
+- **One Real-Time Pipeline line.** Every profile event, engagement event and API call in the real-time layer bills at :credits[250,000]{type=real-time} credits per million once a real-time data graph uses it. That's what drives the cost of :product[Salesforce Personalization]{bare} on web and mobile - every decision [reads the real-time profile](https://help.salesforce.com/s/articleView?id=mktg.persnl_personalization_point_real_time_profile_data_graphs.htm&type=5), and that read costs more than the decision itself. Each real-time data graph counts its events on its own. An event that feeds two graphs bills twice.
 - **One pool with other products.** Flex Credits also pay for Agentforce actions, Personalization decisioning and [Slackbot actions](https://help.salesforce.com/s/articleView?id=slack.slack_billable_usage_types.htm&type=5) (once your Slack plan's included allowance runs out). An agent rollout and your data processing draw on the same credits.
 
 A segment or query in a data space bills [every record of its source object](https://help.salesforce.com/s/articleView?id=data.c360_a_data_space_aware_features.htm&type=5), not only the part that data space shows. A calculated insight works the other way. It bills only the records its data space filter lets through.
@@ -141,11 +141,11 @@ You have to choose between Flex alone, Profiles and Enterprise Profiles - [your 
 
 Billing Item | Flex | Profiles | Enterprise Profiles
 -- | -- | -- | --
-Batch identity resolution | 75,000 credits | __Free__<br/>billed as profiles | __Free__<br/>billed as profiles
-Batch data transforms | 40 credits | __Free__<br/>up to 25 | __Free__<br/>up to 100
-Batch calculated insights | 40 credits | __Free__<br/>up to 25 | __Free__<br/>up to 100
-Segments (standard, waterfall and real-time) | 50 credits | __Free__<br/>up to 100 | __Free__<br/>up to 500
-Batch activation | 60 credits | __Free__<br/>soft cap of 20% of DLO records a month | __Free__<br/>soft cap of 20% of DLO records a month
+Batch identity resolution | :credits[75,000]{type=unification} credits | __Free__<br/>billed as profiles | __Free__<br/>billed as profiles
+Batch data transforms | :credits[40]{type=prep} credits | __Free__<br/>up to 25 | __Free__<br/>up to 100
+Batch calculated insights | :credits[40]{type=prep} credits | __Free__<br/>up to 25 | __Free__<br/>up to 100
+Segments (standard, waterfall and real-time) | :credits[50]{type=segmentation} credits | __Free__<br/>up to 100 | __Free__<br/>up to 500
+Batch activation | :credits[60]{type=activation} credits | __Free__<br/>soft cap of 20% of DLO records a month | __Free__<br/>soft cap of 20% of DLO records a month
 Billable profiles | Not billed | USD 240<br/>per 1,000 a year | USD 420<br/>per 1,000 a year
 Included Flex Credits | None | 1 per profile a year | 2 per profile a year
 Data Masking, Ad Audiences | Add-ons | Add-ons | Listed as included
@@ -239,13 +239,13 @@ Profiles add-ons come with Flex Credits for what they don't cover, like streamin
 
 Standard Profiles comes with [1 Flex Credit per profile a year](https://www.salesforce.com/data/pricing/) and Enterprise Profiles with 2. You can (of course) buy more with the Flex Credits SKU. A million profiles bring a million Flex Credits a year (worth USD 5,000 at list).
 
-At 3,500 credits per million rows, 1 million credits cover about 286 million streamed rows a year, or 24 million a month. For streaming, that goes a long way - as long as nothing else draws on them.
+At :credits[3,500]{type=streaming} credits per million rows, :credits[1 million] credits cover about 286 million streamed rows a year, or 24 million a month. For streaming, that goes a long way - as long as nothing else draws on them.
 
-And on a real-time data graph? At 250,000 credits per million, the same credits cover about 4 million events and API calls in the real-time layer for the whole year. Send 5 million web events a month through a real-time data graph, and you burn over a million credits in that month alone, even after the tiers.
+And on a real-time data graph? At :credits[250,000]{type=real-time} credits per million, the same credits cover about 4 million events and API calls in the real-time layer for the whole year. Send 5 million web events a month through a real-time data graph, and you burn over a million credits in that month alone, even after the tiers.
 
-Queries draw on the same credits, and nothing in the add-on covers them. Segment previews, flow lookups, send-time reads and report views all bill 3 credits per million rows processed. That looks cheap, but a query can process far more rows than it returns.
+Queries draw on the same credits, and nothing in the add-on covers them. Segment previews, flow lookups, send-time reads and report views all bill :credits[3]{type=queries} credits per million rows processed. That looks cheap, but a query can [process far more rows than it returns](/docs/salesforce/data-360/config/credit-consumption.mdx#rows-processed-not-rows-returned).
 
-If one flow lookup on a large object costs 10 credits, a flow that runs it for 100,000 customers burns the whole million.
+If one flow lookup on a large object costs :credits[10]{type=queries} credits, a flow that runs it for 100,000 customers burns the whole million.
 
 They are also ordinary Flex Credits - the same pool [pays for](https://www.salesforce.com/data/pricing/) :product[Data 360] and :product[Agentforce 360]{bare}. Plan them for both, and [set up credit alerts on the Flex Credits card](/docs/salesforce/data-360/config/credit-consumption-alerts.mdx#credit-thresholds-for-specific-cards) on the first day of a Profiles contract.
 
@@ -260,8 +260,8 @@ Per Billable Profile | Profiles | Enterprise Profiles
 Price a year | USD 0.24 | USD 0.42
 Included Flex Credits | 1 credit<br/>worth USD 0.005 | 2 credits<br/>worth USD 0.01
 Left to earn back | USD 0.235 | USD 0.41
-__Break-even a year__ | __47 Flex Credits__ | __82 Flex Credits__
-__Break-even a month__ | __3.9 Flex Credits__ | __6.8 Flex Credits__
+__Break-even a year__ | __:credits[47] Flex Credits__ | __:credits[82] Flex Credits__
+__Break-even a month__ | __:credits[3.9] Flex Credits__ | __:credits[6.8] Flex Credits__
 
 *At list prices, with a Flex Credit at USD 0.005.*
 
@@ -313,13 +313,13 @@ __Every 12 hours__ | USD 22,800<br/>Flex wins | USD 51,600<br/>Profiles wins | U
 
 *Flex a year for the whole workload at list prices, against USD 23,500 for Profiles. Rows per profile are what one publish reads for each profile: the profile itself and its engagement records in the lookback window. Insights, transforms, identity resolution and activation stay as in the first table.*
 
-Daily publishing pays for Profiles once a publish reads about 20 rows per profile, and the lookback window decides that number. Weekly publishing never does here.
+Daily publishing pays for Profiles once a publish reads about 20 rows per profile, and [the lookback window](/docs/salesforce/data-360/config/credit-consumption.mdx#segment-publishes) decides that number. Weekly publishing never does here.
 
-Identity resolution rarely pays for the add-on on its own. After the first run, a ruleset counts only new or modified source profiles, at 0.075 credits each on the Base tier. The break-even of 3.9 credits a month is 52 of them per customer. With one source record per customer, that record would have to change almost twice a day.
+Identity resolution rarely pays for the add-on on its own. After the first run, a ruleset counts only [new or modified source profiles](/docs/salesforce/data-360/config/credit-consumption.mdx#source-profiles), at 0.075 credits each on the Base tier. The break-even of :credits[3.9] credits a month is 52 of them per customer. With one source record per customer, that record would have to change almost twice a day.
 
-But a customer who arrives from five systems is five source profiles, and each one counts again whenever it changes. If all five change twice a week, identity resolution alone comes to about 3.3 credits per customer a month - close to the break-even. Profiles counts that customer once (as one unified profile), as long as your ruleset unifies the five. So many sources for a small pool of customers move the answer towards Profiles.
+But a customer who arrives from five systems is five source profiles, and each one counts again whenever it changes. If all five change twice a week, identity resolution alone comes to about :credits[3.3]{type=unification} credits per customer a month - close to the break-even. Profiles counts that customer once (as one unified profile), as long as your ruleset unifies the five. So many sources for a small pool of customers move the answer towards Profiles.
 
-Even a full rerun after a ruleset change costs little on Flex. For a million customers with three source profiles each, it takes 225,000 credits, about USD 1,125 - under 0.5% of a year of Profiles for the same customers.
+Even a full rerun after a ruleset change costs little on Flex. For a million customers with three source profiles each, it takes :credits[225,000]{type=unification} credits, about USD 1,125 - under 0.5% of a year of Profiles for the same customers.
 
 #### Data 360 Pricing Calculators
 
@@ -384,17 +384,17 @@ Processing | Data Services | Flex Credits (Base) | Change on Flex
 -- | -- | -- | --
 Batch ingestion from external sources | 2,000 | Not metered | Free
 Live zero-copy federation | 70 | Not metered | Free
-Streaming ingestion | 5,000 | 3,500 | 0.7x
-Batch data transforms | 400 | 40 | 0.1x
-Data graph full refresh | 400 | 40 | 0.1x
-Identity resolution | 100,000 | 75,000 | 0.75x
-Batch calculated insights | 15 | 40 | 2.7x
-Segmentation | 20 | 50 | 2.5x
-Batch activation | 10 | 60 | 6x
-Streaming calculated insights | 800 | 3,500 | 4.4x
-Streaming data actions | 800 | 3,500, or 7,000 with a data graph | 4.4x to 8.8x
-Queries | 2 | 3 | 1.5x
-Real-time events and API calls | 70,000 | 250,000 | 3.6x
+Streaming ingestion | 5,000 | :credits[3,500]{type=streaming} | 0.7x
+Batch data transforms | 400 | :credits[40]{type=prep} | 0.1x
+Data graph full refresh | 400 | :credits[40]{type=prep} | 0.1x
+Identity resolution | 100,000 | :credits[75,000]{type=unification} | 0.75x
+Batch calculated insights | 15 | :credits[40]{type=prep} | 2.7x
+Segmentation | 20 | :credits[50]{type=segmentation} | 2.5x
+Batch activation | 10 | :credits[60]{type=activation} | 6x
+Streaming calculated insights | 800 | :credits[3,500]{type=streaming} | 4.4x
+Streaming data actions | 800 | :credits[3,500]{type=streaming}, or :credits[7,000]{type=streaming} with a data graph | 4.4x to 8.8x
+Queries | 2 | :credits[3]{type=queries} | 1.5x
+Real-time events and API calls | 70,000 | :credits[250,000]{type=real-time} | 3.6x
 
 *The same processing on both cards, in credits per million rows.*
 
@@ -402,7 +402,7 @@ A Flex Credit costs USD 0.005 at list, but Salesforce no longer publishes a list
 
 If you plan to move SQL-heavy segmentation from :product[Marketing Cloud Engagement] into :product[Data 360], it lands on segmentation and batch activation, at 2.5 and 6 times the credits.
 
-Queries look cheap at 3 credits, but they add up in places nobody plans for. Every page load of a record with a Related List Enrichment bills them. Every Data 360 report view and every send-time read in :product[Marketing Cloud Next] does too ([read more about it below](#data-360-licensing-for-marketing-cloud-next)).
+Queries look cheap at :credits[3]{type=queries} credits, but they add up in [places nobody plans for](/docs/salesforce/data-360/config/credit-consumption.mdx#queries-nobody-wrote). Every page load of a record with a Related List Enrichment bills them. Every Data 360 report view and every send-time read in :product[Marketing Cloud Next] does too ([read more about it below](#data-360-licensing-for-marketing-cloud-next)).
 
 So should you switch or should you stay?
 
@@ -431,19 +431,19 @@ Marketing Cloud Next Feature | Billed As | Data Services | Flex | Profiles
 -- | -- | -- | -- | --
 Customer and consent data from Salesforce orgs | Ingestion | Free | Free | Free
 Customer and consent data from external sources, in batch | Batch ingestion | 2,000 | Free | Free
-Web, app and Ingestion API events, streamed | Streaming ingestion | 5,000 | 3,500 | 3,500
-Identity resolution | Identity resolution | 100,000 | 75,000 | __Free__, but every ruleset adds [billable profiles](#data-360-billable-profiles)
-Calculated insights | Batch calculated insights | 15 | 40 | __Free__, within the [insight limit](#data-360-profiles-billing-and-limits)
-Streaming insights | Streaming calculated insights | 800 | 3,500 | 3,500
-Segments | Segmentation | 20 | 50 | __Free__, within the [segment limit](#data-360-profiles-billing-and-limits)
-Segment member counts and previews | Queries | 2 | 3 | 3
-Data graph full refresh | Transforms | 400 | 40 | __Free__, not counted toward the [transform limit](#data-360-profiles-billing-and-limits)
-Data graph read at send time or in a decision split | Queries | 2 | 3 | 3
-Get Records on a DMO in a flow | Queries | 2 | 3 | 3
-Re-entry check of a flow set to After Completion or Never | Queries | 2 | 3 | 3
-Contact points of a segment-triggered flow | Queries | 2 | 3 | 3
-Wait Until Event | Streaming data actions | 800 | 3,500 | 3,500
-Real-time data graph events and lookups | Real-time layer | 70,000 | 250,000 | 250,000
+Web, app and Ingestion API events, streamed | Streaming ingestion | 5,000 | :credits[3,500]{type=streaming} | :credits[3,500]{type=streaming}
+Identity resolution | Identity resolution | 100,000 | :credits[75,000]{type=unification} | __Free__, but every ruleset adds [billable profiles](#data-360-billable-profiles)
+Calculated insights | Batch calculated insights | 15 | :credits[40]{type=prep} | __Free__, within the [insight limit](#data-360-profiles-billing-and-limits)
+Streaming insights | Streaming calculated insights | 800 | :credits[3,500]{type=streaming} | :credits[3,500]{type=streaming}
+Segments | Segmentation | 20 | :credits[50]{type=segmentation} | __Free__, within the [segment limit](#data-360-profiles-billing-and-limits)
+Segment member counts and previews | Queries | 2 | :credits[3]{type=queries} | :credits[3]{type=queries}
+Data graph full refresh | Transforms | 400 | :credits[40]{type=prep} | __Free__, not counted toward the [transform limit](#data-360-profiles-billing-and-limits)
+Data graph read at send time or in a decision split | Queries | 2 | :credits[3]{type=queries} | :credits[3]{type=queries}
+Get Records on a DMO in a flow | Queries | 2 | :credits[3]{type=queries} | :credits[3]{type=queries}
+Re-entry check of a flow set to After Completion or Never | Queries | 2 | :credits[3]{type=queries} | :credits[3]{type=queries}
+Contact points of a segment-triggered flow | Queries | 2 | :credits[3]{type=queries} | :credits[3]{type=queries}
+Wait Until Event | Streaming data actions | 800 | :credits[3,500]{type=streaming} | :credits[3,500]{type=streaming}
+Real-time data graph events and lookups | Real-time layer | 70,000 | :credits[250,000]{type=real-time} | :credits[250,000]{type=real-time}
 :product[Tableau Next] dashboards | Queries | 2 | Free for users with an unmetered :product[Tableau Next] licence | Free for users with an unmetered :product[Tableau Next] licence
 
 *Credits per million rows, events or calls, with Flex at the Base tier.*
@@ -452,7 +452,7 @@ Real-time data graph events and lookups | Real-time layer | 70,000 | 250,000 | 2
 
 Customer and consent data both have to be ingested and unified before a segment or a send can use them. Ingestion from Salesforce orgs is [free](https://help.salesforce.com/s/articleView?id=005132106&type=1), and that [covers consent](https://help.salesforce.com/s/articleView?id=005389887&type=1) kept in your CRM. The cost comes from external sources, streamed events and identity resolution.
 
-A data graph creates a transform in the background, and [what it bills](https://help.salesforce.com/s/articleView?id=data.c360_a_data_graph_processing_costs.htm&type=5) depends on its schedule. If you refresh it every 4 hours, daily, weekly or monthly, every run is a full refresh, at 40 credits per million rows on Flex (Prep) against 400 on Data Services. For a graph over 10 million rows, a daily refresh costs 400 credits a day on Flex and 4,000 on Data Services. Every 4 hours, it costs six times that.
+A data graph creates a transform in the background, and [what it bills](https://help.salesforce.com/s/articleView?id=data.c360_a_data_graph_processing_costs.htm&type=5) depends on [its schedule](/docs/salesforce/data-360/config/credit-consumption.mdx#building-a-data-graph). If you refresh it every 4 hours, daily, weekly or monthly, every run is a full refresh, at :credits[40]{type=prep} credits per million rows on Flex (Prep) against 400 on Data Services. For a graph over 10 million rows, a daily refresh costs :credits[400]{type=prep} credits a day on Flex and 4,000 on Data Services. Every 4 hours, it costs six times that.
 
 A 30-minute or hourly graph bills one full refresh a day, and its changes on top (partly at the streaming rate).
 
@@ -462,7 +462,7 @@ With Profiles, the full refresh is free like any batch transform, but the graph 
 
 The read side costs the same on Flex with or without Profiles. Send-time personalisation reads the data graph, flows read DMOs with Get Records, and a real-time data graph bills every event it includes. The add-on covers none of that.
 
-Each usage type has [its own monthly counter](#how-flex-credits-bill), and your queries reach the same tier with or without Profiles - the tiers don't change it either. Data Services bills the same reads at fewer credits per row (2 against 3 for queries, 800 against 3,500 for Wait Until Event), but its credits have their own price.
+Each usage type has [its own monthly counter](#how-flex-credits-bill), and your queries reach the same tier with or without Profiles - the tiers don't change it either. Data Services bills the same reads at fewer credits per row (2 against :credits[3]{type=queries} for queries, 800 against :credits[3,500]{type=streaming} for Wait Until Event), but its credits have their own price.
 
 A flow lookup bills the rows :product[Data 360] reads to find a record, not the record it returns. On a large object, that is over ten credits a run.
 
@@ -494,7 +494,7 @@ Business Units add their own cost - each one is a data space with its own rulese
 2. Price a move from Data Services by usage type, never from the monthly total [🔗](#flex-vs-data-services-rate-cards)
 3. Process in batch where you can - streaming costs about 70 times more [🔗](#how-flex-credits-bill)
 4. Profiles stops only the batch meters (streaming, real-time and queries keep billing) [🔗](#data-360-profiles-billing-and-limits)
-5. Pick Profiles only above 47 Flex Credits of yearly batch processing per profile (at list prices) [🔗](#data-360-profiles-break-even-calculations)
+5. Pick Profiles only above :credits[47] Flex Credits of yearly batch processing per profile (at list prices) [🔗](#data-360-profiles-break-even-calculations)
 6. Choose Profiles for a smaller base with daily publishes, Flex alone for a large one [🔗](#flex-credits-ideal-client)
 7. Check your plan against the Profiles limits (100 segments, 25 insights, 25 batch transforms) [🔗](#data-360-profiles-billing-and-limits)
 8. Count your billable profiles yourself - every active ruleset adds its unified profiles [🔗](#data-360-billable-profiles)
