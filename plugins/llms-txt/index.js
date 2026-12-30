@@ -38,6 +38,7 @@ const {
 } = require('@docusaurus/utils');
 
 const { transformProductNames } = require('../product-names');
+const { transformCreditFigures } = require('../credit-figures');
 const { loadAppReleases, ukDate } = require('../whats-new-feed/releases');
 
 const PLUGIN_NAME = 'llms-txt';
@@ -572,6 +573,8 @@ async function convertDoc(doc, ctx) {
     const tree = ctx.parser.parse(source);
     // :product[...] markers become the current name, with "(formerly ...)" on first mention.
     transformProductNames(tree, { mode: 'text' });
+    // :credits[...] markers become the plain figure.
+    transformCreditFigures(tree, { mode: 'text' });
     for (const node of tree.children) {
         if (node.type === 'mdxjsEsm') {
             for (const [, name, from] of node.value.matchAll(/import\s+(\w+)\s+from\s+['"]([^'"]+)['"]/g)) {

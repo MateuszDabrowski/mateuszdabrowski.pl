@@ -1,0 +1,28 @@
+{
+    "source": "Agentforce and Data 360 Flex Credits Rate Card, linked from https://www.salesforce.com/data/pricing/. One place for the price of a credit and the rate card's multipliers. Read by plugins/credit-figures, which turns :credits[8,300]{type=segmentation} into the figure with its cost on hover, focus or tap. usdPerCredit = list price of one Flex Credit. tiers = the card's volume tiers as a share of the Base multiplier, each with upTo = the credits of one usage type in one calendar month up to which it applies (the last tier has none). sandboxShare = the flat multiplier of sandbox and scratch orgs. usageTypes: base = credits per unit at Base. When the card changes, update rateCard, the shares and the base values here, then check each article's typed figures by hand: the figures in the text are not computed.",
+    "flex": {
+        "name": "Flex Credits",
+        "usdPerCredit": 0.005,
+        "rateCard": "15 December 2026",
+        "tiers": [
+            { "name": "Base", "share": 1, "upTo": 300000 },
+            { "name": "Tier 2", "share": 0.8, "upTo": 1500000 },
+            { "name": "Tier 3", "share": 0.4, "upTo": 12500000 },
+            { "name": "Tier 4", "share": 0.2 }
+        ],
+        "sandboxShare": 0.8,
+        "usageTypes": {
+            "prep": { "name": "Data 360 Prep", "base": 40, "unit": "1 million rows" },
+            "unification": { "name": "Data 360 Unification", "base": 75000, "unit": "1 million rows" },
+            "segmentation": { "name": "Data 360 Segmentation", "base": 50, "unit": "1 million rows" },
+            "activation": { "name": "Data 360 Activation", "base": 60, "unit": "1 million rows" },
+            "sharing-out": { "name": "Data 360 Zero-Copy Sharing-Out", "base": 60, "unit": "1 million rows" },
+            "queries": { "name": "Data 360 Queries", "base": 3, "unit": "1 million rows" },
+            "unstructured": { "name": "Data 360 Unstructured Processing", "base": 150, "unit": "1 MB" },
+            "intelligent": { "name": "Data 360 Intelligent Processing", "base": 600, "unit": "1 MB" },
+            "streaming": { "name": "Data 360 Streaming Pipeline", "base": 3500, "unit": "1 million rows" },
+            "real-time": { "name": "Data 360 Real-Time Pipeline", "base": 250000, "unit": "1 million events and calls" },
+            "code-extension": { "name": "Data 360 Code Extension", "base": 40, "unit": "1 compute unit" }
+        }
+    }
+}

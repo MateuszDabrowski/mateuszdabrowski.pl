@@ -528,7 +528,8 @@ module.exports = {
                     include: ['**/*.md', '**/*.mdx'],
                     sidebarPath: require.resolve('./docs/docsSidebar.js'),
                     // :product[...] markers: current Salesforce product names (plugins/product-names).
-                    beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
+                    // :credits[...] markers: a credit figure with its cost on hover (plugins/credit-figures).
+                    beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames, require('./plugins/credit-figures').remarkCreditFigures],
                     // Tables with four or more columns become one card per row on phones.
                     rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                     // Every page is by the same author: the date alone says what is new.
@@ -538,7 +539,7 @@ module.exports = {
                 },
                 // The same :product[...] markers in src/pages (the Diagramforce page uses them).
                 pages: {
-                    beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
+                    beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames, require('./plugins/credit-figures').remarkCreditFigures],
                 },
                 theme: {
                     customCss: require.resolve('./src/css/custom.css'),
@@ -576,7 +577,7 @@ module.exports = {
                 routeBasePath: 'sites',
                 include: ['**/*.md', '**/*.mdx'],
                 sidebarPath: require.resolve('./sites/sitesSidebar.js'),
-                beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames],
+                beforeDefaultRemarkPlugins: [require('./plugins/product-names').remarkProductNames, require('./plugins/credit-figures').remarkCreditFigures],
                 rehypePlugins: [require('./plugins/rehype-stack-tables'), require('./plugins/rehype-table-captions')],
                 showLastUpdateAuthor: false,
                 showLastUpdateTime: true,
