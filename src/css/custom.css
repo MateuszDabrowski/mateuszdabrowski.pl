@@ -1070,23 +1070,28 @@ html[data-theme='dark'] article header>h1 {
   font-size: 0.7rem;
 }
 
-/* A table scrolls its own overflow, so a card inside a cell would be cut off at
-   the table's edge. There the card leaves the table's box: anchored under its
-   figure where the browser can anchor a fixed box, and pinned to the corner of
-   the screen where it can't. */
+/* A table scrolls its own overflow, so a card or a tooltip inside a cell would
+   be cut off at the table's edge. There it leaves the table's box: anchored
+   under its figure or name where the browser can anchor a fixed box, and pinned
+   to the corner of the screen where it can't. */
 @media (min-width: 997px) {
-  table .credit-figure__pop {
+  table .credit-figure__pop,
+  table .product-name:hover > .product-name__end::after,
+  table .product-name:focus > .product-name__end::after {
     position: fixed;
     top: auto;
     right: 1rem;
     bottom: 1rem;
     left: auto;
+  }
+
+  table .credit-figure__pop {
     padding-top: 0;
   }
 
-  /* anchor-scope keeps each name inside its own figure. Without it every card
-     would hang from the last figure on the page, so a browser that knows
-     anchors but not their scope keeps the corner. */
+  /* anchor-scope keeps each name inside its own figure or product name. Without
+     it every box would hang from the last one on the page, so a browser that
+     knows anchors but not their scope keeps the corner. */
   @supports (anchor-scope: --credit-figure) {
     table .credit-figure__end {
       anchor-name: --credit-figure;
@@ -1100,6 +1105,21 @@ html[data-theme='dark'] article header>h1 {
       bottom: auto;
       left: anchor(left);
       padding-top: 0.4rem;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+
+    table .product-name__end {
+      anchor-name: --product-name;
+      anchor-scope: --product-name;
+    }
+
+    table .product-name:hover > .product-name__end::after,
+    table .product-name:focus > .product-name__end::after {
+      position-anchor: --product-name;
+      top: calc(anchor(bottom) + 0.4rem);
+      right: auto;
+      bottom: auto;
+      left: anchor(left);
       position-try-fallbacks: flip-block, flip-inline;
     }
   }
