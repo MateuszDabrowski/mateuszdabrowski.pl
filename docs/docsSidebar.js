@@ -362,6 +362,7 @@ module.exports = {
                             },
                             items: [
                                 'salesforce/data-360/config/licensing',
+                                'salesforce/data-360/config/credit-consumption',
                                 'salesforce/data-360/config/credit-consumption-alerts',
                             ],
                         },

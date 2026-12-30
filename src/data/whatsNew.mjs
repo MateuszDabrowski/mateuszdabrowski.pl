@@ -68,6 +68,7 @@
  * anything.
  */
 export const whatsNew = [
+    { date: '2026-12-31', doc: '/docs/salesforce/data-360/config/credit-consumption/' },
     {
         date: '2026-12-29',
         kind: 'App',
