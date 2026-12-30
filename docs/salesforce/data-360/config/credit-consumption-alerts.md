@@ -4,14 +4,14 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-22  
+Last updated: 2026-12-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data 360 Credit Consumption
 
 **Data 360 (formerly Data Cloud) doesn't stop when your credits run out. It keeps processing and sends you the bill.**
 
-Nearly everything in Data 360 (formerly Data Cloud) is consumption-based. Every data stream refresh, identity resolution run, Calculated Insight and segment publish burns credits from the pool you bought for the contract term, and that pool has no hard cap.
+Nearly everything in Data 360 (formerly Data Cloud) is [consumption-based](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/). Every data stream refresh, identity resolution run, Calculated Insight and segment publish burns credits from the pool you bought for the contract term, and that pool has no hard cap.
 
 Once you consume 100% of a card, Salesforce [keeps the platform running and bills you for the extra usage at the end of each month](https://help.salesforce.com/s/articleView?id=xcloud.wallet_consumption_alerts_manage.htm\&type=5), at the usage rate from your Order Form. Burn through the pool in month 9 of a 12-month contract, and every credit during the last quarter bills at that overage rate.
 
@@ -100,7 +100,7 @@ Want the alerts in a team inbox? A mail rule can route them - every email comes 
 
 The other ways to deliver an alert are in [Alert Notification Channels](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/#alert-notification-channels).
 
-The email lists totals per card and says nothing about what consumed them. To find the cause, click **View Consumption Insights by Tags** on the Digital Wallet home page, where reports built on [standard consumption tags](https://help.salesforce.com/s/articleView?id=xcloud.wallet_usage_tags_overview.htm\&type=5) show the agents, features and sources behind your consumption.
+The email lists totals per card and says nothing about what consumed them. To [find the cause](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#data-360-credit-monitoring), click **View Consumption Insights by Tags** on the Digital Wallet home page, where reports built on [standard consumption tags](https://help.salesforce.com/s/articleView?id=xcloud.wallet_usage_tags_overview.htm\&type=5) show the agents, features and sources behind your consumption.
 
 To split it your own way (by department, cost centre or project), add [custom consumption tags](https://help.salesforce.com/s/articleView?id=xcloud.wallet_custom_tags_intro.htm\&type=5) when the org gets its first card. They mark only the usage that comes after you tag a resource.
 

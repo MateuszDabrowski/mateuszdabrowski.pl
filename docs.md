@@ -27,6 +27,7 @@ Salesforce Marketing Cloud Next (MCN) is the new kid on the block. It is a new p
 Salesforce Data 360 is the data platform under Marketing Cloud Next and Agentforce 360. You pay for it by consumption, so its configuration decides both what works and what it costs. Here I focus on the settings with the biggest impact on your credits and limits.
 
 - [Licensing](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/)
+- [Credit Consumption](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/)
 - [Credit Consumption Alerts](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption-alerts/)
 
 [Read about Data 360 Config](https://mateuszdabrowski.pl/docs/category/salesforce/data-360/config/)

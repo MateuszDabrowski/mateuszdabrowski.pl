@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-22  
+Last updated: 2026-12-30  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data 360 Licensing Models
@@ -63,7 +63,7 @@ Let's dive into the details, starting with how Flex Credits bill.
 
 **Every usage type has its own price in credits, and that price drops as your monthly volume grows.**
 
-Flex Credits bill by a formula: units of a usage type times its multiplier from the rate card. The card groups everything Data 360 processes into 11 [usage types](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm\&type=5), and you will meet seven of them most often.
+Flex Credits bill by a formula: [units of a usage type](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#what-bills-in-data-360) times its multiplier from the rate card. The card groups everything Data 360 processes into 11 [usage types](https://help.salesforce.com/s/articleView?id=data.c360_a_flex_credits_for_data360.htm\&type=5), and you will meet seven of them most often.
 
 | Usage Type         | What It Covers                                                    | Base    | Tier 2  | Tier 3  | Tier 4 |
 | ------------------ | ----------------------------------------------------------------- | ------- | ------- | ------- | ------ |
@@ -86,7 +86,7 @@ Pick your poison (and pay for it).
 The rate card adds a few rules of its own:
 
 - **Monthly volume tiers.** Each usage type moves down the tiers on its own counter, so heavy segmentation doesn't make your queries cheaper. The counters reset on the first day of each month, and sandboxes have no tiers (they bill a flat 80% of Base).
-- **Free batch ingestion and live zero-copy federation.** Flex has no line for batch ingestion, from Salesforce orgs and from external sources, and none for [zero-copy federation](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm\&type=5). Streaming ingestion bills, and so do the transforms and queries that read federated data. For the refresh of an accelerated cache, even Salesforce doesn't know whether it is free or billed, so I treat it as billed until proven otherwise (as Prep, at 40 credits per million rows). Sharing data out bills too, at 60 credits per million rows.
+- **Free batch ingestion and live zero-copy federation.** Flex has no line for batch ingestion, from Salesforce orgs and from external sources, and none for [zero-copy federation](https://help.salesforce.com/s/articleView?id=data.c360_a_billing_considerations_for_data_federation.htm\&type=5). Streaming ingestion bills, and so do the transforms and queries that read federated data. For [the refresh of an accelerated cache](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#zero-copy-federation), even Salesforce doesn't know whether it is free or billed, so I treat it as billed until proven otherwise (as Prep, at 40 credits per million rows). Sharing data out bills too, at 60 credits per million rows.
 - **One Real-Time Pipeline line.** Every profile event, engagement event and API call in the real-time layer bills at 250,000 credits per million once a real-time data graph uses it. That's what drives the cost of Salesforce Personalization on web and mobile - every decision [reads the real-time profile](https://help.salesforce.com/s/articleView?id=mktg.persnl_personalization_point_real_time_profile_data_graphs.htm\&type=5), and that read costs more than the decision itself. Each real-time data graph counts its events on its own. An event that feeds two graphs bills twice.
 - **One pool with other products.** Flex Credits also pay for Agentforce actions, Personalization decisioning and [Slackbot actions](https://help.salesforce.com/s/articleView?id=slack.slack_billable_usage_types.htm\&type=5) (once your Slack plan's included allowance runs out). An agent rollout and your data processing draw on the same credits.
 
@@ -216,7 +216,7 @@ At 3,500 credits per million rows, 1 million credits cover about 286 million str
 
 And on a real-time data graph? At 250,000 credits per million, the same credits cover about 4 million events and API calls in the real-time layer for the whole year. Send 5 million web events a month through a real-time data graph, and you burn over a million credits in that month alone, even after the tiers.
 
-Queries draw on the same credits, and nothing in the add-on covers them. Segment previews, flow lookups, send-time reads and report views all bill 3 credits per million rows processed. That looks cheap, but a query can process far more rows than it returns.
+Queries draw on the same credits, and nothing in the add-on covers them. Segment previews, flow lookups, send-time reads and report views all bill 3 credits per million rows processed. That looks cheap, but a query can [process far more rows than it returns](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#rows-processed-not-rows-returned).
 
 If one flow lookup on a large object costs 10 credits, a flow that runs it for 100,000 customers burns the whole million.
 
@@ -286,9 +286,9 @@ The second table changes only the segments (84% of that bill) - how often they a
 
 *Flex a year for the whole workload at list prices, against USD 23,500 for Profiles. Rows per profile are what one publish reads for each profile: the profile itself and its engagement records in the lookback window. Insights, transforms, identity resolution and activation stay as in the first table.*
 
-Daily publishing pays for Profiles once a publish reads about 20 rows per profile, and the lookback window decides that number. Weekly publishing never does here.
+Daily publishing pays for Profiles once a publish reads about 20 rows per profile, and [the lookback window](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#segment-publishes) decides that number. Weekly publishing never does here.
 
-Identity resolution rarely pays for the add-on on its own. After the first run, a ruleset counts only new or modified source profiles, at 0.075 credits each on the Base tier. The break-even of 3.9 credits a month is 52 of them per customer. With one source record per customer, that record would have to change almost twice a day.
+Identity resolution rarely pays for the add-on on its own. After the first run, a ruleset counts only [new or modified source profiles](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#source-profiles), at 0.075 credits each on the Base tier. The break-even of 3.9 credits a month is 52 of them per customer. With one source record per customer, that record would have to change almost twice a day.
 
 But a customer who arrives from five systems is five source profiles, and each one counts again whenever it changes. If all five change twice a week, identity resolution alone comes to about 3.3 credits per customer a month - close to the break-even. Profiles counts that customer once (as one unified profile), as long as your ruleset unifies the five. So many sources for a small pool of customers move the answer towards Profiles.
 
@@ -368,7 +368,7 @@ A Flex Credit costs USD 0.005 at list, but Salesforce no longer publishes a list
 
 If you plan to move SQL-heavy segmentation from Marketing Cloud Engagement (formerly Salesforce Marketing Cloud) into Data 360, it lands on segmentation and batch activation, at 2.5 and 6 times the credits.
 
-Queries look cheap at 3 credits, but they add up in places nobody plans for. Every page load of a record with a Related List Enrichment bills them. Every Data 360 report view and every send-time read in Marketing Cloud Next does too ([read more about it below](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next)).
+Queries look cheap at 3 credits, but they add up in [places nobody plans for](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#queries-nobody-wrote). Every page load of a record with a Related List Enrichment bills them. Every Data 360 report view and every send-time read in Marketing Cloud Next does too ([read more about it below](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/licensing/#data-360-licensing-for-marketing-cloud-next)).
 
 So should you switch or should you stay?
 
@@ -418,7 +418,7 @@ In the [example workload](https://mateuszdabrowski.pl/docs/salesforce/data-360/c
 
 Customer and consent data both have to be ingested and unified before a segment or a send can use them. Ingestion from Salesforce orgs is [free](https://help.salesforce.com/s/articleView?id=005132106\&type=1), and that [covers consent](https://help.salesforce.com/s/articleView?id=005389887\&type=1) kept in your CRM. The cost comes from external sources, streamed events and identity resolution.
 
-A data graph creates a transform in the background, and [what it bills](https://help.salesforce.com/s/articleView?id=data.c360_a_data_graph_processing_costs.htm\&type=5) depends on its schedule. If you refresh it every 4 hours, daily, weekly or monthly, every run is a full refresh, at 40 credits per million rows on Flex (Prep) against 400 on Data Services. For a graph over 10 million rows, a daily refresh costs 400 credits a day on Flex and 4,000 on Data Services. Every 4 hours, it costs six times that.
+A data graph creates a transform in the background, and [what it bills](https://help.salesforce.com/s/articleView?id=data.c360_a_data_graph_processing_costs.htm\&type=5) depends on [its schedule](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#building-a-data-graph). If you refresh it every 4 hours, daily, weekly or monthly, every run is a full refresh, at 40 credits per million rows on Flex (Prep) against 400 on Data Services. For a graph over 10 million rows, a daily refresh costs 400 credits a day on Flex and 4,000 on Data Services. Every 4 hours, it costs six times that.
 
 A 30-minute or hourly graph bills one full refresh a day, and its changes on top (partly at the streaming rate).
 
