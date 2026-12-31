@@ -4,7 +4,7 @@
 
 Source: https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/  
 Author: Mateusz Dąbrowski  
-Last updated: 2026-12-30  
+Last updated: 2026-12-31  
 Licence: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Data 360 Credit Consumption
@@ -243,6 +243,14 @@ What if a source runs a full refresh? You don't pay for all of it again (at leas
 Does it matter how often the ruleset runs? Less than you would think. It [processes a source](https://help.salesforce.com/s/articleView?id=data.c360_a_identity_resolution_processing_frequency.htm\&type=5) as often as every hour or as rarely as once a day, depending on how the data arrives. But you pay only for what changed since the last run, so many runs in a day cost you about the same as one.
 
 Unless a profile changes several times a day - then you pay for it in each run that sees a change.
+
+> **Note: You Should Know**
+>
+> Streaming your data in real time doesn't let you skip the run. [Real-time identity resolution](https://help.salesforce.com/s/articleView?id=data.c360_a_identity_resolution_match_type_compare.htm\&type=5) matches an active user to a unified profile that is already in a real-time data graph. It uses exact and exact normalised matches only, and with no match it returns nothing. That graph gets its unified profiles from the scheduled runs, once a day.
+>
+> So a record that is new to Data 360 still waits for the ruleset, and you still pay 75,000 credits per million for it. In my tests, the real-time layer joined two brand-new records once and didn't another time, so I wouldn't count on it.
+>
+> It isn't a cheaper route either. Real-time matching needs a real-time data graph, where every event and API call [costs you](https://mateuszdabrowski.pl/docs/salesforce/data-360/config/credit-consumption/#real-time-data-graphs) 250,000 credits per million. The scheduled run bills on top.
 
 What multiplies your bill is the number of rulesets. You pay for the runs of each one, and a second ruleset over the same profiles doubles the cost.
 
