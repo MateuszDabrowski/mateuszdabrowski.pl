@@ -287,6 +287,16 @@ Does it matter how often the ruleset runs? Less than you would think. It [proces
 
 Unless a profile changes several times a day - then you pay for it in each run that sees a change.
 
+:::note You Should Know
+
+Streaming your data in real time doesn't let you skip the run. [Real-time identity resolution](https://help.salesforce.com/s/articleView?id=data.c360_a_identity_resolution_match_type_compare.htm&type=5) matches an active user to a unified profile that is already in a real-time data graph. It uses exact and exact normalised matches only, and with no match it returns nothing. That graph gets its unified profiles from the scheduled runs, once a day.
+
+So a record that is new to :product[Data 360] still waits for the ruleset, and you still pay :credits[75,000]{type=unification} credits per million for it. In my tests, the real-time layer joined two brand-new records once and didn't another time, so I wouldn't count on it.
+
+It isn't a cheaper route either. Real-time matching needs a real-time data graph, where every event and API call [costs you](#real-time-data-graphs) :credits[250,000]{type=real-time} credits per million. The scheduled run bills on top.
+
+:::
+
 What multiplies your bill is the number of rulesets. You pay for the runs of each one, and a second ruleset over the same profiles doubles the cost.
 
 The same goes for a second data space that unifies the same people, because each data space's ruleset [bills the records left after its own filter](https://help.salesforce.com/s/articleView?id=data.c360_a_data_space_aware_features.htm&type=5).
