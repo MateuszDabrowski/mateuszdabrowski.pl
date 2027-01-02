@@ -24,7 +24,8 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentRele
     under Support. The Support text, the FAQ, the bug note, the privacy policy and the Claude
     plugin section (#claude-plugin, 4 December 2026) are the earlier page's own words, moved by a
     script and compared.
-    Every product fact is Strum 1.12.0's, the App Store version: the earlier page, the App Store
+    Every product fact is Strum 1.13.0's (its tag v1.13.0-build11), the App Store version, where a
+    line changed with it, and 1.12.0's where not: the earlier page, the App Store
     description (Resources/AppStoreListing.md in the Strum project, at its tag v1.12.0), and that
     tag's code and Documentation/. Nothing here names a feature that is only on TestFlight.
     The grounding pass of 5 December 2026 read every claim against v1.12.0. Playback sounds
@@ -40,11 +41,11 @@ import { AppHero, FeatureRow, DeviceIcons, FoldedPolicy, LiveVersion, RecentRele
 {/* The release these screenshots belong to, appended to every screenshot URL below. Docusaurus
     copies `static/` verbatim, so each release ships new bytes under a URL that has not changed,
     and CDNs go on serving the old picture. Bump this with the app's version. The pictures are
-    the Strum project's site set of 5 December 2026 (Resources/Website/site/ there, with a
-    pictures.md that gave the alt texts), captured on 1.12.0 built from its tag, in the dark and
+    the Strum project's site set of January 2027 (Resources/Website/site/ there, with a
+    pictures.md that gave the alt texts), captured on 1.13.0 from build 11's commit, in the dark and
     the light appearance: static/img/apple/strum/page/. The demo library is seven public-domain
     songs, and Greensleeves (Capo 2) is the song in every picture that shows one. */}
-export const ASSETS = '1.12.0';
+export const ASSETS = '1.13.0';
 
 export const Hero = (props) => <AppHero version={ASSETS} {...props} />;
 export const Feature = (props) => <FeatureRow version={ASSETS} {...props} />;
@@ -86,7 +87,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
     shadow, which would draw a rectangle around the transparent ground. Asked for in
     strum-picture-hand-over-2026-12-05.md and strum-hero-light-hand-over-2026-12-06.md
     (side-session notes). */}
-<Hero bare src="/img/apple/strum/page/hero.webp" alt="Strum on iPad and iPhone in the light appearance: Greensleeves in Read mode on the iPad, with pills for 96 BPM, Capo 2, the Freestyle pattern, ukulele and gCEA tuning in 3/4, the chord boxes for Am, C, E and G, and the verse as staff, chords, tab, strum arrows and lyrics, beside the iPhone's library with Now learning, Favourites and the Ukulele club and Campfire folders">
+<Hero bare src="/img/apple/strum/page/hero.webp" alt="Strum on iPad and iPhone in the light appearance: Greensleeves in Read mode on the iPad, with the chord boxes, staff, tab, strum arrows and lyrics of the verse, beside the iPhone's library with Now learning, Favourites and the folders Ukulele club and Campfire">
 
 <img className={app.heroIcon} src="/img/apple/strum/Strum_light.webp" alt="Strum app icon" width={72} height={72} style={{borderRadius: '22.37%'}} />
 
@@ -144,6 +145,8 @@ export const DUO = { radius: '5.9% / 8.4%' };
   <a href="#playback">Playback</a>
   <a href="#practice">Practice</a>
   <a href="#library">Library and devices</a>
+  <a href="#guitar-pro">Guitar Pro files</a>
+  <a href="#iphone-duo">iPhone Duo</a>
   <a href="#capo">Capo and tunings</a>
   <a href="#claude-plugin">Claude plugin</a>
   <a href="#releases">Recent releases</a>
@@ -210,7 +213,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
 </div>
 
 {/* The rows follow the three points above: write (1, 2), tune (3), play (4, 5), then the library
-    and the devices (6). Each heading names its feature in the words people search for, and each
+    and the devices (6), Guitar Pro files (7) and the iPhone Duo (8). Each heading names its feature in the words people search for, and each
     row opens with what the reader gets, with bullets that say what the feature does. Operating
     steps and keyboard shortcuts left the page (where practice opens from, Space to play), as on
     the Slot page.
@@ -219,7 +222,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
     row, so the pictures follow the site's theme. */}
 
 {/* Row 1: The editor */}
-<Feature themed {...PHONE} src="/img/apple/strum/page/editor.webp" alt="The Edit beat sheet on an iPhone, on beat 1 of Greensleeves' first bar: the frets set to A 0, E 0, C 0 and g 2, a grace note before the beat that hammers on from the open g string, the buttons for a drum hit, a chuck, a mute, a rest, an accent and staccato, and the song's chords with Am selected">
+<Feature themed {...PHONE} src="/img/apple/strum/page/editor.webp" alt="The beat editor on an iPhone, on beat 1 of Greensleeves' first bar: the bar as a strip of six beats, Am chosen among the song's chords, and the buttons for a drum hit, a chuck, a mute, a rest, an accent, staccato and a grace note, with the grace note switched on">
 
 ### Write ukulele and guitar tabs beat by beat {#editor}
 
@@ -236,7 +239,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
 </Feature>
 
 {/* Row 2: Chords and strum patterns */}
-<Feature reverse themed {...PHONE_PAIR} src="/img/apple/strum/page/chords.webp" alt="The fingering editor on an iPhone for Greensleeves' E chord, the ukulele shape 4 4 4 2: fingers 2, 3 and 4 on the fourth fret and finger 1 on the second fret of the A string, with a note that the fingering is saved for this song" src2="/img/apple/strum/page/pattern.webp" alt2="Editing a strum pattern of your own on an iPhone: 4/4 counted in beats and offbeats, eight strokes of down, rest, chuck, up, down, rest, chuck, up, with the third stroke selected and the picker of nine strokes under it">
+<Feature reverse themed {...PHONE_PAIR} src="/img/apple/strum/page/chords.webp" alt="The fingering editor on an iPhone for Greensleeves' E chord, the ukulele shape 4 4 4 2: fingers 2, 3 and 4 on the fourth fret and finger 1 on the second fret of the A string, saved for this song" src2="/img/apple/strum/page/pattern.webp" alt2="Editing a strum pattern of your own on an iPhone: 4/4 counted in beats and offbeats, eight strokes of down, no strum, chuck, up, down, no strum, chuck, up, with the third stroke selected and the nine strokes to choose from under it">
 
 ### Chord shapes and strum patterns, built in or your own {#chords}
 
@@ -253,19 +256,20 @@ export const DUO = { radius: '5.9% / 8.4%' };
 </Feature>
 
 {/* Row 3: The tuner. Its picture shows the switch between open strings and the capoed pitches,
-    and a reading: a steady 437.2 Hz fed to 1.12.0's own pitch detector by a Debug-only hook of
-    the Strum project's picture build, as the simulator did not hear a tone from the speakers. */}
-<Feature themed {...PHONE} src="/img/apple/strum/page/tuner.webp" alt="The tuner on an iPhone, opened from Greensleeves: a switch between the open strings and the pitches with capo 2, the A string lit with its needle left of centre at minus 11 cents and a reading of 437.2 Hz, and the E, C and g strings at rest">
+    and a reading of 260.0 Hz, set by Strum's own launch argument for captures with the microphone
+    off. "USB Microphone" is a made-up name that stands for any connected one. */}
+<Feature themed {...PHONE} src="/img/apple/strum/page/tuner.webp" alt="The tuner on an iPhone, opened from Greensleeves: a large C4, 11 cents low, tighten it, with the marker just left of the green zone. The g string is in tune, C is playing, E and A are still to do">
 
 ### A built-in tuner for every tuning, capo included {#tuner}
 
-<p>Pluck a string, and the tuner shows whether it is flat, sharp or in tune. It learns the background noise of your room, and the needle stays steady.</p>
+<p>Pluck a string, and the tuner shows how far off it is and which way to turn. A string that is done gets a check mark, so you see what is left.</p>
 
 <ul>
   <li>Tunes to every tuning you use, your own custom ones included</li>
   <li>Switches to the pitches under your capo - you can check your intonation with the capo on</li>
   <li>Offers concert pitches from 415 to 446 Hz (442, for example) to match whoever you play with</li>
   <li>Opens from the library too - tune before you open a song</li>
+  <li>Names the microphone it listens to on a Mac, or when you connect a USB microphone or a wired headset, so you know where to play</li>
 </ul>
 
 <p className={app.small}>Strum uses the microphone only for tuning. Audio is processed on your device and never recorded or sent anywhere.</p>
@@ -278,7 +282,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
     PlaybackEngine+Transport.swift at v1.12.0), so this row claims none. The scroll bullet, at
     the author's word (6 December 2026): the canvas scrolls to the playing bar whenever anything
     plays (Documentation/functions/editor-ui.md, MeasureCanvas). */}
-<Feature reverse themed src="/img/apple/strum/page/playback.webp" alt="Greensleeves playing on an iPad: the playhead on bar 3, beat 3, under G, the beat counter lit on 3 and the play button showing its stop square, over the chord boxes and bars 1 to 4 with staff, tab, strum arrows and lyrics">
+<Feature reverse themed src="/img/apple/strum/page/playback.webp" alt="Greensleeves playing on an iPad: the red frame on bar 3, the offbeat of beat 2, under G, the same beat lit in the count beside 96 BPM and the play button showing its stop square, over bars 1 to 4 with staff, tab, strum arrows and lyrics">
 
 ### Hear your tab on a recorded ukulele or guitar {#playback}
 
@@ -289,6 +293,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
   <li>Follows your repeats with their 1st and 2nd endings, each section's own tempo, and swing in eighths or sixteenths</li>
   <li>Plays the whole song or a single section</li>
   <li>Scrolls the tab to the bar that is playing - read along with both hands on the instrument</li>
+  <li>Gives the score much more width when you turn your iPhone on its side, with Play still in reach</li>
   <li>Switches to a lighter built-in synth with one setting, kept per device (your iPhone and iPad can differ)</li>
   <li>Lets you pick the metronome's click too (a recorded mechanical one or a clean digital one)</li>
 </ul>
@@ -299,17 +304,17 @@ export const DUO = { radius: '5.9% / 8.4%' };
     lights during Train and while the metronome follows the tab (ChordPaletteView.swift,
     MetronomeScheduler.swift at v1.12.0), as the App Store description says. The Strum session saw
     no highlight in its captures on 5 December 2026, so this is checked in the code only. */}
-<Feature themed {...PHONE} src="/img/apple/strum/page/practice.webp" alt="The Train tab over Greensleeves on an iPhone: a start tempo of 76, a target of 96, a step of 4 and 2 passes, six steps and 12 passes for the full song, drop-out training playing 2 measures and muting 2, and the chord and playhead highlights on">
+<Feature themed {...PHONE} src="/img/apple/strum/page/practice.webp" alt="Speed up in Train on an iPhone: Greensleeves from 76 to 96 BPM, 4 BPM faster every 2 times, with Silent measures on, 2 measures with the metronome and 2 without">
 
 ### Practise with a metronome that scrolls the tab {#practice}
 
-<p>With both hands on the instrument, you cannot scroll. Follow tab moves the song along with the metronome and highlights the beat and the chord you are on. When a passage is too fast, Train loops it and raises the tempo step by step. That builds the muscle memory to play it at speed.</p>
+<p>With both hands on the instrument, you cannot scroll. The metronome moves the song along while you play, and highlights the beat and the chord you are on. When a passage is too fast, open Train. Speed up repeats the passage, a little faster each time, until you play it at full tempo.</p>
 
 <ul>
-  <li>Ramps the tempo from a start to a target in the steps you set, over a measure, a section or the whole song</li>
-  <li>Mutes the click for a few measures at a time in drop-out training - you hear whether you hold the tempo on your own</li>
+  <li>Raises the tempo from a start to a target in the steps you set, over a measure, a section or the whole song</li>
+  <li>Mutes the click for a few measures at a time with Silent measures, so you hear whether you hold the tempo on your own</li>
   <li>Counts you in before playback begins</li>
-  <li>Locks the metronome to your time signature and subdivision, with a tempo wheel for changes while you play</li>
+  <li>Locks the metronome to your time signature and subdivision</li>
   <li>Runs as a plain metronome from the library too</li>
 </ul>
 
@@ -324,10 +329,45 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 <ul>
   <li>Sorts the songs in your folders by title, artist or last edit, or keeps the order you drag them into, like a setlist</li>
+  <li>Moves a song when you drag it to another folder (on iOS 27, iPadOS 27 and macOS 27)</li>
   <li>Finds a song by its title or artist</li>
   <li>Brings a deleted song back with Undo, and keeps it in Deleted for 7 days</li>
-  <li>Puts the library beside the song on an iPad, a Mac and an unfolded iPhone Duo, and carries on where you were when you fold the Duo</li>
+  <li>Puts the library beside the song on an iPad, a Mac and an unfolded iPhone Duo held wide</li>
   <li>Works without iCloud too, with a library on the device</li>
+</ul>
+
+</Feature>
+
+{/* Row 7: Guitar Pro files, new in 1.13. Strum opens .gp files of Guitar Pro 7 and 8 itself, so the
+    plugin's section below no longer names them (the author, 28 December 2026: "those are supported
+    natively now"). What is approximated or left out: Documentation/functions/guitar-pro-import.md. */}
+<Feature themed {...PHONE} src="/img/apple/strum/page/guitar-pro.webp" alt="A Guitar Pro file just opened in Strum on an iPhone: Greensleeves for guitar in 6/8, with its chord boxes, staff and tab, and a hammer-on and a pull-off in the first bar">
+
+### Open your Guitar Pro files {#guitar-pro}
+
+<p>Do you have tabs in Guitar Pro? Open a file from Guitar Pro 7 or 8, and it becomes a Strum song, with its chords, fingering and repeats.</p>
+
+<ul>
+  <li>Lets you choose the part when the file has several</li>
+  <li>Opens from Files, Mail or AirDrop, or with Import in the library</li>
+</ul>
+
+</Feature>
+
+{/* Row 8: iPhone Duo, open, half open and folded on its side in one picture, from the Strum
+    project's captures of build 11 (strum-duo-picture.py). The heading is Soar's. Only what the Duo's
+    shape makes possible stands here: the song scrolls by itself on every device (the author,
+    1 January 2027, on the first heading, "Hands-free on iPhone Duo"). */}
+<Feature reverse themed bare src="/img/apple/strum/page/duo.webp" alt="Strum on iPhone Duo in three positions: unfolded, with the library beside Ode to Joy, half open, with Greensleeves playing on the upper half and the chords, the count and a large Stop on the lower half, and folded on its side, with Ode to Joy playing and the beat, Stop and the tempo in a column beside the music">
+
+### Made for iPhone Duo {#iphone-duo}
+
+<p>Open it and hold it wide, and your library sits beside the song. Stand it half open on a table, and the music is on the upright half, with the chords, the count and Play on the half in front of you.</p>
+
+<ul>
+  <li>Keeps the fold clear when you hold it half open like a book, with one measure on each half or the library beside the song</li>
+  <li>Gives the music almost the whole width when you fold it and turn it on its side, with Play in reach beside it</li>
+  <li>Keeps your place when you fold or unfold it, even while you edit a beat</li>
 </ul>
 
 </Feature>
@@ -370,18 +410,18 @@ export const DUO = { radius: '5.9% / 8.4%' };
 
 ### Transcribe Songs with Claude {#claude-plugin}
 
-<p>Got a song as a chord sheet, a Guitar Pro file or a PDF tab? With the Strum plugin, Claude turns it into a Strum file, and checks that file against Strum's import rules before it hands it over. The song opens as written.</p>
+<p>Got a song as a chord sheet or a PDF tab? With the Strum plugin, Claude turns it into a Strum file, and checks that file against Strum's import rules before it hands it over. The song opens as written.</p>
 
 <ul>
   <li>Writes a chord sheet with lyrics bar by bar, with its strum pattern and the chord shapes from Strum's library</li>
-  <li>Reads every note, rhythm and technique from a Guitar Pro 7 or 8 file, and every fret from a PDF tab</li>
+  <li>Reads every fret from a PDF tab</li>
   <li>Works from a photo or a screenshot of a tab, or a tab in plain text</li>
   <li>Tells you what it had to approximate, bar by bar, so you know what to listen for</li>
 </ul>
 
 <p>To install it, open Plugins in Claude, choose Add &gt; Add marketplace, enter <code>MateuszDabrowski/claude</code> and install Strum. Each plugin release matches the Strum version on the App Store, so the files it writes open in the app you have.</p>
 
-<p className={app.small}>Do you work with another AI assistant? The LLM Spec describes the Strum file format in one document, written to be handed to any model along with the song you want. That model writes the file by hand. Reading Guitar Pro files and PDF tabs exactly, and the import check, come only with the plugin.</p>
+<p className={app.small}>Do you work with another AI assistant? The LLM Spec describes the Strum file format in one document, written to be handed to any model along with the song you want. That model writes the file by hand. Reading PDF tabs exactly, and the import check, come only with the plugin.</p>
 
 <p className={app.heroActions} style={{margin: '1.5rem 0 0'}}>
   <a href="https://github.com/MateuszDabrowski/claude/tree/main/plugins/strum" className={clsx('button', styles.readButton, styles.wrapButton)}>See the plugin on GitHub</a>
@@ -494,21 +534,21 @@ export const DUO = { radius: '5.9% / 8.4%' };
 <details className={styles.faqDetails}>
   <summary>The tuner says my strings are wildly out of tune.</summary>
 
-  A song's tuner listens for the tuning the song was made with, which can't be changed afterwards. To tune to something else, open the tuner from the library and pick the tuning there. To play the song itself in another tuning with the same chord shapes, open it in Edit mode, tap its tuning pill and make a copy.
+  A song's tuner listens for the tuning the song was made with, which can't be changed afterwards. To tune to something else, open the tuner from the library and pick the tuning there. To play the song itself in another tuning with the same chord shapes, open it in Edit mode and tap its tuning (on iPhone, tap the line under the title first, then **Tuning**), and make a copy.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>Can I print or share a song as PDF?</summary>
 
-  Yes. In a song, open the song menu (**⋯** at the top on iPad and Mac, **More → Song** on iPhone) and choose **Share**. In the library, long-press a song for the same **Share** menu. Then pick **Share as PDF**, **Share as PNG**, **Print**, or **Share as Strum file** (for sending to other Strum users). A PDF or PNG matches what you see on screen. Toggle off the staff or lyrics in the app, and they are gone from the export too. To export your whole library, use **Export all as PDFs** or **Export all as Strum files** in **Settings → General**, under Library.
+  Yes. In a song on iPad and Mac, open the song menu (**⋯** at the top) and choose **Share**. On iPhone, choose **More → Export**. In the library, long-press a song and choose **Share**. Then pick **Share as PDF**, **Share as PNG**, **Print**, or **Share as Strum file** (for sending to other Strum users). A PDF or PNG matches what you see on screen. Toggle off the staff or lyrics in the app, and they are gone from the export too. To export your whole library, use **Export all as PDFs** or **Export all as Strum files** in **Settings → General**, under Library.
 
 </details>
 
 <details className={styles.faqDetails}>
   <summary>Can I get a song in without typing it out?</summary>
 
-  Three ways. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. With Claude, the [Strum plugin](#claude-plugin) turns a chord sheet, a Guitar Pro file or a PDF tab into a Strum file and checks it before you import it. With any other AI assistant, like Gemini or ChatGPT, hand it the [LLM Spec](pathname:///strum/llm-spec.md) along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in - a malformed file can't corrupt your library.
+  Four ways. A file from Guitar Pro 7 or 8 opens as a Strum song. Any `.strum` file someone sends you opens in Strum straight from Mail, Messages, AirDrop or Files. With Claude, the [Strum plugin](#claude-plugin) turns a chord sheet or a PDF tab into a Strum file and checks it before you import it. With any other AI assistant, like Gemini or ChatGPT, hand it the [LLM Spec](pathname:///strum/llm-spec.md) along with the song you want, and ask it for a `.strum` file. Everything imported is validated and clamped on the way in - a malformed file can't corrupt your library.
 
 </details>
 
@@ -526,7 +566,7 @@ export const DUO = { radius: '5.9% / 8.4%' };
 * The Strum build number (visible in **Settings → About**).
 * Your device and OS version.
 * A screenshot, if relevant.
-* For song-specific bugs: the song's `.strum` file (**Share → Share as Strum file** in the song menu, which is **More → Song** on iPhone).
+* For song-specific bugs: the song's `.strum` file (**Share → Share as Strum file** in the song menu, or **More → Export → Share as Strum file** on iPhone).
 :::
 
 </div>

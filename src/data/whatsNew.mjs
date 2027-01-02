@@ -68,6 +68,21 @@
  * anything.
  */
 export const whatsNew = [
+    {
+        date: '2027-01-02',
+        kind: 'App',
+        app: 'Strum',
+        version: '1.13',
+        summary: 'Strum now opens Guitar Pro files, and has a new tuner and Train, a mode for practice beside Edit and Read.',
+        notes: [
+            'Files from Guitar Pro 7 and 8 become Strum songs, with their chords, fingering and repeats.',
+            'The tuner shows how far off each string is, which way to turn, and which strings are done.',
+            'In Train, Speed up repeats a passage, a little faster each time.',
+            'Turn your iPhone on its side, and the score gets much more width.',
+            'iPhone Duo has new layouts: folded, open, and half open on a table.',
+            'Drag songs from one folder to another, on iOS 27, iPadOS 27 and macOS 27.',
+        ],
+    },
     { date: '2026-12-31', doc: '/docs/salesforce/data-360/config/credit-consumption/' },
     {
         date: '2026-12-29',
